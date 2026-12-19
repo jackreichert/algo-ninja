@@ -1,0 +1,8 @@
+{
+  "id": "46",
+  "slug": "closest-value",
+  "title": "Closest value",
+  "pattern": "binary search tree",
+  "difficulty": "easy",
+  "minutes": 20
+}

@@ -1,0 +1,8 @@
+{
+  "id": "51",
+  "slug": "prefix-tree",
+  "title": "Prefix tree",
+  "pattern": "trie",
+  "difficulty": "medium",
+  "minutes": 30
+}

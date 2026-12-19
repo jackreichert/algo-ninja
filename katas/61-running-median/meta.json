@@ -1,8 +1,0 @@
-{
-  "id": "61",
-  "slug": "running-median",
-  "title": "Running median",
-  "pattern": "heap",
-  "difficulty": "hard",
-  "minutes": 30
-}

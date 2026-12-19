@@ -1,8 +1,0 @@
-{
-  "id": "72",
-  "slug": "letter-path",
-  "title": "Letter path",
-  "pattern": "backtracking",
-  "difficulty": "medium",
-  "minutes": 30
-}

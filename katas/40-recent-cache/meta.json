@@ -1,0 +1,8 @@
+{
+  "id": "40",
+  "slug": "recent-cache",
+  "title": "Recent cache",
+  "pattern": "design / LRU",
+  "difficulty": "medium",
+  "minutes": 35
+}

@@ -1,0 +1,8 @@
+{
+  "id": "12",
+  "slug": "chain-map",
+  "title": "Chain map",
+  "pattern": "design / hash table",
+  "difficulty": "medium",
+  "minutes": 35
+}

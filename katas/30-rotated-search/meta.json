@@ -1,0 +1,8 @@
+{
+  "id": "30",
+  "slug": "rotated-search",
+  "title": "Rotated search",
+  "pattern": "binary search",
+  "difficulty": "medium",
+  "minutes": 25
+}

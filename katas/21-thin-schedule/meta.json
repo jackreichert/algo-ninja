@@ -1,0 +1,8 @@
+{
+  "id": "21",
+  "slug": "thin-schedule",
+  "title": "Thin schedule",
+  "pattern": "intervals",
+  "difficulty": "medium",
+  "minutes": 25
+}

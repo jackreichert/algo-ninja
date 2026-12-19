@@ -22,7 +22,7 @@ An interviewer reads the sheet once, while you talk. A name like `a` or `temp` m
 
 ## One example
 
-Kata 10's walkthrough keeps the sort stable. The prompt's integer checks cannot see two equal values trade places. This version can pass those checks, and it still hides the idea:
+Kata 15's walkthrough keeps the sort stable. The prompt's integer checks cannot see two equal values trade places. This version can pass those checks, and it still hides the idea:
 
 ```python
 def f(a):
@@ -36,7 +36,7 @@ def f(a):
 
 `f`, `a`, `b`, `i`, and `j` carry no information. The comments retell the next line. `>=` trades equal neighbors, so the sort is unstable, and the sheet never says that was a choice.
 
-The sheet in `katas/10-bubble-sort/reference.py` is the same algorithm with the names the walk uses:
+The sheet in `katas/15-bubble-sort/reference.py` is the same algorithm with the names the walk uses:
 
 ```python
 def bubble_sort(values: list[int]) -> list[int]:

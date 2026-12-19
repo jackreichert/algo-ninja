@@ -1,8 +1,0 @@
-{
-  "id": "48",
-  "slug": "grid-distance",
-  "title": "Grid distance",
-  "pattern": "graph bfs",
-  "difficulty": "medium",
-  "minutes": 25
-}

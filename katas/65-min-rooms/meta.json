@@ -1,0 +1,8 @@
+{
+  "id": "65",
+  "slug": "min-rooms",
+  "title": "Minimum rooms",
+  "pattern": "sweep / heap",
+  "difficulty": "medium",
+  "minutes": 25
+}

@@ -1,8 +1,0 @@
-{
-  "id": "56",
-  "slug": "extra-road",
-  "title": "Extra road",
-  "pattern": "graphs / union find",
-  "difficulty": "medium",
-  "minutes": 25
-}

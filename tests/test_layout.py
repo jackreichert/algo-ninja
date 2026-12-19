@@ -19,7 +19,7 @@ REQUIRED_JS = (
 
 def test_catalog_has_the_starter_set():
     katas = discover()
-    assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 84)]
+    assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 87)]
     folders = [kata.path.name for kata in katas]
     assert folders == [kata.key for kata in katas]
 

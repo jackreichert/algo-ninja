@@ -1,0 +1,8 @@
+{
+  "id": "33",
+  "slug": "warmer-span",
+  "title": "Warmer span",
+  "pattern": "monotonic stack",
+  "difficulty": "medium",
+  "minutes": 25
+}

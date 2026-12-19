@@ -1,0 +1,8 @@
+{
+  "id": "43",
+  "slug": "row-bands",
+  "title": "Row bands",
+  "pattern": "tree bfs",
+  "difficulty": "easy",
+  "minutes": 20
+}

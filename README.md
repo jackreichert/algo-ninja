@@ -123,109 +123,118 @@ The folder number is the course position. `dojo next` walks that order.
 | 06 | Products aside | arrays | medium | 25 |
 | 07 | Best stretch | dynamic programming | medium | 20 |
 | 08 | Lone signal | bits | easy | 15 |
-| 09 | Bracket match | stack | easy | 15 |
-| 10 | Bubble sort | sorting | easy | 15 |
-| 11 | Selection sort | sorting | easy | 15 |
-| 12 | Insertion sort | sorting | easy | 20 |
-| 13 | Merge sort | sorting | medium | 30 |
-| 14 | Merge blocks | intervals | medium | 20 |
-| 15 | Splice block | intervals | medium | 25 |
-| 16 | Thin schedule | intervals | medium | 25 |
-| 17 | Unmakeable change | greedy | easy | 20 |
-| 18 | Three sum | two pointers | medium | 30 |
-| 19 | First unique | hash map | easy | 15 |
-| 20 | Pair sum | hash map | easy | 15 |
-| 21 | Chain map | design / hash table | medium | 35 |
-| 22 | Grouped labels | hash map | medium | 25 |
-| 23 | Unique window | sliding window | medium | 25 |
-| 24 | Covering window | sliding window | hard | 35 |
-| 25 | Plain search | binary search | easy | 15 |
-| 26 | Rotated search | binary search | medium | 25 |
-| 27 | Ferry load | search / answer | medium | 30 |
-| 28 | Minimum stack | design / stack | medium | 25 |
-| 29 | Warmer span | monotonic stack | medium | 25 |
-| 30 | Bar span | monotonic stack | hard | 30 |
-| 31 | Window peaks | monotonic deque | hard | 30 |
-| 32 | Reverse relay | linked list | easy | 20 |
-| 33 | Doubly list | design / linked list | medium | 30 |
-| 34 | Relay cycle | linked list | easy | 20 |
-| 35 | Merge relays | linked list | easy | 20 |
-| 36 | Recent cache | design / LRU | medium | 35 |
-| 37 | Leaf totals | binary tree | easy | 20 |
-| 38 | Ring queue | design / queue | easy | 25 |
-| 39 | Row bands | tree bfs | easy | 20 |
-| 40 | Search tree | design / search tree | medium | 35 |
-| 41 | Even tree | design / search tree | hard | 40 |
-| 42 | Closest value | binary search tree | easy | 20 |
-| 43 | Ordered tree | binary search tree | medium | 25 |
-| 44 | Common lead | binary tree | medium | 25 |
-| 45 | Bent path | binary tree | hard | 30 |
-| 46 | Flat tree | binary tree | medium | 30 |
-| 47 | Prefix tree | trie | medium | 30 |
-| 48 | Grid distance | graph bfs | medium | 25 |
-| 49 | Mold spread | graph bfs | medium | 25 |
-| 50 | Open wings | grid graph | medium | 25 |
-| 51 | Quarter turn | matrix | medium | 20 |
-| 52 | Minimum heap | design / heap | medium | 30 |
-| 53 | Rollout order | topological sort | medium | 30 |
-| 54 | Strong circles | graph | hard | 35 |
-| 55 | Union find | design / union find | medium | 25 |
-| 56 | Extra road | graphs / union find | medium | 25 |
-| 57 | Lightest span | graphs / union find | medium | 30 |
-| 58 | Heap sort | sorting | medium | 30 |
-| 59 | Kth largest | heap / top-k | medium | 20 |
-| 60 | Frequent alerts | heap / top-k | medium | 25 |
-| 61 | Running median | heap | hard | 30 |
-| 62 | Minimum rooms | sweep / heap | medium | 25 |
-| 63 | Short codes | heap | medium | 25 |
-| 64 | Quick sort | sorting | medium | 30 |
-| 65 | Counting sort | sorting | medium | 25 |
-| 66 | Radix sort | sorting | medium | 30 |
-| 67 | Bucket sort | sorting | medium | 25 |
-| 68 | Needle scan | string search | medium | 30 |
-| 69 | Power set | backtracking | medium | 30 |
-| 70 | Nest pairs | backtracking | medium | 25 |
-| 71 | Orderings | backtracking | medium | 30 |
-| 72 | Letter path | backtracking | medium | 30 |
-| 73 | Quiet sum | dynamic programming | medium | 25 |
-| 74 | Rising run | dynamic programming | medium | 30 |
-| 75 | Fewest coins | dynamic programming | medium | 30 |
-| 76 | Even pack | dynamic programming | medium | 25 |
-| 77 | Common thread | dynamic programming | medium | 30 |
-| 78 | Edit span | dynamic programming | medium | 30 |
-| 79 | Maybe set | design / bloom | medium | 25 |
-| 80 | Cheapest route | graph dijkstra | medium | 35 |
-| 81 | Refund route | graph bellman-ford | hard | 35 |
-| 82 | Guided route | graph a-star | hard | 40 |
-| 83 | Pipe flow | graph flow | hard | 40 |
+| 09 | Plain stack | design / stack | easy | 20 |
+| 10 | Ring queue | design / queue | easy | 25 |
+| 11 | Singly list | design / linked list | easy | 25 |
+| 12 | Chain map | design / hash table | medium | 35 |
+| 13 | Minimum heap | design / heap | medium | 30 |
+| 14 | Bracket match | stack | easy | 15 |
+| 15 | Bubble sort | sorting | easy | 15 |
+| 16 | Selection sort | sorting | easy | 15 |
+| 17 | Insertion sort | sorting | easy | 20 |
+| 18 | Merge sort | sorting | medium | 30 |
+| 19 | Merge blocks | intervals | medium | 20 |
+| 20 | Splice block | intervals | medium | 25 |
+| 21 | Thin schedule | intervals | medium | 25 |
+| 22 | Unmakeable change | greedy | easy | 20 |
+| 23 | Three sum | two pointers | medium | 30 |
+| 24 | First unique | hash map | easy | 15 |
+| 25 | Pair sum | hash map | easy | 15 |
+| 26 | Grouped labels | hash map | medium | 25 |
+| 27 | Unique window | sliding window | medium | 25 |
+| 28 | Covering window | sliding window | hard | 35 |
+| 29 | Plain search | binary search | easy | 15 |
+| 30 | Rotated search | binary search | medium | 25 |
+| 31 | Ferry load | search / answer | medium | 30 |
+| 32 | Minimum stack | design / stack | medium | 25 |
+| 33 | Warmer span | monotonic stack | medium | 25 |
+| 34 | Bar span | monotonic stack | hard | 30 |
+| 35 | Window peaks | monotonic deque | hard | 30 |
+| 36 | Reverse relay | linked list | easy | 20 |
+| 37 | Doubly list | design / linked list | medium | 30 |
+| 38 | Relay cycle | linked list | easy | 20 |
+| 39 | Merge relays | linked list | easy | 20 |
+| 40 | Recent cache | design / LRU | medium | 35 |
+| 41 | Plain tree | design / binary tree | easy | 25 |
+| 42 | Leaf totals | binary tree | easy | 20 |
+| 43 | Row bands | tree bfs | easy | 20 |
+| 44 | Search tree | design / search tree | medium | 35 |
+| 45 | Even tree | design / search tree | hard | 40 |
+| 46 | Closest value | binary search tree | easy | 20 |
+| 47 | Ordered tree | binary search tree | medium | 25 |
+| 48 | Common lead | binary tree | medium | 25 |
+| 49 | Bent path | binary tree | hard | 30 |
+| 50 | Flat tree | binary tree | medium | 30 |
+| 51 | Prefix tree | trie | medium | 30 |
+| 52 | Grid distance | graph bfs | medium | 25 |
+| 53 | Mold spread | graph bfs | medium | 25 |
+| 54 | Open wings | grid graph | medium | 25 |
+| 55 | Quarter turn | matrix | medium | 20 |
+| 56 | Rollout order | topological sort | medium | 30 |
+| 57 | Strong circles | graph | hard | 35 |
+| 58 | Union find | design / union find | medium | 25 |
+| 59 | Extra road | graphs / union find | medium | 25 |
+| 60 | Lightest span | graphs / union find | medium | 30 |
+| 61 | Heap sort | sorting | medium | 30 |
+| 62 | Kth largest | heap / top-k | medium | 20 |
+| 63 | Frequent alerts | heap / top-k | medium | 25 |
+| 64 | Running median | heap | hard | 30 |
+| 65 | Minimum rooms | sweep / heap | medium | 25 |
+| 66 | Short codes | heap | medium | 25 |
+| 67 | Quick sort | sorting | medium | 30 |
+| 68 | Counting sort | sorting | medium | 25 |
+| 69 | Radix sort | sorting | medium | 30 |
+| 70 | Bucket sort | sorting | medium | 25 |
+| 71 | Needle scan | string search | medium | 30 |
+| 72 | Power set | backtracking | medium | 30 |
+| 73 | Nest pairs | backtracking | medium | 25 |
+| 74 | Orderings | backtracking | medium | 30 |
+| 75 | Letter path | backtracking | medium | 30 |
+| 76 | Quiet sum | dynamic programming | medium | 25 |
+| 77 | Rising run | dynamic programming | medium | 30 |
+| 78 | Fewest coins | dynamic programming | medium | 30 |
+| 79 | Even pack | dynamic programming | medium | 25 |
+| 80 | Common thread | dynamic programming | medium | 30 |
+| 81 | Edit span | dynamic programming | medium | 30 |
+| 82 | Maybe set | design / bloom | medium | 25 |
+| 83 | Cheapest route | graph dijkstra | medium | 35 |
+| 84 | Refund route | graph bellman-ford | hard | 35 |
+| 85 | Guided route | graph a-star | hard | 40 |
+| 86 | Pipe flow | graph flow | hard | 40 |
 
-01–09 are the first scans: a phrase, a subsequence, squared values, two water problems, a product of the other values, one running stretch, a lone signal, and brackets.
+01–08 are the first scans: a phrase, a subsequence, squared values, two water problems, a product of the other values, one running stretch, and a lone signal.
 
-10–13 are the first sorts you write by hand: bubble, selection, insertion, and merge. The later sorts wait until the idea they use is already in the set.
+09–13 are the containers you build on a list: a plain stack, a ring queue, a singly linked list, a chain map, and a minimum heap. Each of those worksheets rejects the library structure.
 
-14–24 are intervals, coins, and maps: merge, splice, a thin schedule, unmakeable change, three sum, first unique, pair sum, a chain map, grouped labels, a unique window, and a covering window.
+14 is brackets. It spends the stack from kata 09.
 
-25–31 are search and stacks: plain search, a rotated list, the ferry, a minimum stack, warmer days, the widest bar span, and window peaks.
+15–18 are the first sorts you write by hand: bubble, selection, insertion, and merge. The later sorts wait until the idea they use is already in the set. The heap is kata 13.
 
-32–36 are lists and a cache. Relay cycle, kata 34, is the short one. The walkthrough also covers where the cycle starts.
+19–28 are intervals, coins, and maps: merge, splice, a thin schedule, unmakeable change, three sum, first unique, pair sum, grouped labels, a unique window, and a covering window. The chain map is kata 12.
 
-37–47 are trees, and the queue a level walk needs. Leaf totals come first, then the ring queue, then row bands. After that: a search tree, a balanced tree, the closest value, an ordered-tree check, a common lead, a bent path, a flat encoding, and a prefix tree. A minimum stack is kata 28. An LRU cache is kata 36. The hand-built structures sit beside the problem that uses them. `uv run dojo next --pattern design` lists those worksheets.
+29–35 are search and stacks: plain search, a rotated list, the ferry, a minimum stack, warmer days, the widest bar span, and window peaks. The plain stack is kata 09. The minimum stack adds a constant-time minimum.
 
-48–51 are grids: distance, mold, open wings, and a quarter turn.
+36–40 are lists and a cache. The singly list is kata 11. Relay cycle, kata 38, is the short one. The walkthrough also covers where the cycle starts. The doubly list is kata 37, and the cache is kata 40.
 
-52–57 are a heap, a rollout order, strong circles, union-find, the extra road, and the lightest span.
+41 is a plain binary tree. You attach a left child and a right child, then list the nodes in order and report the height.
 
-58–63 use that heap: heap sort, the kth largest, frequent alerts, a running median, minimum rooms, and short codes.
+42–51 are the walks and the trees that keep an order: leaf totals, row bands, a search tree, a balanced tree, the closest value, an ordered-tree check, a common lead, a bent path, a flat encoding, and a prefix tree. The plain tree is kata 41. The ring queue is kata 10.
 
-64–68 are the remaining sorts and a needle scan: quick, counting, radix, and bucket, then the border scan. Each sort folder has `interview.md`, the lines to say while you write the sort. Start them with `uv run dojo next --pattern sorting`. Python's `sorted` is Timsort. These worksheets do not accept a call to it.
+52–55 are grids: distance, mold, open wings, and a quarter turn.
 
-69–72 are choices you build one step at a time: the power set, nest pairs, every ordering, and a letter path.
+56–60 are a rollout order, strong circles, union-find, the extra road, and the lightest span. Union-find is kata 58.
 
-73–78 are one-row decisions: a quiet sum, a rising run, the fewest coins, an even pack, a common thread, and an edit span. Best stretch, kata 07, is the early running total and carries the same pattern name, so `dojo next --pattern "dynamic programming"` includes it.
+61–66 use the heap from kata 13: heap sort, the kth largest, frequent alerts, a running median, minimum rooms, and short codes.
 
-79 is a maybe-set.
+67–71 are the remaining sorts and a needle scan: quick, counting, radix, and bucket, then the border scan. Each sort folder has `interview.md`, the lines to say while you write the sort. Start them with `uv run dojo next --pattern sorting`. Python's `sorted` is Timsort. These worksheets do not accept a call to it.
 
-80–83 are routes: the cheapest toll, a refund that can loop, a guided walk, and pipe flow. After pipe flow, read [When to stop](lessons/when-to-stop.md).
+72–75 are choices you build one step at a time: the power set, nest pairs, every ordering, and a letter path.
+
+76–81 are one-row decisions: a quiet sum, a rising run, the fewest coins, an even pack, a common thread, and an edit span. Best stretch, kata 07, is the early running total and carries the same pattern name, so `dojo next --pattern "dynamic programming"` includes it.
+
+82 is a maybe-set.
+
+83–86 are routes: the cheapest toll, a refund that can loop, a guided walk, and pipe flow. After pipe flow, read [When to stop](lessons/when-to-stop.md).
 
 Say the slow version, then the cost, then the better version, before you write code. `uv run dojo drill --pair` is the 45-minute shape.
 
