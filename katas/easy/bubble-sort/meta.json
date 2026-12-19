@@ -1,0 +1,9 @@
+{
+  "id": "15",
+  "slug": "bubble-sort",
+  "title": "Bubble sort",
+  "pattern": "sorting",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 1500
+}

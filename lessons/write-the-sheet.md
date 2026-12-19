@@ -36,7 +36,7 @@ def f(a):
 
 `f`, `a`, `b`, `i`, and `j` carry no information. The comments retell the next line. `>=` trades equal neighbors, so the sort is unstable, and the sheet never says that was a choice.
 
-The sheet in `katas/15-bubble-sort/reference.py` is the same algorithm with the names the walk uses:
+The sheet in `katas/easy/bubble-sort/reference.py` is the same algorithm with the names the walk uses:
 
 ```python
 def bubble_sort(values: list[int]) -> list[int]:

@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import subprocess
 
-from dojo.catalog import REQUIRED, ROOT, discover
+from dojo.catalog import KATAS, REQUIRED, ROOT, discover, resolve
 from dojo.loader import load_kata
 from dojo.practice import split_hints
 
@@ -20,8 +20,13 @@ REQUIRED_JS = (
 def test_catalog_has_the_starter_set():
     katas = discover()
     assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 87)]
-    folders = [kata.path.name for kata in katas]
-    assert folders == [kata.key for kata in katas]
+    assert [kata.order for kata in katas] == [i * 100 for i in range(1, 87)]
+    for kata in katas:
+        assert kata.path == KATAS / kata.difficulty / kata.slug
+    phrase = resolve("01-phrase-palindrome")
+    assert phrase.id == "01"
+    assert resolve("phrase-palindrome").id == "01"
+    assert resolve("01").path == phrase.path
 
 
 def test_each_kata_has_its_files_and_a_blank_stub():

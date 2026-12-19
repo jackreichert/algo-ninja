@@ -1,0 +1,9 @@
+{
+  "id": "83",
+  "slug": "cheapest-route",
+  "title": "Cheapest route",
+  "pattern": "graph dijkstra",
+  "difficulty": "medium",
+  "minutes": 35,
+  "order": 8300
+}

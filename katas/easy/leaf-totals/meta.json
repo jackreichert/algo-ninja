@@ -1,0 +1,9 @@
+{
+  "id": "42",
+  "slug": "leaf-totals",
+  "title": "Leaf totals",
+  "pattern": "binary tree",
+  "difficulty": "easy",
+  "minutes": 20,
+  "order": 4200
+}

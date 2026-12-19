@@ -1,0 +1,9 @@
+{
+  "id": "67",
+  "slug": "quick-sort",
+  "title": "Quick sort",
+  "pattern": "sorting",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 6700
+}

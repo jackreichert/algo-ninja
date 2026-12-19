@@ -15,9 +15,9 @@ uv run dojo next
 uv run dojo show 01
 ```
 
-`show` prints when you last solved it, then the prompt. The same text is `katas/01-phrase-palindrome/prompt.md`. A kata you have not solved prints `Last solved: never`.
+`show` prints when you last solved it, then the prompt. The same text is `katas/easy/phrase-palindrome/prompt.md`. A kata you have not solved prints `Last solved: never`.
 
-Write your code in `katas/01-phrase-palindrome/solution.py`. Save that file. Run:
+Write your code in `katas/easy/phrase-palindrome/solution.py`. Save that file. Run:
 
 ```bash
 uv run dojo test 01
@@ -39,6 +39,13 @@ uv run dojo submit 01 --lang js
 `submit` runs the same tests. Each call also runs on the reference. The results have to match. The lesson stays closed. A result the tests accept can still fail here when it differs from the reference. `dojo check` runs the tests on the reference only.
 
 The tests call the function in the prompt. A passing `dojo submit` marks that language solved on this machine. `dojo test` and `dojo grade` do not. Python and JavaScript are tracked separately. The mark lives in `.dojo/`, which git ignores.
+
+To put one kata back to open, clear that mark. The sheet stays as it is, and archived attempts stay.
+
+```bash
+uv run dojo clear 01
+uv run dojo clear 01 --lang py
+```
 
 Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
 
@@ -85,7 +92,7 @@ uv run dojo redo 01 --lang py
 uv run dojo redo 01 --lang js
 ```
 
-`redo` and `reset` are the same command. Each archives a sheet under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then restores the blank sheet and closes the hints. With no `--lang`, both languages are restored. `--lang py` or `--lang js` restores that language only. `dojo list` shows `again` after a passing sheet is archived. `dojo attempts 01` lists those sheets.
+`redo` and `reset` are the same command. Each archives a sheet under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then restores the blank sheet and closes the hints. With no `--lang`, both languages are restored. `--lang py` or `--lang js` restores that language only. `dojo list` keeps `solved` after a passing sheet is archived. The sheet itself stays blank. `dojo attempts 01` lists those sheets.
 
 ## Get sharp
 
@@ -105,13 +112,13 @@ uv run dojo next --pattern "dynamic programming"
 
 `drill` starts a round and prints a four-step talk track. One kata uses that kata's minute budget. `--pair` takes the next two open katas and caps a timed round at 45 minutes. `--untimed` keeps the same round and drops the clock and the budget. `grade` runs the tests. A timed round also reports the clock. An untimed round does not. A passing grade does not mark the kata solved.
 
-`hint` reveals one of three nudges. The walkthrough stays closed. `dojo hint 01 --all` opens the three nudges. `redo` archives each current sheet when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then copies the stub back and closes the hints. `dojo redo 01` does that for Python and JavaScript. `dojo redo 01 --lang js` restores JavaScript only. `reset` is the same command. A passing sheet counts as one solve. `dojo list` shows `again` while that sheet is blank.
+`hint` reveals one of three nudges. The walkthrough stays closed. `dojo hint 01 --all` opens the three nudges. `redo` archives each current sheet when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then copies the stub back and closes the hints. `dojo redo 01` does that for Python and JavaScript. `dojo redo 01 --lang js` restores JavaScript only. `reset` is the same command. A passing sheet counts as one solve. `dojo list` keeps `solved` while that sheet is blank.
 
 When one kata passes, the command prints the follow-up questions. Answer them out loud. Then open the lesson.
 
 ## Catalog
 
-The folder number is the course position. `dojo next` walks that order.
+`order` in `meta.json` is the course position. `dojo next` walks that order. A kata lives in `katas/easy`, `katas/medium`, or `katas/hard`, under its slug. Reordering changes `order` and leaves the folder where it is.
 
 | Id | Kata | Pattern | Level | Minutes |
 |---|---|---|---|---|
@@ -251,7 +258,7 @@ Each folder has `question.md` and `answers.md`. The answers file locks the clari
 ```bash
 uv run dojo list          # catalog, with a Python column and a JavaScript column
 uv run dojo patterns      # open and solved counts by pattern and language
-uv run dojo next          # first kata not marked solved
+uv run dojo next          # first open kata, skipping a blank redo
 uv run dojo show 01       # last solved, then the prompt
 uv run dojo attempts      # every archived sheet
 uv run dojo attempts 01   # one kata, oldest first
@@ -260,6 +267,8 @@ uv run dojo test 01       # pytest against your solution.py. A pass does not mar
 uv run dojo test 01 --lang js   # node tests against your solution.js
 uv run dojo submit 01     # same tests, match the reference, and mark this language solved
 uv run dojo submit 01 --lang js
+uv run dojo clear 01      # clear the solved mark. The sheet stays
+uv run dojo clear 01 --lang py
 uv run dojo test          # every Python worksheet, including the ones you have not started
 uv run dojo check         # prove the Python reference solutions still pass
 uv run dojo check --lang js     # prove the JavaScript reference solutions still pass
@@ -272,7 +281,7 @@ uv run pytest             # layout checks only; stubs stay blank
 ## Layout
 
 ```text
-katas/01-phrase-palindrome/
+katas/easy/phrase-palindrome/
   prompt.md         # the question
   solution.py       # Python sheet
   stub.py           # the blank Python sheet, restored by `dojo redo`
@@ -284,7 +293,7 @@ katas/01-phrase-palindrome/
   walkthrough.md    # lesson, after you solve
   reference.py      # Python solution, used by `dojo check`
   reference.js      # JavaScript solution, used by `dojo check --lang js`
-  meta.json
+  meta.json         # id, slug, difficulty, and order
 ```
 
 `lessons/write-the-sheet.md` sits beside `katas/`. It is the craft lesson on names, depth, and comments. Every walkthrough links to it.

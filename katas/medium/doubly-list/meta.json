@@ -1,0 +1,9 @@
+{
+  "id": "37",
+  "slug": "doubly-list",
+  "title": "Doubly list",
+  "pattern": "design / linked list",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 3700
+}

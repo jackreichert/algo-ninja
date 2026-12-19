@@ -1,8 +1,0 @@
-{
-  "id": "53",
-  "slug": "mold-spread",
-  "title": "Mold spread",
-  "pattern": "graph bfs",
-  "difficulty": "medium",
-  "minutes": 25
-}

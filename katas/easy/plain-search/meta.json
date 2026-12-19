@@ -1,0 +1,9 @@
+{
+  "id": "29",
+  "slug": "plain-search",
+  "title": "Plain search",
+  "pattern": "binary search",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 2900
+}

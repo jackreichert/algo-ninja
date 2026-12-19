@@ -1,0 +1,9 @@
+{
+  "id": "68",
+  "slug": "counting-sort",
+  "title": "Counting sort",
+  "pattern": "sorting",
+  "difficulty": "medium",
+  "minutes": 25,
+  "order": 6800
+}

@@ -1,0 +1,9 @@
+{
+  "id": "35",
+  "slug": "window-peaks",
+  "title": "Window peaks",
+  "pattern": "monotonic deque",
+  "difficulty": "hard",
+  "minutes": 30,
+  "order": 3500
+}

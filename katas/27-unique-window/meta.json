@@ -1,8 +1,0 @@
-{
-  "id": "27",
-  "slug": "unique-window",
-  "title": "Unique window",
-  "pattern": "sliding window",
-  "difficulty": "medium",
-  "minutes": 25
-}

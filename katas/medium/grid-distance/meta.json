@@ -1,0 +1,9 @@
+{
+  "id": "52",
+  "slug": "grid-distance",
+  "title": "Grid distance",
+  "pattern": "graph bfs",
+  "difficulty": "medium",
+  "minutes": 25,
+  "order": 5200
+}

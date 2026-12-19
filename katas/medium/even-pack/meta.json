@@ -1,0 +1,9 @@
+{
+  "id": "79",
+  "slug": "even-pack",
+  "title": "Even pack",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 25,
+  "order": 7900
+}

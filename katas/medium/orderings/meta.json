@@ -1,0 +1,9 @@
+{
+  "id": "74",
+  "slug": "orderings",
+  "title": "Orderings",
+  "pattern": "backtracking",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 7400
+}

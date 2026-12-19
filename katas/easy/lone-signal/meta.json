@@ -1,0 +1,9 @@
+{
+  "id": "08",
+  "slug": "lone-signal",
+  "title": "Lone signal",
+  "pattern": "bits",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 800
+}

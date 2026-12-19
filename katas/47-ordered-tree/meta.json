@@ -1,8 +1,0 @@
-{
-  "id": "47",
-  "slug": "ordered-tree",
-  "title": "Ordered tree",
-  "pattern": "binary search tree",
-  "difficulty": "medium",
-  "minutes": 25
-}

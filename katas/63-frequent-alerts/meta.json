@@ -1,8 +1,0 @@
-{
-  "id": "63",
-  "slug": "frequent-alerts",
-  "title": "Frequent alerts",
-  "pattern": "heap / top-k",
-  "difficulty": "medium",
-  "minutes": 25
-}

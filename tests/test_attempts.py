@@ -10,7 +10,7 @@ import pytest
 import dojo.catalog as catalog
 import dojo.practice as practice
 from dojo.catalog import Kata
-from dojo.cli import _attempts, _grade, _list, _patterns, _run, _show, main
+from dojo.cli import _attempts, _clear, _grade, _list, _next, _patterns, _run, _show, main
 from dojo.practice import (
     format_attempt_line,
     last_solved_line,
@@ -78,15 +78,15 @@ def test_last_solved_uses_a_pass_then_an_unknown_sheet():
     )
 
 
-def test_sheet_status_keeps_a_blank_redo_visible():
+def test_sheet_status_keeps_a_blank_redo_solved():
     progress = {"04": {"passed": False, "solves": 2, "passed_js": True}}
-    assert sheet_status(progress, "04", "py") == "again"
+    assert sheet_status(progress, "04", "py") == "solved"
     assert sheet_status(progress, "04", "js") == "solved"
     assert sheet_status({"04": {"passed": True, "solves": 2}}, "04", "py") == "solved"
     assert sheet_status({"04": {"passed": False, "solves": 0}}, "04", "py") == "open"
     mixed = {"35": {"passed": True, "solves": 2, "passed_js": False, "solves_js": 1}}
     assert sheet_status(mixed, "35", "py") == "solved"
-    assert sheet_status(mixed, "35", "js") == "again"
+    assert sheet_status(mixed, "35", "js") == "solved"
     assert sheet_status({}, "04", "py") == "open"
 
 
@@ -329,6 +329,62 @@ def test_attempts_command_prints_one_archived_sheet(tmp_path, monkeypatch, capsy
     assert "No sheet 3" in capsys.readouterr().out
 
 
+def test_clear_drops_one_kata_and_leaves_the_sheet(tmp_path, monkeypatch, capsys):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    (dojo_dir / "progress.json").write_text(
+        json.dumps(
+            {
+                "01": {
+                    "passed": True,
+                    "solves": 2,
+                    "solved_at": "2026-12-18T16:57:40+00:00",
+                    "passed_js": True,
+                    "solves_js": 1,
+                    "solved_at_js": "2026-12-18T17:42:26+00:00",
+                },
+                "02": {"passed": True, "solves": 1},
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    attempts = dojo_dir / "attempts"
+    attempts.mkdir()
+    archived = attempts / "01-20261218T165740Z.py"
+    archived.write_text("def phrase_palindrome():\n    return True\n", encoding="utf-8")
+    sheet = tmp_path / "solution.py"
+    sheet.write_text("def phrase_palindrome():\n    return True\n", encoding="utf-8")
+    kata = Kata("01", "phrase-palindrome", "Phrase palindrome", "two pointers", "easy", 15, tmp_path)
+    assert _clear(kata, lang=None) == 0
+    progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
+    assert "01" not in progress
+    assert progress["02"]["passed"] is True
+    assert sheet.read_text(encoding="utf-8") == "def phrase_palindrome():\n    return True\n"
+    assert archived.read_text(encoding="utf-8").startswith("def phrase_palindrome")
+    out = capsys.readouterr().out
+    assert "py open" in out
+    assert "js open" in out
+    assert "The sheet is unchanged." in out
+
+
+def test_clear_one_language_leaves_the_other(tmp_path, monkeypatch, capsys):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    (dojo_dir / "progress.json").write_text(
+        json.dumps({"01": {"passed": True, "solves": 1, "passed_js": True, "solves_js": 1}}) + "\n",
+        encoding="utf-8",
+    )
+    kata = Kata("01", "phrase-palindrome", "Phrase palindrome", "two pointers", "easy", 15, tmp_path)
+    assert _clear(kata, lang="py") == 0
+    progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
+    assert "passed" not in progress["01"]
+    assert "solves" not in progress["01"]
+    assert progress["01"]["passed_js"] is True
+    assert progress["01"]["solves_js"] == 1
+    out = capsys.readouterr().out
+    assert "py open" in out
+    assert "js solved" in out
+
+
 def test_reset_without_lang_asks_for_both(monkeypatch):
     kata = Kata("90", "sample", "Sample", "arrays", "easy", 15, Path("/tmp/unused"))
     seen: dict[str, object] = {}
@@ -413,6 +469,33 @@ def test_a_failing_test_keeps_a_solved_mark(tmp_path, monkeypatch):
     assert progress["90"]["passed"] is False
 
 
+def test_next_skips_a_blank_redo(tmp_path, monkeypatch, capsys):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    (dojo_dir / "progress.json").write_text(
+        json.dumps({"01": {"passed": False, "solves": 2}}) + "\n",
+        encoding="utf-8",
+    )
+    done = Kata("01", "phrase-palindrome", "Phrase palindrome", "two pointers", "easy", 15, tmp_path)
+    nxt = Kata("07", "best-stretch", "Best stretch", "dynamic programming", "medium", 20, tmp_path)
+    assert _next([done, nxt]) == 0
+    out = capsys.readouterr().out
+    assert "Next: 07-best-stretch" in out
+    assert "01-phrase-palindrome" not in out
+
+
+def test_next_stops_when_only_redos_remain(tmp_path, monkeypatch, capsys):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    (dojo_dir / "progress.json").write_text(
+        json.dumps({"01": {"passed": False, "solves": 2}}) + "\n",
+        encoding="utf-8",
+    )
+    done = Kata("01", "phrase-palindrome", "Phrase palindrome", "two pointers", "easy", 15, tmp_path)
+    assert _next([done]) == 0
+    out = capsys.readouterr().out
+    assert "Every kata in that set is marked solved." in out
+    assert "Next:" not in out
+
+
 def test_list_and_patterns_show_both_languages(tmp_path, monkeypatch, capsys):
     _isolate(tmp_path, monkeypatch)
     (catalog.PROGRESS).write_text(
@@ -426,13 +509,13 @@ def test_list_and_patterns_show_both_languages(tmp_path, monkeypatch, capsys):
     assert "py     js" in listed
     assert "04   widest-hold" in listed
     assert "solved open" in listed
-    assert "again  solved" in listed
+    assert "solved solved" in listed
     assert "dojo drill --lang js" not in listed
     assert _patterns([wider, rain], lang=None) == 0
     chart = capsys.readouterr().out
     assert "py open" in chart and "js solved" in chart
     assert "two pointers" in chart
-    assert "1         1" in chart
+    assert "0         2       1         1" in chart
 
 
 def test_a_passing_grade_does_not_mark_solved(tmp_path, monkeypatch, capsys):

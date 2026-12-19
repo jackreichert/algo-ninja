@@ -1,0 +1,9 @@
+{
+  "id": "49",
+  "slug": "bent-path",
+  "title": "Bent path",
+  "pattern": "binary tree",
+  "difficulty": "hard",
+  "minutes": 30,
+  "order": 4900
+}

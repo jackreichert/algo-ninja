@@ -1,0 +1,9 @@
+{
+  "id": "60",
+  "slug": "lightest-span",
+  "title": "Lightest span",
+  "pattern": "graphs / union find",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 6000
+}

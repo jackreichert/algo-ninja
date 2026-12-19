@@ -1,0 +1,9 @@
+{
+  "id": "56",
+  "slug": "rollout-order",
+  "title": "Rollout order",
+  "pattern": "topological sort",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 5600
+}

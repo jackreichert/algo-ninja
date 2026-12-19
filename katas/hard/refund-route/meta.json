@@ -1,0 +1,9 @@
+{
+  "id": "84",
+  "slug": "refund-route",
+  "title": "Refund route",
+  "pattern": "graph bellman-ford",
+  "difficulty": "hard",
+  "minutes": 35,
+  "order": 8400
+}

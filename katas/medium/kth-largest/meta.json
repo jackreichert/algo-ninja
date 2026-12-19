@@ -1,0 +1,9 @@
+{
+  "id": "62",
+  "slug": "kth-largest",
+  "title": "Kth largest",
+  "pattern": "heap / top-k",
+  "difficulty": "medium",
+  "minutes": 20,
+  "order": 6200
+}

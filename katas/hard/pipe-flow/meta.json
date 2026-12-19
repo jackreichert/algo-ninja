@@ -1,0 +1,9 @@
+{
+  "id": "86",
+  "slug": "pipe-flow",
+  "title": "Pipe flow",
+  "pattern": "graph flow",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 8600
+}

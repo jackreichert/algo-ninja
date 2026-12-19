@@ -1,0 +1,9 @@
+{
+  "id": "38",
+  "slug": "relay-cycle",
+  "title": "Relay cycle",
+  "pattern": "linked list",
+  "difficulty": "easy",
+  "minutes": 20,
+  "order": 3800
+}

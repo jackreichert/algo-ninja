@@ -11,8 +11,8 @@ from datetime import datetime, timezone
 from dojo.catalog import (
     ROOT,
     Kata,
+    clear_progress,
     discover,
-    is_passed,
     load_progress,
     mark_progress,
     resolve,
@@ -74,16 +74,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     _add_chart_lang(patterns)
 
-    nxt = sub.add_parser("next", help="Show the next kata that is not marked solved")
+    nxt = sub.add_parser("next", help="Show the next open kata")
     nxt.add_argument("--pattern", help="Only katas whose pattern contains this text")
     _add_lang(nxt)
 
     show = sub.add_parser("show", help="Print when you last solved a kata, then its prompt")
-    show.add_argument("kata", help="Id, slug, or folder name")
+    show.add_argument("kata", help="Id, slug, or id-slug")
     _add_lang(show)
 
     attempts = sub.add_parser("attempts", help="List sheets archived by redo")
-    attempts.add_argument("kata", nargs="?", help="Id, slug, or folder name")
+    attempts.add_argument("kata", nargs="?", help="Id, slug, or id-slug")
     attempts.add_argument(
         "number",
         nargs="?",
@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     hint = sub.add_parser("hint", help="Reveal the next nudge. The walkthrough stays closed.")
-    hint.add_argument("kata", nargs="?", help="Id, slug, or folder name. Defaults to the open drill.")
+    hint.add_argument("kata", nargs="?", help="Id, slug, or id-slug. Defaults to the open drill.")
     hint.add_argument("--reset", action="store_true", help="Close the hints again")
     hint.add_argument("--all", action="store_true", help="Reveal all three hints")
     _add_lang(hint)
@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
             "--lang restores one language."
         ),
     )
-    redo_cmd.add_argument("kata", help="Id, slug, or folder name")
+    redo_cmd.add_argument("kata", help="Id, slug, or id-slug")
     redo_cmd.add_argument(
         "--lang",
         choices=("py", "js"),
@@ -122,8 +122,25 @@ def main(argv: list[str] | None = None) -> int:
     )
     redo_cmd.set_defaults(command="redo")
 
+    clear = sub.add_parser(
+        "clear",
+        help="Clear the solved mark for one kata",
+        description=(
+            "Clear the solved mark for one kata. The sheet stays as it is. "
+            "The default clears Python and JavaScript. --lang clears one language."
+        ),
+    )
+    clear.add_argument("kata", help="Id, slug, or id-slug")
+    clear.add_argument(
+        "--lang",
+        choices=("py", "js"),
+        default=None,
+        help="Clear one language. The default clears Python and JavaScript.",
+    )
+    clear.set_defaults(command="clear")
+
     drill = sub.add_parser("drill", help="Start a round")
-    drill.add_argument("kata", nargs="?", help="Id, slug, or folder name")
+    drill.add_argument("kata", nargs="?", help="Id, slug, or id-slug")
     drill.add_argument("--pair", action="store_true", help="Two open katas. A timed pair is capped at 45 minutes")
     drill.add_argument("--pattern", help="Only katas whose pattern contains this text")
     drill.add_argument("--untimed", action="store_true", help="Same round, with no clock and no budget")
@@ -137,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Run tests against your worksheet",
         description="Run tests against your worksheet. A pass does not mark the kata solved.",
     )
-    test.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to run every kata.")
+    test.add_argument("kata", nargs="?", help="Id, slug, or id-slug. Omit to run every kata.")
     _add_lang(test)
 
     submit = sub.add_parser(
@@ -148,11 +165,11 @@ def main(argv: list[str] | None = None) -> int:
             "A pass marks that language solved. The lesson stays closed."
         ),
     )
-    submit.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to run every kata.")
+    submit.add_argument("kata", nargs="?", help="Id, slug, or id-slug. Omit to run every kata.")
     _add_lang(submit)
 
     check = sub.add_parser("check", help="Run tests against the reference solutions")
-    check.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to check every kata.")
+    check.add_argument("kata", nargs="?", help="Id, slug, or id-slug. Omit to check every kata.")
     _add_lang(check)
 
     args = parser.parse_args(argv)
@@ -179,6 +196,8 @@ def main(argv: list[str] | None = None) -> int:
         )
     if args.command == "redo":
         return redo(resolve(args.kata, katas), lang=args.lang)
+    if args.command == "clear":
+        return _clear(resolve(args.kata, katas), lang=args.lang)
     if args.command == "drill":
         chosen = choose_drill(
             katas,
@@ -201,6 +220,17 @@ def main(argv: list[str] | None = None) -> int:
         return _run(chosen, reference=True, record=False, lang=args.lang)
     parser.error(f"Unknown command {args.command}")
     return 2
+
+
+def _clear(kata: Kata, *, lang: str | None) -> int:
+    langs = ("py", "js") if lang is None else (lang,)
+    clear_progress(kata.id, langs=langs)
+    progress = load_progress()
+    py_status = sheet_status(progress, kata.id, "py")
+    js_status = sheet_status(progress, kata.id, "js")
+    print(f"{kata.key}  py {py_status}  js {js_status}")
+    print("The sheet is unchanged.")
+    return 0
 
 
 def _list(katas: list[Kata], *, lang: str | None) -> int:
@@ -257,7 +287,7 @@ def _next(katas: list[Kata], *, pattern: str | None = None, lang: str = "py") ->
             print(f"No kata has a pattern matching {pattern!r}.")
             return 1
     for kata in pool:
-        if not is_passed(progress, kata.id, lang):
+        if sheet_status(progress, kata.id, lang) == "open":
             print(f"Next: {kata.key}  {kata.title}")
             print(f"Pattern: {kata.pattern}  ({kata.difficulty}, {kata.minutes} min)")
             print(kata.path / "prompt.md")
@@ -277,7 +307,7 @@ def _hint_target(token: str | None, katas: list[Kata], *, lang: str) -> Kata:
         return resolve(str(ids[0]), katas)
     progress = load_progress()
     for kata in katas:
-        if not is_passed(progress, kata.id, lang):
+        if sheet_status(progress, kata.id, lang) == "open":
             return kata
     return katas[0]
 

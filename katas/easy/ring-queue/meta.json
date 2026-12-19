@@ -1,0 +1,9 @@
+{
+  "id": "10",
+  "slug": "ring-queue",
+  "title": "Ring queue",
+  "pattern": "design / queue",
+  "difficulty": "easy",
+  "minutes": 25,
+  "order": 1000
+}

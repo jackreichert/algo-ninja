@@ -1,0 +1,9 @@
+{
+  "id": "19",
+  "slug": "merge-blocks",
+  "title": "Merge blocks",
+  "pattern": "intervals",
+  "difficulty": "medium",
+  "minutes": 20,
+  "order": 1900
+}

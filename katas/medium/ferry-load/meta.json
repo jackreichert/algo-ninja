@@ -1,0 +1,9 @@
+{
+  "id": "31",
+  "slug": "ferry-load",
+  "title": "Ferry load",
+  "pattern": "search / answer",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 3100
+}

@@ -379,10 +379,8 @@ def last_solved_line(kata_id: str, lang: str) -> str:
 
 
 def sheet_status(progress: dict[str, dict[str, object]], kata_id: str, lang: str) -> str:
-    if is_passed(progress, kata_id, lang):
+    if is_passed(progress, kata_id, lang) or solve_count(progress, kata_id, lang) > 0:
         return "solved"
-    if solve_count(progress, kata_id, lang) > 0:
-        return "again"
     return "open"
 
 
@@ -401,7 +399,7 @@ def choose_drill(
     if pattern:
         needle = pattern.lower()
         pool = [item for item in katas if needle in item.pattern.lower()]
-    open_katas = [item for item in pool if not is_passed(progress, item.id, lang)]
+    open_katas = [item for item in pool if sheet_status(progress, item.id, lang) == "open"]
     if not open_katas:
         return []
     count = 2 if pair else 1
@@ -476,6 +474,6 @@ def pattern_rows(katas: list[Kata], *, lang: str = "py") -> list[tuple[str, int,
     rows = []
     for pattern in sorted(buckets):
         group = buckets[pattern]
-        solved = sum(1 for kata in group if is_passed(progress, kata.id, lang))
+        solved = sum(1 for kata in group if sheet_status(progress, kata.id, lang) == "solved")
         rows.append((pattern, len(group) - solved, solved))
     return rows

@@ -1,0 +1,9 @@
+{
+  "id": "54",
+  "slug": "open-wings",
+  "title": "Open wings",
+  "pattern": "grid graph",
+  "difficulty": "medium",
+  "minutes": 25,
+  "order": 5400
+}

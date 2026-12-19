@@ -1,0 +1,9 @@
+{
+  "id": "85",
+  "slug": "guided-route",
+  "title": "Guided route",
+  "pattern": "graph a-star",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 8500
+}
