@@ -5,5 +5,10 @@
   "pattern": "design / union find",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 5800
+  "order": 5800,
+  "skills": {
+    "concepts": ["data-structure", "connectivity", "representatives"],
+    "structures": ["disjoint-set"],
+    "techniques": ["path-compression", "union-by-rank"]
+  }
 }

@@ -5,5 +5,10 @@
   "pattern": "intervals",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 2000
+  "order": 2000,
+  "skills": {
+    "concepts": ["intervals", "insertion", "endpoint-rules"],
+    "structures": ["array"],
+    "techniques": ["linear-scan", "merging"]
+  }
 }

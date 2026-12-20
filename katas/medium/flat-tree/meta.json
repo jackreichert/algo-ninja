@@ -5,5 +5,10 @@
   "pattern": "binary tree",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 5000
+  "order": 5000,
+  "skills": {
+    "concepts": ["serialization", "tree-structure"],
+    "structures": ["binary-tree", "string"],
+    "techniques": ["preorder-traversal", "parsing"]
+  }
 }

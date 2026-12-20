@@ -5,5 +5,10 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 7600
+  "order": 7600,
+  "skills": {
+    "concepts": ["nonadjacent-selection", "maximum-sum"],
+    "structures": ["array"],
+    "techniques": ["dynamic-programming"]
+  }
 }

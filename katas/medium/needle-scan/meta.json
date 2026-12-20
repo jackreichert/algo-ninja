@@ -5,5 +5,10 @@
   "pattern": "string search",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 7100
+  "order": 7100,
+  "skills": {
+    "concepts": ["substring-matching", "prefixes"],
+    "structures": ["string"],
+    "techniques": ["prefix-function"]
+  }
 }

@@ -5,5 +5,10 @@
   "pattern": "design / linked list",
   "difficulty": "easy",
   "minutes": 25,
-  "order": 1100
+  "order": 1100,
+  "skills": {
+    "concepts": ["data-structure", "node-links", "head-tail"],
+    "structures": ["singly-linked-list"],
+    "techniques": ["pointer-updates"]
+  }
 }

@@ -5,5 +5,10 @@
   "pattern": "backtracking",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 7400
+  "order": 7400,
+  "skills": {
+    "concepts": ["permutations", "enumeration"],
+    "structures": ["array"],
+    "techniques": ["backtracking"]
+  }
 }

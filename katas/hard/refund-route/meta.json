@@ -5,5 +5,10 @@
   "pattern": "graph bellman-ford",
   "difficulty": "hard",
   "minutes": 35,
-  "order": 8400
+  "order": 8400,
+  "skills": {
+    "concepts": ["shortest-paths", "negative-weights", "negative-cycles"],
+    "structures": ["directed-graph"],
+    "techniques": ["bellman-ford", "edge-relaxation"]
+  }
 }

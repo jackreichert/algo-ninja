@@ -5,5 +5,10 @@
   "pattern": "graph bfs",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 5300
+  "order": 5300,
+  "skills": {
+    "concepts": ["simultaneous-spread", "grid-adjacency", "levels"],
+    "structures": ["grid", "queue"],
+    "techniques": ["multi-source-bfs", "breadth-first-search"]
+  }
 }

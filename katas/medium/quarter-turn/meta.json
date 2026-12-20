@@ -5,5 +5,10 @@
   "pattern": "matrix",
   "difficulty": "medium",
   "minutes": 20,
-  "order": 5500
+  "order": 5500,
+  "skills": {
+    "concepts": ["rotation", "in-place", "coordinates"],
+    "structures": ["matrix"],
+    "techniques": ["index-mapping"]
+  }
 }

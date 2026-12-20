@@ -5,5 +5,10 @@
   "pattern": "binary tree",
   "difficulty": "hard",
   "minutes": 30,
-  "order": 4900
+  "order": 4900,
+  "skills": {
+    "concepts": ["path-sums", "maximum-sum"],
+    "structures": ["binary-tree"],
+    "techniques": ["depth-first-search", "dynamic-programming"]
+  }
 }

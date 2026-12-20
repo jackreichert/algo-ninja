@@ -5,5 +5,10 @@
   "pattern": "heap / top-k",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 6300
+  "order": 6300,
+  "skills": {
+    "concepts": ["frequency-ranking", "tie-breaking"],
+    "structures": ["hash-table", "heap"],
+    "techniques": ["frequency-counting", "top-k"]
+  }
 }

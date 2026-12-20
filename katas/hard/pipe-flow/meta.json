@@ -5,5 +5,10 @@
   "pattern": "graph flow",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 8600
+  "order": 8600,
+  "skills": {
+    "concepts": ["maximum-flow", "capacity", "residual-capacity"],
+    "structures": ["directed-graph", "queue"],
+    "techniques": ["breadth-first-search", "augmenting-paths"]
+  }
 }

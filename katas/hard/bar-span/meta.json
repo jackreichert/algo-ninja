@@ -5,5 +5,10 @@
   "pattern": "monotonic stack",
   "difficulty": "hard",
   "minutes": 30,
-  "order": 3400
+  "order": 3400,
+  "skills": {
+    "concepts": ["area-maximization", "nearest-smaller-element"],
+    "structures": ["array", "stack"],
+    "techniques": ["monotonic-stack"]
+  }
 }

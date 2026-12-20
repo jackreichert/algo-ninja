@@ -5,5 +5,10 @@
   "pattern": "graphs / union find",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 5900
+  "order": 5900,
+  "skills": {
+    "concepts": ["cycle-detection", "connectivity"],
+    "structures": ["undirected-graph", "disjoint-set"],
+    "techniques": ["union-find"]
+  }
 }

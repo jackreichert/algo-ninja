@@ -5,5 +5,10 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 7900
+  "order": 7900,
+  "skills": {
+    "concepts": ["subset-sums", "partitioning", "single-use-selection"],
+    "structures": ["array"],
+    "techniques": ["dynamic-programming"]
+  }
 }

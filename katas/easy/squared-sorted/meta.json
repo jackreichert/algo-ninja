@@ -5,5 +5,10 @@
   "pattern": "two pointers",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 300
+  "order": 300,
+  "skills": {
+    "concepts": ["sorted-order", "negative-numbers"],
+    "structures": ["array"],
+    "techniques": ["two-pointers"]
+  }
 }

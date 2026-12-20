@@ -36,6 +36,16 @@ REQUIRED = (
 
 
 @dataclass(frozen=True)
+class Skills:
+    concepts: tuple[str, ...] = ()
+    structures: tuple[str, ...] = ()
+    techniques: tuple[str, ...] = ()
+
+    def covers(self, *tags: str) -> bool:
+        return set(tags).issubset(self.concepts + self.structures + self.techniques)
+
+
+@dataclass(frozen=True)
 class Kata:
     id: str
     slug: str
@@ -46,6 +56,7 @@ class Kata:
     path: Path
     order: int | None = None
     aliases: tuple[str, ...] = ()
+    skills: Skills = Skills()
 
     @property
     def key(self) -> str:
@@ -93,6 +104,25 @@ def _aliases(meta_path: Path, data: dict[str, object]) -> tuple[str, ...]:
     if not isinstance(raw, list):
         raise ValueError(f"{meta_path}: aliases must be a list of tokens")
     return tuple(_token(meta_path, "alias", item) for item in raw)
+
+
+def _skills(meta_path: Path, data: dict[str, object]) -> Skills:
+    if "skills" not in data:
+        return Skills()
+    raw = data["skills"]
+    if not isinstance(raw, dict) or not raw:
+        raise ValueError(f"{meta_path}: skills must be a nonempty object")
+    groups = {}
+    for group, values in raw.items():
+        if group not in ("concepts", "structures", "techniques"):
+            raise ValueError(f"{meta_path}: unknown skills group {group}")
+        if not isinstance(values, list) or not values:
+            raise ValueError(f"{meta_path}: skills.{group} must be a nonempty list")
+        tags = tuple(_token(meta_path, f"skills.{group}", tag) for tag in values)
+        if len(tags) != len(set(tags)):
+            raise ValueError(f"{meta_path}: duplicate skills.{group} tag")
+        groups[group] = tags
+    return Skills(**groups)
 
 
 def _minutes(meta_path: Path, data: dict[str, object]) -> int:
@@ -172,6 +202,7 @@ def _kata_from_meta(meta_path: Path, root: Path) -> Kata:
         path=meta_path.parent,
         order=_order_value(meta_path, data),
         aliases=_aliases(meta_path, data),
+        skills=_skills(meta_path, data),
     )
 
 

@@ -5,5 +5,10 @@
   "pattern": "topological sort",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 5600
+  "order": 5600,
+  "skills": {
+    "concepts": ["dependencies", "directed-cycles", "tie-breaking"],
+    "structures": ["directed-graph", "min-heap"],
+    "techniques": ["topological-sort"]
+  }
 }

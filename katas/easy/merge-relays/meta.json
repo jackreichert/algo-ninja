@@ -5,5 +5,10 @@
   "pattern": "linked list",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 3900
+  "order": 3900,
+  "skills": {
+    "concepts": ["sorted-order", "merging", "node-identity"],
+    "structures": ["singly-linked-list"],
+    "techniques": ["pointer-updates", "two-pointers"]
+  }
 }

@@ -5,5 +5,10 @@
   "pattern": "linked list",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 3800
+  "order": 3800,
+  "skills": {
+    "concepts": ["cycle-detection", "node-identity"],
+    "structures": ["singly-linked-list"],
+    "techniques": ["fast-slow-pointers"]
+  }
 }

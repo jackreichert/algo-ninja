@@ -5,5 +5,10 @@
   "pattern": "grid graph",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 5400
+  "order": 5400,
+  "skills": {
+    "concepts": ["connected-components", "grid-adjacency"],
+    "structures": ["grid", "graph"],
+    "techniques": ["flood-fill"]
+  }
 }

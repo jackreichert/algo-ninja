@@ -5,5 +5,10 @@
   "pattern": "design / bloom",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 8200
+  "order": 8200,
+  "skills": {
+    "concepts": ["data-structure", "probabilistic-membership", "false-positives"],
+    "structures": ["bit-array", "bloom-filter"],
+    "techniques": ["hashing", "bitwise-operations"]
+  }
 }

@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 6100
+  "order": 6100,
+  "skills": {
+    "concepts": ["sorting", "heap-order"],
+    "structures": ["array", "max-heap"],
+    "techniques": ["heap-sort", "sifting"]
+  }
 }

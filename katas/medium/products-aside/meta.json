@@ -5,5 +5,10 @@
   "pattern": "arrays",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 600
+  "order": 600,
+  "skills": {
+    "concepts": ["excluded-elements", "zero-handling"],
+    "structures": ["array"],
+    "techniques": ["prefix-suffix"]
+  }
 }

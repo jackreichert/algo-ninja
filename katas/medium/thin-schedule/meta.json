@@ -5,5 +5,10 @@
   "pattern": "intervals",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 2100
+  "order": 2100,
+  "skills": {
+    "concepts": ["intervals", "scheduling", "endpoint-rules"],
+    "structures": ["array"],
+    "techniques": ["greedy", "sorting"]
+  }
 }

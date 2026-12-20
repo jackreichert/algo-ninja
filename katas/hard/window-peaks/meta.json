@@ -5,5 +5,10 @@
   "pattern": "monotonic deque",
   "difficulty": "hard",
   "minutes": 30,
-  "order": 3500
+  "order": 3500,
+  "skills": {
+    "concepts": ["window-maximum", "index-tracking"],
+    "structures": ["array", "deque"],
+    "techniques": ["sliding-window", "monotonic-queue"]
+  }
 }

@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 7000
+  "order": 7000,
+  "skills": {
+    "concepts": ["sorting", "value-range", "grouping"],
+    "structures": ["array"],
+    "techniques": ["bucket-sort"]
+  }
 }

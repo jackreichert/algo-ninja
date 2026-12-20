@@ -5,5 +5,10 @@
   "pattern": "binary tree",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 4800
+  "order": 4800,
+  "skills": {
+    "concepts": ["ancestry", "tree-traversal"],
+    "structures": ["binary-tree"],
+    "techniques": ["depth-first-search"]
+  }
 }

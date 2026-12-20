@@ -5,5 +5,10 @@
   "pattern": "hash map",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 2400
+  "order": 2400,
+  "skills": {
+    "concepts": ["character-frequency", "relative-order"],
+    "structures": ["string", "hash-table"],
+    "techniques": ["frequency-counting"]
+  }
 }

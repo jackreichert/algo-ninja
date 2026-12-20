@@ -5,5 +5,10 @@
   "pattern": "linked list",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 3600
+  "order": 3600,
+  "skills": {
+    "concepts": ["node-links", "reversal", "in-place"],
+    "structures": ["singly-linked-list"],
+    "techniques": ["pointer-updates"]
+  }
 }

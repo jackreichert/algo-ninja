@@ -5,5 +5,10 @@
   "pattern": "design / hash table",
   "difficulty": "medium",
   "minutes": 35,
-  "order": 1200
+  "order": 1200,
+  "skills": {
+    "concepts": ["data-structure", "hash-collisions", "resizing"],
+    "structures": ["hash-table"],
+    "techniques": ["hashing", "separate-chaining"]
+  }
 }

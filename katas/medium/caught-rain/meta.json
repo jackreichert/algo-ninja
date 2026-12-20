@@ -5,5 +5,10 @@
   "pattern": "two pointers",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 500
+  "order": 500,
+  "skills": {
+    "concepts": ["water-volume", "boundary-maxima"],
+    "structures": ["array"],
+    "techniques": ["two-pointers"]
+  }
 }

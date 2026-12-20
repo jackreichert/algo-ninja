@@ -5,5 +5,10 @@
   "pattern": "design / LRU",
   "difficulty": "medium",
   "minutes": 35,
-  "order": 4000
+  "order": 4000,
+  "skills": {
+    "concepts": ["data-structure", "eviction", "recency", "capacity"],
+    "structures": ["hash-table", "doubly-linked-list"],
+    "techniques": ["pointer-updates", "invariant-maintenance"]
+  }
 }

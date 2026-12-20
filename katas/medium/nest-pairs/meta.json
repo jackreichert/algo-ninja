@@ -5,5 +5,10 @@
   "pattern": "backtracking",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 7300
+  "order": 7300,
+  "skills": {
+    "concepts": ["nesting", "balanced-prefixes", "enumeration"],
+    "structures": ["string"],
+    "techniques": ["backtracking", "pruning"]
+  }
 }

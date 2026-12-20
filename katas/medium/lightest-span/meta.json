@@ -5,5 +5,10 @@
   "pattern": "graphs / union find",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 6000
+  "order": 6000,
+  "skills": {
+    "concepts": ["connectivity", "minimum-spanning-tree", "weighted-edges"],
+    "structures": ["undirected-graph", "disjoint-set"],
+    "techniques": ["greedy", "sorting", "union-find"]
+  }
 }

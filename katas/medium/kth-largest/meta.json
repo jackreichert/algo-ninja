@@ -5,5 +5,10 @@
   "pattern": "heap / top-k",
   "difficulty": "medium",
   "minutes": 20,
-  "order": 6200
+  "order": 6200,
+  "skills": {
+    "concepts": ["order-statistics", "duplicate-handling"],
+    "structures": ["array", "min-heap"],
+    "techniques": ["top-k"]
+  }
 }

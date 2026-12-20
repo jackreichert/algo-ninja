@@ -5,5 +5,10 @@
   "pattern": "sweep / heap",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 6500
+  "order": 6500,
+  "skills": {
+    "concepts": ["intervals", "scheduling", "concurrent-events"],
+    "structures": ["array", "heap"],
+    "techniques": ["sorting", "sweep-line"]
+  }
 }

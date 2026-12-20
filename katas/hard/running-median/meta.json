@@ -5,5 +5,10 @@
   "pattern": "heap",
   "difficulty": "hard",
   "minutes": 30,
-  "order": 6400
+  "order": 6400,
+  "skills": {
+    "concepts": ["data-structure", "median", "streaming"],
+    "structures": ["min-heap", "max-heap"],
+    "techniques": ["rebalancing"]
+  }
 }

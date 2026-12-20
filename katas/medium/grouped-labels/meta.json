@@ -5,5 +5,10 @@
   "pattern": "hash map",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 2600
+  "order": 2600,
+  "skills": {
+    "concepts": ["anagrams", "grouping"],
+    "structures": ["string", "hash-table"],
+    "techniques": ["canonicalization"]
+  }
 }

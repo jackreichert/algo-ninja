@@ -5,5 +5,10 @@
   "pattern": "design / stack",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 900
+  "order": 900,
+  "skills": {
+    "concepts": ["data-structure", "last-in-first-out", "underflow"],
+    "structures": ["array", "stack"],
+    "techniques": ["invariant-maintenance"]
+  }
 }

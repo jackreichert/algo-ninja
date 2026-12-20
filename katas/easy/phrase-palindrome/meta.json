@@ -5,5 +5,10 @@
   "pattern": "two pointers",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 100
+  "order": 100,
+  "skills": {
+    "concepts": ["palindromes", "character-normalization"],
+    "structures": ["string"],
+    "techniques": ["two-pointers"]
+  }
 }

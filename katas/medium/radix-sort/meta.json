@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 6900
+  "order": 6900,
+  "skills": {
+    "concepts": ["sorting", "place-value", "stable-order"],
+    "structures": ["array"],
+    "techniques": ["radix-sort", "counting-sort"]
+  }
 }

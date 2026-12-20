@@ -5,5 +5,10 @@
   "pattern": "two pointers",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 2300
+  "order": 2300,
+  "skills": {
+    "concepts": ["target-sums", "duplicate-handling"],
+    "structures": ["array"],
+    "techniques": ["sorting", "two-pointers"]
+  }
 }

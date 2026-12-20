@@ -5,5 +5,10 @@
   "pattern": "sliding window",
   "difficulty": "hard",
   "minutes": 35,
-  "order": 2800
+  "order": 2800,
+  "skills": {
+    "concepts": ["character-frequency", "minimum-coverage"],
+    "structures": ["string", "hash-table"],
+    "techniques": ["sliding-window", "frequency-counting"]
+  }
 }

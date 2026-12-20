@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 1600
+  "order": 1600,
+  "skills": {
+    "concepts": ["sorting", "minimum-selection"],
+    "structures": ["array"],
+    "techniques": ["selection-sort"]
+  }
 }

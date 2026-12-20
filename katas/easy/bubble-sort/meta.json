@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 1500
+  "order": 1500,
+  "skills": {
+    "concepts": ["sorting", "adjacent-elements"],
+    "structures": ["array"],
+    "techniques": ["bubble-sort"]
+  }
 }

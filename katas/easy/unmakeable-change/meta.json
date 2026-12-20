@@ -5,5 +5,10 @@
   "pattern": "greedy",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 2200
+  "order": 2200,
+  "skills": {
+    "concepts": ["reachability", "subset-sums"],
+    "structures": ["array"],
+    "techniques": ["greedy", "sorting"]
+  }
 }
