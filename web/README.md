@@ -1,0 +1,57 @@
+# Algo Dojo · Local practice and design studio
+
+Browse the course by title, ID or difficulty and run each kata in JavaScript or Python. The build uses the native catalog order, public prompts, blank stubs and course tests.
+The browser stores practice locally. It never edits CLI sheets or records CLI progress.
+
+## Run locally
+
+From the repository root, with Python 3.11+, Node 22.12+ or a newer supported Node release, npm and uv installed, run
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+npm --prefix web run preview -- --port 4196 --strictPort
+```
+
+Open [Practice](http://127.0.0.1:4196/algo-dojo/) and choose a kata with **Browse**. Edit the worksheet, press **Run tests** or Ctrl/Command + Enter, and inspect **Results** and **Console**. **Stop** interrupts a run. Changing the sheet or language cancels it. Kata 01 offers a separate **Logging demo** and **Run example** with custom arguments. Neither updates progress.
+
+Visit [Drills](http://127.0.0.1:4196/algo-dojo/#/drills) for timed or untimed practice. A drill grade leaves practice solves alone. In [System design](http://127.0.0.1:4196/algo-dojo/#/system-design), open Notifications or Rate limiter and choose **Build design** to draw, review and export a diagram. Other questions open in the reader.
+
+## Keep your work
+
+Practice drafts, progress per language, attempts, hint depth and drills survive refresh in this browser profile if storage succeeds. A full passing run marks that language passed. A later failing run clears that flag. Archived passes still count as solves. Redo archives changed work, records minutes only during a matching timed drill and restores the blank sheet.
+
+Use **Download backup** before changing devices, clearing browser data or switching origins. **Restore backup** validates the file and asks before replacing stored work. A storage warning means you should download your work before leaving. Studio drafts live separately in IndexedDB. Export each design from its workspace. Practice backups do not contain drawings.
+
+Keep using the same host and port. For example, localhost and 127.0.0.1 use separate storage, as do different ports. Local practice state is independent of CLI history. Avoid sharing backups containing personal code.
+
+Use the preview server for this build. The sandbox pages are generated during the build. Local preview serves the five pinned Python runtime files from the installed npm package. A published build would fetch them from jsDelivr. To update Pyodide, review the version, regenerate the hashes with `node web/scripts/pin-runtime.mjs`, and verify both delivery paths.
+
+## Verify
+
+```sh
+uv sync --frozen
+npm --prefix web run test:unit
+(cd web && npx playwright install chromium firefox webkit)
+npm --prefix web run test:e2e
+```
+
+The last command uses a separate preview on port 4194 and the repository’s Python virtual environment. Set DOJO_PYTHON to override the interpreter. Native parity runs the two controlled fixtures in temporary directories. The browser tests compare named outcomes with Node and pytest. Keep fixtures, references, node_modules and local work out of the web artifact.
+
+## Full catalog verification
+
+Leave the local preview running on port 4196. From the repository root run
+
+```sh
+PARITY_URL=http://127.0.0.1:4196/algo-dojo/ PYTHON="$PWD/.venv/bin/python" node web/scripts/parity.mjs
+```
+
+This compares Chromium against native Node and pytest per test ID for both reference and blank-stub fixtures, using temporary sheets. Verification loads controlled passing and failing inputs in disposable browser contexts. The artifact excludes reference files and working sheets. Hints, lessons and design answers are public course content, loaded on demand. Pass IDs after the command to focus browser checks on specific katas. Use PARITY_INVENTORY_ONLY=1 to compare manifests without launching Chromium.
+
+The JS build validates the course loader and assertions with Vite's parser. Deep comparisons cover primitives, nested arrays and records. Python supports plain test functions and pytest.raises for ValueError and KeyError. Test locals stay alive until worker termination to avoid recursive destruction of very deep trees on the WebAssembly stack. Adding new test forms may require updating these adapters.
+
+## Boundaries
+
+The trusted page only passes the selected sheet, tests and verified assets into a new opaque sandbox. A hashed controller starts a classic blob worker. JavaScript modules load from worker-local blob URLs. Python boots from verified bytes via a temporary two-URL in-memory fetch adapter, restores fetch and writes the worksheet into its virtual filesystem. The worker checks opaque origin and a blocked connection before evaluation. Its CSP intentionally rejects a data URL probe, which can produce a developer-console warning.
+
+Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. The controller terminates the worker and the page discards the frame. The parent checks test IDs, result types and output ordering. Displayed logs are bounded to 500 messages or 64 KiB, including event metadata. Hard termination can lose buffered output. The sandbox reduces access, but cannot prevent all resource exhaustion or tampered results. This is local practice, unsuitable for trusted grading. No hosted deployment has been verified.
