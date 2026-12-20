@@ -1,0 +1,95 @@
+# Browser parity. Native CLI regression stays in cli.yml.
+# This workflow does not deploy Pages and does not replace that native job.
+# A green browser comparison cannot cancel a native failure.
+
+name: parity
+
+on:
+  push:
+    paths:
+      - "web/**"
+      - "tests/test_contributions.py"
+      - "templates/kata/**"
+      - "CONTRIBUTING.md"
+      - ".github/workflows/kata-pr.yml"
+      - "dojo/**"
+      - "katas/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/parity.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - "tests/test_contributions.py"
+      - "templates/kata/**"
+      - "CONTRIBUTING.md"
+      - ".github/workflows/kata-pr.yml"
+      - "dojo/**"
+      - "katas/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/parity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Native CLI job stays independent
+        run: |
+          grep -q 'uv run --frozen pytest -q tests' .github/workflows/cli.yml
+          grep -q 'node --test tests/compare.test.js' .github/workflows/cli.yml
+      - name: Install the native toolchain
+        run: uv sync --frozen
+      - name: Install the browser package
+        run: npm --prefix web ci
+      - name: Coverage, mutation, and leak checks
+        run: uv run --frozen pytest -q tests/test_contributions.py web/tests/parity/test_coverage.py
+      - name: Build
+        run: npm --prefix web run build
+      - name: Scan the build artifact
+        run: uv run --frozen python web/scripts/coverage.py --artifact web/dist
+      - name: Install Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Compare browser results with native tests
+        env:
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+          PARITY_URL: http://127.0.0.1:4195/algo-dojo/
+        run: |
+          set -euo pipefail
+          npm --prefix web run preview -- --port 4195 --strictPort > "$RUNNER_TEMP/preview.log" 2>&1 &
+          preview_pid=$!
+          cleanup() {
+            kill "$preview_pid" >/dev/null 2>&1 || true
+            wait "$preview_pid" || true
+          }
+          trap cleanup EXIT
+          ready=0
+          for _ in $(seq 1 50); do
+            if curl -sf -o /dev/null "$PARITY_URL"; then
+              ready=1
+              break
+            fi
+            sleep 0.2
+          done
+          if [[ "$ready" -ne 1 ]]; then
+            cat "$RUNNER_TEMP/preview.log" >&2 || true
+            exit 1
+          fi
+          node web/scripts/parity.mjs
