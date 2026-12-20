@@ -1,0 +1,25 @@
+{
+  "id": "notifications",
+  "exerciseVersion": 1,
+  "title": "Design a notification platform",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider"
+  ],
+  "requirements": [
+    {
+      "id": "campaign-isolation",
+      "text": "A bulk campaign must not delay password resets."
+    }
+  ]
+}

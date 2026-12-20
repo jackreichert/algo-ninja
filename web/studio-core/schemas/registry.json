@@ -1,0 +1,121 @@
+{
+  "registryVersion": 1,
+  "types": [
+    {
+      "key": "client",
+      "group": "entry",
+      "description": "Starts a request from outside the service.",
+      "properties": [],
+      "produces": ["call"],
+      "accepts": []
+    },
+    {
+      "key": "load-balancer",
+      "group": "entry",
+      "description": "Spreads inbound requests across entry points.",
+      "properties": [],
+      "produces": ["forward"],
+      "accepts": ["call"]
+    },
+    {
+      "key": "api",
+      "group": "entry",
+      "description": "Accepts a request and starts the work that follows.",
+      "properties": [
+        { "name": "role", "type": "string", "enum": ["ingress"] },
+        { "name": "refillPerSecond", "type": "integer", "minimum": 0 },
+        { "name": "burstTokens", "type": "integer", "minimum": 0 }
+      ],
+      "produces": ["call", "enqueue", "write", "read", "send", "fail"],
+      "accepts": ["call", "forward", "callback"]
+    },
+    {
+      "key": "service",
+      "group": "processing",
+      "description": "Handles a request in the application.",
+      "properties": [
+        { "name": "role", "type": "string", "enum": ["budget"] },
+        { "name": "refillPerSecond", "type": "integer", "minimum": 0 },
+        { "name": "burstTokens", "type": "integer", "minimum": 0 },
+        { "name": "measuredMilliseconds", "type": "integer", "minimum": 0 },
+        { "name": "billingCap", "type": "integer", "minimum": 0 },
+        { "name": "record", "type": "string", "enum": ["partition"] }
+      ],
+      "produces": ["call", "enqueue", "write", "read", "send", "publish", "fail"],
+      "accepts": ["call", "forward", "deliver"]
+    },
+    {
+      "key": "worker",
+      "group": "processing",
+      "description": "Does background work taken from another component.",
+      "properties": [
+        { "name": "lane", "type": "string", "enum": ["urgent", "bulk"] },
+        { "name": "attemptLimit", "type": "integer", "minimum": 1 }
+      ],
+      "produces": ["call", "enqueue", "write", "read", "send", "fail", "publish"],
+      "accepts": ["dequeue", "call", "deliver", "schedule", "relay"]
+    },
+    {
+      "key": "scheduler",
+      "group": "processing",
+      "description": "Starts work on a clock.",
+      "properties": [
+        { "name": "reservationPerSecond", "type": "integer", "minimum": 1 }
+      ],
+      "produces": ["schedule", "enqueue", "call"],
+      "accepts": []
+    },
+    {
+      "key": "database",
+      "group": "storage",
+      "description": "Stores durable records.",
+      "properties": [],
+      "produces": ["relay"],
+      "accepts": ["write", "read"]
+    },
+    {
+      "key": "cache",
+      "group": "storage",
+      "description": "Stores lookups that can be rebuilt.",
+      "properties": [],
+      "produces": [],
+      "accepts": ["write", "read"]
+    },
+    {
+      "key": "object-store",
+      "group": "storage",
+      "description": "Stores large payloads.",
+      "properties": [],
+      "produces": [],
+      "accepts": ["write", "read"]
+    },
+    {
+      "key": "queue",
+      "group": "delivery",
+      "description": "Holds work until a consumer can process it.",
+      "properties": [
+        { "name": "lane", "type": "string", "enum": ["urgent", "bulk"] },
+        { "name": "role", "type": "string", "enum": ["dead-letter"] },
+        { "name": "budgetPerSecond", "type": "integer", "minimum": 1 }
+      ],
+      "produces": ["dequeue", "fail"],
+      "accepts": ["enqueue", "fail", "relay"]
+    },
+    {
+      "key": "event-bus",
+      "group": "delivery",
+      "description": "Fans a fact out to subscribers.",
+      "properties": [],
+      "produces": ["deliver"],
+      "accepts": ["publish"]
+    },
+    {
+      "key": "external-provider",
+      "group": "delivery",
+      "description": "Accepts work that leaves this system.",
+      "properties": [],
+      "produces": ["callback"],
+      "accepts": ["send"]
+    }
+  ]
+}

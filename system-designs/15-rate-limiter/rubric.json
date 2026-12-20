@@ -1,0 +1,89 @@
+{
+  "rubricVersion": 1,
+  "exerciseId": "rate-limiter",
+  "rules": [
+    {
+      "id": "shared-refill",
+      "requirement": "Reachable gateways stay within the shared tenant refill.",
+      "predicate": "aggregateLimit",
+      "params": {
+        "members": { "type": "api" },
+        "budget": { "type": "service", "config": { "role": "budget" } },
+        "property": "refillPerSecond",
+        "relation": "sumAtMost",
+        "whenMissing": "gap"
+      },
+      "onMissing": "Which gateways add more refill than the shared tenant budget?"
+    },
+    {
+      "id": "shared-burst",
+      "requirement": "Reachable gateways stay within the shared tenant burst.",
+      "predicate": "aggregateLimit",
+      "params": {
+        "members": { "type": "api" },
+        "budget": { "type": "service", "config": { "role": "budget" } },
+        "property": "burstTokens",
+        "relation": "sumAtMost",
+        "whenMissing": "gap"
+      },
+      "onMissing": "Which gateways add more burst than the shared tenant budget?"
+    },
+    {
+      "id": "copied-refill",
+      "requirement": "Gateways do not each keep the full tenant refill.",
+      "predicate": "aggregateLimit",
+      "params": {
+        "members": { "type": "api" },
+        "budget": { "type": "service", "config": { "role": "budget" } },
+        "property": "refillPerSecond",
+        "relation": "notEachFull",
+        "whenMissing": "gap"
+      },
+      "onMissing": "Which gateways each keep the full tenant refill?"
+    },
+    {
+      "id": "copied-burst",
+      "requirement": "Gateways do not each keep the full tenant burst.",
+      "predicate": "aggregateLimit",
+      "params": {
+        "members": { "type": "api" },
+        "budget": { "type": "service", "config": { "role": "budget" } },
+        "property": "burstTokens",
+        "relation": "notEachFull",
+        "whenMissing": "gap"
+      },
+      "onMissing": "Which gateways each keep the full tenant burst?"
+    },
+    {
+      "id": "admission-latency",
+      "requirement": "A 5 ms admission budget needs a recorded measurement.",
+      "predicate": "recordedEvidence",
+      "params": {
+        "node": { "type": "service" },
+        "property": "measuredMilliseconds",
+        "maximum": 5
+      },
+      "onMissing": "What measurement shows whether admission stays within 5 ms?"
+    },
+    {
+      "id": "partition",
+      "requirement": "Partition behavior stays a discussion until the graph records it.",
+      "predicate": "recordedEvidence",
+      "params": {
+        "node": { "type": "service", "config": { "record": "partition" } },
+        "property": "record"
+      },
+      "onMissing": "What happens to admission when a region is partitioned?"
+    },
+    {
+      "id": "billing-cap",
+      "requirement": "A hard billing cap stays a discussion until the graph records a cap.",
+      "predicate": "recordedEvidence",
+      "params": {
+        "node": { "type": "service" },
+        "property": "billingCap"
+      },
+      "onMissing": "What stops a tenant from passing a hard billing cap?"
+    }
+  ]
+}

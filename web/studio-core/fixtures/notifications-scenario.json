@@ -1,0 +1,11 @@
+{
+  "scenarioVersion": 1,
+  "id": "ambiguous-timeout",
+  "exerciseId": "notifications",
+  "prompt": "A provider times out after accepting some sends. A second vendor offers immediate capacity. Should you fail over the whole batch?",
+  "questions": [
+    "Which sends should be retried?",
+    "Who can stop the rollout?",
+    "What customer signal would change the call?"
+  ]
+}

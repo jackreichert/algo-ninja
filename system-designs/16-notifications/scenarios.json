@@ -1,0 +1,23 @@
+{
+  "exerciseId": "notifications",
+  "baseline": {
+    "recipients": 3000000,
+    "windowSeconds": 1800,
+    "providerRequestsPerSecond": 2000,
+    "reservedRequestsPerSecond": 500,
+    "requestsPerRecipient": 1
+  },
+  "units": {
+    "demandRequests": "request",
+    "demandPerSecond": "request/second",
+    "availablePerSecond": "request/second",
+    "attempts": "request",
+    "shortfall": "request",
+    "minimumSeconds": "second",
+    "planningMinutes": "minute"
+  },
+  "windowsSeconds": [1799, 1800, 2000],
+  "alternative": {
+    "windowSeconds": 2000
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "rubricVersion": 1,
+  "exerciseId": "sample-relay",
+  "rules": [
+    {
+      "id": "delivery",
+      "requirement": "A request can reach the provider from the client.",
+      "predicate": "pathCoverage",
+      "params": {
+        "mode": "any",
+        "from": { "type": "client" },
+        "to": { "type": "external-provider" }
+      },
+      "onMissing": "Which path carries a request to the provider?"
+    }
+  ]
+}

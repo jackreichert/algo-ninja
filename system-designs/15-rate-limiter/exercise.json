@@ -1,0 +1,35 @@
+{
+  "id": "rate-limiter",
+  "exerciseVersion": 1,
+  "title": "Design a shared API rate limiter",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "cache",
+    "database"
+  ],
+  "requirements": [
+    {
+      "id": "shared-budget",
+      "text": "Regional gateways draw from one tenant refill and one tenant burst."
+    },
+    {
+      "id": "independent-allocations",
+      "text": "Each gateway keeps its own refill and burst, and those are not copies of the full tenant allowance."
+    },
+    {
+      "id": "admission-latency",
+      "text": "A 5 ms admission budget needs a recorded measurement."
+    },
+    {
+      "id": "partition",
+      "text": "Partition behavior stays a discussion until the graph records it."
+    },
+    {
+      "id": "billing-cap",
+      "text": "A hard billing cap stays a discussion until the graph records it."
+    }
+  ]
+}

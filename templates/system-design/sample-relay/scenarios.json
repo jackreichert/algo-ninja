@@ -1,0 +1,23 @@
+{
+  "exerciseId": "sample-relay",
+  "baseline": {
+    "recipients": 100,
+    "windowSeconds": 60,
+    "providerRequestsPerSecond": 10,
+    "reservedRequestsPerSecond": 2,
+    "requestsPerRecipient": 1
+  },
+  "units": {
+    "demandRequests": "request",
+    "demandPerSecond": "request/second",
+    "availablePerSecond": "request/second",
+    "attempts": "request",
+    "shortfall": "request",
+    "minimumSeconds": "second",
+    "planningMinutes": "minute"
+  },
+  "windowsSeconds": [30, 60],
+  "alternative": {
+    "windowSeconds": 30
+  }
+}

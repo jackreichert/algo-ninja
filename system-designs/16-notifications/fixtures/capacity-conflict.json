@@ -1,0 +1,20 @@
+{
+  "design": "reference",
+  "inputs": {
+    "recipients": 3000000,
+    "windowSeconds": 1800,
+    "providerRequestsPerSecond": 2000,
+    "reservedRequestsPerSecond": 500,
+    "requestsPerRecipient": 1
+  },
+  "expected": {
+    "scenarioStatus": "infeasible",
+    "availablePerSecond": 1500,
+    "demandRequests": 3000000,
+    "demandPerSecond": { "numerator": 5000, "denominator": 3 },
+    "attempts": 2700000,
+    "shortfall": 300000,
+    "minimumSeconds": 2000,
+    "planningMinutes": 34
+  }
+}

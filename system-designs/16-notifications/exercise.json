@@ -1,0 +1,41 @@
+{
+  "id": "notifications",
+  "exerciseVersion": 1,
+  "title": "Design a notification platform",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider"
+  ],
+  "requirements": [
+    {
+      "id": "delivery",
+      "text": "Urgent and bulk work can each reach a provider from intake."
+    },
+    {
+      "id": "urgent-capacity",
+      "text": "An explicit reservation protects urgent throughput from bulk traffic."
+    },
+    {
+      "id": "failure-handling",
+      "text": "Each reachable dispatcher has bounded retries and a failure destination."
+    },
+    {
+      "id": "consent-and-expiry",
+      "text": "Every provider send path passes a preference and expiry check."
+    },
+    {
+      "id": "latency-claim",
+      "text": "A 30-second acceptance target needs latency evidence."
+    }
+  ]
+}

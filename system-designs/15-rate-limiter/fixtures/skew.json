@@ -1,0 +1,19 @@
+{
+  "exerciseId": "rate-limiter",
+  "exerciseVersion": 1,
+  "nodes": [
+    { "id": "client", "type": "client", "label": "Caller", "config": {} },
+    { "id": "region-a", "type": "api", "label": "Region A", "config": { "refillPerSecond": 200, "burstTokens": 400 } },
+    { "id": "region-b", "type": "api", "label": "Region B", "config": { "refillPerSecond": 200, "burstTokens": 400 } },
+    { "id": "region-c", "type": "api", "label": "Region C", "config": { "refillPerSecond": 200, "burstTokens": 400 } },
+    { "id": "budget", "type": "service", "label": "Tenant budget", "config": { "role": "budget", "refillPerSecond": 600, "burstTokens": 1200 } }
+  ],
+  "edges": [
+    { "id": "to-a", "from": "client", "to": "region-a", "operation": "call" },
+    { "id": "to-b", "from": "client", "to": "region-b", "operation": "call" },
+    { "id": "to-c", "from": "client", "to": "region-c", "operation": "call" },
+    { "id": "spend-a", "from": "region-a", "to": "budget", "operation": "call" },
+    { "id": "spend-b", "from": "region-b", "to": "budget", "operation": "call" },
+    { "id": "spend-c", "from": "region-c", "to": "budget", "operation": "call" }
+  ]
+}

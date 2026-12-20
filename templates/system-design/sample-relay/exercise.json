@@ -1,0 +1,20 @@
+{
+  "id": "sample-relay",
+  "exerciseVersion": 1,
+  "title": "Sample relay",
+  "allowedTypes": [
+    "client",
+    "api",
+    "service",
+    "worker",
+    "queue",
+    "event-bus",
+    "external-provider"
+  ],
+  "requirements": [
+    {
+      "id": "delivery",
+      "text": "A request can reach the provider from the client."
+    }
+  ]
+}

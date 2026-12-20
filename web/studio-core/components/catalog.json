@@ -1,0 +1,407 @@
+{
+  "catalogVersion": 1,
+  "relationships": [
+    {
+      "name": "outbox",
+      "summary": "An outbox is a write and relay relationship, not a new component type.",
+      "type": "database",
+      "accepts": "write",
+      "produces": "relay"
+    }
+  ],
+  "entries": [
+    {
+      "key": "client",
+      "tradeoffs": [
+        "The caller can repeat a request. The rest of the design has to say what a repeat means.",
+        "This component sits outside the account. A cloud product that receives the call is a different type."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": null,
+          "link": null,
+          "note": "No direct equivalent.",
+          "caveat": "A client starts a request from outside the account. Naming a cloud product here would pretend the caller is that product.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": null,
+          "link": null,
+          "note": "No direct equivalent.",
+          "caveat": "A client starts a request from outside the account. Naming a cloud product here would pretend the caller is that product.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": null,
+          "link": null,
+          "note": "No direct equivalent.",
+          "caveat": "A client starts a request from outside the account. Naming a cloud product here would pretend the caller is that product.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "load-balancer",
+      "tradeoffs": [
+        "Spreading requests does not create more capacity in the services behind the balancer.",
+        "A health check can keep sending work to a target whose own dependency has already failed."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Application Load Balancer",
+          "link": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+          "caveat": "Routes HTTP requests. It does not add capacity behind the targets.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "AWS",
+          "service": "Network Load Balancer",
+          "link": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+          "caveat": "Forwards connections at the network layer. That is not the same routing as an application load balancer.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud Load Balancing",
+          "link": "https://cloud.google.com/load-balancing/docs/load-balancing-overview",
+          "caveat": "One product name covers several modes. Check which mode the design means before treating them as the same.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Load Balancer",
+          "link": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
+          "caveat": "Balances flows at the transport layer. An application gateway is a different service.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "api",
+      "tradeoffs": [
+        "The front door can accept a request that the rest of the path is not ready to finish.",
+        "A check at the door is not the same check as a rule inside the handler."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon API Gateway",
+          "link": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+          "caveat": "Accepts the call at the front door. It does not, by itself, finish the work behind that call.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "API Gateway",
+          "link": "https://cloud.google.com/api-gateway/docs",
+          "caveat": "Publishes an HTTP interface in front of a backend. The backend is still a separate component.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure API Management",
+          "link": "https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts",
+          "caveat": "Publishes an HTTP interface. The implementation behind an operation is still a separate component.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "service",
+      "tradeoffs": [
+        "A service that calls another service waits unless it hands the work off.",
+        "Putting two jobs in one service couples their failures."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon ECS",
+          "link": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+          "caveat": "Runs the process that handles the request. The cluster is not the handler's logic.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud Run",
+          "link": "https://cloud.google.com/run/docs",
+          "caveat": "Runs a request handler. Scaling the service does not document what the handler does.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure App Service",
+          "link": "https://learn.microsoft.com/en-us/azure/app-service/overview",
+          "caveat": "Hosts the request handler. The component is that handler, not the hosting plan.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "worker",
+      "tradeoffs": [
+        "Polling asks a queue for work. Dispatch sends one attempt to a handler. Those are different.",
+        "A worker can see the same job twice. The effect of a repeat has to be decided."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "AWS Lambda",
+          "link": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+          "caveat": "An event source mapping polls the queue and invokes the function. A worker can instead receive messages itself.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud Run",
+          "link": "https://cloud.google.com/run/docs/triggering/using-tasks",
+          "caveat": "Cloud Tasks dispatches an HTTP request to the handler. The handler does not poll a queue.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Functions",
+          "link": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-service-bus",
+          "caveat": "The Functions host can deliver a Service Bus message to the function. That is different from a loop that polls.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "scheduler",
+      "tradeoffs": [
+        "A clock can start work while an earlier run is still going.",
+        "A schedule does not reserve capacity for the work it starts."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon EventBridge Scheduler",
+          "link": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html",
+          "caveat": "Starts work on a schedule you name. A schedule is not a reservation of capacity.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud Scheduler",
+          "link": "https://cloud.google.com/scheduler/docs",
+          "caveat": "Sends a scheduled request to a target. The target still has to accept that request.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Functions timer trigger",
+          "link": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-timer",
+          "caveat": "A timer trigger is a binding on a function, not a separate scheduler product. Do not assume the same controls as a standalone scheduler.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "database",
+      "tradeoffs": [
+        "A durable write is the record. A copy in a cache or a queue is not the same record.",
+        "Two writes that both succeed can still arrive in an order the caller did not mean."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon RDS",
+          "link": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+          "caveat": "A managed relational database. Its transactions are not the consistency model of a key-value store.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "AWS",
+          "service": "Amazon DynamoDB",
+          "link": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+          "caveat": "A key-value and document database. Do not treat its queries or consistency as those of a relational database.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud SQL",
+          "link": "https://cloud.google.com/sql/docs",
+          "caveat": "A managed relational database. A document database on this cloud is a different product.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure SQL Database",
+          "link": "https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview",
+          "caveat": "A managed relational database. The component is the durable record, not every feature of the product.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "cache",
+      "tradeoffs": [
+        "A missing or expired entry has to be rebuilt from the durable record.",
+        "A cache can serve a stale value after that record has changed."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon ElastiCache",
+          "link": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+          "caveat": "A cache can be empty or evicted. The caller still needs a way to rebuild the value.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Memorystore",
+          "link": "https://cloud.google.com/memorystore/docs/redis/redis-overview",
+          "caveat": "Memorystore keeps a rebuildable lookup. It is not the durable record.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Cache for Redis",
+          "link": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview",
+          "caveat": "Entries can expire. A miss has to be served from the durable record.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "object-store",
+      "tradeoffs": [
+        "The object can outlive the request that stored it. A reference is not the object.",
+        "The store does not, by itself, decide which later caller may read the object."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon S3",
+          "link": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+          "caveat": "Holds large objects. The request path can carry a reference instead of the bytes.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud Storage",
+          "link": "https://cloud.google.com/storage/docs/introduction",
+          "caveat": "Holds large objects. Access rules live with the object, not in the caller's name for it.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Blob Storage",
+          "link": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction",
+          "caveat": "Holds large objects. Storing the blob does not say who may read it later.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "queue",
+      "tradeoffs": [
+        "What happens when the same job arrives twice?",
+        "Who owns retries after repeated failure?"
+      ],
+      "roles": [
+        {
+          "role": "dead-letter",
+          "summary": "A queue may be marked as a dead-letter role. That role is not a new component type."
+        }
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon SQS",
+          "link": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+          "caveat": "Consumers receive messages from a queue.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud Tasks",
+          "link": "https://cloud.google.com/tasks/docs/dual-overview",
+          "caveat": "A queued task targets a handler. Check whether explicit dispatch fits the design.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Service Bus queues",
+          "link": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
+          "caveat": "Distinguish a queue with competing consumers from topic subscriptions.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Queue Storage",
+          "link": "https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction",
+          "caveat": "This is a different service from Service Bus. Ordering, size, and failure handling are not the same.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "event-bus",
+      "tradeoffs": [
+        "A fact can reach more than one subscriber. One slow subscriber should not define the others.",
+        "A subscriber that is down can miss a fact unless the bus keeps it."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon EventBridge",
+          "link": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+          "caveat": "Routes events to targets by rule. A topic fan-out product on this cloud is a different service.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Pub/Sub",
+          "link": "https://cloud.google.com/pubsub/docs/overview",
+          "caveat": "A subscription receives a copy of a fact. Pull and push are different ways to deliver that copy.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Event Grid",
+          "link": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
+          "caveat": "Pushes events to handlers. A Service Bus topic is a different publish and subscribe service.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "key": "external-provider",
+      "tradeoffs": [
+        "A timeout does not tell you whether the other system accepted the work.",
+        "This design does not operate the other system. Its limits are not the limits of a component you run."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": null,
+          "link": null,
+          "note": "No direct equivalent.",
+          "caveat": "An external provider is a system outside this account. A cloud product you operate is a different component.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Google Cloud",
+          "service": null,
+          "link": null,
+          "note": "No direct equivalent.",
+          "caveat": "An external provider is a system outside this account. A cloud product you operate is a different component.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "provider": "Azure",
+          "service": null,
+          "link": null,
+          "note": "No direct equivalent.",
+          "caveat": "An external provider is a system outside this account. A cloud product you operate is a different component.",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}
