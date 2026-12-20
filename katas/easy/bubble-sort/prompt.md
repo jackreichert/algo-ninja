@@ -1,6 +1,6 @@
 # Bubble sort
 
-Walk neighboring values and swap them when they are out of order. Repeat until a pass makes no swap.
+Implement bubble sort to return a new list of integers in nondecreasing order.
 
 ## Contract
 
@@ -12,11 +12,9 @@ def bubble_sort(values: list[int]) -> list[int]:
 export function bubbleSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`. The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
+Leave `values` unchanged. Keep all occurrences of repeated values. For an empty input, return a new empty list.
 
-Return a new list in ascending order. Do not change `values`.
-
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+Implement the algorithm in your solution file. The tests reject `sorted(`, `.sort(` and `heapq` in `solution.py`, and `.sort(` and `.toSorted(` in `solution.js`.
 
 ## Examples
 
@@ -28,11 +26,11 @@ bubble_sort([]) == []
 ## Constraints
 
 - `0 <= len(values) <= 1_000`
-- Aim for O(n^2) comparisons. A pass with no swap can stop early.
+- Aim for O(n²) comparisons in the worst case and a single pass on sorted input.
 
 ## In the interview
 
-Compare `[2, 3, 4, 5, 1]` and `[5, 1, 2, 3, 4]` using left-to-right passes. Both need four adjacent swaps. Why can they require different numbers of passes?
+Compare `[2, 3, 4, 5, 1]` and `[5, 1, 2, 3, 4]`. How many comparisons and swaps does your implementation make for each?
 
 ```bash
 uv run dojo test 15

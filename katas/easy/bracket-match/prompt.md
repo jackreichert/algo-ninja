@@ -1,6 +1,6 @@
 # Bracket match
 
-A string is a mix of round, square, and curly brackets: `()[]{}`. It matches when every opener has the right closer, in the right order, and nothing is left open.
+Decide whether the brackets in `text` form complete, correctly nested pairs. The allowed pairs are `()`, `[]` and `{}`.
 
 ## Contract
 
@@ -12,11 +12,9 @@ def brackets_match(text: str) -> bool:
 export function bracketsMatch(text) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return `True` if every bracket belongs to a matching pair. Pairs may be nested or side by side, but they cannot cross. The empty string is valid.
 
-Return `False` for any character outside those six brackets, including whitespace.
-
-An empty string matches.
+Return `False` for unmatched or mismatched brackets and for any other character, including whitespace.
 
 ## Examples
 
@@ -28,14 +26,18 @@ brackets_match("") is True
 brackets_match("a") is False
 ```
 
+In `([)]`, the round pair closes while the square pair inside it is still open.
+
 ## Constraints
 
 - `0 <= len(text) <= 100_000`
-- Aim for one pass and O(n) stack memory.
+- Aim for one pass and O(n) extra memory.
 
 ## In the interview
 
-Two strings have the same number of each bracket. One is `([])` and the other is `([)]`. What information distinguishes them? How would you report the first offending position?
+How would you report the first position where a valid completion becomes impossible? What would you report if the string ends with an unfinished pair?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 14

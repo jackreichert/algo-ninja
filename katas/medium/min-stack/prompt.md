@@ -1,6 +1,6 @@
 # Minimum stack
 
-Build a stack that can also report its current minimum in constant time.
+Build a stack that reports both its top value and its smallest value in constant time.
 
 ## Contract
 
@@ -21,11 +21,15 @@ export class MinStack {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A new stack is empty. Each call to `push(value)` adds one copy of the value on top.
 
-`push` adds a value. `pop` removes the latest value and returns it. `top` returns the latest value and leaves it in place. `minimum` returns the smallest value still on the stack.
+- `pop()` removes and returns the top value.
+- `top()` returns the top value without removing it.
+- `minimum()` returns the smallest value currently present without changing the stack.
 
-`pop`, `top`, and `minimum` raise `ValueError` when the stack is empty.
+On an empty stack, each of these three operations raises `ValueError`.
+
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -37,7 +41,9 @@ Push 3, then push 5. The minimum is 3 and the top is 5. Push 2. The minimum is 2
 
 ## In the interview
 
-Compare storing a minimum at every depth with storing only changes to the minimum. Trace two equal minima followed by one pop. What extra information does the second design need?
+How would you test that removing one of several equal minima leaves the correct minimum? What is the space cost of your design?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 32

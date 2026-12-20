@@ -1,6 +1,6 @@
 # Window peaks
 
-A window of length `k` slides from the left of a list to the right, one step at a time. Return the maximum inside each window, in order.
+A window covers `k` consecutive values. Starting at the left edge, move it one position at a time and report the largest value in each full window.
 
 ## Contract
 
@@ -12,9 +12,11 @@ def window_peaks(values: list[int], k: int) -> list[int]:
 export function windowPeaks(values, k) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a list of `len(values) - k + 1` maxima in order of window position. Include a result for every window, even when neighboring windows have the same maximum.
 
-Raise `ValueError` when `k < 1` or `k` is greater than the length of `values`. An empty list is rejected by that rule.
+Raise `ValueError` if `k < 1` or `k > len(values)`. No window size is valid for an empty list.
+
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -24,14 +26,18 @@ window_peaks([4], 1) == [4]
 window_peaks([1, 3, 2], 3) == [3]
 ```
 
+The first example has windows `[2, 1]`, `[1, 4]` and `[4, 3]`. The last two both contribute `4`.
+
 ## Constraints
 
 - `1 <= k <= len(values) <= 100_000`
-- Aim for O(n) time. Each index enters and leaves a deque once.
+- Aim for O(n) time.
 
 ## In the interview
 
-A heap of the window also answers this, with a lazy deletion of indexes that have slid out. When is the deque the better story?
+Suppose you must also return the earliest index of each maximum. How would you handle a window with repeated maxima?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 35

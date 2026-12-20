@@ -1,8 +1,6 @@
 # Minimum heap
 
-Build a minimum heap. The smallest value is always the one you can read or remove.
-
-Heap sort, kata 61, empties this heap.
+Implement an initially empty binary min-heap of integers. Each parent’s value must be less than or equal to each of its children’s values.
 
 ## Contract
 
@@ -23,19 +21,20 @@ export class MinHeap {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+- `push(value)` adds one occurrence of the value.
+- `peek()` returns the smallest value without removing it.
+- `pop()` removes and returns one occurrence of the smallest value.
+- `size()` returns the number of stored values, including duplicates.
 
-`push` adds a value. `peek` returns the smallest value and leaves it in place. `pop` removes the smallest value and returns it. `size` is the number of values still in the heap.
+On an empty heap, `pop()` and `peek()` raise `ValueError` in Python or throw `Error` in JavaScript. Equal values may come out in either order.
 
-`pop` and `peek` raise `ValueError` when the heap is empty. Equal values may come out in either order.
+Store the heap in a list in level order, from left to right, starting at index 0.
 
-Store the heap in a list. The children of index `i` are `2i + 1` and `2i + 2`. The parent of index `i` is `(i - 1) // 2`.
-
-The tests read `solution.py` and reject `heapq`, `sorted`, and `list.sort`. The JavaScript tests read `solution.js` and reject `.sort` and `.toSorted`.
+The tests reject `heapq`, `sorted(` and `.sort(` in `solution.py`, and `.sort(` and `.toSorted(` in `solution.js`.
 
 ## Examples
 
-Push 5, then 1, then 4. Peek is 1. Pop returns 1, then 4, then 5.
+Push 5, then 1, then 4. Calling `peek()` returns 1 and the size remains 3. Three calls to `pop()` return 1, 4 and 5 in that order.
 
 ## Constraints
 
@@ -44,7 +43,7 @@ Push 5, then 1, then 4. Peek is 1. Pop returns 1, then 4, then 5.
 
 ## In the interview
 
-A caller needs to lower the priority of an existing item. How would you locate it quickly and keep that lookup correct after swaps? Consider two items with equal priorities.
+Suppose each item has a unique ID and an integer priority. How would you support changing the priority of one specific item when several items share its old priority?
 
 ```bash
 uv run dojo test 13

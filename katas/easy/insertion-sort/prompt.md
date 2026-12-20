@@ -1,6 +1,6 @@
 # Insertion sort
 
-Take each next value and insert it into the sorted prefix by shifting larger values one step to the right.
+Implement insertion sort to return a new list of integers in nondecreasing order.
 
 ## Contract
 
@@ -12,13 +12,9 @@ def insertion_sort(values: list[int]) -> list[int]:
 export function insertionSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Leave `values` unchanged. Keep all occurrences of repeated values. For an empty input, return a new empty list.
 
-The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
-
-Return a new list in ascending order. Do not change `values`.
-
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+Implement the algorithm in your solution file. The tests reject `sorted(`, `.sort(` and `heapq` in `solution.py`, and `.sort(` and `.toSorted(` in `solution.js`.
 
 ## Examples
 
@@ -30,11 +26,11 @@ insertion_sort([2, 2, 1]) == [1, 2, 2]
 ## Constraints
 
 - `0 <= len(values) <= 1_000`
-- A nearly sorted list should cost close to linear time.
+- Aim for close to linear time on nearly sorted input.
 
 ## In the interview
 
-A teammate proposes binary search for the insertion point. Which cost falls and which cost stays quadratic on reversed input? Where should a new value go among equal keys?
+Compare an already sorted list with a list in reverse order. How do the numbers of comparisons and writes change?
 
 ```bash
 uv run dojo test 17

@@ -14,9 +14,7 @@ test("is hand written", () => {
     return;
   }
   const source = readFileSync(path.join(kataDir, "solution.js"), "utf8");
-  for (const banned of ['deque']) {
-    assert.equal(source.includes(banned), false, 'Write the ring. The tests reject deque.');
-  }
+  assert.doesNotMatch(source, /\bdeque\b/, "Write the ring. The tests reject deque.");
 });
 
 test("uses the structure", () => {

@@ -1,6 +1,6 @@
 # Short codes
 
-Each symbol has a frequency. A code is a binary string. No code is a prefix of another. The cost of a code book is the frequency of each symbol times the length of its code, summed. Return the smallest such cost.
+Assign a distinct binary string to each symbol so that no code is a prefix of another. Return the fewest bits needed to encode all occurrences.
 
 ## Contract
 
@@ -12,13 +12,11 @@ def short_codes(symbols: list[tuple[str, int]]) -> int:
 export function shortCodes(symbols) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Each input pair gives a symbol and its frequency. A symbol with frequency `f` and a code of length `b` contributes `f * b` bits to the total. Return only the total. A lone symbol can use the empty code and costs `0`.
 
-A single symbol costs 0. You do not need to return the codes. The cost is the same for every optimal book.
+Raise `ValueError` for an empty list, a repeated symbol, or any frequency below 1.
 
-Raise `ValueError` when the list is empty, a frequency is below 1, or a symbol is repeated.
-
-A library heap is fine.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -28,16 +26,18 @@ short_codes([("a", 4)]) == 0
 short_codes([("a", 1), ("b", 1)]) == 2
 ```
 
-`a` can take one bit and the other two share a second bit: `5 * 1 + 2 * 2 + 1 * 2` is 11.
+One optimal assignment uses `0` for `a`, `10` for `b` and `11` for `c`. It costs `5 * 1 + 2 * 2 + 1 * 2 = 11` bits.
 
 ## Constraints
 
 - Up to a few thousand symbols.
-- Aim for O(n log n).
+- Aim for O(n log n) time. Library data structures are allowed.
 
 ## In the interview
 
-Two symbols share a frequency, so two books are legal and shaped differently. Why is the cost still one number?
+Could two different assignments both be optimal? Give an example and justify why no cheaper assignment exists.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 66

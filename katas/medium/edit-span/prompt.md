@@ -1,6 +1,6 @@
 # Edit span
 
-Two labels can be edited by inserting a character, deleting a character, or replacing a character. Each edit costs one. Return the fewest edits that turn the left label into the right label.
+Return the fewest single-character edits needed to turn `left` into `right`.
 
 ## Contract
 
@@ -12,9 +12,9 @@ def edit_span(left: str, right: str) -> int:
 export function editSpan(left, right) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+One edit inserts, deletes or replaces one Unicode code point anywhere in the label. Each edit costs one. Matching is case-sensitive. Swapping adjacent characters is not a single edit.
 
-Matching is case-sensitive and counts Unicode code points. Two empty labels cost 0. Turning an empty label into the other costs the length of the other.
+Identical labels cost `0`. If either label is empty, the cost is the length of the other in code points.
 
 ## Examples
 
@@ -30,11 +30,13 @@ edit_span("ab", "ab") == 0
 ## Constraints
 
 - `0 <= len(left), len(right) <= 500`
-- Aim for a table of those two lengths.
+- Aim for O(m × n) time for labels of lengths m and n.
 
 ## In the interview
 
-You want one actual sequence of edits, not only the count. What do you store in the table so you can walk back from the corner?
+How would you return a shortest sequence of edits? Give two equally short ways to change `ab` into `ba`.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 81

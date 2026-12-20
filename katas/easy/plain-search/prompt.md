@@ -1,6 +1,6 @@
 # Plain search
 
-A list of distinct integers is sorted ascending. Find the index of a target.
+Find the zero-based index of `target` in a list of distinct integers sorted in increasing order.
 
 ## Contract
 
@@ -12,11 +12,7 @@ def plain_search(values: list[int], target: int) -> int:
 export function plainSearch(values, target) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
-
-Return the index, or `-1` when the target is absent.
-
-An empty list returns `-1`.
+Return the matching index, or `-1` if the target is absent. An empty list always gives `-1`.
 
 ## Examples
 
@@ -27,15 +23,18 @@ plain_search([], 1) == -1
 plain_search([4], 4) == 0
 ```
 
+In the first list, `7` is the fourth value, so its index is 3.
+
 ## Constraints
 
 - `0 <= len(values) <= 100_000`
 - Aim for O(log n) time and O(1) extra memory.
-- A linear scan is the baseline. Name it, then halve the window.
 
 ## In the interview
 
-Change the input to allow duplicates and return the first matching index. Which part of the search can you discard after finding a match? Trace a match that appears at both ends.
+If duplicate values were allowed, how would you guarantee the first matching index while keeping the same time bound?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 29

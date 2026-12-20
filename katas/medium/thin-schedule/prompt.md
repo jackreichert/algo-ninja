@@ -1,6 +1,6 @@
 # Thin schedule
 
-A schedule is a list of inclusive blocks. Drop as few as possible so that no two remaining blocks overlap or touch. A block that ends at `t` and a block that starts at `t` cannot both stay. Return how many blocks you drop.
+Return the minimum number of blocks you must remove so that no two remaining blocks share any time. Sharing even one endpoint counts as a conflict.
 
 ## Contract
 
@@ -12,9 +12,11 @@ def thin_schedule(blocks: list[tuple[int, int]]) -> int:
 export function thinSchedule(blocks) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A block is an inclusive pair `(start, end)` in Python or `[start, end]` in JavaScript. A block may start and end at the same time. The schedule may be unsorted.
 
-Each block is `(start, end)` with `end >= start`. The list may be unsorted. Raise `ValueError` when any block has `end < start`. An empty list drops nothing.
+You may only remove whole blocks. Return the number removed, including `0` for an empty or conflict-free schedule.
+
+If any block has `end < start`, raise `ValueError` in Python or throw `Error` in JavaScript.
 
 ## Examples
 
@@ -24,16 +26,18 @@ thin_schedule([(1, 2), (2, 3)]) == 1
 thin_schedule([(1, 2), (3, 4)]) == 0
 ```
 
-`(2, 3)` and `(4, 6)` can both stay. `(1, 4)` touches `(4, 6)` and overlaps `(2, 3)`, so it is the one drop.
+In the first schedule, removing `(1, 4)` leaves two compatible blocks. Removing either of the others would leave a conflict.
 
 ## Constraints
 
 - `0 <= len(blocks) <= 10_000`
-- Aim for O(n log n) time from the sort, and O(1) extra memory besides that sort.
+- Aim for O(n log n) time and O(1) extra memory beyond any space used for sorting.
 
 ## In the interview
 
-You keep the block that ends first, then skip anything that starts too soon. Why is that block safe to keep, rather than a longer block that ends later?
+Suppose each block has a cancellation fee. Would minimizing the number of removals also minimize the total fee? Justify your answer with a schedule.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 21

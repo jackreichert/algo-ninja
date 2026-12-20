@@ -1,6 +1,6 @@
 # Lightest span
 
-Towns are numbered `0` through `towns - 1`. Each road runs both ways and has a weight. A span connects every town and has no cycle. Return the smallest total weight of any span. Return `None` when the roads do not connect every town.
+Choose roads that connect every town without forming a cycle. Return the smallest possible total weight of those roads.
 
 ## Contract
 
@@ -12,15 +12,13 @@ def lightest_span(towns: int, roads: list[list[int]]) -> int | None:
 export function lightestSpan(towns, roads) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Towns are numbered `0` through `towns - 1`. Each road `[from, to, weight]` runs both ways. Weights can be negative.
 
-Each road is `[from, to, weight]`. A weight may be negative. One town and no roads has total 0.
+Return `None` if the towns cannot all be connected. One town needs no roads and costs `0`.
 
-`towns < 1` raises `ValueError`. A road that is not three integers, or a town id out of range, raises `ValueError`.
+Raise `ValueError` if `towns < 1`, if a road is not a triple of integers, or if either endpoint is out of range. Leave `roads` unchanged.
 
-Kata 58 builds union-find. A small one written here is fine.
-
-Do not change `roads`.
+In JavaScript, use `null` for `None` and throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -35,11 +33,13 @@ The span uses the roads of weight 1 and 2. The road of weight 9 would close a cy
 ## Constraints
 
 - Up to a few thousand towns and roads.
-- Sort the roads, then walk them once.
+- Use one pass over the roads after sorting them.
 
 ## In the interview
 
-Several spans share the winning total. What extra key, besides the weight, makes the set of roads you keep deterministic?
+If several spans have the same minimum weight, how would you specify which roads to return so that reordering the input never changes the answer?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 60

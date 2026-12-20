@@ -1,6 +1,6 @@
 # Fewest coins
 
-You have unlimited coins of the given denominations. Make exactly `amount` with as few coins as possible.
+Return the fewest coins needed to make exactly `amount`. You have an unlimited supply of each listed denomination.
 
 ## Contract
 
@@ -12,15 +12,11 @@ def fewest_coins(amount: int, coins: list[int]) -> int | None:
 export function fewestCoins(amount, coins) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return `None` if no combination works. With no denominations, only zero is possible. Repeated denominations do not change the answer.
 
-Return the number of coins. Return `None` when the amount cannot be made.
+Raise `ValueError` if `amount` is negative or any denomination is below 1. This validation applies even when `amount` is zero. For valid denominations, zero requires `0` coins.
 
-`amount == 0` returns 0. You make nothing with no coins.
-
-Raise `ValueError` when `amount < 0` or any coin is less than 1.
-
-Denominations may repeat. A repeat is the same denomination.
+In JavaScript, use `null` for `None` and throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -32,7 +28,7 @@ fewest_coins(0, [2]) == 0
 fewest_coins(0, []) == 0
 ```
 
-`6 + 5` makes 11 with two coins. For 10, two 5s are enough.
+Two `5`s make `10`, even though `5` appears only once in the input. For `11`, use `6 + 5`.
 
 ## Constraints
 
@@ -42,7 +38,9 @@ fewest_coins(0, []) == 0
 
 ## In the interview
 
-Compare targets 10 and 11 with coins 1, 5 and 6. For which target does choosing the largest coin that fits fail? How would you return the actual coins as well as their count?
+How would you return an actual collection of coins as well as its size? What would you do if several collections were equally small?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 78

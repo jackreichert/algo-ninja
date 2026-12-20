@@ -1,8 +1,6 @@
 # Grouped labels
 
-Two labels are the same family when they use the same letters the same number of times. `eat` and `tea` are one family. `eat` and `tan` are not.
-
-Group the labels. Keep the order of labels inside a family as they appeared in the input. Order the families by the first time each family appears.
+Group labels that contain exactly the same characters with the same frequencies, in any order.
 
 ## Contract
 
@@ -14,9 +12,9 @@ def grouped_labels(words: list[str]) -> list[list[str]]:
 export function groupedLabels(words) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a list of groups. Order groups by their first appearance in `words`. Within each group, preserve input order and keep every duplicate.
 
-Letters are case-sensitive. An empty string is a label. Its family is other empty strings.
+Matching is case-sensitive. Empty strings belong together. Return `[]` if the input contains no labels.
 
 ## Examples
 
@@ -30,15 +28,19 @@ grouped_labels(["", ""]) == [["" , ""]]
 grouped_labels([]) == []
 ```
 
+In the first example, `"ate"` belongs with `"eat"` and `"tea"` even though `"tan"` appears before it.
+
 ## Constraints
 
 - `0 <= len(words) <= 10_000`
-- Each word is at most 100 characters.
-- Aim for O(total characters) with a count key, or O(total characters log alphabet) with a sort key. Say which one you used.
+- Each label contains at most 100 characters.
+- For a fixed alphabet, aim for linear time in the number of labels plus their total length. If your cost depends on alphabet size, explain how.
 
 ## In the interview
 
-Compare grouping short labels over a fixed alphabet with grouping long labels containing arbitrary Unicode characters. How would you represent a group key without confusing different character counts?
+How would your time and memory costs change if labels could include any Unicode character instead of just lowercase English letters?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 26

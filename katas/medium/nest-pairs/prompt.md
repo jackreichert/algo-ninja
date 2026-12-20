@@ -1,6 +1,6 @@
 # Nest pairs
 
-Write every string of `pairs` matched bracket pairs. The strings use only `(` and `)`. Order them by this rule: at each step, try an opener before a closer. `pairs` of 2 yields `["(())", "()()"]`.
+Return all balanced strings made from exactly `pairs` opening parentheses and `pairs` closing parentheses.
 
 ## Contract
 
@@ -12,9 +12,11 @@ def nest_pairs(pairs: int) -> list[str]:
 export function nestPairs(pairs) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Every `)` must match an earlier `(` that has not already been matched. Only these two characters are allowed.
 
-Raise `ValueError` when `pairs < 0`. Zero pairs yields one string, the empty string.
+Return each string once in lexicographic order, with `(` before `)` at the first difference. Zero pairs gives one string, `""`. Raise `ValueError` for negative `pairs`.
+
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -24,14 +26,18 @@ nest_pairs(1) == ["()"]
 nest_pairs(0) == [""]
 ```
 
+For two pairs, `(())` comes before `()()` because they differ at the second character. `())(` is invalid even though the counts match.
+
 ## Constraints
 
 - `0 <= pairs <= 8`
-- The number of strings is the Catalan number. Do not generate illegal strings and filter them.
+- Do not generate invalid strings and filter them afterward.
 
 ## In the interview
 
-You may place a closer only when an opener is still unmatched. How does that one rule replace checking the finished string?
+How would you count the valid strings without returning them? What would change about the space requirement?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 73

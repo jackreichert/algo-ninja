@@ -1,6 +1,6 @@
 # Quarter turn
 
-A square grid of integers turns 90 degrees clockwise. Return the turned grid. This grid is storage. You are not walking it as a graph.
+Rotate a square grid of integers 90 degrees clockwise.
 
 ## Contract
 
@@ -12,9 +12,9 @@ def quarter_turn(grid: list[list[int]]) -> list[list[int]]:
 export function quarterTurn(grid) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a new grid of the same dimensions. Leave the input and its rows unchanged. An empty grid returns `[]`. Raise `ValueError` if any row has a different length from the number of rows.
 
-Return a new grid. Do not change `grid`. An empty grid returns an empty grid. Raise `ValueError` when a row length differs from the number of rows.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -33,7 +33,9 @@ quarter_turn([]) == []
 
 ## In the interview
 
-Turn the grid in place, using the four cells that rotate into each other. Which cell do you save in a temporary, and where does the layer's boundary stop?
+Suppose the caller requires an in-place rotation with constant extra space. How would you test your design on grids of odd and even sizes?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 55

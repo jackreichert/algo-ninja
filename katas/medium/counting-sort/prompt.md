@@ -1,6 +1,6 @@
 # Counting sort
 
-Count how many times each integer appears, then write the values back from the smallest integer to the largest.
+Use counting sort to put integers in ascending order. Values may be negative or repeated.
 
 ## Contract
 
@@ -12,13 +12,12 @@ def counting_sort(values: list[int]) -> list[int]:
 export function countingSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a new list in ascending order, keeping every occurrence of each value. Leave `values` unchanged, even when it is already in order or empty.
 
-The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
+Implement the sort in your sheet. The tests check the entire source, including comments.
 
-Return a new list in ascending order. Do not change `values`.
-
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+- In `solution.py`, avoid `sorted(`, `.sort(` and `heapq`.
+- In `solution.js`, avoid `.sort(` and `.toSorted(`.
 
 ## Examples
 
@@ -30,11 +29,11 @@ counting_sort([-1, 2, -1]) == [-1, -1, 2]
 ## Constraints
 
 - `0 <= len(values) <= 100_000`
-- Let `span` be `max(values) - min(values) + 1`. Aim for O(n + span). This is the right sort when the span is small.
+- For nonempty input, `span = max(values) - min(values) + 1`. Aim for O(n + span) time.
 
 ## In the interview
 
-Compare sorting 100,000 integers in the range 0 to 100 with sorting three integers spread across a billion possible values. Which quantity drives memory use? When would you switch algorithms?
+Compare 100,000 values between 0 and 100 with three values a billion apart. How much memory would you need in each case?
 
 ```bash
 uv run dojo test 68

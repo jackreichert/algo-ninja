@@ -1,8 +1,6 @@
 # Singly list
 
-Build a singly linked list. Each value lives in a node. The node stores the value and the next node.
-
-Reverse relay, kata 36, rewires this node. This kata builds the list.
+Implement an initially empty singly linked list of integers. Each node stores a value and a `next` link. Keep track of the first and last nodes.
 
 ## Contract
 
@@ -23,19 +21,16 @@ export class SinglyList {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+- `append(value)` adds a node at the back.
+- `prepend(value)` adds a node at the front.
+- `delete(value)` removes only the first matching node and returns true. If no node matches, return false and leave the list unchanged.
+- `to_list()` (`toList()` in JavaScript) returns the values in order from front to back, or `[]` for an empty list.
 
-The JavaScript name is `toList`.
-
-`append` adds a value at the back. `prepend` adds a value at the front. `delete` removes the first node whose value matches and returns true. It returns false when no node matches. `to_list` walks from the first node through `next`.
-
-The list remembers the first node and the last node, so both ends are O(1).
-
-The tests read `solution.py` and `solution.js`, reject `deque`, and look for `next`.
+The tests require `next` and reject `deque` in `solution.py` and `solution.js`.
 
 ## Examples
 
-Append 1, append 2, prepend 0. Forward is `[0, 1, 2]`. Delete 1 returns true. Forward is `[0, 2]`. Delete 9 returns false. Forward is still `[0, 2]`.
+Append 1, append 2, then prepend 0. The list contains `[0, 1, 2]`. Calling `delete(1)` returns true and leaves `[0, 2]`. Calling `delete(9)` returns false and leaves `[0, 2]` unchanged.
 
 ## Constraints
 
@@ -44,7 +39,7 @@ Append 1, append 2, prepend 0. Forward is `[0, 1, 2]`. Delete 1 returns true. Fo
 
 ## In the interview
 
-Compare remembering the last node with walking from the first node on every append. After `delete` removes the last node, which mark has to move, and what does the next append do if you leave it?
+How would you test that the list can be reused after deleting its only node? What other deletions could affect a later append?
 
 ```bash
 uv run dojo test 11

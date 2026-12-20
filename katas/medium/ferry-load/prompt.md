@@ -1,6 +1,6 @@
 # Ferry load
 
-Packages must cross in the order given. One ferry has `days` days. Each day it takes a prefix of what remains, and that day's weight cannot pass the capacity. Find the smallest capacity that finishes on time.
+A ferry makes one crossing per day. Find the smallest weight limit that lets it carry all the packages in at most `days` crossings.
 
 ## Contract
 
@@ -12,17 +12,15 @@ def ferry_load(weights: list[int], days: int) -> int:
 export function ferryLoad(weights, days) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return the minimum capacity as an integer. Each load consists of consecutive packages starting with the first one still waiting. Packages must stay in order and cannot be split. The total weight on each crossing may equal the capacity.
 
-A package cannot be split, so the capacity is at least the heaviest package. It is at most the sum, which finishes in one day.
+Raise `ValueError` if `weights` is empty, any weight is below 1, or `days` is outside `1 .. len(weights)`. Leave `weights` unchanged.
 
-Raise `ValueError` when `weights` is empty, any weight is below 1, or `days` is below 1 or above the number of packages.
-
-Do not change `weights`.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
-`ferry_load([1, 2, 3, 4, 5], 3)` is `6`. The days are `1+2+3`, `4`, and `5`.
+`ferry_load([1, 2, 3, 4, 5], 3)` is `6`. One schedule ships `[1, 2, 3]`, then `[4]`, then `[5]`.
 
 Capacity `5` needs four days, so it is too small.
 
@@ -36,11 +34,13 @@ Capacity `5` needs four days, so it is too small.
 
 - Up to a few hundred packages.
 - Each weight is at most a million.
-- Search the capacity. Do not scan every candidate from the heaviest package up to the sum.
+- Do not try every possible capacity one by one.
 
 ## In the interview
 
-Explain why a capacity that works also makes every larger capacity feasible. For a fixed capacity, why can starting a new day early never reduce the number of days needed?
+How would you demonstrate that your result is the smallest possible capacity? Would allowing packages to change order affect that argument?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 31

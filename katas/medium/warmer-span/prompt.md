@@ -1,6 +1,6 @@
 # Warmer span
 
-A room log gives one temperature per day. For each day, find how many days you wait until a strictly warmer temperature. If no later day is warmer, the wait is 0.
+A room log records one temperature per day. For each day, report the wait until the first strictly warmer day.
 
 ## Contract
 
@@ -12,9 +12,7 @@ def warmer_span(temps: list[int]) -> list[int]:
 export function warmerSpan(temps) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
-
-Return a list of the same length. An equal temperature does not count as warmer.
+Return one integer per entry in `temps`, in the same order. At index `i`, the wait is the number of days from day `i` to the earliest later day with a higher temperature. Equal temperatures do not qualify. Use `0` if no such day exists and return `[]` for an empty log.
 
 ## Examples
 
@@ -25,15 +23,19 @@ warmer_span([30, 60, 90]) == [1, 1, 0]
 warmer_span([]) == []
 ```
 
+In the first log, the reading of `75` is followed by `71`, `69`, `72`, then `76`. The wait is four days.
+
 ## Constraints
 
 - `0 <= len(temps) <= 100_000`
 - Temperatures are integers and may be negative.
-- Aim for O(n) time. Each day is pushed and popped at most once.
+- Aim for O(n) time.
 
 ## In the interview
 
-A week gets colder every day, followed by one record high. How much work does that last day cause? Account for the work across the whole input to justify your time bound.
+How does your running time compare on a steadily cooling week, a steadily warming week and a week of identical readings?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 33

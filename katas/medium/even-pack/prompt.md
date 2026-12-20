@@ -1,6 +1,6 @@
 # Even pack
 
-Each weight may be used once. Decide whether the weights can be split into two groups with the same sum.
+Return whether all the weights can be divided into two groups with equal totals.
 
 ## Contract
 
@@ -12,9 +12,11 @@ def even_pack(weights: list[int]) -> bool:
 export function evenPack(weights) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Assign each input position to exactly one group. Equal weights at different positions count as separate items. The groups may differ in size and may be empty. Empty input gives two totals of zero.
 
-Weights are zero or more. Raise `ValueError` when a weight is negative. An empty list can be split: both groups are empty. A list whose sum is odd cannot.
+Raise `ValueError` if any weight is negative.
+
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -24,7 +26,7 @@ even_pack([1, 2, 5]) is False
 even_pack([]) is True
 ```
 
-`1 + 2` matches `3`. `1 + 2 + 5` is odd, so no split exists. `1, 5, 6` splits as `1 + 5` and `6`.
+For `[1, 2, 3]`, `1 + 2` matches `3`. For `[1, 2, 5]`, the total is `8`, but the item weighing `5` alone outweighs the other two together. `[1, 5, 6]` splits into `[1, 5]` and `[6]`.
 
 ## Constraints
 
@@ -34,7 +36,9 @@ even_pack([]) is True
 
 ## In the interview
 
-A weight may be reused, and you want the fewest weights that sum to a target. Which table from the coin kata answers that, and why does this one refuse a reuse?
+If the groups also had to contain the same number of items, which examples would change? How would you enforce that condition?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 79

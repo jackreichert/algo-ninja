@@ -1,6 +1,6 @@
 # Closest value
 
-A binary search tree stores distinct integers. Left children are smaller. Right children are larger. Find the value closest to a target.
+Find the value in a binary search tree of distinct integers that is closest to a target.
 
 ## Contract
 
@@ -24,15 +24,13 @@ export class Node {
 export function closestValue(root, target) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return the stored integer with the smallest absolute difference from `target`. If two values tie, return the smaller one. Return `None` for an empty tree.
 
-Return that value. If two values are equally close, return the smaller one.
+At every node, all values in the left subtree are smaller and all values in the right subtree are larger than the node's value.
 
-An empty tree returns `None`.
+In JavaScript, use `null` for `None`.
 
-## Example
-
-Values are distinct:
+## Examples
 
 ```text
       10
@@ -51,16 +49,18 @@ closest_value(None, 1) is None
 
 `12` is 2 away from 10 and 3 away from 15. `7` is 1 away from 6 and 3 away from 4 and 10.
 
-A tie: target `12` on a tree whose values are 10 and 14. Both are 2 away. Return 10.
+In a separate tree with only 10 and 14, both values are 2 away from `12`. The smaller value, 10, wins the tie.
 
 ## Constraints
 
 - `0 <= number of nodes <= 10_000`
-- Aim for O(h) time. `h` is the height. A balanced tree makes that O(log n). A walk of every node is O(n) and correct. Say that, then use the search-tree order.
+- Aim for O(h) time, where `h` is the tree height.
 
 ## In the interview
 
-Give an example where the last node visited is farther from the target than an ancestor. Which ordering property lets you rule out the other subtree at each step?
+What running time can you guarantee for a balanced tree? What changes if every node has at most one child?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 46

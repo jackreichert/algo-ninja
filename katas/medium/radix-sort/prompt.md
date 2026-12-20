@@ -1,6 +1,6 @@
 # Radix sort
 
-Sort non-negative integers one digit at a time, from the ones place toward the highest place. Each pass is a stable counting sort on that digit.
+Implement decimal radix sort for non-negative integers.
 
 ## Contract
 
@@ -12,13 +12,14 @@ def radix_sort(values: list[int]) -> list[int]:
 export function radixSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a new list in ascending order, keeping every occurrence of each value. Leave `values` unchanged, even when it is already in order or empty.
 
-The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
+Implement the sort in your sheet. The tests check the entire source, including comments.
 
-Return a new list in ascending order. Do not change `values`.
+- In `solution.py`, avoid `sorted(`, `.sort(` and `heapq`.
+- In `solution.js`, avoid `.sort(` and `.toSorted(`.
 
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -27,15 +28,18 @@ radix_sort([32, 5, 41, 8]) == [5, 8, 32, 41]
 radix_sort([0, 10, 2]) == [0, 2, 10]
 ```
 
+In the second example, `2` precedes `10` because the order is numeric.
+
 ## Constraints
 
 - `0 <= len(values) <= 100_000`
 - Every value is `>= 0`. A negative raises `ValueError`.
 - Aim for O(d (n + 10)), where d is the number of digits in the largest value.
+- Use the least-significant-digit variant with stable counting sort for each digit.
 
 ## In the interview
 
-Trace `[12, 11, 21]` through the ones and tens passes. Show how an unstable tens pass can undo earlier work. What changes if you process two digits per pass?
+How would processing two digits per pass affect your time and space costs?
 
 ```bash
 uv run dojo test 69

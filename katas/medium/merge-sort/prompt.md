@@ -1,6 +1,6 @@
 # Merge sort
 
-Split the list in half until each piece has one value. Merge those pieces back together in order.
+Implement merge sort to return a new list of integers in nondecreasing order.
 
 ## Contract
 
@@ -12,13 +12,9 @@ def merge_sort(values: list[int]) -> list[int]:
 export function mergeSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Leave `values` unchanged. Keep all occurrences of repeated values. For an empty input, return a new empty list.
 
-The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
-
-Return a new list in ascending order. Do not change `values`.
-
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+Implement the algorithm in your solution file. The tests reject `sorted(`, `.sort(` and `heapq` in `solution.py`, and `.sort(` and `.toSorted(` in `solution.js`.
 
 ## Examples
 
@@ -34,7 +30,7 @@ merge_sort([2, 2, 1]) == [1, 2, 2]
 
 ## In the interview
 
-The data occupies ten times the available memory. How could you adapt the merge step to sorted files? Explain what limits the number of files you can merge in one pass.
+How would you adapt your implementation if the data were ten times larger than the available memory? What would determine the cost of reading and writing the data?
 
 ```bash
 uv run dojo test 18

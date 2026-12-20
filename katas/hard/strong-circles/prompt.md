@@ -1,6 +1,6 @@
 # Strong circles
 
-Towns are numbered `0` through `towns - 1`. Each road runs one way. A circle is a set of towns where every town can reach every other town in the set by following roads. Return the circles.
+Group towns by whether they can reach one another using one-way roads.
 
 ## Contract
 
@@ -12,13 +12,15 @@ def strong_circles(towns: int, roads: list[list[int]]) -> list[list[int]]:
 export function strongCircles(towns, roads) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Towns are numbered `0` through `towns - 1`. A road `[a, b]` leads from `a` to `b`. A trip may use several roads.
 
-Sort the towns inside each circle. Sort the circles by their smallest town.
+Return a list of circles that includes each town exactly once. Two towns belong to the same circle if and only if each can reach the other. A town with no roads forms its own circle.
 
-A town with no road is a circle by itself. `towns < 1` raises `ValueError`. A road that is not two integer town ids in range raises `ValueError`.
+List the town IDs in each circle in increasing order. Order the circles by their smallest ID, also increasing.
 
-Do not change `roads`.
+Raise `ValueError` if `towns < 1` or any road fails to contain exactly two integer IDs in range. Leave `roads` unchanged.
+
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -32,11 +34,13 @@ Towns 0, 1, and 2 reach one another. Town 3 does not reach them.
 ## Constraints
 
 - Up to a few thousand towns and roads.
-- Two walks over the roads. O(towns + roads) time.
+- Use two passes over the roads and O(towns + roads) time.
 
 ## In the interview
 
-The roads are the calls in a program. A circle is a set of functions that recurse into each other. What would you hand back besides the sets?
+If a new one-way road connects two different circles, can it change the membership of a third circle? Give an example or justify why it cannot.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 57

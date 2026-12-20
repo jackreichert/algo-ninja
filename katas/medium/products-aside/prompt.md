@@ -1,6 +1,6 @@
 # Products aside
 
-Build a new list where each position holds the product of every input value except the value at that position.
+Return a new list where each entry is the product of all input elements except the one at the same index.
 
 ## Contract
 
@@ -12,13 +12,9 @@ def products_aside(values: list[int]) -> list[int]:
 export function productsAside(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Exclude only that occurrence, even if its value appears elsewhere. Include zeros in the product like any other factor. Leave `values` unchanged and do not use division.
 
-Do not use division. Do not change `values`.
-
-An empty list returns an empty list. A single value returns `[1]`, the product of no numbers.
-
-Zeros are ordinary values. Two zeros make every output zero. One zero makes every other output zero, and the zero's own output is the product of the rest.
+Return `[]` for an empty list. A single element gives `[1]` because the product of no factors is 1.
 
 ## Examples
 
@@ -30,6 +26,8 @@ products_aside([]) == []
 products_aside([7]) == [1]
 ```
 
+For `[0, 1, 2]`, the first product is `1 × 2`. Each of the other two products includes the zero.
+
 ## Constraints
 
 - `0 <= len(values) <= 100_000`
@@ -37,7 +35,9 @@ products_aside([7]) == [1]
 
 ## In the interview
 
-A teammate wants separate arrays for products to the left and right. Which intermediate values have to coexist? Explain how your answer handles one zero and two zeros without dividing.
+How does your solution meet the memory bound? Explain why it works with one zero and with two zeros.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 06

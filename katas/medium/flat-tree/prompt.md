@@ -1,6 +1,6 @@
 # Flat tree
 
-A binary tree is stored as one line. Write the tree, and read a line back into a tree.
+Encode a binary tree as a single line of text and decode that line into a tree with the same shape and values.
 
 ## Contract
 
@@ -26,11 +26,13 @@ export function flatTree(root) {}
 export function readFlat(text) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+For a nonempty tree, `flat_tree` returns comma-separated tokens in preorder. Each node contributes its integer value, followed by the encoding of its left subtree and then its right subtree. Each missing child contributes a `#` token. Use no spaces or trailing comma.
 
-Visit preorder: the node, then its left subtree, then its right subtree. Separate tokens with commas. A missing child is `#`. An empty tree is the empty string, and reading the empty string returns `None`.
+`read_flat` returns the root of the decoded tree. Raise `ValueError` if tokens run out before the tree is complete, extra tokens remain, or any token is neither an integer nor `#`.
 
-`flat_tree` of a tree, passed to `read_flat`, returns a tree of the same shape. A line that runs out of tokens, has tokens left over, or contains a token that is not an integer and not `#` raises `ValueError`.
+The empty tree has its own encoding. Write it as `""` and return `None` when reading `""`.
+
+In JavaScript, use `null` for `None` and throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -41,6 +43,8 @@ flat_tree(Node(1, Node(2), Node(3))) == "1,2,#,#,3,#,#"
 flat_tree(Node(-2, None, Node(4))) == "-2,#,4,#,#"
 ```
 
+In `-2,#,4,#,#`, the first `#` marks the missing left child of `-2`. Reading `-2,#,4,#` raises `ValueError` because the last child is unaccounted for.
+
 ## Constraints
 
 - Up to a few thousand nodes.
@@ -48,7 +52,9 @@ flat_tree(Node(-2, None, Node(4))) == "-2,#,4,#,#"
 
 ## In the interview
 
-The line is a stream and you may not store every token first. Where do you remember the child you have not read yet?
+If the input arrived one token at a time, how much memory would you need beyond the tree itself? When could you declare the input invalid?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 50

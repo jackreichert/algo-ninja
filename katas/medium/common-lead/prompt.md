@@ -1,8 +1,6 @@
 # Common lead
 
-An escalation tree is a binary tree. Each node value is unique. A person is in their own chain of command: a node is an ancestor of itself.
-
-Given two names, return the lowest lead who covers both. "Lowest" means the deepest such node, furthest from the root.
+A binary tree represents a reporting hierarchy. Given two names, find the deepest person in both chains of command.
 
 ## Contract
 
@@ -26,15 +24,13 @@ export class Node {
 export function commonLead(root, a, b) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Each person's chain includes that person and every ancestor up to the root. Return the name of the shared ancestor farthest from the root. If one person reports directly or indirectly to the other, return the other's name.
 
-Return that lead's value.
+If the names are identical and present, return that name. If either name is missing or the tree is empty, return `None`.
 
-If `a` and `b` are the same name and that node exists, return it.
+In JavaScript, use `null` for `None`.
 
-If either name is missing, or the root is `None`, return `None`.
-
-## Example
+## Examples
 
 ```text
       a
@@ -52,15 +48,19 @@ common_lead(root, "d", "d") == "d"
 common_lead(root, "d", "z") is None
 ```
 
+The chain for `d` includes `d`, `b` and `a`. Both `b` and `a` also cover `e`, but `b` is deeper.
+
 ## Constraints
 
 - `0 <= number of nodes <= 10_000`
 - Names are unique non-empty strings.
-- Aim for one walk of the tree, O(n) time, O(h) stack memory. `h` is the height.
+- Aim for one walk of the tree, O(n) time, O(h) extra memory. `h` is the height.
 
 ## In the interview
 
 A team asks thousands of questions about the same reporting tree each day. What would you precompute? Compare the cost of answering a query with the cost of moving a whole team.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 48

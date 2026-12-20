@@ -1,6 +1,6 @@
 # Rising run
 
-A rising run is a subsequence that strictly increases. The values do not have to sit next to each other. Return the length of the longest rising run.
+Return the length of the longest strictly increasing subsequence of `values`.
 
 ## Contract
 
@@ -12,9 +12,9 @@ def rising_run(values: list[int]) -> int:
 export function risingRun(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+You may skip values but must preserve their input order. Each chosen value must be greater than the previous one. Equal values cannot extend a run.
 
-Equals do not extend a run. An empty list has length 0. One value has length 1.
+Return `0` for empty input and `1` for a single value.
 
 ## Examples
 
@@ -30,11 +30,13 @@ rising_run([]) == 0
 ## Constraints
 
 - `0 <= len(values) <= 100_000`
-- Aim for O(n log n). The square version, one best length ending at each index, is the slow one to say first.
+- Aim for O(n log n) time.
 
 ## In the interview
 
-Return one such run, not only its length. What do you store besides the tails of the runs you are building?
+If the caller also wanted one longest run, how would that change your memory requirements? How would you handle ties?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 77

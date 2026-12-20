@@ -1,6 +1,6 @@
 # Grid distance
 
-A floor plan has open tiles, walls, one start, and one exit. How many steps is the shortest walk?
+Find the fewest steps needed to walk from the start to the exit on a rectangular floor plan.
 
 ## Contract
 
@@ -12,20 +12,13 @@ def grid_distance(plan: list[str]) -> int | None:
 export function gridDistance(plan) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Each string in `plan` is a row. The symbols `S` and `E` mark the start and exit, `.` marks open floor and `#` marks a wall.
 
-Each string is a row.
+One step moves to a neighboring cell above, below, left or right. Stay inside the plan and avoid walls. Return the length of the shortest walk in steps, counting the move onto `E`. Return `None` if no walk exists.
 
-- `.` is open.
-- `#` is a wall.
-- `S` is the start. There is one.
-- `E` is the exit. There is one.
+Raise `ValueError` if the plan is empty, row lengths differ, a symbol is invalid, or there is anything other than exactly one `S` and one `E`. Leave `plan` unchanged.
 
-Steps are up, down, left, and right. Diagonals do not count. Return the number of steps. Return `None` when no path exists.
-
-Raise `ValueError` when the plan is empty, rows have different lengths, a cell is not one of those four characters, or the plan does not contain exactly one `S` and exactly one `E`.
-
-Do not change `plan`.
+In JavaScript, use `null` for `None` and throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -35,7 +28,7 @@ S.
 .E
 ```
 
-The shortest walk is three steps: down, down, right.
+For `["S.", ".#", ".E"]`, the shortest walk goes down, down and right. The result is `3`.
 
 `S#E` on one row has no walk, so the result is `None`.
 
@@ -48,7 +41,9 @@ The shortest walk is three steps: down, down, right.
 
 ## In the interview
 
-Now return a shortest route as well as its length. What would you record as you explore? Explain how you could choose consistently between two routes of equal length.
+If the caller also needed a shortest route, how would you choose consistently among routes of equal length? How much extra memory would your design use?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 52

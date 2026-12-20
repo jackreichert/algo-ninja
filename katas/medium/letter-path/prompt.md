@@ -1,6 +1,6 @@
 # Letter path
 
-A board is a grid of letters. A word is on the board when its letters sit on cells that share sides, in order. A cell may be used once in that path. Return whether the word is on the board.
+Return whether you can spell `word` on the board by moving between cells that share a side.
 
 ## Contract
 
@@ -12,11 +12,13 @@ def letter_path(board: list[list[str]], word: str) -> bool:
 export function letterPath(board, word) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Start at any cell. Match one Unicode code point per cell in order, respecting case. Each move goes up, down, left or right. A path cannot use the same cell twice.
 
-Letters are case-sensitive. An empty word is on every board, including an empty board. Rows share one length. Raise `ValueError` when a row differs, or when a cell is not a single code point.
+An empty word matches even on an empty board. A nonempty word cannot match a board with no cells.
 
-Do not change `board`.
+Raise `ValueError` if rows differ in length or any cell is not a single Unicode code point. Leave `board` unchanged.
+
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -27,16 +29,18 @@ letter_path([["A", "B"], ["C", "D"]], "ABA") is False
 letter_path([["A"]], "") is True
 ```
 
-`ABD` walks right, then down. `ABC` has no side-step from `B` to `C`. `ABA` would reuse `A`.
+`ABD` walks right, then down. `ABC` would require a diagonal move from `B` to `C`. `ABA` would reuse `A`.
 
 ## Constraints
 
 - Up to a few dozen rows and columns, and a word of that same order.
-- Aim to stop at the first path. Visiting every path is the cost when the word is absent.
+- Aim to stop once you find a complete path.
 
 ## In the interview
 
-The same letter can start many paths. Why must you undo the "used" mark when a path fails, instead of leaving the cell marked for the rest of the search?
+Give a board where two cells match the first letter but only one leads to a complete word. How would you test that case?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 75

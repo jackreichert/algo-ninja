@@ -1,6 +1,6 @@
 # Selection sort
 
-Build the ordered list from the left. Each step selects the smallest value still sitting in the unsorted suffix and swaps it into place.
+Implement selection sort to return a new list of integers in nondecreasing order.
 
 ## Contract
 
@@ -12,11 +12,9 @@ def selection_sort(values: list[int]) -> list[int]:
 export function selectionSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`. The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
+Leave `values` unchanged. Keep all occurrences of repeated values. For an empty input, return a new empty list.
 
-Return a new list in ascending order. Do not change `values`.
-
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+Implement the algorithm in your solution file. The tests reject `sorted(`, `.sort(` and `heapq` in `solution.py`, and `.sort(` and `.toSorted(` in `solution.js`.
 
 ## Examples
 
@@ -28,11 +26,11 @@ selection_sort([3, 3, 1]) == [1, 3, 3]
 ## Constraints
 
 - `0 <= len(values) <= 1_000`
-- The algorithm always scans the whole suffix. There is no early exit that changes the bound.
+- Expect O(n²) comparisons even on sorted input.
 
 ## In the interview
 
-Writes are much more expensive than comparisons. How many swaps can your implementation make? Label the two 2s in `[2, 2, 1]` and trace whether they keep their order.
+Suppose writes are expensive. How many swaps can your implementation make? Would two equal values always keep their original order?
 
 ```bash
 uv run dojo test 16

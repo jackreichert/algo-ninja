@@ -1,6 +1,6 @@
 # Unique window
 
-A deploy log is one string. Find the length of the longest contiguous stretch in which every character appears once.
+Find the length of the longest contiguous part of `log` in which no character occurs more than once.
 
 ## Contract
 
@@ -12,11 +12,7 @@ def longest_unique_span(log: str) -> int:
 export function longestUniqueSpan(log) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
-
-Return that length. An empty log has length 0.
-
-Count Unicode code points. Matching is case-sensitive. A space is a character.
+Return the length in Unicode code points. Matching is case-sensitive, and spaces count as characters. Return `0` for an empty log.
 
 ## Examples
 
@@ -28,6 +24,8 @@ longest_unique_span("") == 0
 longest_unique_span("abba") == 2
 ```
 
+In `"pwwkew"`, `"wke"` has length 3. The letters in `"pwke"` are distinct, but they skip a character.
+
 ## Constraints
 
 - `0 <= len(log) <= 100_000`
@@ -35,7 +33,9 @@ longest_unique_span("abba") == 2
 
 ## In the interview
 
-Trace the left edge of your window through `abba`. What goes wrong if the final `a` moves that edge backward? How would you process the same text in chunks?
+Suppose the log arrives in chunks. Could processing each chunk independently miss the answer? Explain what your approach needs when a new chunk arrives.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 27

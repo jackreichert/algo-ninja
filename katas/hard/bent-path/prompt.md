@@ -1,6 +1,6 @@
 # Bent path
 
-Each node holds an integer score, which may be negative. A path is a chain of parent and child links. It may bend: it may go up through a node and down the other side. It may also be a single node. Return the largest sum of any path.
+Find the largest sum of node scores along any nonempty path in a binary tree.
 
 ## Contract
 
@@ -24,9 +24,11 @@ export class Node {
 export function bentPath(root) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A path may start and end anywhere. Consecutive nodes must share a parent-child link, which can be followed in either direction. No node may appear twice. A single node is a valid path.
 
-An empty tree returns `None`.
+Return the greatest sum of the scores on such a path, including both endpoints. Scores may be negative. Return `None` for an empty tree.
+
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -41,11 +43,13 @@ bent_path(None) is None
 ## Constraints
 
 - Up to a few thousand nodes.
-- Aim for one walk, O(n) time, O(height) stack memory.
+- Aim for one walk, O(n) time, O(height) extra memory.
 
 ## In the interview
 
-Leaf totals only sums root-to-leaf paths. What extra choice does a bend require at each node?
+If the caller also needs the endpoints of a best path, how would you identify them when several nodes have equal scores?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 49

@@ -1,6 +1,6 @@
 # First unique
 
-Find the first character that appears once in a string. "First" means the earliest index.
+Return the earliest character in `text` that occurs exactly once in the entire string.
 
 ## Contract
 
@@ -12,11 +12,7 @@ def first_unique(text: str) -> str | None:
 export function firstUnique(text) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
-
-Return that character. Return `None` when every character repeats, and when the string is empty.
-
-Characters are case-sensitive. A space is a character.
+Matching is case-sensitive, and spaces count as characters. Return the character itself. If none qualifies, including when the string is empty, return `None` in Python or `null` in JavaScript.
 
 ## Examples
 
@@ -27,7 +23,7 @@ first_unique("") is None
 first_unique("Aa") == "A"
 ```
 
-In `"abacab"`, `a` and `b` repeat. `c` appears once, and it is the first such character.
+In `"abacab"`, both `a` and `b` repeat. In `"Aa"`, both characters qualify, so the earlier one wins.
 
 ## Constraints
 
@@ -36,7 +32,9 @@ In `"abacab"`, `a` and `b` repeat. `c` appears once, and it is the first such ch
 
 ## In the interview
 
-Characters arrive one at a time and the caller wants the first unique character after every arrival. What state would you keep? Trace `aabcbc` and account for the cost of removing stale candidates.
+Characters arrive one at a time. How would you report the first unique character after every arrival? Trace `aabcbc` and estimate the total work.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 24

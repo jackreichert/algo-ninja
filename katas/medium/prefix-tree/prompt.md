@@ -1,6 +1,6 @@
 # Prefix tree
 
-Store words so you can ask two questions quickly: is this whole word present, and does any stored word start with this prefix?
+Build a prefix tree that distinguishes an exact word match from a prefix match.
 
 ## Contract
 
@@ -19,11 +19,13 @@ export class PrefixTree {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Start with no words.
 
-`insert` stores a word. `contains` is true only when that exact word was inserted. `starts_with` is true when some inserted word begins with `prefix`.
+- `insert(word)` stores the entire word, including the empty string if supplied.
+- `contains(word)` returns true only for a word that has been inserted.
+- `starts_with(prefix)` (`startsWith(prefix)`) returns true for a nonempty prefix if any stored word begins with it. A whole word counts as its own prefix.
 
-`starts_with("")` is true on an empty tree. `contains("")` is true only after `insert("")`.
+The empty prefix always matches, even before any insertions. The empty word matches `contains("")` only after `insert("")`.
 
 ## Examples
 
@@ -32,11 +34,13 @@ Insert `apple`. `contains("apple")` is true. `contains("app")` is false. `starts
 ## Constraints
 
 - The examples use lowercase letters. The tree accepts any character the caller inserts.
-- A lookup walks the length of the query.
+- Each lookup should take O(k) time for a query of length `k`.
 
 ## In the interview
 
-Add deletion to the prefix tree. After inserting `car`, `cart` and `cat`, which nodes can you remove when deleting `car`? What changes if you delete `cart` next?
+After inserting `car`, `cart` and `cat`, suppose you could delete `car`. Which exact and prefix queries would change? What would change if you then deleted `cart`?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 51

@@ -1,6 +1,6 @@
 # Refund route
 
-Directed roads charge a toll, and a toll may be negative. A negative toll is a refund. Return the cheapest toll from `start` to `end`.
+Return the lowest total toll from `start` to `end`. A negative toll is a refund, and a route may revisit towns.
 
 ## Contract
 
@@ -12,17 +12,15 @@ def refund_route(towns: int, roads: list[list[int]], start: int, end: int) -> in
 export function refundRoute(towns, roads, start, end) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Towns are numbered `0` through `towns - 1`. Each road `[from, to, toll]` goes only from `from` to `to`. A route costs the sum of its tolls.
 
-Towns are numbered `0` through `towns - 1`. Each road is `[from, to, toll]`.
+Return `None` if there is no route or if the total can be made arbitrarily low. The latter happens when you can reach a cycle with a negative total from `start`, repeat it as often as you like, and still reach `end`.
 
-`start == end` costs 0 when no negative cycle can reach `start`. Return `None` when no route exists. Return `None` when a negative cycle is reachable from `start` and can itself reach `end`. The fare along that route is not a number.
+When `start == end`, return `0` unless a negative cycle is reachable and allows a return to `start`. In that case return `None`.
 
-Kata 83 assumes every toll is zero or more. This kata does not.
+Raise `ValueError` if `towns < 1`, any town ID (including `start` or `end`) is out of range, or any road is not a triple of integers. Leave `roads` unchanged.
 
-Raise `ValueError` when `towns < 1`, a town id is out of range, a road is not three integers.
-
-Do not change `roads`.
+In JavaScript, use `null` for `None` and throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -32,16 +30,18 @@ refund_route(3, [[0, 1, 1], [1, 2, -1], [2, 1, -1]], 0, 2) is None
 refund_route(1, [], 0, 0) == 0
 ```
 
-The second web refunds forever around towns 1 and 2, and the goal sits on that loop.
+In the second example, each trip from town 2 to town 1 and back lowers the total by 2. You can finish at town 2 with no lower limit on the fare.
 
 ## Constraints
 
 - Up to a few hundred towns and a few thousand roads.
-- One pass per town is the shape of the walk.
+- Aim for O(towns × number of roads) time.
 
 ## In the interview
 
-Kata 83 stops the first time it settles the goal. Why is that stop unsafe after a refund?
+How would you distinguish an unreachable destination from a route with no minimum toll in the return value? Give one example of each.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 84

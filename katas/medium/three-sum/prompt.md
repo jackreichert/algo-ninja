@@ -1,6 +1,6 @@
 # Three sum
 
-A log of signed offsets should cancel in groups of three. Find every unique group of three values that sums to zero.
+Return every distinct triplet of values that sums to zero. Each triplet must use three different input positions.
 
 ## Contract
 
@@ -12,11 +12,9 @@ def three_sum(values: list[int]) -> list[list[int]]:
 export function threeSum(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A value can occur twice or three times in a triplet only if the input contains that many copies. Different triplets may reuse positions. Return each triplet of values only once.
 
-Return the unique triplets. Sort each triplet from small to large. Order the triplets lexicographically by numeric value. Compare first elements, then second elements, then third elements.
-
-Do not change `values`. The same three numbers count once, even when the input repeats them.
+Within a triplet, list values from smallest to largest. Order the triplets numerically by first value, breaking ties by second value and then third value. Return `[]` if none qualify. Leave `values` unchanged.
 
 ## Examples
 
@@ -29,14 +27,18 @@ three_sum([1, 2, 3]) == []
 three_sum([-2, 0, 0, 2, 2]) == [[-2, 0, 2]]
 ```
 
+The first input has two copies of `-1`, so `[-1, -1, 2]` is valid. Four zeros still yield just one distinct triplet of values.
+
 ## Constraints
 
 - `0 <= len(values) <= 3_000`
-- Aim for O(n^2) time after the sort.
+- Aim for O(n²) time.
 
 ## In the interview
 
-Fix the first value of a triplet. When the sum is too small, which remaining pairs can you rule out at once? Show why skipping a duplicate must still allow `[-2, 1, 1]`.
+Suppose the caller wants every distinct triplet of indices. How many results would a list of `n` zeros produce? What does that imply for running time?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 23

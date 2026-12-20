@@ -1,6 +1,6 @@
 # Row bands
 
-A tree stores one integer at each node. Report the values row by row, left to right.
+Group the values of a binary tree by their distance from the root.
 
 ## Contract
 
@@ -24,15 +24,11 @@ export class Node {
 export function rowBands(root) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return one list per level, starting with the root alone. Each level contains the values of all nodes at that depth in left-to-right order. Children of an earlier parent precede those of a later parent. Within a pair, the left child comes first. Omit missing children.
 
-Each inner list is one row. The root is the first row. Children of a row form the next row, left child before right child.
+Return `[]` for an empty tree. Leave the tree unchanged.
 
-An empty tree returns an empty list.
-
-Do not change the tree.
-
-## Example
+## Examples
 
 ```text
     1
@@ -54,6 +50,8 @@ A single node `7` returns `[[7]]`.
 ## In the interview
 
 Compare a tree shaped like a chain with a complete tree of the same size. Excluding the result, how much temporary storage does your traversal need in each case?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 43

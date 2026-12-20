@@ -1,8 +1,6 @@
 # Plain stack
 
-Build a stack on a list. The last value pushed is the first value popped.
-
-Bracket match, kata 14, spends this stack.
+Implement an initially empty stack of integers using a list. The most recently added value comes out first.
 
 ## Contract
 
@@ -25,19 +23,19 @@ export class PlainStack {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+- `push(value)` adds one value to the top.
+- `pop()` removes and returns the top value.
+- `top()` returns the top value without removing it.
+- `is_empty()` (`isEmpty()` in JavaScript) returns true exactly when the stack has no values.
+- `size()` returns the number of stored values, counting duplicates.
 
-The JavaScript name is `isEmpty`.
+On an empty stack, `pop()` and `top()` raise `ValueError` in Python or throw `Error` in JavaScript.
 
-`push` adds a value. `pop` removes the latest value and returns it. `top` returns the latest value and leaves it in place. `is_empty` reports whether any value is stored. `size` is how many values are stored.
-
-`pop` and `top` raise `ValueError` when the stack is empty.
-
-The tests read `solution.py` and `solution.js` and reject `deque` and `LifoQueue`.
+The tests reject `deque` and `LifoQueue` anywhere in `solution.py` or `solution.js`.
 
 ## Examples
 
-Push 1, then push 2. The top is 2 and the size is 2. Pop returns 2. The top is 1. Pop returns 1. The stack is empty.
+Push 1, then 2. Both `top()` and `size()` return 2. The first `pop()` returns 2, leaving 1 on top. The second returns 1, leaving the stack empty.
 
 ## Constraints
 
@@ -45,7 +43,7 @@ Push 1, then push 2. The top is 2 and the size is 2. Pop returns 2. The top is 1
 
 ## In the interview
 
-`pop` and `top` both read the latest value. What goes wrong if `top` also removes it? Push 1, then 2, and say what a second `top` must return.
+How would you test that two stacks are independent, even if both contain the same values?
 
 ```bash
 uv run dojo test 09

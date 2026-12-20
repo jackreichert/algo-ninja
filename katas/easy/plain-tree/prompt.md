@@ -1,8 +1,6 @@
 # Plain tree
 
-Build a binary tree. Each node holds an integer and up to two children.
-
-Leaf totals, kata 42, walks this tree from the root to each leaf. Row bands, kata 43, walks it one level at a time.
+Build a binary tree of integers. The caller chooses where each child goes. Report the values in inorder and the height of any subtree.
 
 ## Contract
 
@@ -25,13 +23,15 @@ export class PlainTree {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Constructing a `PlainTree` creates one node with the given value and no children.
 
-`left` adds a left child with that value and returns the child. `right` does the same on the right. The caller uses the returned child to keep attaching. A second call on a side that already has a child raises `ValueError` and leaves the tree unchanged.
-
-`inorder` lists the left subtree, then this value, then the right subtree. `height` is 1 for a node with no children. A node's height is one more than its taller child. A missing child has height 0.
+- `left(value)` and `right(value)` attach and return a new child on the requested side. If that side is occupied, raise `ValueError` and leave the tree unchanged.
+- `inorder()` returns the values in the left subtree in inorder, then this node's value, then the values in the right subtree in inorder.
+- `height()` returns the number of nodes on the longest path from this node down to a leaf. A leaf has height 1 and a missing subtree has height 0.
 
 The tests read `solution.py` and reject `sorted`, `list.sort`, and `bisect`. The JavaScript tests read `solution.js` and reject `.sort` and `.toSorted`.
+
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -46,7 +46,7 @@ A root 2 with left 5 and right 1 lists `[5, 2, 1]`. The height is 2.
 
 ## In the interview
 
-Leaf totals sums every root-to-leaf path. What does that walk record that `inorder` throws away? A second `left` on a node that already has one: what should happen to the child that was already there?
+Can two trees have the same inorder list but different heights? Give an example or explain why it is impossible.
 
 ```bash
 uv run dojo test 41

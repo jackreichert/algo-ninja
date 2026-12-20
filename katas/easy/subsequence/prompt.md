@@ -1,6 +1,6 @@
 # Subsequence
 
-A sequence is hidden inside a longer list when its values appear in that same order, not necessarily side by side. Extra values in the list are fine.
+Can you obtain `sequence` by deleting zero or more elements from `values` without changing the order of the remaining elements?
 
 ## Contract
 
@@ -12,11 +12,7 @@ def contains_subsequence(values: list[int], sequence: list[int]) -> bool:
 export function containsSubsequence(values, sequence) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
-
-Return `True` when `sequence` is a subsequence of `values`.
-
-An empty sequence is always present. An empty `values` list contains only the empty sequence.
+Return `True` if you can, otherwise `False`. Each occurrence in `sequence` needs a distinct position in `values`. An empty sequence matches any list, including an empty one.
 
 ## Examples
 
@@ -27,6 +23,8 @@ contains_subsequence([1, 2, 3], []) is True
 contains_subsequence([], [1]) is False
 ```
 
+The first two queries differ only in the order of `-1` and `10`. The list contains no `-1` after `10`.
+
 ## Constraints
 
 - `0 <= len(values), len(sequence) <= 100_000`
@@ -34,7 +32,9 @@ contains_subsequence([], [1]) is False
 
 ## In the interview
 
-You receive a million short queries against the same long list. What could you index once? Explain how a query with repeated values would use that index without reusing a position.
+How would you handle a million short queries against the same long list? Discuss the trade-off between preparation time, query time and memory.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 02

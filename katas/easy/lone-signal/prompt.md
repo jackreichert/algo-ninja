@@ -1,6 +1,6 @@
 # Lone signal
 
-Each signal id appears twice, except one id that appears once. Return the id that appears once.
+One signal ID appears once and every other ID appears exactly twice. Return the ID that occurs once.
 
 ## Contract
 
@@ -12,9 +12,9 @@ def lone_signal(signals: list[int]) -> int:
 export function loneSignal(signals) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+IDs may be negative, zero or positive. A single ID is its own answer. Assume every nonempty list follows the stated frequency rule.
 
-Ids may be negative or zero. The list is pairs plus one lone id. You do not have to detect a different shape. Raise `ValueError` when the list is empty. A list of one id is that id.
+For an empty list, raise `ValueError` in Python or throw `Error` in JavaScript.
 
 ## Examples
 
@@ -24,6 +24,8 @@ lone_signal([4]) == 4
 lone_signal([0, 0, 8]) == 8
 ```
 
+In the first list, `7` and `3` each occur twice. Only `5` occurs once.
+
 ## Constraints
 
 - `1 <= len(signals) <= 100_000`
@@ -31,7 +33,9 @@ lone_signal([0, 0, 8]) == 8
 
 ## In the interview
 
-Every id appears three times except one that appears once. Which bit operation still isolates the lone id, and why does a single xor fail?
+Suppose every repeated ID occurs three times. Would your reasoning still hold? Give an example that tests it.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 08

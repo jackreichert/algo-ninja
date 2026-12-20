@@ -1,6 +1,6 @@
 # Orderings
 
-List every ordering of a sequence of distinct integers.
+Return every permutation of the distinct integers in `values`, each exactly once.
 
 ## Contract
 
@@ -12,15 +12,11 @@ def orderings(values: list[int]) -> list[list[int]]:
 export function orderings(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Each permutation contains every input value once. Compare two permutations at the first position where they differ. Whichever value appeared earlier in the input comes first, regardless of its numerical size.
 
-Inside one ordering, the values are a rearrangement of `values`.
+The first permutation is `values` itself. Empty input has one permutation, `[]`. Raise `ValueError` if any input value repeats. Leave `values` unchanged.
 
-Build them in this order. At each step, try the unused values from left to right, in the order they appear in `values`. The first ordering is `values` itself. The empty sequence has one ordering, the empty list.
-
-Raise `ValueError` when a value repeats.
-
-Do not change `values`.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -30,17 +26,22 @@ orderings([1]) == [[1]]
 orderings([]) == [[]]
 ```
 
-`[1, 2, 3]` begins `[[1, 2, 3], [1, 3, 2], [2, 1, 3]]` and ends `[[3, 1, 2], [3, 2, 1]]`.
+For `[1, 2, 3]`, the result begins `[[1, 2, 3], [1, 3, 2], [2, 1, 3]]` and ends `[[3, 1, 2], [3, 2, 1]]`.
+
+For `[8, 3]`, the result is `[[8, 3], [3, 8]]` because `8` appears first in the input.
 
 ## Constraints
 
 - `0 <= len(values) <= 7`.
 - Values are integers.
-- There are n! orderings. Writing them down is the bound.
+- The result contains `n!` permutations.
+- The Python source check rejects `itertools` anywhere in `solution.py`.
 
 ## In the interview
 
-Allow repeated values and return each distinct ordering once. Trace `[1, 1, 2]`. How do you skip an equivalent choice at one depth while still using both copies in an ordering?
+If repeated input values were allowed, what would the distinct results for `[1, 1, 2]` be? How would you guarantee that each appears once?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 74

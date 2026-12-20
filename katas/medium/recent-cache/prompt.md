@@ -1,10 +1,6 @@
 # Recent cache
 
-Design a cache with a fixed capacity. A `get` returns the value for a key, or `None` when the key is absent. A `put` stores a value under a key.
-
-When the cache is full and the key is new, evict the least recently used key.
-
-Both `get` and `put` count as use. Updating a key that is already present replaces the value and makes that key the most recently used. It does not grow the cache.
+Build a fixed-capacity cache. When a new key needs space, evict the key whose most recent use was longest ago.
 
 ## Contract
 
@@ -25,13 +21,14 @@ export class RecentCache {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Start empty. The capacity limits the number of distinct keys. Raise `ValueError` at construction if `capacity < 1`.
 
-Raise `ValueError` when `capacity < 1`.
+- `get(key)` returns the stored value and makes that key the most recently used. A miss returns `None` and changes nothing.
+- `put(key, value)` stores the value and makes the key the most recently used. Updating an existing key replaces its value without evicting anything. Inserting a new key into a full cache evicts the least recently used key first.
 
-Aim for O(1) average time on `get` and `put`.
+In JavaScript, use `null` for `None` and throw `Error` for `ValueError`.
 
-## Example
+## Examples
 
 ```python
 cache = RecentCache(2)
@@ -46,13 +43,14 @@ cache.get("c")        # 3
 
 ## Constraints
 
-- Capacity is at least 1 in normal use.
 - Keys are strings. Values are integers.
-- The number of operations can be large. A linear scan of the cache on every call will show up.
+- Aim for O(1) average time on both `get` and `put`.
 
 ## In the interview
 
 A cache now limits total bytes instead of the number of entries. What happens when one update doubles the size of an existing entry? Revisit the worst-case cost of a write.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 40

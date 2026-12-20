@@ -1,6 +1,6 @@
 # Heap sort
 
-Turn the list into a max-heap. Then move the root, which is the largest value, to the end, and repair the heap on the prefix that remains.
+Use heap sort with a max-heap to sort a list of integers.
 
 ## Contract
 
@@ -12,13 +12,12 @@ def heap_sort(values: list[int]) -> list[int]:
 export function heapSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a new list in ascending order, keeping every occurrence of each value. Leave `values` unchanged, even when it is already in order or empty.
 
-The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
+Implement the sort in your sheet. The tests check the entire source, including comments.
 
-Return a new list in ascending order. Do not change `values`.
-
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+- In `solution.py`, avoid `sorted(`, `.sort(` and `heapq`.
+- In `solution.js`, avoid `.sort(` and `.toSorted(`.
 
 ## Examples
 
@@ -27,6 +26,8 @@ heap_sort([5, 1, 4, 2, 3]) == [1, 2, 3, 4, 5]
 heap_sort([3, 1, 2]) == [1, 2, 3]
 ```
 
+For `[2, -1, 2]`, the result is `[-1, 2, 2]`. Both copies of `2` remain.
+
 ## Constraints
 
 - `0 <= len(values) <= 100_000`
@@ -34,7 +35,7 @@ heap_sort([3, 1, 2]) == [1, 2, 3]
 
 ## In the interview
 
-Building a heap by repeated insertion can take O(n log n) time. Why can building it from the bottom take linear time? Count how many nodes can move down two or more levels.
+How much time does your implementation spend building the heap? Justify the bound separately from the rest of the sort.
 
 ```bash
 uv run dojo test 61

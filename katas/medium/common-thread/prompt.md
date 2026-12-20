@@ -1,6 +1,6 @@
 # Common thread
 
-Find the longest sequence of characters that appears in both labels in the same order. You may skip characters in either label. Return the length in Unicode code points.
+Return the length of the longest sequence of characters shared by `left` and `right` in the same order.
 
 ## Contract
 
@@ -12,9 +12,9 @@ def common_thread(left: str, right: str) -> int:
 export function commonThread(left, right) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+You may skip characters in either label. Each position can contribute at most once. Compare Unicode code points case-sensitively and count the matched code points.
 
-An empty label shares nothing. Matching is case sensitive.
+Return `0` if either label is empty or the labels have no matches.
 
 ## Examples
 
@@ -35,11 +35,13 @@ An empty label shares nothing. Matching is case sensitive.
 ## Constraints
 
 - Each label is at most a few hundred characters.
-- Fill a table. A recursive walk without memory will not finish on the long cases.
+- Aim for O(m × n) time for labels of lengths m and n.
 
 ## In the interview
 
-You only need the length and one label is much shorter than the other. How little memory can you use? Which information would you lose if you later had to return a shared sequence?
+One label is much shorter than the other. How little memory can you use for the length alone? What changes if you also need the sequence?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 80

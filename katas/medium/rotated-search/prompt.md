@@ -1,8 +1,6 @@
 # Rotated search
 
-A list of distinct version numbers was sorted, then rotated. Some suffix was moved in front of the prefix. The list may also be rotated by zero places, so it is still sorted.
-
-Find the index of a target version.
+A list of distinct version numbers started in increasing order. A block from the end may have moved to the front, keeping both blocks in their original order. Find a target version in the resulting list.
 
 ## Contract
 
@@ -14,11 +12,7 @@ def rotated_search(versions: list[int], target: int) -> int:
 export function rotatedSearch(versions, target) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
-
-Return the index, or `-1` when the target is absent.
-
-Values are distinct. An empty list returns `-1`.
+Return the zero-based index of `target` in `versions` as given. Return `-1` if the target is absent, including when the list is empty.
 
 ## Examples
 
@@ -30,6 +24,8 @@ rotated_search([3, 1], 1) == 1
 rotated_search([], 1) == -1
 ```
 
+In the first example, four entries precede `0` after the rotation. The third example has no rotation.
+
 ## Constraints
 
 - `0 <= len(versions) <= 10_000`
@@ -37,7 +33,9 @@ rotated_search([], 1) == -1
 
 ## In the interview
 
-Allow repeated values. Compare an array of all 1s with one that hides a single 0 among the 1s. Can you still guarantee logarithmic time when searching for 0? Defend your answer.
+If version numbers could repeat, would the same worst-case time bound hold? Justify your answer.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 30

@@ -1,6 +1,6 @@
 # Best stretch
 
-A stretch is a contiguous run of the list. Find the largest sum of any non-empty stretch.
+Find the largest sum of any nonempty stretch of consecutive elements in `values`.
 
 ## Contract
 
@@ -12,11 +12,9 @@ def best_stretch(values: list[int]) -> int:
 export function bestStretch(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return the sum alone. The stretch can contain one element or the entire list. You cannot skip values within a stretch.
 
-The stretch must contain at least one value. If every value is negative, the answer is the largest value.
-
-Raise `ValueError` when `values` is empty.
+For an empty list, raise `ValueError` in Python or throw `Error` in JavaScript.
 
 ## Examples
 
@@ -27,7 +25,7 @@ best_stretch([4]) == 4
 best_stretch([5, -1, 2]) == 6
 ```
 
-`3 + 4` is 7. `5 + -1 + 2` is 6, which beats 5 and beats 2.
+In the last example, `5 - 1 + 2 = 6`. Skipping the `-1` would give 7, but the two remaining values are not consecutive.
 
 ## Constraints
 
@@ -36,7 +34,9 @@ best_stretch([5, -1, 2]) == 6
 
 ## In the interview
 
-Return the start and end of the best stretch as well as its sum. Prefer the shortest stretch on ties. How does a running sum of zero affect your choice on `[0, 3, -3, 3]`?
+Suppose you also need the inclusive start and end indices. Break ties by shortest stretch, then earliest start. How would you handle `[0, 3, -3, 3]`?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 07

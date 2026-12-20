@@ -1,10 +1,10 @@
 # Leaf totals
 
-Each node holds an integer score. Return the total along every path from the root to a leaf, left to right.
+Return the sum of the scores along each root-to-leaf path in a binary tree.
 
 ## Contract
 
-The node class is given. Write the function. Plain tree, kata 41, is this node.
+The node class is given. Write the function.
 
 ```python
 class Node:
@@ -24,15 +24,11 @@ export class Node {
 export function leafTotals(root) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A leaf has no children. Include both endpoints in the sum. Return one total per leaf in left-to-right order, keeping repeated totals when paths have equal sums.
 
-A leaf has no children. A node with one child is not a leaf.
+Return `[]` for an empty tree and `[root.value]` for a single node. Leave the tree unchanged.
 
-An empty tree returns an empty list. A single node returns a one-item list of that score.
-
-Do not change the tree.
-
-## Example
+## Examples
 
 ```text
     1
@@ -42,7 +38,7 @@ Do not change the tree.
 4   5
 ```
 
-The paths are `1-2-4`, `1-2-5`, and `1-3`. The totals are `[7, 8, 4]`.
+The paths are `1 → 2 → 4`, `1 → 2 → 5`, and `1 → 3`. The totals are `[7, 8, 4]`.
 
 ## Constraints
 
@@ -52,6 +48,8 @@ The paths are `1-2-4`, `1-2-5`, and `1-3`. The totals are `[7, 8, 4]`.
 ## In the interview
 
 Two leaves have the same total. How would you extend the result to show each full path? Account for the cost of copying paths in a deep tree.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 42

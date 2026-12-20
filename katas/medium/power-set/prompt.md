@@ -1,6 +1,6 @@
 # Power set
 
-List every subset of a set of distinct ids.
+Return every subset of the distinct integers in `values`, including the full list and the empty subset.
 
 ## Contract
 
@@ -12,13 +12,11 @@ def power_set(values: list[int]) -> list[list[int]]:
 export function powerSet(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+List each subset once, keeping its elements in their original order.
 
-`values` holds distinct integers. Return every subset. Inside a subset, keep the relative order from `values`.
+To compare two subsets, find the first input value they disagree on. The subset containing that value comes first. This puts the full list first and the empty subset last.
 
-Order the subsets by this rule: at each index, first include the value, then skip it. The full list comes first. The empty subset comes last.
-
-Do not change `values`.
+Leave `values` unchanged.
 
 ## Examples
 
@@ -28,15 +26,19 @@ power_set([1]) == [[1], []]
 power_set([]) == [[]]
 ```
 
+For `[1, 2]`, `[1]` precedes `[2]` because the first input value is `1`. Reversing the input reverses the order of those singletons.
+
 ## Constraints
 
 - `0 <= len(values) <= 16`
 - Values are distinct.
-- The answer has `2^n` subsets. Writing them down is the bound.
+- The result contains `2^n` subsets.
 
 ## In the interview
 
-If you add one more value, how many subsets do you produce and how many element references do you copy in total? What memory would a lazy iterator save?
+How many element references does the entire result contain for `n` input values? How would yielding one subset at a time affect peak memory?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 72

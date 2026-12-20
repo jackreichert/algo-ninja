@@ -1,6 +1,6 @@
 # Cheapest route
 
-Directed roads charge a toll. Every toll is zero or more. Return the cheapest toll from `start` to `end`.
+Return the lowest total toll for a route from `start` to `end` on one-way roads.
 
 ## Contract
 
@@ -12,32 +12,32 @@ def cheapest_route(towns: int, roads: list[list[int]], start: int, end: int) -> 
 export function cheapestRoute(towns, roads, start, end) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Towns are numbered `0` through `towns - 1`. Each road `[from, to, toll]` goes only from `from` to `to`. A route costs the sum of its tolls.
 
-Towns are numbered `0` through `towns - 1`. Each road is `[from, to, toll]`.
+Return `0` if `start == end` and `None` if there is no route.
 
-`start == end` costs `0`. Return `None` when no route exists.
+Raise `ValueError` if `towns < 1`, any town ID (including `start` or `end`) is out of range, or any road is not a triple of integers. Negative tolls also raise `ValueError`. Zero tolls are valid.
 
-Raise `ValueError` when `towns < 1`, a town id is out of range, a road is not three integers, or a toll is negative.
+Leave `roads` unchanged.
 
-A heap from the standard library is fine. You do not have to build the heap class from kata 13.
+In JavaScript, use `null` for `None` and throw `Error` for `ValueError`.
 
-Do not change `roads`.
+## Examples
 
-## Example
+Consider four towns with roads `[[0, 1, 1], [0, 2, 4], [1, 2, 1], [1, 3, 6], [2, 3, 2]]`. From `0` to `3` the cheapest toll is `4`, along `0-1-2-3`.
 
-Four towns and roads `[[0, 1, 1], [0, 2, 4], [1, 2, 1], [1, 3, 6], [2, 3, 2]]`. From `0` to `3` the cheapest toll is `4`, along `0-1-2-3`.
-
-The direct hop `1-3` costs `7` from the start. `0-2-3` costs `6`.
+The route `0-1-3` costs `1 + 6 = 7`. `0-2-3` costs `6`.
 
 ## Constraints
 
 - Up to a few hundred towns and a few thousand roads.
-- Tolls are never negative. That is why the first time you settle the goal, the toll is final.
+- Standard library data structures are allowed.
 
 ## In the interview
 
-A direct road to the destination costs 9. A route through another town costs 2 plus 1. When is it safe to stop searching? Explain how a zero-cost cycle affects your update rule.
+How would you return a cheapest route that uses the fewest roads among all routes tied for lowest cost?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 83

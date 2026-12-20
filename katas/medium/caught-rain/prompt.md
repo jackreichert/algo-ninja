@@ -1,6 +1,6 @@
 # Caught rain
 
-Bars of various heights stand in a row. Rain falls. Water is caught in a dip when a taller or equal bar stands somewhere to the left and somewhere to the right. Return how many units are caught.
+Each entry in `heights` gives the height of a bar one unit wide. After heavy rain, water fills the dips and spills over either end of the row. Return the total amount of water left.
 
 ## Contract
 
@@ -12,11 +12,9 @@ def caught_rain(heights: list[int]) -> int:
 export function caughtRain(heights) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Count one unit for each filled 1-by-1 space above a bar. Water can stay at a given level only if a bar on each side reaches that level. An empty row holds `0` units.
 
-A unit is a 1-by-1 block above a bar, up to the lower of the tallest bar on its left and the tallest bar on its right. The bars themselves are not water.
-
-A height is zero or more. Raise `ValueError` when a height is negative. An empty row catches nothing.
+For any negative height, raise `ValueError` in Python or throw `Error` in JavaScript.
 
 ## Examples
 
@@ -29,11 +27,7 @@ caught_rain([2, 0, 3, 0, 4, 0, 2]) == 7
 caught_rain([2, 3, 0, 4, 0, 0, 2]) == 7
 ```
 
-Above the first dip, the left max is 2 and the right max is 3, so two units sit on the zero. The bar of height 1 holds one unit. The next zero holds two.
-
-A tall bar in the middle splits the row. In `[1, 0, 4, 0, 2]` the 4 holds nothing. One unit sits on the left zero, under the bar of height 1. Two units sit on the right zero, under the bar of height 2.
-
-`[2, 0, 3, 0, 4, 0, 2]` holds three pits. Two units sit between the 2 and the 3. Three units sit between the 3 and the 4. Two units sit between the 4 and the final 2. The 3 and the 4 stay dry.
+In the first example, the water depths are `[0, 2, 1, 2, 0]`, totaling 5. In `[1, 0, 4, 0, 2]`, the two dips hold 1 and 2 units respectively.
 
 ## Constraints
 
@@ -42,7 +36,9 @@ A tall bar in the middle splits the row. In `[1, 0, 4, 0, 2]` the 4 holds nothin
 
 ## In the interview
 
-A stack of decreasing bars can compute the same number, one basin at a time. When would you reach for that instead of the two ends?
+Could raising just one bar increase the total water retained? Could it decrease it? Give examples and explain how your solution accounts for each change.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 05

@@ -1,8 +1,6 @@
 # Search tree
 
-Build a binary search tree of integers. Smaller values go left. Larger values go right.
-
-Plain tree, kata 41, is the node with a left child and a right child. This kata keeps smaller values on the left.
+Build a binary search tree that stores distinct integers and supports insertion, lookup and deletion.
 
 ## Contract
 
@@ -25,13 +23,15 @@ export class SearchTree {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Start empty. For every node, all values in its left subtree must be smaller and all values in its right subtree larger. Preserve this ordering after every update.
 
-`insert` adds a value. Inserting a value that is already present changes nothing. `contains` reports whether the value is in the tree. `delete` removes one copy of the value. Deleting a missing value changes nothing. `size` is the number of values in the tree. `inorder` returns the values from smallest to largest.
+- `insert(value)` adds the value if absent. Inserting a duplicate changes nothing.
+- `contains(value)` returns true exactly when the value is present.
+- `delete(value)` removes the value if present. Deleting a missing value changes nothing.
+- `size()` returns the number of stored values.
+- `inorder()` returns all stored values in increasing order, or `[]` for an empty tree.
 
-Each node has a value, a left child, and a right child.
-
-The tests read `solution.py` and reject `sorted`, `list.sort`, and `bisect`. The JavaScript tests read `solution.js` and reject `.sort` and `.toSorted`.
+The tests look for `left` and `right` in both sheets. They reject `sorted(`, `.sort(` and `bisect` in `solution.py`, and `.sort(` and `.toSorted(` in `solution.js`.
 
 ## Examples
 
@@ -39,12 +39,12 @@ Insert 5, 3, 7, 2, 4. `contains(4)` is true. `contains(6)` is false. `inorder` r
 
 ## Constraints
 
-- `insert`, `contains`, and `delete` walk the height of the tree.
+- `insert`, `contains`, and `delete` take O(h) time for a tree of height `h`.
 - The tree does not have to stay balanced.
 
 ## In the interview
 
-Delete 5 from a tree built by inserting 5, 2, 9, 7 and 8 in that order. Where does 8 end up if you use the successor? Show why the size changes exactly once.
+Insert 5, 2, 9, 7 and 8 in order, then delete 5. Which results should a test require, and which aspects of the tree's shape may vary?
 
 ```bash
 uv run dojo test 44

@@ -1,8 +1,6 @@
 # Relay cycle
 
-A relay is a singly linked list of hops. A hop points at the next hop, or at nothing. The chain has a cycle when some hop is reachable again by following `next`.
-
-Detect that cycle.
+Determine whether a singly linked list contains a cycle reachable from its head.
 
 ## Contract
 
@@ -25,13 +23,11 @@ export class Relay {
 export function hasCycle(head) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return `True` if following `next` leads back to a previously reached node, including a node that points to itself. Different nodes may hold the same value.
 
-Return `True` when a cycle exists, including a hop that points at itself.
+Return `False` if the list ends at `None` or the head is `None`. Leave all nodes and links unchanged.
 
-Return `False` for an empty chain and for a chain that ends.
-
-Do not modify the chain. Values are not unique, so you cannot detect a cycle by seeing a repeated number.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -42,14 +38,17 @@ Do not modify the chain. Values are not unique, so you cannot detect a cycle by 
 None                         False
 ```
 
+Here the numbers label nodes. In the second row the last link points back to node `2`. The third row shows a self-link. Two distinct nodes both holding `1` followed by `None` would give `False`.
+
 ## Constraints
 
-- The chain can be long. Do not store every hop you have seen if you can avoid it.
 - Aim for O(n) time and O(1) extra memory.
 
 ## In the interview
 
 Once you know a cycle exists, how could you find its length without changing a link? Then explain how you would locate the first node in the cycle.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 38

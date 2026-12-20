@@ -1,6 +1,6 @@
 # Ordered tree
 
-Decide whether a binary tree is a search tree. Every value in a left subtree is smaller than the node. Every value in a right subtree is larger.
+Decide whether a binary tree satisfies the strict ordering of a binary search tree.
 
 ## Contract
 
@@ -24,11 +24,12 @@ export class Node {
 export function orderedTree(root) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return `True` if every node meets both conditions below and `False` otherwise.
 
-Equal values are out of order. An empty tree is ordered.
+- Every value in its left subtree is smaller than its value.
+- Every value in its right subtree is larger than its value.
 
-Do not change the tree.
+Duplicates violate the ordering. An empty tree is ordered. Leave the tree unchanged.
 
 ## Examples
 
@@ -40,7 +41,7 @@ Do not change the tree.
 1   6    14
 ```
 
-That tree is ordered.
+The first tree returns `True`.
 
 ```text
     5
@@ -50,7 +51,7 @@ That tree is ordered.
     3   6
 ```
 
-That tree is not ordered. `3` sits in the right subtree of `5`, and `3` is smaller than `5`.
+The second tree returns `False`. Both `4` and `3` are in the right subtree of `5`, yet both are smaller than `5`.
 
 A single node is ordered. A node with a child of the same value is not.
 
@@ -61,7 +62,9 @@ A single node is ordered. A node with a child of the same value is not.
 
 ## In the interview
 
-Construct a tree where every child passes a comparison with its parent but the whole tree is invalid. What information must survive the trip down from the root?
+Construct a tree where every child is on the correct side of its parent but the tree as a whole is invalid. Which node violates the contract?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 47

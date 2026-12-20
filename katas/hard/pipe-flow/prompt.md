@@ -1,6 +1,6 @@
 # Pipe flow
 
-Pipes run one way and each one carries up to some amount. Water enters at `source` and leaves at `sink`. Return the most water you can push through, without sending more down a pipe than it can carry.
+Return the maximum total flow that can travel from `source` to `sink` through a network of one-way pipes.
 
 ## Contract
 
@@ -12,15 +12,15 @@ def pipe_flow(towns: int, pipes: list[list[int]], source: int, sink: int) -> int
 export function pipeFlow(towns, pipes, source, sink) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Towns are numbered `0` through `towns - 1`. A pipe `[from, to, amount]` can carry any flow from zero up to `amount` in that direction. Parallel pipes in the same direction contribute their combined capacity.
 
-Towns are numbered `0` through `towns - 1`. Each pipe is `[from, to, amount]`. Two pipes with the same ends add their amounts.
+Flow can split or merge. At every town except the source and sink, total inflow must equal total outflow.
 
-`source == sink` returns 0. No path from source to sink returns 0. A negative amount raises `ValueError`.
+Return `0` when `source == sink` or no path connects the source to the sink.
 
-`towns < 1`, a town id out of range, or a pipe that is not three integers raises `ValueError`.
+Raise `ValueError` if `towns < 1`, any town ID (including `source` or `sink`) is out of range, a pipe is not a triple of integers, or a capacity is negative. Leave `pipes` unchanged.
 
-Do not change `pipes`.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -35,11 +35,15 @@ Four units can use `0-1-3`. Two more can use `0-2-3`. The pipe `0-1` still has r
 ## Constraints
 
 - Up to a few dozen towns and a few hundred pipes.
-- Each search for a path is a breadth-first walk on the residual pipes.
+- If you extend the flow along a path, choose one with the fewest edges.
 
 ## In the interview
 
-You pushed water down a pipe and a later path wants to undo that push. What did you store so the undo is just another pipe? When the question is set cover or a tour of every town, stop. That limit is [When to stop](../../../lessons/when-to-stop.md).
+In the first example, which single pipe could you enlarge to increase the total flow? How would you prove the new maximum?
+
+For a discussion of problems such as set cover and tours, see [When to stop](../../../lessons/when-to-stop.md).
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 86

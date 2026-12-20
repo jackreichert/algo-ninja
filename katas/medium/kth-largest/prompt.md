@@ -1,6 +1,6 @@
 # Kth largest
 
-Rank a list and return the value in kth place, counting from the largest.
+Return the value at rank `k` when the integers are ranked from largest to smallest.
 
 ## Contract
 
@@ -12,13 +12,13 @@ def kth_largest(values: list[int], k: int) -> int:
 export function kthLargest(values, k) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Ranks start at 1. Each occurrence takes a separate rank, even when values tie.
 
-`k` is 1-indexed. `k == 1` is the largest value. Duplicates count as separate ranks. `[3, 3]` with `k == 2` is `3`.
+Raise `ValueError` unless `1 <= k <= len(values)`. An empty list has no valid rank.
 
-Raise `ValueError` when `k` is below 1 or above `len(values)`.
+Leave `values` unchanged.
 
-Do not change `values`.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -29,6 +29,8 @@ kth_largest([3, 2, 1, 5, 6, 4], 6) == 1
 kth_largest([3, 3], 2) == 3
 ```
 
+In the first example, only `6` ranks ahead of `5`. In the last example, `3` occupies both ranks.
+
 ## Constraints
 
 - `1 <= len(values) <= 100_000` when `k` is valid.
@@ -36,7 +38,9 @@ kth_largest([3, 3], 2) == 3
 
 ## In the interview
 
-The input becomes a stream too large to store. How much memory do you need if the rank is fixed in advance? What breaks if the caller can change the rank after the stream ends?
+The numbers arrive in a stream too large to store. How does the memory requirement change if you learn `k` only after the stream ends?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 62

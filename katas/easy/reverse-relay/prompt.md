@@ -1,6 +1,6 @@
 # Reverse relay
 
-A relay is a singly linked list. Reverse it in place. The old tail becomes the head. Every hop points the other way.
+Reverse a singly linked list in place and return its new head.
 
 ## Contract
 
@@ -23,11 +23,11 @@ export class Relay {
 export function reverseRelay(head) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Use the original nodes with their values unchanged. Reverse the direction of every `next` link so the old tail becomes the head and the old head points to `None`. Do not allocate any new nodes.
 
-Return the new head. An empty list stays empty. A single hop stays that hop.
+Return `None` for an empty list and the same node for a one-node list.
 
-Do not allocate a new node. Rewire `next`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -39,13 +39,14 @@ None                    stays       None
 
 ## Constraints
 
-- The list can be long. Do not use a stack of nodes if you can reverse with a handful of pointers.
 - Aim for O(n) time and O(1) extra memory.
 - The list has no cycle.
 
 ## In the interview
 
 A caller keeps a reference to the middle node. What will that caller see after reversal? How would you test that reversing twice restores every original link, even if all values are equal?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 36

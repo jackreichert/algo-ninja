@@ -1,6 +1,6 @@
 # Needle scan
 
-Find the first index where `needle` occurs inside `haystack`. Characters must match in order, with nothing skipped. Return `-1` when the needle does not occur. An empty needle occurs at index 0.
+Return the earliest position where `needle` appears as a contiguous sequence in `haystack`.
 
 ## Contract
 
@@ -12,9 +12,9 @@ def needle_scan(haystack: str, needle: str) -> int:
 export function needleScan(haystack, needle) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Match Unicode code points exactly, including case. Count positions from zero in code points. A character such as `😀` counts as one position in both languages.
 
-Match Unicode code points. The index is a code-point index, not a UTF-16 code-unit index.
+Return `0` for an empty needle, even in an empty haystack. Return `-1` if there is no match.
 
 ## Examples
 
@@ -25,14 +25,18 @@ needle_scan("abc", "") == 0
 needle_scan("abc", "d") == -1
 ```
 
+In `'abcabca'`, `'bca'` starts at positions 1 and 4. Return `1`.
+
 ## Constraints
 
 - `0 <= len(haystack), len(needle) <= 100_000`
-- Aim for O(len(haystack) + len(needle)). Checking every start is the slow version.
+- Aim for O(len(haystack) + len(needle)) time.
 
 ## In the interview
 
-A rolling hash can skip starts that cannot match. What does it cost you when two different windows share a hash?
+How would you report all matching positions, including overlaps? What should the result be for `'aaaa'` and `'aa'`?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 71

@@ -1,8 +1,6 @@
 # Minimum rooms
 
-Meetings are half-open ranges `[start, end)`. A meeting that ends at time `t` frees its room for a meeting that starts at `t`.
-
-Return the smallest number of rooms that can hold every meeting. Meetings cannot share a room while they overlap.
+Return the fewest rooms needed to host every meeting. A room can hold only one meeting at a time.
 
 ## Contract
 
@@ -14,13 +12,13 @@ def min_rooms(meetings: list[tuple[int, int]]) -> int:
 export function minRooms(meetings) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Meetings may arrive in any order. Each pair describes a half-open interval `[start, end)`. A room freed at time `t` is available to another meeting starting at `t`.
 
-The input may be unsorted.
+A zero-length meeting needs a free room at its start and releases it immediately. Several such meetings at the same time can share one room, even with a longer meeting starting then. A meeting already in progress still occupies its room.
 
-Raise `ValueError` when any meeting has `end < start`. A zero-length meeting, `start == end`, ends as soon as it starts. It frees the room for any other meeting that starts at that same time. On its own it still counts as one room.
+Return `0` for an empty list. Raise `ValueError` if any meeting has `end < start`.
 
-An empty list returns 0.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -31,6 +29,8 @@ min_rooms([(1, 5), (2, 6), (3, 7)]) == 3
 min_rooms([]) == 0
 ```
 
+In the first example, the two short meetings can share a room. In `[(0, 5), (2, 2), (2, 2)]`, both brief meetings can use the same second room.
+
 ## Constraints
 
 - `0 <= len(meetings) <= 10_000`
@@ -39,7 +39,9 @@ min_rooms([]) == 0
 
 ## In the interview
 
-Now return a room number for each meeting in its original input order. What information must survive sorting? Walk through two zero-length meetings during a longer one.
+How would you return a room number for each meeting in input order? What makes an assignment valid when several meetings begin together?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 65

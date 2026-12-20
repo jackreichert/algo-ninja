@@ -1,6 +1,6 @@
 # Unmakeable change
 
-You have a handful of coins. Each coin may be used once. Find the smallest positive amount you cannot make.
+Find the smallest positive integer amount you cannot make by adding up coins from `coins`.
 
 ## Contract
 
@@ -12,13 +12,9 @@ def unmakeable_change(coins: list[int]) -> int:
 export function unmakeableChange(coins) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Each entry represents one coin you may use at most once. Equal entries represent separate coins. The list may be unsorted. Return `1` for an empty list.
 
-Coins are positive integers. The input may be unsorted. You may use each coin at most once.
-
-Raise `ValueError` when any coin is less than 1.
-
-If you have no coins, the answer is 1.
+If any coin is worth less than 1, raise `ValueError` in Python or throw `Error` in JavaScript.
 
 ## Examples
 
@@ -29,16 +25,18 @@ unmakeable_change([2]) == 1
 unmakeable_change([]) == 1
 ```
 
-With 1 and 2 you can make 1, 2, and 3. You cannot make 4. The 5 does not fill that hole.
+With `[1, 2, 5]`, you can make 1, 2 and 3. The coins worth 1 and 2 together fall short of 4, and the 5 alone exceeds it.
 
 ## Constraints
 
 - `0 <= len(coins) <= 10_000`
-- Aim for O(n log n) time, dominated by the sort.
+- Aim for O(n log n) time.
 
 ## In the interview
 
-Suppose you can make every amount from 0 through 7. Compare adding a coin worth 8 with one worth 9. Why can no later coin repair a gap if the remaining coins are sorted?
+How would the answer change if you could use each denomination any number of times? Explain what happens for `[1, 2, 5]` and `[2, 5]`.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 22

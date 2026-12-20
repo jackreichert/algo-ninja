@@ -1,6 +1,6 @@
 # Splice block
 
-Coverage is a list of inclusive blocks, sorted by start, with no overlaps and no touches. Insert one new block. Touching blocks are the same stretch: a block that ends at `t` and a block that starts at `t` merge. Return the blocks sorted by start.
+Add one block of coverage to a schedule. Combine any blocks that overlap or share an endpoint, including cases where the new block joins several existing ones.
 
 ## Contract
 
@@ -12,11 +12,11 @@ def splice_block(blocks: list[tuple[int, int]], block: tuple[int, int]) -> list[
 export function spliceBlock(blocks, block) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A block is an inclusive pair `(start, end)` in Python or `[start, end]` in JavaScript. A block may start and end at the same time. The existing blocks are in increasing order of start time and share no points.
 
-Each block is `(start, end)` with `end >= start`. Raise `ValueError` when any block has `end < start`.
+Return a new list in increasing order of start time. Leave `blocks` unchanged. If the schedule is empty, return a list containing just the new block.
 
-Do not change `blocks`.
+If any block has `end < start`, raise `ValueError` in Python or throw `Error` in JavaScript. This applies to both the existing blocks and the new block.
 
 ## Examples
 
@@ -26,6 +26,8 @@ splice_block([(1, 2), (5, 6)], (9, 10)) == [(1, 2), (5, 6), (9, 10)]
 splice_block([], (1, 2)) == [(1, 2)]
 ```
 
+In the first example, `(3, 9)` overlaps both existing blocks, so coverage runs continuously from 1 through 10.
+
 ## Constraints
 
 - `0 <= len(blocks) <= 10_000`
@@ -33,7 +35,9 @@ splice_block([], (1, 2)) == [(1, 2)]
 
 ## In the interview
 
-The existing blocks might arrive unsorted. What do you sort by, and which merge from the merge-blocks kata do you reuse?
+How would your time bound change if the existing blocks could arrive in any order?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 20

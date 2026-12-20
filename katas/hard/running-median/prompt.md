@@ -1,6 +1,6 @@
 # Running median
 
-Numbers arrive one at a time. After each arrival, the median of the numbers so far is available. Odd counts take the middle number. Even counts take the average of the two middle numbers.
+Implement a stream of integers that can report its current median after any number of additions.
 
 ## Contract
 
@@ -17,11 +17,11 @@ export class RunningMedian {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A new `RunningMedian` starts empty. Each `add(value)` records one occurrence, including duplicates.
 
-`median` on an empty stream raises `ValueError`.
+`median()` leaves the stream unchanged. In numerical order, the median is the middle value for an odd count and the mean of the two middle values for an even count. Keep any fractional part. Raise `ValueError` if the stream is empty.
 
-A library heap is fine. You do not have to build the heap class from kata 13.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -35,16 +35,18 @@ stream.add(3)
 stream.median() == 2
 ```
 
-Add 3, then 1, then 2. The medians are 3, then 2, then 2.
+In a fresh stream, add 3, then 1, then 2. The medians are 3, then 2, then 2.
 
 ## Constraints
 
 - Up to 100_000 additions.
-- Each add and each median is O(log n).
+- Each operation must take O(log n) time or better for `n` values so far. Library data structures are allowed.
 
 ## In the interview
 
-The stream is integers, and the answer may be a half. Where do you keep an equal value so the odd median is the lower middle?
+How would the requirements change if the median covered only the last 100 additions? Consider a value that appears more than once.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 64

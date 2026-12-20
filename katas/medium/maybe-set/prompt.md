@@ -1,6 +1,6 @@
 # Maybe set
 
-A small table remembers strings it might have seen. `add` records a string. `might_contain` is true for every string that was added. It may also be true for a string that was never added. It is false only when the string was definitely never added.
+Implement a membership test that can report a possible match for an unseen string but must recognize every string added.
 
 ## Contract
 
@@ -19,11 +19,11 @@ export class MaybeSet {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+A new table has `bits` slots, all unset. Raise `ValueError` if `bits < 1` or either method receives a non-string.
 
-`bits` is the number of slots, and `bits < 1` raises `ValueError`. A value that is not a string raises `ValueError`.
+`add(text)` records the string. Repeated additions have the same effect as one. `might_contain(text)` (`mightContain` in JavaScript) queries the table without changing it.
 
-Use two mixes of the code points. Keep both results in 32 bits.
+For each string, start both hashes at the values below. Apply each update once per Unicode code point `code`, in order, using unsigned 32-bit arithmetic.
 
 ```text
 h1 starts at 2166136261
@@ -34,9 +34,11 @@ h2 = (h2 * 131 + code) mod 2**32
 
 The two slots are `h1 mod bits` and `h2 mod bits`. `add` sets both. `might_contain` is true when both are set.
 
+In JavaScript, throw `Error` for `ValueError`.
+
 ## Examples
 
-A table of 32 slots does not contain `"maple"` until you add it. After `add("maple")`, `might_contain("maple")` is true.
+On a fresh table of 32 slots, `might_contain("maple")` is false. After `add("maple")`, `might_contain("maple")` is true.
 
 A table of 1 slot has nowhere else to write. After any add, `might_contain` is true for every string.
 
@@ -47,7 +49,9 @@ A table of 1 slot has nowhere else to write. After any add, `might_contain` is t
 
 ## In the interview
 
-You are allowed a false yes and you are not allowed a false no. Which of those two failures gets worse as you add more strings, and which one stays impossible?
+Two tables receive the same strings, but one has twice as many slots. How would you compare their rates of false positives?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 82

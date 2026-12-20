@@ -1,6 +1,6 @@
 # Open wings
 
-A floor plan is a grid. Count the separate wings of open floor.
+Count the separate wings of open floor in a rectangular floor plan.
 
 ## Contract
 
@@ -12,22 +12,15 @@ def count_open_wings(plan: list[str]) -> int:
 export function countOpenWings(plan) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Each string in `plan` is a row. A `.` marks open floor and a `#` marks a wall.
 
-Each string is one row. Every row must have the same length.
+Two open cells belong to the same wing exactly when a path of open cells connects them. Each step must go up, down, left or right. Diagonal contact does not count. An isolated open cell forms a wing of its own.
 
-- `.` is open floor.
-- `#` is a wall.
+Return the number of wings. Return `0` for an empty plan, a plan of empty rows or a plan made entirely of walls.
 
-Steps go up, down, left, and right, and only from open floor onto open floor. Diagonal steps do not connect cells.
+Raise `ValueError` if row lengths differ or any symbol is neither `.` nor `#`. Leave `plan` unchanged.
 
-A wing is one group of open cells that can reach each other by those steps. A single open cell is a wing. Return how many wings the plan has.
-
-Raise `ValueError` when the rows differ in length, or when a cell is neither `.` nor `#`.
-
-An empty plan has 0 wings. A plan with no open floor has 0 wings. That includes a plan of walls and a plan of empty rows.
-
-Do not change `plan`.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -37,7 +30,7 @@ Do not change `plan`.
 ##.
 ```
 
-The left column is one wing: two open cells, one above the other. The right column is a second wing. The wall in the middle keeps them apart. The result is 2.
+The two open cells on the left form one wing and the two on the right form another. The middle column separates them, so the result is 2.
 
 ```text
 .#
@@ -63,6 +56,8 @@ count_open_wings(["."]) == 1
 ## In the interview
 
 The floor plan is one long, winding corridor. How deep could your traversal get? Explain how you would keep it working if the language limits recursion depth.
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 54

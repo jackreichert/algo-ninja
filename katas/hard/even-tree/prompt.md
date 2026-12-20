@@ -1,6 +1,6 @@
 # Even tree
 
-Build a binary search tree that stays short. Insert, search, list the values in order, and report the height. You do not delete.
+Build a binary search tree of distinct integers that stays balanced after every insertion. Support lookup, inorder traversal and height queries.
 
 ## Contract
 
@@ -21,15 +21,14 @@ export class EvenTree {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Start empty. At every node, values in the left subtree must be smaller and values in the right subtree larger. The heights of the two subtrees must differ by at most one at every node after each insertion.
 
-An empty tree has height 0. A single node has height 1. A node's height is one more than the taller child.
+- `insert(value)` adds a new value. Inserting a duplicate changes nothing.
+- `contains(value)` reports whether the value is present.
+- `inorder()` returns the values in increasing order, or `[]` for an empty tree.
+- `height()` returns the number of nodes on the longest root-to-leaf path. An empty tree has height 0 and a single node has height 1.
 
-Inserting a value already in the tree changes nothing.
-
-After each insert the tree is a search tree, and it is balanced: every node's two child-heights differ by at most one. The height of the left child minus the height of the right child is the lean. A lean past 1 or below -1 is repaired at that node. When the heavy child leans the other way, repair the child first.
-
-The tests read `solution.py` and reject `sorted`, `list.sort`, and `bisect`. The JavaScript tests read `solution.js` and reject `.sort` and `.toSorted`.
+The tests look for `left` and `right` in both sheets. They reject `sorted(`, `.sort(` and `bisect` in `solution.py`, and `.sort(` and `.toSorted(` in `solution.js`.
 
 ## Examples
 
@@ -44,7 +43,7 @@ Insert 1 through 7. The inorder list is `[1, 2, 3, 4, 5, 6, 7]` and the height i
 
 ## In the interview
 
-Delete is the follow-up. Which of the four imbalance shapes is the one you cannot fix by replacing the deleted node with its inorder neighbor?
+Can a tree satisfy the balance condition at its root and violate it elsewhere? Give an example or explain why it is impossible.
 
 ```bash
 uv run dojo test 45

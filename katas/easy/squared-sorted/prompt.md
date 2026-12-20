@@ -1,6 +1,6 @@
 # Squared sorted
 
-A list of integers is sorted ascending. It may contain negatives. Return a new list of the squares, also sorted ascending.
+Given integers in nondecreasing order, return their squares in nondecreasing order.
 
 ## Contract
 
@@ -12,9 +12,7 @@ def squared_sorted(values: list[int]) -> list[int]:
 export function squaredSorted(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
-
-Do not change `values`. An empty list returns an empty list.
+Return a new list with one square per input element, including duplicates. Leave `values` unchanged. Return `[]` for an empty input.
 
 ## Examples
 
@@ -24,15 +22,19 @@ squared_sorted([-7, -3, 2, 3, 11]) == [4, 9, 9, 49, 121]
 squared_sorted([]) == []
 ```
 
+In the second example, both `-3` and `3` contribute a `9`.
+
 ## Constraints
 
 - `0 <= len(values) <= 100_000`
-- `values` is sorted ascending.
-- Aim for O(n) time. Sorting the squares is correct and costs O(n log n). Say that, then do the linear pass.
+- The input is sorted in nondecreasing order.
+- Aim for O(n) time.
 
 ## In the interview
 
-Why can an interior value never have a larger square than both endpoints? Use that argument to explain how many comparisons you need when every value is negative.
+How would you justify the time bound on a list of all negative values? Does the same argument work when the signs are mixed?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 03

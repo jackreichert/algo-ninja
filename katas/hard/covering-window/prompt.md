@@ -1,6 +1,6 @@
 # Covering window
 
-A label must cover a required multiset of characters. Order in the requirement does not matter. Extra characters in the label are allowed. Return the shortest slice of the label that covers the requirement. If several slices share that length, return the leftmost. If none exists, return an empty string.
+Return the shortest contiguous slice of `label` that contains every character in `need` at least as many times as it appears there.
 
 ## Contract
 
@@ -12,9 +12,9 @@ def covering_window(label: str, need: str) -> str:
 export function coveringWindow(label, need) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Characters can occur in any order, and the slice may include extra characters. Matching is case-sensitive. For example, `"aa"` requires two occurrences of `a`.
 
-Matching is case-sensitive and counts copies. Need `"aa"` is not covered by a single `a`. An empty requirement is covered by an empty slice.
+If several shortest slices qualify, return the one that starts earliest. Return `""` if no slice qualifies or if `need` is empty.
 
 ## Examples
 
@@ -26,16 +26,18 @@ covering_window("aba", "aa") == "aba"
 covering_window("abc", "") == ""
 ```
 
-`"ayyb"` also covers `"ab"`, and it is longer than `"bya"`.
+In the first example, `"bya"` is shorter than `"ayyb"`. In the second, `"ab"` and `"ba"` tie, so the earlier `"ab"` wins.
 
 ## Constraints
 
 - `0 <= len(label), len(need) <= 100_000`
-- Aim for one pass with a window, O(n) time, and memory proportional to the distinct characters in the requirement.
+- Aim for one pass over the label, O(len(label) + len(need)) time and extra memory proportional to the number of distinct characters in `need`.
 
 ## In the interview
 
-The requirement is a set, not a multiset: one `a` covers `"aa"`. What changes in the counts?
+Suppose the caller wants all starting positions tied for the shortest qualifying slice. How would that affect the time and memory bounds?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 28

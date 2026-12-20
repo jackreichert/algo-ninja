@@ -1,6 +1,6 @@
 # Merge relays
 
-Two relay chains are already sorted by value, smallest first. Splice them into one sorted chain.
+Merge two sorted singly linked lists into one chain in nondecreasing order. Return the head of that chain.
 
 ## Contract
 
@@ -21,11 +21,11 @@ export class Relay {
 export function mergeRelays(left, right) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Rewire the existing nodes so each appears exactly once in the result. Preserve their values and their relative order within each input. For equal values, nodes from `left` come before nodes from `right`. Do not allocate replacement nodes.
 
-Rewire the existing nodes. Do not allocate nodes that carry the input values. When the two heads have the same value, take the node from `left`.
+If one head is `None`, return the other head. If both are `None`, return `None`.
 
-Either argument may be `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -36,11 +36,13 @@ Either argument may be `None`.
 ## Constraints
 
 - Both chains are finite, sorted in ascending order and share no nodes.
-- Aim for one pass and O(1) extra memory. A dummy head is fine. It must not appear in the result.
+- Aim for one pass and O(1) extra memory. Only original nodes may appear in the result.
 
 ## In the interview
 
-Suppose the two chains share a tail. Draw the smallest example where rewiring creates a cycle. How would you detect shared nodes if the caller could no longer guarantee disjoint inputs?
+How would you verify that the result contains every original node exactly once when all the values are equal?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 39

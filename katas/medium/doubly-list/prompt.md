@@ -1,6 +1,6 @@
 # Doubly list
 
-Build a doubly linked list. Each real node knows the node before it and the node after it.
+Build a doubly linked list of integers that supports insertion at either end, deletion by value and traversal in either direction.
 
 ## Contract
 
@@ -23,13 +23,14 @@ export class DoublyList {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Start with an empty list.
 
-The JavaScript names are `toList` and `toReversed`.
+- `append(value)` adds a node at the back. `prepend(value)` adds one at the front.
+- `delete(value)` removes only the first match from the front and returns true. If the value is absent, return false and leave the list unchanged.
+- `to_list()` (`toList()`) returns the values from front to back.
+- `to_reversed()` (`toReversed()`) returns the values from back to front by following previous links.
 
-`append` adds a value at the back. `prepend` adds a value at the front. `delete` removes the first node whose value matches and returns true. It returns false when no node matches. `to_list` walks forward. `to_reversed` walks backward through the previous links, from the back to the front.
-
-Empty links are part of the structure. A sentinel before the first value and a sentinel after the last value keep the end cases in one code path. Kata 40 uses this list inside a cache. This kata is the list.
+Both traversals return `[]` for an empty list and leave the list unchanged.
 
 The tests read `solution.py` and `solution.js`, reject `deque`, and look for `prev` and `next`.
 
@@ -40,7 +41,7 @@ Append 1, append 2, prepend 0. Forward is `[0, 1, 2]`. Backward is `[2, 1, 0]`. 
 ## Constraints
 
 - `append` and `prepend` are O(1).
-- `delete` of a known node is O(1). This contract searches by value, so that search is O(n). The unlink itself rewires two links.
+- `delete` takes O(n) time to find a value. Removing a known node takes O(1).
 
 ## In the interview
 

@@ -1,6 +1,6 @@
 # Quick sort
 
-Pick a pivot, partition the other values into those smaller than the pivot and those greater than or equal to it, then sort the two sides.
+Implement quick sort for a list of integers.
 
 ## Contract
 
@@ -12,13 +12,12 @@ def quick_sort(values: list[int]) -> list[int]:
 export function quickSort(values) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a new list in ascending order, keeping every occurrence of each value. Leave `values` unchanged, even when it is already in order or empty.
 
-The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
+Implement the sort in your sheet. The tests check the entire source, including comments.
 
-Return a new list in ascending order. Do not change `values`.
-
-Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+- In `solution.py`, avoid `sorted(`, `.sort(` and `heapq`.
+- In `solution.js`, avoid `.sort(` and `.toSorted(`.
 
 ## Examples
 
@@ -30,11 +29,11 @@ quick_sort([3, 3, 1]) == [1, 3, 3]
 ## Constraints
 
 - `0 <= len(values) <= 100_000` on typical inputs.
-- This version pivots on the last value. A sorted input is the worst case.
+- Use the last value of each range as its pivot. Values equal to the pivot belong on the greater-or-equal side.
 
 ## In the interview
 
-Compare already sorted input with an array of equal values. Which case can a random pivot fix? Explain how to limit call-stack depth even when the partitions remain uneven.
+How does your implementation behave on sorted input and on a list of identical values? What is the maximum call-stack depth in each case?
 
 ```bash
 uv run dojo test 67

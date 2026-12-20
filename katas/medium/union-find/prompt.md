@@ -1,6 +1,6 @@
 # Union find
 
-Build a disjoint-set structure. Items start in their own groups. Union merges two groups. Find names the group.
+Build a disjoint-set structure that merges groups of items, checks membership and reports how many groups remain.
 
 ## Contract
 
@@ -23,15 +23,16 @@ export class UnionFind {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Start with `size` items numbered from `0` through `size - 1`, each in its own group. A size of zero is valid. Raise `ValueError` for a negative size.
 
-`size` is the number of items. The items are `0` through `size - 1`. A negative size raises `ValueError`. Each item starts in a group by itself. `count` is the number of groups.
+- `find(item)` returns a representative item from the group. Two items have the same representative exactly when they share a group.
+- `union(left, right)` merges the two groups. If the items already share a group, the group count stays the same.
+- `connected(left, right)` returns true exactly when the two items share a group.
+- `count()` returns the current number of groups.
 
-`find` returns one representative for the item's group. Two items in the same group return the same representative. `union` merges the groups that hold the two items. Merging items that already share a group leaves the count unchanged. `connected` is true when both items are in the same group.
+Raise `ValueError` if any item passed to `find`, `union` or `connected` is outside the valid range.
 
-`find`, `union`, and `connected` raise `ValueError` when an item is outside `0 .. size - 1`.
-
-Use a parent link for each item. Compress the path on find. Attach the shorter tree under the taller one.
+In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
@@ -39,12 +40,12 @@ Five items. The count is 5. `connected(0, 1)` is false. Union 0 with 1, then 1 w
 
 ## Constraints
 
-- Aim for nearly O(1) per `find` and `union` after path compression and union by rank.
-- `0 <= item < size` for every item you look up.
+- Implement union by rank and path compression. The tests look for `parent` in both `solution.py` and `solution.js`.
+- Aim for nearly O(1) amortized time per `find` and `union`.
 
 ## In the interview
 
-A caller wants to undo the last union. Which writes would you need to reverse? How does shortening paths during a lookup affect the cost of supporting undo?
+Suppose the caller needs to undo the last union. Which earlier answers must be restored? How would supporting undo change your time and space costs?
 
 ```bash
 uv run dojo test 58

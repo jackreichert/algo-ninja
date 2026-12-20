@@ -1,8 +1,6 @@
 # Chain map
 
-Build a hash map. Keys are strings. Values are integers. You choose the buckets.
-
-First unique, kata 24, and pair sum, kata 25, spend a map. This kata builds one.
+Implement an initially empty hash map from string keys to integer values. Different keys must remain independent even when they hash to the same bucket.
 
 ## Contract
 
@@ -25,28 +23,29 @@ export class ChainMap {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `KeyError`.
+- `put(key, value)` adds a key or replaces its value. Replacing a value leaves the size unchanged.
+- `get(key)` returns the stored value.
+- `delete(key)` removes the key and its value.
+- `has(key)` returns true exactly when the key is present.
+- `size()` returns the number of distinct keys currently stored.
 
-`put` stores a pair. A second `put` for the same key replaces the value and leaves the size unchanged. `get` returns the stored value. `delete` removes the key. `has` reports whether the key is present. `size` is the number of stored keys.
+An empty string is a valid key. For a missing key, `get` and `delete` raise `KeyError` in Python or throw `Error` in JavaScript.
 
-`get` and `delete` raise `KeyError` when the key is absent. The empty string is a valid key.
+Store the pairs in a list of buckets. You choose the initial number of buckets. The map must grow without losing existing entries.
 
-Use a list of buckets. Each bucket holds the pairs that hash to that slot. Grow the bucket list when it gets crowded, and place every pair again.
-
-The tests read `solution.py` and reject `dict`, `{}`, and `defaultdict`. The JavaScript tests read `solution.js` and reject `new Map` and `new WeakMap`.
+The tests reject `dict`, `{}` and `defaultdict` in `solution.py`, and `new Map` and `new WeakMap` in `solution.js`.
 
 ## Examples
 
-Put `"a"` at 1 and `"b"` at 2. Get `"a"` returns 1. Put `"a"` at 3. Get `"a"` returns 3, and the size is still 2. Delete `"b"`. `has("b")` is false, and the size is 1.
+After `put("a", 1)` and `put("b", 2)`, `get("a")` returns 1. Calling `put("a", 3)` changes that result to 3 while the size stays 2. After `delete("b")`, `has("b")` is false and the size is 1.
 
 ## Constraints
 
-- Aim for O(1) average time per call after the map grows with the number of keys.
-- A scan of every stored pair is the slow version.
+- Aim for O(1) average time per operation as the map grows.
 
 ## In the interview
 
-All keys happen to land in the same bucket. What happens to lookup time? Explain why doubling the table may leave the problem unchanged and how you would detect that.
+Suppose all keys land in one bucket. How does that affect lookup time? Would increasing the bucket count always help?
 
 ```bash
 uv run dojo test 12

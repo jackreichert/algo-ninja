@@ -1,8 +1,6 @@
 # Rollout order
 
-A release has named features and dependency pairs. A pair `(before, after)` means `before` must ship before `after`.
-
-Return one valid shipping order of every feature.
+Find the lexicographically smallest order in which a release can ship all its features while respecting every dependency.
 
 ## Contract
 
@@ -14,24 +12,20 @@ def rollout_order(features: list[str], deps: list[tuple[str, str]]) -> list[str]
 export function rolloutOrder(features, deps) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return a list containing each feature exactly once, including features with no dependencies. A pair `(before, after)` in `deps` requires `before` to appear earlier than `after`. Repeated pairs count as one rule.
 
-If several orders are valid, return the lexicographically smallest one. Compare names as strings.
+Compare valid orders at the first position where their names differ. The smaller name wins. Compare names case-sensitively by Unicode code point, with a shorter name first if it is a prefix of the other.
 
-Return `None` when:
+Return `None` if any of the following applies.
 
-- a dependency names a feature that is not in `features`
-- a feature depends on itself
-- the dependencies contain a cycle
-- `features` contains a duplicate name
+- A name occurs more than once in `features`.
+- A dependency includes a name missing from `features`.
+- A feature depends on itself.
+- The dependencies contain a cycle.
 
-A repeated dependency pair is the same rule once. It is not a cycle.
+If both input lists are empty, return `[]`.
 
-Features with no dependencies still appear in the order.
-
-An empty feature list returns an empty list.
-
-Compare names case-sensitively by Unicode code point. If one name is a prefix of the other, the shorter name comes first.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -43,15 +37,19 @@ rollout_order(["a"], [("a", "a")]) is None
 rollout_order([], []) == []
 ```
 
+In the first example, both `["db", "api", "web"]` and `["db", "web", "api"]` satisfy the dependencies. The first order wins because `"api"` comes before `"web"`.
+
 ## Constraints
 
 - `0 <= len(features) <= 10_000`
 - `0 <= len(deps) <= 50_000`
-- Aim for O((n + e) log n) time. The log factor comes from always releasing the smallest ready name.
+- Aim for O((n + e) log n) time. Here `n` counts features and `e` counts dependency pairs.
 
 ## In the interview
 
-Features `b` and `z` are ready. Shipping `b` makes `a` ready. Trace what happens if you finish the original batch first. How would you report an actual cycle separately from features waiting on it?
+If a release is impossible, how could you report which features belong to a cycle and which are simply blocked by it?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 56
