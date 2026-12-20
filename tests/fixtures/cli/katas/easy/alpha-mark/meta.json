@@ -1,0 +1,9 @@
+{
+  "id": "01",
+  "slug": "alpha-mark",
+  "title": "Alpha mark",
+  "pattern": "markers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 100
+}

@@ -1,0 +1,9 @@
+{
+  "id": "02",
+  "slug": "alpha-mine",
+  "title": "Alpha mine",
+  "pattern": "markers",
+  "difficulty": "easy",
+  "minutes": 40,
+  "order": 200
+}
