@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "exerciseId": "notifications",
+  "exerciseVersion": 1,
+  "revision": 4,
+  "nodes": [
+    {"id": "zeta", "type": "service", "label": "Loop", "config": {}},
+    {"id": "alpha", "type": "client", "label": "Source", "config": {}},
+    {"id": "mike", "type": "api", "label": "Right", "config": {"role": "ingress"}},
+    {"id": "echo", "type": "cache", "label": "Alone", "config": {}},
+    {"id": "kilo", "type": "load-balancer", "label": "Left", "config": {}}
+  ],
+  "edges": [
+    {"id": "e9", "from": "alpha", "to": "kilo", "operation": "call", "traffic": "urgent"},
+    {"id": "e4", "from": "mike", "to": "zeta", "operation": "call"},
+    {"id": "e2", "from": "kilo", "to": "mike", "operation": "forward", "traffic": "bulk"},
+    {"id": "e1", "from": "zeta", "to": "mike", "operation": "call"}
+  ],
+  "view": {
+    "positions": {
+      "zeta": [4242, 9],
+      "alpha": [8, 4242],
+      "mike": [12, 18],
+      "echo": [30, 40],
+      "kilo": [50, 60]
+    },
+    "viewport": {"x": 4242, "y": 3, "zoom": 1.5},
+    "groups": [{"id": "group1", "label": "GROUP-SENTINEL", "nodeIds": ["alpha", "kilo"]}],
+    "notes": [{"id": "note1", "text": "NOTE-SENTINEL %%{init: {'theme':'dark'}}%%", "x": 1, "y": 2}]
+  },
+  "assumptions": ["ASSUMPTION-SENTINEL"],
+  "decision": "DECISION-SENTINEL click n1 \"javascript:alert(1)\""
+}

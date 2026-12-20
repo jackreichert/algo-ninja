@@ -1,0 +1,62 @@
+.studio-flow { height: 560px; }
+.studio-flow .react-flow { background: #182125; height: 560px !important; }
+.studio-node {
+  min-width: 132px;
+  padding: 10px 14px;
+  border: 1px solid #e45531;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: #202728;
+  font: 600 14px/1.3 system-ui, sans-serif;
+}
+.studio-node small, .studio-note {
+  display: block;
+  margin-top: 4px;
+  color: #626963;
+  font-weight: 500;
+}
+.studio-note {
+  max-width: 180px;
+  margin: 0;
+  padding: 8px 10px;
+  background: #f4f2eb;
+  color: #202728;
+  border-radius: 8px;
+}
+.studio-flow .react-flow__handle {
+  width: 18px;
+  height: 18px;
+  background: #e45531;
+  border: 2px solid #fffdf8;
+}
+.studio-flow .react-flow__edge-path,
+.studio-flow .react-flow__connection-path { stroke: #e4eaeb; }
+.studio-flow .react-flow__edge-text { fill: #202728; }
+.studio-flow .react-flow__edge-textbg { fill: #fffdf8; }
+.studio-flow .react-flow__node.selected .studio-node,
+.studio-flow .react-flow__node.selected .studio-note { outline: 2px solid #ff8059; }
+.studio-node.is-evidence { border-style: dashed; }
+.studio-node .studio-evidence-label {
+  display: block;
+  margin-top: 4px;
+  color: #202728;
+  font: 700 12px/1.2 system-ui, sans-serif;
+  text-decoration: underline;
+}
+.studio-group-box {
+  box-sizing: border-box;
+  border: 1px dashed #ff8059;
+  border-radius: 12px;
+  color: #e4eaeb;
+  font: 600 12px/1 system-ui, sans-serif;
+  padding: 6px;
+  pointer-events: none;
+}
+.studio-empty {
+  margin: 0;
+  color: #e4eaeb;
+  background: #182125cc;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.studio-flow .react-flow__panel.top.left { pointer-events: none; }
