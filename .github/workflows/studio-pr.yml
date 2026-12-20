@@ -1,0 +1,38 @@
+# Validate interactive system-design contributions.
+# This job does not deploy and does not use deployment credentials.
+# A missing studio bundle stays a reader-only case. A partial bundle fails here.
+
+name: studio-pr
+
+on:
+  pull_request:
+    paths:
+      - "system-designs/**"
+      - "templates/system-design/**"
+      - "web/studio-core/**"
+      - "web/scripts/system-designs/**"
+      - "web/tests/unit/SD-011.test.ts"
+      - "CONTRIBUTING.md"
+      - ".github/workflows/studio-pr.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the browser package
+        run: npm --prefix web ci
+      - name: Validate exercise bundles
+        run: node web/scripts/system-designs/validate.mjs
+      - name: Build the public reader
+        run: npm --prefix web run build
+      - name: Contribution regression
+        run: npm --prefix web run test:unit -- tests/unit/SD-011.test.ts
