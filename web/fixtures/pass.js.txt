@@ -1,0 +1,4 @@
+export function phrasePalindrome(text) {
+  const letters = text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return letters === [...letters].reverse().join("");
+}

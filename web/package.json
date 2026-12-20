@@ -1,0 +1,27 @@
+{
+  "name": "algo-dojo-browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build_catalog.py && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@mermaid-js/core": "13.0.0",
+    "@mermaid-js/diagram-flowchart": "13.0.0",
+    "@mermaid-js/shared": "13.0.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@xyflow/react": "12.12.1",
+    "pyodide": "0.29.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}
