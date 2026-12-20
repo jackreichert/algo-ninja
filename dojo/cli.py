@@ -320,6 +320,12 @@ def _show(kata: Kata, *, lang: str) -> int:
     return 0
 
 
+def _attempt_names(kata: Kata) -> str:
+    if kata.id == kata.slug:
+        return kata.key
+    return f"{kata.id} {kata.slug}"
+
+
 def _attempts(
     katas: list[Kata],
     *,
@@ -341,7 +347,7 @@ def _attempts(
         if not rows:
             print(f"No archived sheets for {kata.key} {chosen}.")
             return 0
-        print(f"{kata.id} {kata.slug}  {chosen}")
+        print(f"{_attempt_names(kata)}  {chosen}")
         for index, record in enumerate(rows, start=1):
             print(format_attempt_line(index, record))
         return 0
@@ -369,7 +375,7 @@ def _print_attempt_groups(katas: list[Kata], records: list[dict], langs: tuple[s
             ]
             if not rows:
                 continue
-            lines = [f"{kata.id} {kata.slug}  {lang}"]
+            lines = [f"{_attempt_names(kata)}  {lang}"]
             lines.extend(format_attempt_line(index, record) for index, record in enumerate(rows, start=1))
             blocks.append("\n".join(lines))
     if not blocks:

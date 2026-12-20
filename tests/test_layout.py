@@ -17,10 +17,120 @@ REQUIRED_JS = (
 )
 
 
+# Ids 01-86 keep their slug and difficulty. A later kata may be inserted, share
+# an order, or omit order, without renumbering these.
+BASELINE = (
+    ("01", "phrase-palindrome", "easy"),
+    ("02", "subsequence", "easy"),
+    ("03", "squared-sorted", "easy"),
+    ("04", "widest-hold", "medium"),
+    ("05", "caught-rain", "medium"),
+    ("06", "products-aside", "medium"),
+    ("07", "best-stretch", "medium"),
+    ("08", "lone-signal", "easy"),
+    ("09", "plain-stack", "easy"),
+    ("10", "ring-queue", "easy"),
+    ("11", "singly-list", "easy"),
+    ("12", "chain-map", "medium"),
+    ("13", "min-heap", "medium"),
+    ("14", "bracket-match", "easy"),
+    ("15", "bubble-sort", "easy"),
+    ("16", "selection-sort", "easy"),
+    ("17", "insertion-sort", "easy"),
+    ("18", "merge-sort", "medium"),
+    ("19", "merge-blocks", "medium"),
+    ("20", "splice-block", "medium"),
+    ("21", "thin-schedule", "medium"),
+    ("22", "unmakeable-change", "easy"),
+    ("23", "three-sum", "medium"),
+    ("24", "first-unique", "easy"),
+    ("25", "pair-sum", "easy"),
+    ("26", "grouped-labels", "medium"),
+    ("27", "unique-window", "medium"),
+    ("28", "covering-window", "hard"),
+    ("29", "plain-search", "easy"),
+    ("30", "rotated-search", "medium"),
+    ("31", "ferry-load", "medium"),
+    ("32", "min-stack", "medium"),
+    ("33", "warmer-span", "medium"),
+    ("34", "bar-span", "hard"),
+    ("35", "window-peaks", "hard"),
+    ("36", "reverse-relay", "easy"),
+    ("37", "doubly-list", "medium"),
+    ("38", "relay-cycle", "easy"),
+    ("39", "merge-relays", "easy"),
+    ("40", "recent-cache", "medium"),
+    ("41", "plain-tree", "easy"),
+    ("42", "leaf-totals", "easy"),
+    ("43", "row-bands", "easy"),
+    ("44", "search-tree", "medium"),
+    ("45", "even-tree", "hard"),
+    ("46", "closest-value", "easy"),
+    ("47", "ordered-tree", "medium"),
+    ("48", "common-lead", "medium"),
+    ("49", "bent-path", "hard"),
+    ("50", "flat-tree", "medium"),
+    ("51", "prefix-tree", "medium"),
+    ("52", "grid-distance", "medium"),
+    ("53", "mold-spread", "medium"),
+    ("54", "open-wings", "medium"),
+    ("55", "quarter-turn", "medium"),
+    ("56", "rollout-order", "medium"),
+    ("57", "strong-circles", "hard"),
+    ("58", "union-find", "medium"),
+    ("59", "extra-road", "medium"),
+    ("60", "lightest-span", "medium"),
+    ("61", "heap-sort", "medium"),
+    ("62", "kth-largest", "medium"),
+    ("63", "frequent-alerts", "medium"),
+    ("64", "running-median", "hard"),
+    ("65", "min-rooms", "medium"),
+    ("66", "short-codes", "medium"),
+    ("67", "quick-sort", "medium"),
+    ("68", "counting-sort", "medium"),
+    ("69", "radix-sort", "medium"),
+    ("70", "bucket-sort", "medium"),
+    ("71", "needle-scan", "medium"),
+    ("72", "power-set", "medium"),
+    ("73", "nest-pairs", "medium"),
+    ("74", "orderings", "medium"),
+    ("75", "letter-path", "medium"),
+    ("76", "quiet-sum", "medium"),
+    ("77", "rising-run", "medium"),
+    ("78", "fewest-coins", "medium"),
+    ("79", "even-pack", "medium"),
+    ("80", "common-thread", "medium"),
+    ("81", "edit-span", "medium"),
+    ("82", "maybe-set", "medium"),
+    ("83", "cheapest-route", "medium"),
+    ("84", "refund-route", "hard"),
+    ("85", "guided-route", "hard"),
+    ("86", "pipe-flow", "hard"),
+)
+
+
 def test_catalog_has_the_starter_set():
     katas = discover()
-    assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 87)]
-    assert [kata.order for kata in katas] == [i * 100 for i in range(1, 87)]
+    by_id = {kata.id: kata for kata in katas}
+    assert [kata_id for kata_id, _slug, _difficulty in BASELINE] == [f"{i:02d}" for i in range(1, 87)]
+    assert {kata_id for kata_id, _slug, _difficulty in BASELINE} <= set(by_id)
+    for kata_id, slug, difficulty in BASELINE:
+        kata = by_id[kata_id]
+        assert kata.slug == slug
+        assert kata.difficulty == difficulty
+        assert kata.path == KATAS / difficulty / slug
+    ranked = [
+        by_id[kata_id].order
+        for kata_id, _slug, _difficulty in BASELINE
+        if by_id[kata_id].order is not None
+    ]
+    assert ranked == sorted(ranked)
+    names = {
+        path.name
+        for path in KATAS.iterdir()
+        if path.is_dir() and not path.name.startswith((".", "_"))
+    }
+    assert names == {"easy", "medium", "hard"}
     for kata in katas:
         assert kata.path == KATAS / kata.difficulty / kata.slug
     phrase = resolve("01-phrase-palindrome")

@@ -10,6 +10,7 @@ from pathlib import Path
 from dojo.catalog import (
     ROOT,
     Kata,
+    _TOKEN,
     is_passed,
     load_progress,
     mark_progress,
@@ -23,7 +24,11 @@ SESSION = ROOT / ".dojo" / "session.json"
 ROUNDS = ROOT / ".dojo" / "rounds.jsonl"
 ATTEMPTS = ROOT / ".dojo" / "attempts"
 ATTEMPTS_LOG = ROOT / ".dojo" / "attempts.jsonl"
-_ARCHIVE_NAME = re.compile(r"(\d+)-(\d{8}T\d{6}Z)(?:-(\d+))?\.(py|js)")
+# Id, then stamp, then an optional collision. The stamp is fixed on the right
+# so a hyphenated id may itself contain digits.
+_ARCHIVE_NAME = re.compile(
+    rf"({_TOKEN.pattern})-(\d{{8}}T\d{{6}}Z)(?:-(\d+))?\.(py|js)"
+)
 
 TALK = """Before you type:
 1. Restate the contract in one sentence.
@@ -120,6 +125,8 @@ def utc_stamp(moment: datetime) -> str:
 
 
 def parse_archive_name(name: str) -> tuple[str, str, str] | None:
+    if "/" in name or "\\" in name or "\x00" in name:
+        return None
     match = _ARCHIVE_NAME.fullmatch(name)
     if match is None:
         return None

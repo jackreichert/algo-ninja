@@ -10,11 +10,14 @@ import pytest
 import dojo.catalog as catalog
 import dojo.practice as practice
 from dojo.catalog import Kata
+from dojo.catalog_export import export_catalog
 from dojo.cli import _attempts, _clear, _grade, _list, _next, _patterns, _run, _show, main
 from dojo.practice import (
+    _collision_index,
     format_attempt_line,
     last_solved_line,
     load_attempt_records,
+    parse_archive_name,
     render_last_solved,
     sheet_status,
 )
@@ -538,3 +541,241 @@ def test_a_passing_grade_does_not_mark_solved(tmp_path, monkeypatch, capsys):
     assert _grade([kata], lang="py") == 0
     assert not (dojo_dir / "progress.json").exists()
     assert "Solved" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("name", "kata_id", "stamp", "lang", "collision"),
+    [
+        ("01-20261125T143954Z.py", "01", "20261125T143954Z", "py", 1),
+        ("01-20261125T143954Z-2.py", "01", "20261125T143954Z", "py", 2),
+        ("35-20261128T133620Z.js", "35", "20261128T133620Z", "js", 1),
+        ("34-20261125T143954Z-10.js", "34", "20261125T143954Z", "js", 10),
+        ("phrase-palindrome-20261219T180000Z.py", "phrase-palindrome", "20261219T180000Z", "py", 1),
+        ("phrase-palindrome-20261219T180000Z-2.js", "phrase-palindrome", "20261219T180000Z", "js", 2),
+        ("rev-2-20261219T180000Z.py", "rev-2", "20261219T180000Z", "py", 1),
+        ("rev-2-20261219T180000Z-10.js", "rev-2", "20261219T180000Z", "js", 10),
+    ],
+)
+def test_archive_names_keep_the_stamp_and_collision_on_the_right(name, kata_id, stamp, lang, collision):
+    assert parse_archive_name(name) == (kata_id, stamp, lang)
+    assert _collision_index(name) == collision
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "../01-20261125T143954Z.py",
+        "..\\01-20261125T143954Z.py",
+        "01-20261125T143954Z.py/../../etc/passwd",
+        "attempts/01-20261125T143954Z.py",
+        "01-20261125T143954Z.py\\..\\secret",
+        "notes.txt",
+        "01-20261125T143954.py",
+        "01-20261125T143954Z",
+        "01-20261125T143954Z-2.txt",
+        "01-20261125T143954Z-.py",
+        "01-20261125T143954Z-2.py.bak",
+        "-20261125T143954Z.py",
+        "01-20261125T143954Z-2-3.py",
+        "Phrase-20261125T143954Z.py",
+        "",
+        "01-20261125T143954Z.py ",
+        "01/20261125T143954Z.py",
+        "quiet-sum-20261219T180000Z-2-3.js",
+    ],
+)
+def test_archive_names_reject_separators_and_malformed_text(name):
+    assert parse_archive_name(name) is None
+
+
+def test_archived_sheet_rejects_a_path_that_leaves_attempts(tmp_path, monkeypatch):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    outside = tmp_path / "secret.py"
+    outside.write_text("private\n", encoding="utf-8")
+    attempts = dojo_dir / "attempts"
+    attempts.mkdir()
+    kept = attempts / "01-20261125T143954Z.py"
+    kept.write_text("kept\n", encoding="utf-8")
+    assert practice.archived_sheet("01-20261125T143954Z.py") == kept.resolve()
+    assert practice.archived_sheet("../secret.py") is None
+    assert practice.archived_sheet("01-20261125T143954Z.py/../../secret.py") is None
+    assert outside.read_text(encoding="utf-8") == "private\n"
+
+
+def test_collision_suffix_sorts_as_a_number_for_a_hyphenated_id(tmp_path, monkeypatch):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    attempts = dojo_dir / "attempts"
+    attempts.mkdir()
+    (attempts / "rev-2-20261219T180000Z-10.js").write_text("ten\n", encoding="utf-8")
+    (attempts / "rev-2-20261219T180000Z.js").write_text("plain\n", encoding="utf-8")
+    (attempts / "rev-2-20261219T180000Z-2.js").write_text("two\n", encoding="utf-8")
+    (attempts / "rev-2-20261219T180000Z-2-3.js").write_text("malformed\n", encoding="utf-8")
+    (attempts / "notes.txt").write_text("nope\n", encoding="utf-8")
+    records = load_attempt_records()
+    assert [record["file"] for record in records] == [
+        "rev-2-20261219T180000Z.js",
+        "rev-2-20261219T180000Z-2.js",
+        "rev-2-20261219T180000Z-10.js",
+    ]
+    assert {record["kata"] for record in records} == {"rev-2"}
+    assert {record["lang"] for record in records} == {"js"}
+
+
+def _write_slug_kata(
+    root: Path,
+    difficulty: str,
+    slug: str,
+    kata_id: str,
+    order: int | None,
+    title: str,
+) -> Path:
+    folder = root / difficulty / slug
+    folder.mkdir(parents=True)
+    meta: dict[str, object] = {
+        "id": kata_id,
+        "slug": slug,
+        "title": title,
+        "pattern": "arrays",
+        "difficulty": difficulty,
+        "minutes": 15,
+    }
+    if order is not None:
+        meta["order"] = order
+    (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    (folder / "prompt.md").write_text(f"# {title}\n", encoding="utf-8")
+    (folder / "stub.py").write_text("def solve():\n    raise NotImplementedError\n", encoding="utf-8")
+    (folder / "solution.py").write_text("def solve():\n    return 1\n", encoding="utf-8")
+    (folder / "stub.js").write_text(
+        "export function solve() {\n  throw new Error('Not implemented');\n}\n",
+        encoding="utf-8",
+    )
+    (folder / "solution.js").write_text("export function solve() {\n  return 1;\n}\n", encoding="utf-8")
+    return folder
+
+
+def test_slug_id_survives_discovery_lookup_redo_and_attempts(tmp_path, monkeypatch, capsys):
+    root = tmp_path / "katas"
+    monkeypatch.setattr(catalog, "KATAS", root)
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    _write_slug_kata(root, "easy", "alpha-mark", "01", 100, "Alpha mark")
+    slug_dir = _write_slug_kata(root, "easy", "quiet-sum", "quiet-sum", 150, "Quiet sum")
+    _write_slug_kata(root, "medium", "alpha-mine", "02", 200, "Alpha mine")
+    _write_slug_kata(root, "hard", "tied-mark", "04", 200, "Tied mark")
+    _write_slug_kata(root, "easy", "late-mark", "03", None, "Late mark")
+
+    found = catalog.discover()
+    assert [kata.id for kata in found] == ["01", "quiet-sum", "02", "04", "03"]
+    slug = next(kata for kata in found if kata.id == "quiet-sum")
+    assert slug.key == "quiet-sum"
+    assert slug.path == root / "easy" / "quiet-sum"
+    assert catalog.resolve("01").key == "01-alpha-mark"
+    assert catalog.resolve("alpha-mark").id == "01"
+    assert catalog.resolve("01-alpha-mark").id == "01"
+    assert catalog.resolve("quiet-sum").id == "quiet-sum"
+    manifest = json.loads(export_catalog(found))
+    easy_ids = [item["id"] for item in manifest["buckets"][0]["items"]]
+    assert easy_ids.index("01") < easy_ids.index("quiet-sum")
+    assert "quiet-sum" in easy_ids
+
+    prior_py = "prior py\n"
+    prior_name = "quiet-sum-20261125T120000Z.py"
+    attempts = dojo_dir / "attempts"
+    attempts.mkdir()
+    (attempts / prior_name).write_text(prior_py, encoding="utf-8")
+    (attempts / "01-20261125T120000Z.py").write_text("older numeric\n", encoding="utf-8")
+    (attempts / "notes.txt").write_text("skip\n", encoding="utf-8")
+    prior_record = {
+        "kata": "quiet-sum",
+        "lang": "py",
+        "at": "2026-11-25T12:00:00+00:00",
+        "file": prior_name,
+        "passed": True,
+    }
+    (dojo_dir / "attempts.jsonl").write_text(json.dumps(prior_record) + "\n", encoding="utf-8")
+    (dojo_dir / "progress.json").write_text(
+        json.dumps({"01": {"passed": True, "solves": 4, "solved_at": "2026-11-25T12:00:00+00:00"}}) + "\n",
+        encoding="utf-8",
+    )
+
+    assert main(["list"]) == 0
+    assert "quiet-sum" in capsys.readouterr().out
+    assert main(["next"]) == 0
+    nxt = capsys.readouterr().out
+    assert "Next: quiet-sum  Quiet sum" in nxt
+    assert "quiet-sum-quiet-sum" not in nxt
+    assert main(["show", "quiet-sum"]) == 0
+    assert "# Quiet sum" in capsys.readouterr().out
+    assert main(["show", "01-alpha-mark"]) == 0
+    assert "# Alpha mark" in capsys.readouterr().out
+
+    (dojo_dir / "progress.json").write_text(
+        json.dumps(
+            {
+                "01": {"passed": True, "solves": 4, "solved_at": "2026-11-25T12:00:00+00:00"},
+                "quiet-sum": {
+                    "passed": True,
+                    "solves": 1,
+                    "solved_at": "2026-12-01T00:00:00+00:00",
+                    "passed_js": True,
+                    "solves_js": 2,
+                    "solved_at_js": "2026-12-02T00:00:00+00:00",
+                },
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    session = {
+        "kata_ids": ["quiet-sum"],
+        "started_at": "2026-12-19T17:30:00+00:00",
+        "timed": True,
+        "lang": "py",
+    }
+    (dojo_dir / "session.json").write_text(json.dumps(session) + "\n", encoding="utf-8")
+    session_bytes = (dojo_dir / "session.json").read_bytes()
+
+    now = datetime(2026, 12, 19, 18, 0, 0, tzinfo=timezone.utc)
+    assert practice.redo(slug, now=now) == 0
+    (slug_dir / "solution.py").write_text("def solve():\n    return 2\n", encoding="utf-8")
+    (slug_dir / "solution.js").write_text("export function solve() {\n  return 2;\n}\n", encoding="utf-8")
+    assert practice.redo(slug, now=now) == 0
+    capsys.readouterr()
+
+    assert (attempts / prior_name).read_text(encoding="utf-8") == prior_py
+    assert (attempts / "01-20261125T120000Z.py").read_text(encoding="utf-8") == "older numeric\n"
+    assert (dojo_dir / "session.json").read_bytes() == session_bytes
+    progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
+    assert progress["01"]["solves"] == 4
+    assert progress["01"]["solved_at"] == "2026-11-25T12:00:00+00:00"
+    assert progress["quiet-sum"]["solves"] == 2
+    assert progress["quiet-sum"]["solves_js"] == 3
+    assert progress["quiet-sum"]["solved_at"] == "2026-12-01T00:00:00+00:00"
+    assert progress["quiet-sum"]["solved_at_js"] == "2026-12-02T00:00:00+00:00"
+    assert progress["quiet-sum"]["passed"] is False
+    assert progress["quiet-sum"]["passed_js"] is False
+
+    records = load_attempt_records()
+    slug_rows = [record for record in records if record["kata"] == "quiet-sum"]
+    assert [record["file"] for record in slug_rows] == [
+        prior_name,
+        "quiet-sum-20261219T180000Z.js",
+        "quiet-sum-20261219T180000Z.py",
+        "quiet-sum-20261219T180000Z-2.js",
+        "quiet-sum-20261219T180000Z-2.py",
+    ]
+    fresh = [record for record in slug_rows if record["file"] != prior_name]
+    assert {record["at"] for record in fresh} == {"2026-12-19T18:00:00+00:00"}
+    py_rows = [record for record in fresh if record["lang"] == "py"]
+    js_rows = [record for record in fresh if record["lang"] == "js"]
+    assert [record["passed"] for record in py_rows] == [True, False]
+    assert [record["passed"] for record in js_rows] == [True, False]
+    assert all(record["minutes"] == 30.0 for record in py_rows)
+    assert all("minutes" not in record for record in js_rows)
+    assert "notes.txt" not in {record["file"] for record in records}
+
+    assert main(["attempts", "quiet-sum"]) == 0
+    listed = capsys.readouterr().out
+    assert listed.startswith("quiet-sum  py\n")
+    assert "quiet-sum quiet-sum" not in listed
+    assert main(["attempts", "quiet-sum", "2"]) == 0
+    assert capsys.readouterr().out == "def solve():\n    return 1\n"
