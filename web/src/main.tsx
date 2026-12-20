@@ -1,0 +1,378 @@
+import {useEffect, useRef, useState, type ChangeEvent} from 'react'
+import {createRoot} from 'react-dom/client'
+import catalog from './generated.json'
+import {MAX_BACKUP_CHARS} from './practice/backup'
+import {Drills} from './practice/drills/Panel'
+import {drillOf, openDrillMinutes} from './practice/drills/session'
+import {useDrillClock} from './practice/drills/useDrillClock'
+import {exampleBlock, entryNames, firstArgumentText, parseExampleArgs, publishedExpected} from './practice/examples/call'
+import {hasPractice, sheetStatus, utcStamp} from './practice/progress'
+import {lessonFromHash} from './practice/lessons/course'
+import {Guide} from './practice/lessons/Guide'
+import {browserStorage, PracticeStore, type Failure} from './practice/storage'
+import {run, runExample, type Language, type Update} from './session'
+import {Archives} from './ui/editor/Archives'
+import {Editor} from './ui/editor/Editor'
+import {CourseNav} from './ui/navigation/CourseNav'
+import {Prompt} from './ui/prompt/Prompt'
+import {publicAsset} from './ui/public-assets'
+import {publishedCases} from './ui/results/readout'
+import {Results} from './ui/results/Results'
+import {Art, Shell, sectionFromHash} from './ui/shell/Shell'
+import './style.css'
+
+const intro = {
+  js: 'export function phrasePalindrome(text) {\n  console.log("Checking:", text);\n  return false;\n}',
+  py: 'def phrase_palindrome(text: str) -> bool:\n    print(f"Checking: {text}")\n    return False'
+}
+const knownIds = new Set(catalog.map(item => item.id))
+const solveRule = 'A clean single-kata pass is stored in this browser only.'
+
+type SavePhase = 'idle' | 'saving' | 'saved' | 'unsaved'
+
+function phaseOf(store: PracticeStore): Exclude<SavePhase, 'saving'> {
+  if (store.failure) return 'unsaved'
+  if (hasPractice(store.state)) return 'saved'
+  return 'idle'
+}
+
+function saveText(phase: SavePhase): string {
+  if (phase === 'saving') return 'Saving'
+  if (phase === 'saved') return 'Saved locally'
+  if (phase === 'unsaved') return 'Unsaved'
+  return 'Runs locally'
+}
+
+function savedDrafts(store: PracticeStore) {
+  const saved: Record<string, string> = {}
+  for (const item of catalog) {
+    for (const language of ['js', 'py'] as const) {
+      const text = store.draft(item.id, language)
+      if (text !== undefined) saved[item.slug + '/' + language] = text
+    }
+  }
+  return saved
+}
+
+const idle: Update = {phase: 'Ready'}
+const retryable = new Set([
+  'Startup error', 'Run error', 'Timed out', 'Stopped', 'Startup timed out', 'Invalid test results',
+])
+
+function kataFromHash() {
+  if (location.hash.startsWith('#/')) return catalog[0]
+  return catalog.find(item => item.slug === location.hash.slice(1)) ?? catalog[0]
+}
+
+function argumentText(item: typeof catalog[number], language: Language) {
+  const block = exampleBlock(item)
+  const names = block.enabled ? entryNames(block.spec) : []
+  return firstArgumentText(publishedCases(item.prompt, language), names)
+}
+
+function App() {
+  const [store] = useState(() => PracticeStore.open(browserStorage(), knownIds))
+  const [kata, select] = useState(kataFromHash)
+  const [section, setSection] = useState(sectionFromHash)
+  const [lessonRoute, setLessonRoute] = useState(() => lessonFromHash(location.hash))
+  const [, refreshProgress] = useState(0)
+  const timer = useDrillClock(store)
+  useEffect(() => {
+    if (section === 'drills') document.title = 'Drills · Algo Dojo'
+    if (section === 'practice') document.title = kata.title + ' · Algo Dojo'
+  }, [kata, section])
+  const hasDemo = kata.slug === 'phrase-palindrome'
+  const [showDemo, setDemo] = useState(false)
+  const demo = hasDemo && showDemo
+  const [drafts, setDrafts] = useState<Record<string, string>>(() => savedDrafts(store))
+  const [failure, setFailure] = useState<Failure>(store.failure)
+  const [savePhase, setSavePhase] = useState<SavePhase>(() => phaseOf(store))
+  const [backupNote, setBackupNote] = useState('')
+  const [redoNote, setRedoNote] = useState('')
+  const backupFile = useRef<HTMLInputElement>(null)
+  const [lang, setLang] = useState<Language>('js')
+  const [demos, setDemos] = useState(intro)
+  const [status, setStatus] = useState<Update>(idle)
+  const [logs, setLogs] = useState<string[]>([])
+  const [argsText, setArgsText] = useState(() => argumentText(kataFromHash(), 'js'))
+  const stop = useRef<(() => void) | undefined>(undefined)
+  const runId = useRef(0)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const pendingTitle = useRef(false)
+  const invalidateRef = useRef<() => void>(() => {})
+  const busy = !!stop.current
+  const key = kata.slug + '/' + lang
+  const text = demo ? demos[lang] : drafts[key] ?? kata[lang].stub
+  const offer = exampleBlock(kata)
+  const names = offer.enabled ? entryNames(offer.spec) : []
+
+  useEffect(() => {
+    setArgsText(argumentText(kata, lang))
+  }, [kata, lang])
+
+  function invalidate() {
+    const cancel = stop.current
+    // Drop the cancelled run's final update so it cannot replace this idle state.
+    runId.current += 1
+    stop.current = undefined
+    cancel?.()
+    setStatus(idle)
+    setLogs([])
+  }
+  invalidateRef.current = invalidate
+
+  useEffect(() => {
+    function change() {
+      invalidateRef.current()
+      setRedoNote('')
+      setSection(sectionFromHash())
+      setLessonRoute(lessonFromHash(location.hash))
+      if (!location.hash.startsWith('#/')) select(kataFromHash())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+
+  useEffect(() => {
+    if (!pendingTitle.current) return
+    pendingTitle.current = false
+    const node = titleRef.current
+    const timer = window.setTimeout(() => node?.focus(), 0)
+    return () => window.clearTimeout(timer)
+  }, [kata])
+
+  function onPick(slug: string) {
+    if (slug === kata.slug) {
+      window.setTimeout(() => titleRef.current?.focus(), 0)
+      return
+    }
+    pendingTitle.current = true
+  }
+
+  function noteSave() {
+    setFailure(store.failure)
+    setSavePhase(phaseOf(store))
+  }
+
+  function start() {
+    if (stop.current) return
+    const id = ++runId.current
+    const source = text
+    const language = lang
+    const suite = kata[language]
+    const kataId = kata.id
+    const recordable = !demo
+    setLogs([])
+    stop.current = run(suite, language, source, next => {
+      if (id !== runId.current) return
+      if (!next.phase.startsWith('Starting') && next.phase !== 'Running') stop.current = undefined
+      if (recordable && next.mode !== 'example' && next.rows && (next.phase === 'Passed' || next.phase === 'Failed')) {
+        store.recordRun(kataId, language, {
+          kind: 'single',
+          current: true,
+          complete: true,
+          passed: next.phase === 'Passed',
+          at: utcStamp(new Date()),
+        })
+        noteSave()
+        refreshProgress(value => value + 1)
+      }
+      setStatus(next)
+    }, line => {
+      if (id !== runId.current) return
+      setLogs(rows => [...rows, line])
+    })
+  }
+
+  function startExample() {
+    if (stop.current || !offer.enabled) return
+    const parsed = parseExampleArgs(argsText, offer.spec)
+    if (!parsed.ok) {
+      runId.current += 1
+      setLogs([])
+      setStatus({phase: 'Example input', error: parsed.message, mode: 'example'})
+      return
+    }
+    const expected = publishedExpected(publishedCases(kata.prompt, lang), parsed.args, names)
+    const id = ++runId.current
+    const source = text
+    const language = lang
+    const entry = offer.spec.entries[language]
+    setLogs([])
+    stop.current = runExample({entry, args: parsed.args}, language, source, next => {
+      if (id !== runId.current) return
+      if (!next.phase.startsWith('Starting') && next.phase !== 'Running') stop.current = undefined
+      if (next.phase === 'Example' && typeof next.value === 'string') {
+        const line = expected === null
+          ? `example · observed  ${next.value}\n`
+          : `example · return  ${next.value}\nexample · expected  ${expected}\n`
+        setLogs(rows => [...rows, line])
+      }
+      setStatus(next)
+    }, line => {
+      if (id !== runId.current) return
+      setLogs(rows => [...rows, line])
+    })
+  }
+
+  function onText(value: string) {
+    invalidate()
+    setRedoNote('')
+    if (demo) {
+      setDemos(all => ({...all, [lang]: value}))
+      return
+    }
+    setDrafts(all => ({...all, [key]: value}))
+    store.setDraft(kata.id, lang, value)
+    noteSave()
+  }
+
+  function onDownload() {
+    const blob = new Blob([store.exportText()], {type: 'application/json'})
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'algo-dojo-backup.json'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 0)
+  }
+
+  function onBackupFile(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.target
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file) return
+    if (file.size > MAX_BACKUP_CHARS) {
+      setBackupNote('That backup was not used.')
+      return
+    }
+    const prior = phaseOf(store)
+    setSavePhase('saving')
+    file.text().then(text => {
+      const result = store.importText(text, () => window.confirm('Replace the drafts, progress, archived attempts, and drill stored in this browser?'))
+      if (result.outcome === 'replaced') setDrafts(savedDrafts(store))
+      setBackupNote(result.outcome === 'rejected' ? 'That backup was not used.' : '')
+      setFailure(store.failure)
+      if (store.failure) setSavePhase('unsaved')
+      else if (result.outcome === 'replaced') setSavePhase('saved')
+      else setSavePhase(prior)
+      refreshProgress(value => value + 1)
+    }, () => {
+      setBackupNote('That backup was not used.')
+      setSavePhase(prior)
+    })
+  }
+
+  function onRetry() {
+    store.retrySave()
+    noteSave()
+  }
+
+  return <Shell
+    section={section}
+    practiceHref={'#' + kata.slug}
+    timer={timer}
+    drills={<Drills catalog={catalog} store={store} onChange={() => {
+      noteSave()
+      refreshProgress(value => value + 1)
+    }} />}
+  >
+    <main>
+      <article key={kata.slug}>
+        <Art className="scene" src={publicAsset('art/mountains.svg')} />
+        <section>
+          <div className="meta" role="group" aria-label={`Kata ${kata.id}, ${kata.difficulty}, ${kata.minutes} minutes`}>
+            <b>KATA {kata.id}</b><span>{kata.difficulty}</span>{kata.minutes} min
+          </div>
+          <h1 ref={titleRef} tabIndex={-1}>{kata.title}</h1>
+          <Prompt kata={kata} lang={lang} />
+          <Guide
+            slug={kata.slug}
+            depth={store.hintDepth(kata.id)}
+            passed={!demo && store.mark(kata.id, lang)?.passed === true}
+            lessonRoute={lessonRoute}
+            onReveal={() => {
+              store.reveal(kata.id)
+              noteSave()
+              refreshProgress(value => value + 1)
+            }} />
+        </section>
+      </article>
+      <Editor
+        lang={lang}
+        draftKey={demo ? 'demo/' + lang : key}
+        pageKey={kata.slug}
+        fileLabel={(demo ? 'demo' : 'solution') + '.' + lang}
+        text={text}
+        busy={busy}
+        retry={status.mode !== 'example' && retryable.has(status.phase)}
+        notice={demo ? 'Logging demo. Separate from your worksheet.' : solveRule}
+        demoLabel={hasDemo ? (demo ? 'My worksheet' : 'Logging demo') : undefined}
+        onDemo={hasDemo ? () => { invalidate(); setDemo(value => !value) } : undefined}
+        onLanguage={next => { if (next !== lang) { invalidate(); setRedoNote(''); setLang(next) } }}
+        onText={onText}
+        onRun={start}
+        onExample={startExample}
+        exampleEnabled={offer.enabled}
+        exampleReason={offer.enabled ? undefined : offer.reason}
+        onStop={() => stop.current?.()}
+        onLeave={() => titleRef.current?.focus()}
+        onRedo={demo ? undefined : () => {
+          invalidate()
+          const now = new Date()
+          const stub = kata[lang].stub
+          const minutes = openDrillMinutes(drillOf(store.state), kata.id, lang, now)
+          const result = store.redo({
+            kataId: kata.id,
+            lang,
+            text,
+            stub,
+            at: utcStamp(now),
+            ...(minutes === undefined ? {} : {minutes}),
+          })
+          noteSave()
+          if (!result.ok) {
+            setRedoNote('The sheet was not archived. This draft is still here.')
+            return
+          }
+          setRedoNote('')
+          if (!result.changed) return
+          setDrafts(all => ({...all, [key]: stub}))
+          refreshProgress(value => value + 1)
+        }}
+        redoNote={redoNote}
+        phase={status.phase}>
+        {!demo && <Archives items={store.archivesFor(kata.id, lang)} />}
+        <Results
+          prompt={kata.prompt}
+          lang={lang}
+          testCount={kata[lang].ids.length}
+          status={status}
+          logs={logs}
+          onClear={() => setLogs([])}
+          argsText={argsText}
+          onArgs={setArgsText}
+          exampleEnabled={offer.enabled}
+          entryNames={names}
+          resetKey={kata.id + '/' + lang} />
+      </Editor>
+    </main>
+    <CourseNav kata={kata} onPick={onPick} languageMark={(id, lang) => sheetStatus(store.mark(id, lang))} />
+    <footer>
+      <p className="save-state" data-save={savePhase}>{saveText(savePhase)}</p>
+      {savePhase === 'unsaved' && <small className="backup-note">Download a backup to keep this sheet.</small>}
+      <button type="button" className="backup" onClick={onDownload}>Download backup</button>
+      {(failure === 'quota' || failure === 'failed') &&
+        <button type="button" className="backup" onClick={onRetry}>Try saving again</button>}
+      <button type="button" className="backup" onClick={() => backupFile.current?.click()}>Restore backup</button>
+      <input ref={backupFile} type="file" accept="application/json,.json" hidden onChange={onBackupFile} />
+      {backupNote ? <small className="backup-note">{backupNote}</small> : null}
+      <span>Ctrl / ⌘ + Enter to run</span>
+    </footer>
+  </Shell>
+}
+
+createRoot(document.getElementById('root')!).render(<App />)
