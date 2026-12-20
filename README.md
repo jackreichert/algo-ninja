@@ -1,6 +1,6 @@
 # Algo Dojo
 
-Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, and a walkthrough you open when you want the lesson. The worksheet is `solution.py` or `solution.js`.
+Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, an idea lecture, and a walkthrough you open when you want the code. The worksheet is `solution.py` or `solution.js`.
 
 The set follows the category map on [AlgoExpert](https://www.algoexpert.io/questions) and the pattern groups in the [Blind 75](https://neetcode.io/practice/practice/blind75). Prompts and tests here are original. The algorithms are the standard ones those lists use. Nothing in this repo is copied from those sites.
 
@@ -47,7 +47,13 @@ uv run dojo clear 01
 uv run dojo clear 01 --lang py
 ```
 
-Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
+Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When you want the idea before you code, read `lesson.md`. It says what the object is, why it is worth having, and where it is used. The first lines say whether that lecture names the move that solves the kata.
+
+```bash
+uv run dojo lesson 41
+```
+
+When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. That write-up has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
 
 ```bash
 uv run dojo next
@@ -58,6 +64,7 @@ uv run dojo next
 | File | What you do with it |
 |---|---|
 | `prompt.md` | Read the question. |
+| `lesson.md` | The idea lecture. `dojo lesson 41` prints it. If the top says the lecture gives away the answer, it names the move. |
 | `solution.py` | Python sheet. The tests load it. |
 | `stub.py` | Leave it. It stays blank. `dojo redo` copies it over `solution.py`. |
 | `solution.js` | JavaScript sheet. `dojo test 01 --lang js` loads it. |
@@ -65,7 +72,7 @@ uv run dojo next
 | `hints.md` | Leave it closed. `dojo hint 01` prints one nudge. |
 | `test_kata.py` | Leave it. These are the Python checks. |
 | `test_kata.js` | Leave it. These are the JavaScript checks. |
-| `walkthrough.md` | Open after you have a solution, or when you want the lesson. Part 1 is the problem and the gotchas. Part 2 walks the solutions. Part 3 is the code. The lesson code is Python. |
+| `walkthrough.md` | Open after you have a solution, or when you want the code. Part 1 is the problem and the gotchas. Part 2 walks the solutions. Part 3 is the code. The code is Python. |
 | `lessons/write-the-sheet.md` | How the sheet should read: names, depth, and comments. Open it with any walkthrough. |
 | `interview.md` | Sort katas only. Say it while you write the sheet. Open it with the lesson. |
 | `reference.py` | Leave it closed. `dojo check` runs the tests on it. `dojo submit` compares your calls with it. |
@@ -130,6 +137,9 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 | 06 | Products aside | arrays | medium | 25 |
 | 07 | Best stretch | dynamic programming | medium | 20 |
 | 08 | Lone signal | bits | easy | 15 |
+| dock-light | Dock light | state machine | easy | 15 |
+| live-tally | Live tally | state machine | easy | 20 |
+| route-card | Route card | state machine | medium | 30 |
 | 09 | Plain stack | design / stack | easy | 20 |
 | 10 | Ring queue | design / queue | easy | 25 |
 | 11 | Singly list | design / linked list | easy | 25 |
@@ -211,9 +221,11 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 
 01–08 are the first scans: a phrase, a subsequence, squared values, two water problems, a product of the other values, one running stretch, and a lone signal.
 
+Dock light, live tally, and route card come next. Their ids are the slugs. A state machine is one current mode and a rule for the next input. Dock light only changes mode. Live tally also folds a total. Route card reads the rules from the input, so a new mode is another row. `uv run dojo next --pattern "state machine"` walks those three.
+
 09–13 are the containers you build on a list: a plain stack, a ring queue, a singly linked list, a chain map, and a minimum heap. Each of those worksheets rejects the library structure.
 
-14 is brackets. It spends the stack from kata 09.
+14 is brackets. It spends the stack from kata 09. The openers still waiting have no fixed bound, so one mode is not enough.
 
 15–18 are the first sorts you write by hand: bubble, selection, insertion, and merge. The later sorts wait until the idea they use is already in the set. The heap is kata 13.
 
@@ -260,6 +272,7 @@ uv run dojo list          # catalog, with a Python column and a JavaScript colum
 uv run dojo patterns      # open and solved counts by pattern and language
 uv run dojo next          # first open kata, skipping a blank redo
 uv run dojo show 01       # last solved, then the prompt
+uv run dojo lesson 41     # idea lecture. The top says if it names the move
 uv run dojo attempts      # every archived sheet
 uv run dojo attempts 01   # one kata, oldest first
 uv run dojo attempts 01 2 # print the second archived sheet
@@ -283,6 +296,7 @@ uv run pytest             # layout checks only; stubs stay blank
 ```text
 katas/easy/phrase-palindrome/
   prompt.md         # the question
+  lesson.md         # what it is, why it matters, how it is used
   solution.py       # Python sheet
   stub.py           # the blank Python sheet, restored by `dojo redo`
   solution.js       # JavaScript sheet

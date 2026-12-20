@@ -90,7 +90,8 @@ katas/<difficulty>/<slug>/
   meta.json        id, slug, title, pattern, difficulty, minutes, optional order
   prompt.md        contract, examples, constraints
   hints.md         three hints
-  walkthrough.md   lesson, opened when the learner asks
+  walkthrough.md   solution write-up, opened when the learner asks
+  lesson.md        idea lecture: what it is, why it matters, how it is used
   stub.py          blank Python starter
   stub.js          blank JavaScript starter
   solution.py      blank worksheet, identical to stub.py
@@ -134,6 +135,23 @@ Start the file with a `Walkthrough` heading. Keep these sections, in order:
 - `## 2. The solutions`
 - `## 3. The code`
 - `## Follow-ups`
+
+### Lesson
+
+`lesson.md` is the idea lecture. The first line is `# Lesson:` plus the title from `meta.json`. The next paragraph is one of these two sentences:
+
+- `This lesson explains the idea. It does not show the moves that pass the tests.`
+- `This lesson gives away the answer. It names the move that solves the kata.`
+
+Use the second sentence when the lecture names the move that solves the kata. Keep these sections, in order:
+
+- `## What it is`
+- `## Why it matters`
+- `## How it is used`
+- `## On this kata`
+- `## Check`
+
+`## Check` asks one question. The lecture has no Python or JavaScript code fence. The walkthrough still holds the code.
 
 ### Sheets and stubs
 

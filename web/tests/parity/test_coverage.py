@@ -298,7 +298,7 @@ def test_slug_id_appears_in_discovery_and_the_display_index(tmp_path):
     (folder / "stub.py").write_text("def add(a, b):\n    return a + b\n", encoding="utf-8")
     (folder / "test_kata.py").write_text("def test_adds():\n    assert True\n", encoding="utf-8")
     (folder / "test_kata.js").write_text(JS_ADAPTER, encoding="utf-8")
-    for name in ("reference.py", "reference.js", "hints.md", "walkthrough.md", "solution.py", "solution.js"):
+    for name in ("reference.py", "reference.js", "hints.md", "walkthrough.md", "lesson.md", "solution.py", "solution.js"):
         (folder / name).write_text(f"{MARKER} {name}\n", encoding="utf-8")
     private = folder / "fixtures"
     private.mkdir()

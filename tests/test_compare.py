@@ -107,6 +107,39 @@ def test_submit_reports_when_the_two_sides_do_not_both_return(tmp_path, monkeypa
         load_kata(only_sheet).boom(1)
 
 
+def test_chained_service_calls_follow_the_returned_child(tmp_path, monkeypatch):
+    monkeypatch.setenv("DOJO_SUBMIT", "1")
+    monkeypatch.delenv("DOJO_REFERENCE", raising=False)
+    source = """
+class Node:
+    def __init__(self, value):
+        self._value = value
+        self._left = None
+
+    def left(self, value):
+        if self._left is not None:
+            raise ValueError("taken")
+        child = Node(value)
+        self._left = child
+        return child
+
+    def values(self):
+        found = []
+        if self._left is not None:
+            found.extend(self._left.values())
+        found.append(self._value)
+        return found
+
+    def again(self):
+        return self
+"""
+    kata = _write_kata(tmp_path, source, source)
+    root = load_kata(kata).Node(1)
+    assert root.again() is root
+    root.left(2).left(4)
+    assert root.values() == [4, 2, 1]
+
+
 def test_service_methods_follow_both_instances(tmp_path, monkeypatch):
     monkeypatch.setenv("DOJO_SUBMIT", "1")
     monkeypatch.delenv("DOJO_REFERENCE", raising=False)

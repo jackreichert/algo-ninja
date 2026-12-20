@@ -57,7 +57,7 @@ def _add_chart_lang(parser: argparse.ArgumentParser) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="dojo",
-        description="Practice interview katas. Tests hit solution.py or solution.js. Walkthroughs stay closed until you want them.",
+        description="Practice interview katas. Tests hit solution.py or solution.js. Lessons and walkthroughs stay closed until you want them.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -81,6 +81,16 @@ def main(argv: list[str] | None = None) -> int:
     show = sub.add_parser("show", help="Print when you last solved a kata, then its prompt")
     show.add_argument("kata", help="Id, slug, or id-slug")
     _add_lang(show)
+
+    lesson = sub.add_parser(
+        "lesson",
+        help="Print the idea lecture for one kata",
+        description=(
+            "Print the idea lecture for one kata. "
+            "The first lines say whether the lecture names the move."
+        ),
+    )
+    lesson.add_argument("kata", help="Id, slug, or id-slug")
 
     attempts = sub.add_parser("attempts", help="List sheets archived by redo")
     attempts.add_argument("kata", nargs="?", help="Id, slug, or id-slug")
@@ -186,6 +196,8 @@ def main(argv: list[str] | None = None) -> int:
         return _next(katas, pattern=args.pattern, lang=args.lang)
     if args.command == "show":
         return _show(resolve(args.kata, katas), lang=args.lang)
+    if args.command == "lesson":
+        return _print_lesson(resolve(args.kata, katas))
     if args.command == "attempts":
         return _attempts(katas, token=args.kata, number=args.number, lang=args.lang)
     if args.command == "hint":
@@ -310,6 +322,12 @@ def _hint_target(token: str | None, katas: list[Kata], *, lang: str) -> Kata:
         if sheet_status(progress, kata.id, lang) == "open":
             return kata
     return katas[0]
+
+
+def _print_lesson(kata: Kata) -> int:
+    text = (kata.path / "lesson.md").read_text(encoding="utf-8")
+    print(text, end="" if text.endswith("\n") else "\n")
+    return 0
 
 
 def _show(kata: Kata, *, lang: str) -> int:

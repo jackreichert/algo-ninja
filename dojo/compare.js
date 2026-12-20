@@ -1,5 +1,8 @@
 // Pair a worksheet with the reference during `dojo submit`.
 // A data class stays on the worksheet so node identity tests keep working.
+// A service method that returns one of its instances returns another paired
+// object, so a chained call such as root.left(2).left(4) reaches both trees.
+// Returning the receiver returns the same paired object.
 // Arguments are copied before the worksheet runs. Class instances become plain
 // objects because the reference only reads their fields.
 
@@ -91,15 +94,34 @@ function pairClass(name, Solution, Reference) {
   Object.defineProperty(Paired, "name", { value: name });
   for (const methodName of methodNames(Solution)) {
     Paired.prototype[methodName] = function pairedMethod(...args) {
-      return callBoth(
-        `${name}.${methodName}`,
-        (callArgs) => this._solution[methodName](...callArgs),
-        (callArgs) => this._reference[methodName](...callArgs),
-        args,
+      const cloned = cloneArgs(args);
+      const solution = invoke(() => this._solution[methodName](...args));
+      const reference = invoke(() => this._reference[methodName](...cloned));
+      if (solution.error && reference.error && solution.error.constructor === reference.error.constructor) {
+        throw solution.error;
+      }
+      if (!solution.error && !reference.error && same(solution.result, reference.result)) {
+        return rejoin(this, solution.result, reference.result, Solution, Reference, Paired);
+      }
+      throw new Error(
+        `${name}.${methodName} disagrees with the reference: ${outcome(solution)} vs ${outcome(reference)}`,
       );
     };
   }
   return Paired;
+}
+
+function rejoin(proxy, solutionResult, referenceResult, Solution, Reference, Paired) {
+  if (solutionResult === proxy._solution && referenceResult === proxy._reference) {
+    return proxy;
+  }
+  if (solutionResult instanceof Solution && referenceResult instanceof Reference) {
+    const child = Object.create(Paired.prototype);
+    child._solution = solutionResult;
+    child._reference = referenceResult;
+    return child;
+  }
+  return solutionResult;
 }
 
 function callBoth(label, solutionCall, referenceCall, args) {

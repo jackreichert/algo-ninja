@@ -118,6 +118,14 @@ def test_alias_collision_names_the_file_and_field(tmp_path):
     ]
 
 
+def test_lesson_section_names_the_file_and_field(tmp_path):
+    root = tmp_path / "katas"
+    folder = _place(root)
+    lesson = folder / "lesson.md"
+    lesson.write_text(lesson.read_text(encoding="utf-8").replace("## Why it matters\n", ""), encoding="utf-8")
+    assert check(root) == ["katas/easy/sample-kata/lesson.md: section: missing ## Why it matters"]
+
+
 def test_missing_file_names_the_file_and_field(tmp_path):
     root = tmp_path / "katas"
     folder = _place(root)
@@ -188,6 +196,7 @@ def test_guide_and_review_checklist_cover_the_contract():
         "### Prompt",
         "### Hints",
         "### Walkthrough",
+        "### Lesson",
         "### Sheets and stubs",
         "### References and tests",
         "### Local media",

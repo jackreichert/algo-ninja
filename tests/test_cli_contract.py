@@ -41,6 +41,7 @@ COMMANDS = (
     "patterns",
     "next",
     "show",
+    "lesson",
     "attempts",
     "hint",
     "redo",

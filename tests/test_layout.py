@@ -157,6 +157,27 @@ def test_each_kata_has_its_files_and_a_blank_stub():
         assert "## 2. The solutions" in walk
         assert "## 3. The code" in walk
         assert "## Follow-ups" in walk
+        lecture = (kata.path / "lesson.md").read_text(encoding="utf-8")
+        assert lecture.startswith(f"# Lesson: {kata.title}\n"), kata.key
+        banners = (
+            "This lesson explains the idea. It does not show the moves that pass the tests.",
+            "This lesson gives away the answer. It names the move that solves the kata.",
+        )
+        assert sum(banner in lecture[:600] for banner in banners) == 1, kata.key
+        cursor = 0
+        for heading in (
+            "## What it is",
+            "## Why it matters",
+            "## How it is used",
+            "## On this kata",
+            "## Check",
+        ):
+            found = lecture.find("\n" + heading + "\n", cursor)
+            assert found > cursor, f"{kata.key} missing {heading}"
+            cursor = found
+        assert "?" in lecture[cursor:], kata.key
+        for fence in ("```python", "```javascript", "```js", "```py"):
+            assert fence not in lecture, kata.key
         for name in REQUIRED_JS:
             assert (kata.path / name).is_file(), f"{kata.key} missing {name}"
         stub_js = (kata.path / "stub.js").read_text(encoding="utf-8")

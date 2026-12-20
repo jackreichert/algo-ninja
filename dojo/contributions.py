@@ -26,7 +26,7 @@ from js_catalog import js_ids, js_suites
 from py_catalog import py_ids
 
 LANGUAGE_FILES = ("solution.js", "stub.js", "reference.js", "test_kata.js")
-LINKED = ("prompt.md", "hints.md", "walkthrough.md")
+LINKED = ("prompt.md", "hints.md", "walkthrough.md", "lesson.md")
 SHEETS = (
     ("py", "stub.py", "solution.py", "raise NotImplementedError"),
     ("js", "stub.js", "solution.js", 'throw new Error("Not implemented")'),
@@ -36,6 +36,17 @@ WALK_SECTIONS = (
     "## 2. The solutions",
     "## 3. The code",
     "## Follow-ups",
+)
+LESSON_SECTIONS = (
+    "## What it is",
+    "## Why it matters",
+    "## How it is used",
+    "## On this kata",
+    "## Check",
+)
+LESSON_BANNERS = (
+    "This lesson explains the idea. It does not show the moves that pass the tests.",
+    "This lesson gives away the answer. It names the move that solves the kata.",
 )
 _FENCE = re.compile(r"```.*?```", re.DOTALL)
 _LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?")
@@ -156,6 +167,7 @@ def _folder_faults(
     faults.extend(_prompt(catalog, folder))
     faults.extend(_hints(catalog, folder))
     faults.extend(_walkthrough(catalog, folder))
+    faults.extend(_lesson(catalog, folder))
     for name in LINKED:
         faults.extend(_links(catalog, folder, name))
     python = folder / "test_kata.py"
@@ -213,6 +225,38 @@ def _hints(catalog: Path, folder: Path) -> list[str]:
     except ValueError as error:
         return [f"{display}: hints: {error}"]
     return []
+
+
+def _lesson(catalog: Path, folder: Path) -> list[str]:
+    path = folder / "lesson.md"
+    if not path.is_file():
+        return []
+    text = _read(path)
+    display = _display(catalog, folder, path.name)
+    faults = []
+    title = _title(folder)
+    if title is not None and not text.startswith(f"# Lesson: {title}\n"):
+        faults.append(f"{display}: title: expected '# Lesson: {title}'")
+    head = text[:600]
+    present = [banner for banner in LESSON_BANNERS if banner in head]
+    if len(present) != 1:
+        faults.append(f"{display}: banner: expected one idea or answer line")
+    positions = []
+    for heading in LESSON_SECTIONS:
+        found = text.find("\n" + heading + "\n")
+        if found < 0:
+            faults.append(f"{display}: section: missing {heading}")
+        positions.append(found)
+    if positions and all(found >= 0 for found in positions) and positions != sorted(positions):
+        faults.append(f"{display}: section: out of order")
+    check_at = text.rfind("\n## Check\n")
+    if check_at >= 0 and "?" not in text[check_at:]:
+        faults.append(f"{display}: check: missing a question")
+    for fence in ("```python", "```javascript", "```js", "```py"):
+        if fence in text:
+            faults.append(f"{display}: code: lesson keeps the sheet closed")
+            break
+    return faults
 
 
 def _walkthrough(catalog: Path, folder: Path) -> list[str]:

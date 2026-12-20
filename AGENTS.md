@@ -38,11 +38,12 @@ Read `prompt.md` and `meta.json` for that kata. When they ask about a line in a 
 Leave these closed until they ask for that file:
 
 - `hints.md`
+- `lesson.md`
 - `walkthrough.md`
 - `reference.py` and `reference.js`
 - `test_kata.py` and `test_kata.js`
-- any other kata's solution, reference, or walkthrough
+- any other kata's solution, reference, lesson, or walkthrough
 
-A request for a hint opens the next hint only. `uv run dojo hint <id>` does that. A request to be taught the pattern, or to open the lesson, opens `walkthrough.md`.
+A request for a hint opens the next hint only. `uv run dojo hint <id>` does that. A request for what the thing is, why it matters, or how it is used opens `lesson.md`. Read the banner first. If the lesson says it gives away the answer, say that before you teach the move. Teach one section, then stop. A request to be taught the pattern, or to open the walkthrough, opens `walkthrough.md`.
 
 Do not edit `solution.py` or `solution.js` unless they ask you to change the sheet. Do not run `dojo test`, `dojo check`, or `dojo grade`.

@@ -1,0 +1,9 @@
+{
+  "id": "live-tally",
+  "slug": "live-tally",
+  "title": "Live tally",
+  "pattern": "state machine",
+  "difficulty": "easy",
+  "minutes": 20,
+  "order": 860
+}

@@ -32,6 +32,7 @@ REQUIRED = (
     "test_kata.py",
     "walkthrough.md",
     "hints.md",
+    "lesson.md",
 )
 
 

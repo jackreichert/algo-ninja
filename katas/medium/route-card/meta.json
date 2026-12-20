@@ -1,0 +1,9 @@
+{
+  "id": "route-card",
+  "slug": "route-card",
+  "title": "Route card",
+  "pattern": "state machine",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 880
+}

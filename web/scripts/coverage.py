@@ -23,6 +23,7 @@ PRIVATE_NAMES = (
     "reference.js",
     "hints.md",
     "walkthrough.md",
+    "lesson.md",
     "solution.py",
     "solution.js",
 )

@@ -1,0 +1,9 @@
+{
+  "id": "dock-light",
+  "slug": "dock-light",
+  "title": "Dock light",
+  "pattern": "state machine",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 850
+}

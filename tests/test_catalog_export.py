@@ -62,7 +62,7 @@ def _write(
     if aliases:
         meta["aliases"] = aliases
     (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
-    for name in ("reference.py", "solution.py", "hints.md", "walkthrough.md"):
+    for name in ("reference.py", "solution.py", "hints.md", "walkthrough.md", "lesson.md"):
         (folder / name).write_text(SENTINEL + " " + name + "\n", encoding="utf-8")
     private = folder / "fixtures"
     private.mkdir()
@@ -92,6 +92,7 @@ def test_display_shape_is_versioned_and_canonical(tmp_path):
     assert "reference.py" not in text
     assert "hints.md" not in text
     assert "walkthrough.md" not in text
+    assert "lesson.md" not in text
     assert "solution.py" not in text
 
 
@@ -149,5 +150,5 @@ def test_live_export_round_trips_legacy_identity_without_a_build_file():
         assert [item["id"] for item in bucket["items"]] == expected
     for item in items:
         assert set(item) == {"id", "slug", "title", "minutes"}
-    for banned in ("reference.py", "solution.py", "solution.js", "hints.md", "walkthrough.md"):
+    for banned in ("reference.py", "solution.py", "solution.js", "hints.md", "walkthrough.md", "lesson.md"):
         assert banned not in text
