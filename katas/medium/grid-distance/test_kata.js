@@ -14,15 +14,33 @@ test("examples", () => {
   const plan = ["S.", ".#", ".E"];
   assert.equal(gridDistance(plan), 3);
   assert.deepEqual(plan, ["S.", ".#", ".E"]);
+});
+
+test("examples_1", () => {
   assert.equal(gridDistance(["S#E"]), null);
+});
+
+test("examples_2", () => {
   assert.equal(gridDistance(["SE"]), 1);
+});
+
+test("examples_3", () => {
   assert.equal(gridDistance(["S.E"]), 2);
 });
 
-test("routes", () => {
+test("routes_1", () => {
   assert.equal(gridDistance(["S", "E"]), 1);
+});
+
+test("routes_2", () => {
   assert.equal(gridDistance(["S#", "#E"]), null);
+});
+
+test("routes_3", () => {
   assert.equal(gridDistance(["SE", ".."]), 1);
+});
+
+test("routes_4", () => {
   assert.equal(gridDistance(["S.", "##", ".E"]), null);
 });
 
@@ -37,4 +55,8 @@ void readFileSync;
 
 test("diagonal exit behind walls", () => {
   assert.deepEqual(gridDistance(["S#", "#E"]), null);
+});
+
+test("test_public_example_1", () => {
+  assert.deepEqual(gridDistance(["S.", ".#", ".E"]), 3);
 });

@@ -20,7 +20,10 @@ def test_flat_join_skips_a_point():
     buildings = [[0, 2, 3], [2, 5, 3]]
     assert skyline(buildings) == [[0, 3], [5, 0]]
     assert buildings == [[0, 2, 3], [2, 5, 3]]
-    assert skyline([]) == []
     swapped = [[2, 5, 3], [0, 2, 3]]
     assert skyline(swapped) == [[0, 3], [5, 0]]
     assert swapped == [[2, 5, 3], [0, 2, 3]]
+
+
+def test_flat_join_skips_a_point_1():
+    assert skyline([]) == []

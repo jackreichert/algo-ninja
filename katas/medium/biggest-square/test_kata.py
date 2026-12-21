@@ -13,11 +13,27 @@ def test_examples():
         ["1", "0", "0", "1", "0"],
     ]
     assert biggest_square(grid) == 4
-    assert biggest_square([["0"]]) == 0
-    assert biggest_square([["1"]]) == 1
     assert grid[0] == ["1", "0", "1", "0", "0"]
 
-def test_edges():
+
+def test_examples_1():
+    assert biggest_square([["0"]]) == 0
+
+
+def test_examples_2():
+    assert biggest_square([["1"]]) == 1
+
+def test_edges_1():
     assert biggest_square([]) == 0
+
+
+def test_edges_2():
     assert biggest_square([["1", "1"], ["1", "1"]]) == 4
+
+
+def test_edges_3():
     assert biggest_square([["1", "1", "1"], ["1", "1", "1"]]) == 4
+
+
+def test_public_example_1():
+    assert biggest_square([['1', '0', '1', '0', '0'], ['1', '0', '1', '1', '1'], ['1', '1', '1', '1', '1'], ['1', '0', '0', '1', '0']]) == 4

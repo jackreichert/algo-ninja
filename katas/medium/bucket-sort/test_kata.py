@@ -49,3 +49,15 @@ def test_rejects_negatives():
         bucket_sort([-1, 2])
     with pytest.raises(ValueError):
         bucket_sort([1, -1])
+
+
+def test_public_example_1():
+    assert bucket_sort([8, 1, 4, 9, 2]) == [1, 2, 4, 8, 9]
+
+
+def test_public_example_2():
+    assert bucket_sort([0, 0, 3]) == [0, 0, 3]
+
+
+def test_public_example_3():
+    assert bucket_sort([]) == []

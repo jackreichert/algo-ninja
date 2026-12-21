@@ -174,6 +174,10 @@ Use the second sentence when the lecture names the move that solves the kata. Ke
 
 ### References and tests
 
+Give each published function call its own test in both languages. Use a direct assertion with literal arguments, as in the [Python](templates/kata/test_kata.py) and [JavaScript](templates/kata/test_kata.js) templates. Put mutation checks, setup, and additional edge cases in separate tests. Keep dependent steps together when testing a stateful scenario, such as pushing and popping the same stack.
+
+The browser numbers published calls in prompt order, followed by the remaining named tests in native order. Each test counts once. Run `npm --prefix web run build` to catch missing or ambiguous example mappings.
+
 `test_kata.py` and `test_kata.js` load the kata the way the template does. The browser adapters are the ones the site already uses. Python tests are plain `test_` functions. The supported imports are the loader, `pathlib`, `pytest`, `os`, `random`, and `re`. `pytest.raises` is only for `ValueError` and `KeyError`. JavaScript uses the template's `node:test` loader and `assert.equal`, `notEqual`, `deepEqual`, `throws`, `fail`, or `doesNotMatch`.
 
 A suite with no collected test is `tests: no tests discovered`. A form the adapter rejects is the `adapter` field. Both name the test file.

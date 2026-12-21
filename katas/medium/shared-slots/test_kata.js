@@ -18,6 +18,12 @@ test("shared_endpoint", () => {
   assert.deepEqual(sharedSlots(left, right), [[2, 2]]);
   assert.deepEqual(left, [[1, 2]]);
   assert.deepEqual(right, [[2, 3]]);
+});
+
+test("shared_endpoint_1", () => {
   assert.deepEqual(sharedSlots([], [[1, 4]]), []);
+});
+
+test("shared_endpoint_2", () => {
   assert.deepEqual(sharedSlots([[1, 10]], [[2, 3], [4, 5]]), [[2, 3], [4, 5]]);
 });

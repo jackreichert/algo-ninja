@@ -9,24 +9,63 @@ const kataDir = path.dirname(fileURLToPath(import.meta.url));
 const kata = await loadKata(kataDir);
 const { routeCard } = kata;
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(routeCard("in", ["out"], [["in", "a", "mid"], ["mid", "b", "out"]], "ab"), true);
+});
+
+test("examples_2", () => {
   assert.equal(routeCard("in", ["out"], [["in", "a", "mid"], ["mid", "b", "out"]], "a"), false);
+});
+
+test("examples_3", () => {
   assert.equal(routeCard("in", ["in"], [], ""), true);
+});
+
+test("examples_4", () => {
   assert.equal(routeCard("in", ["out"], [], ""), false);
+});
+
+test("examples_5", () => {
   assert.equal(routeCard("in", ["out"], [["in", "a", "out"]], "b"), false);
+});
+
+test("examples_6", () => {
   assert.equal(routeCard("in", ["out"], [["in", "a", "out"], ["in", "a", "out"]], "a"), true);
+});
+
+test("examples_7", () => {
   assert.equal(routeCard("in", ["out"], [["in", "😀", "out"]], "😀"), true);
 });
 
-test("paths", () => {
+test("paths_1", () => {
   assert.equal(routeCard("in", ["in"], [["in", "a", "in"]], "aaa"), true);
+});
+
+test("paths_2", () => {
   assert.equal(routeCard("in", ["out"], [["in", "a", "mid"]], "ab"), false);
+});
+
+test("paths_3", () => {
   assert.equal(routeCard("in", ["in"], [["in", "a", "out"]], "a"), false);
+});
+
+test("paths_4", () => {
   assert.equal(routeCard("in", [], [["in", "a", "in"]], ""), false);
+});
+
+test("paths_5", () => {
   assert.equal(routeCard("in", [], [], "a"), false);
+});
+
+test("paths_6", () => {
   assert.equal(routeCard("in", ["out", "out"], [["in", "a", "out"]], "a"), true);
+});
+
+test("paths_7", () => {
   assert.equal(routeCard("In", ["out"], [["in", "a", "out"]], "a"), false);
+});
+
+test("paths_8", () => {
   assert.equal(
     routeCard(
       "in",

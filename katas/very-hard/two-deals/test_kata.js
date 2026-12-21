@@ -8,9 +8,15 @@ import { loadKata } from "../../../dojo/load_kata.js";
 const kataDir = path.dirname(fileURLToPath(import.meta.url));
 const { twoDeals } = await loadKata(kataDir);
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(twoDeals([3, 3, 5, 0, 0, 3, 1, 4]), 6);
+});
+
+test("examples_2", () => {
   assert.equal(twoDeals([1, 2, 3, 4, 5]), 4);
+});
+
+test("examples_3", () => {
   assert.equal(twoDeals([7, 6, 4, 3, 1]), 0);
 });
 
@@ -18,6 +24,9 @@ test("empty_prices", () => {
   const prices = [];
   assert.equal(twoDeals(prices), 0);
   assert.deepEqual(prices, []);
+});
+
+test("empty_prices_1", () => {
   assert.equal(twoDeals([4]), 0);
 });
 

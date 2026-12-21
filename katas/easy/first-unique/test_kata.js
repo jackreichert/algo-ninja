@@ -12,17 +12,35 @@ const { firstUnique } = kata;
 
 void readFileSync;
 
-test("test_examples", () => {
+test("test_examples_1", () => {
   assert.equal(firstUnique("abacab"), "c");
+});
+
+test("test_examples_2", () => {
   assert.equal(firstUnique("aabb"), null);
+});
+
+test("test_examples_3", () => {
   assert.equal(firstUnique(""), null);
+});
+
+test("test_examples_4", () => {
   assert.equal(firstUnique("Aa"), "A");
 });
 
-test("test_later_unique_and_space", () => {
+test("test_later_unique_and_space_1", () => {
   assert.equal(firstUnique("aabbc"), "c");
+});
+
+test("test_later_unique_and_space_2", () => {
   assert.equal(firstUnique("x"), "x");
+});
+
+test("test_later_unique_and_space_3", () => {
   assert.equal(firstUnique("  a "), "a");
+});
+
+test("test_later_unique_and_space_4", () => {
   assert.equal(firstUnique("zzy"), "y");
 });
 

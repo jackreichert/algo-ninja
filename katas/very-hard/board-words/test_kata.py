@@ -19,4 +19,11 @@ def test_examples():
 def test_once_and_empty():
     board = [["a", "b"], ["c", "d"]]
     assert board_words(board, ["abdc", "ab", "ab", "aa"]) == ["ab", "abdc"]
+
+
+def test_once_and_empty_1():
     assert board_words([], ["a"]) == []
+
+
+def test_public_example_1():
+    assert board_words([['o', 'a', 'a', 'n'], ['e', 't', 'a', 'e'], ['i', 'h', 'k', 'r'], ['i', 'f', 'l', 'v']], ['oath', 'pea', 'eat', 'rain']) == ['eat', 'oath']

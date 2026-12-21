@@ -12,21 +12,39 @@ const { warmerSpan } = kata;
 
 void readFileSync;
 
-test("test_examples", () => {
+test("test_examples_1", () => {
   assert.deepEqual(warmerSpan([73, 74, 75, 71, 69, 72, 76, 73]), [1, 1, 4, 2, 1, 1, 0, 0]);
+});
+
+test("test_examples_2", () => {
   assert.deepEqual(warmerSpan([30, 40, 50, 60]), [1, 1, 1, 0]);
+});
+
+test("test_examples_3", () => {
   assert.deepEqual(warmerSpan([30, 60, 90]), [1, 1, 0]);
+});
+
+test("test_examples_4", () => {
   assert.deepEqual(warmerSpan([]), []);
 });
 
-test("test_equals_do_not_count_as_warmer", () => {
+test("test_equals_do_not_count_as_warmer_1", () => {
   assert.deepEqual(warmerSpan([5, 5, 5]), [0, 0, 0]);
+});
+
+test("test_equals_do_not_count_as_warmer_2", () => {
   assert.deepEqual(warmerSpan([5, 4, 5]), [0, 1, 0]);
 });
 
-test("test_decreasing_and_single", () => {
+test("test_decreasing_and_single_1", () => {
   assert.deepEqual(warmerSpan([9, 8, 7]), [0, 0, 0]);
+});
+
+test("test_decreasing_and_single_2", () => {
   assert.deepEqual(warmerSpan([1]), [0]);
+});
+
+test("test_decreasing_and_single_3", () => {
   assert.deepEqual(warmerSpan([-2, -2, -1]), [2, 1, 0]);
 });
 

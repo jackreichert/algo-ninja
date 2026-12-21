@@ -26,3 +26,11 @@ def test_last_line_stays_left_aligned():
     lines = text_justify(["What", "must", "be", "acknowledgment", "shall", "be"], 16)
     assert lines == ["What   must   be", "acknowledgment  ", "shall be        "]
     assert [len(line) for line in lines] == [16, 16, 16]
+
+
+def test_public_example_1():
+    assert text_justify(['This', 'is', 'an', 'example', 'of', 'text', 'justification.'], 16) == ['This    is    an', 'example  of text', 'justification.  ']
+
+
+def test_public_example_2():
+    assert text_justify(['Science', 'is', 'what', 'we', 'understand', 'well', 'enough', 'to', 'explain', 'to', 'a', 'computer.', 'Art', 'is', 'everything', 'else', 'we', 'do'], 20) == ['Science  is  what we', 'understand      well', 'enough to explain to', 'a  computer.  Art is', 'everything  else  we', 'do                  ']

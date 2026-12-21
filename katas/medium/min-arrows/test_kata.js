@@ -8,9 +8,15 @@ import { loadKata } from "../../../dojo/load_kata.js";
 const kataDir = path.dirname(fileURLToPath(import.meta.url));
 const { minArrows } = await loadKata(kataDir);
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(minArrows([[10, 16], [2, 8], [1, 6], [7, 12]]), 2);
+});
+
+test("examples_2", () => {
   assert.equal(minArrows([[1, 2], [3, 4]]), 2);
+});
+
+test("examples_3", () => {
   assert.equal(minArrows([]), 0);
 });
 

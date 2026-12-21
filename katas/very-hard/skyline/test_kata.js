@@ -19,8 +19,11 @@ test("flat_join_skips_a_point", () => {
   const buildings = [[0, 2, 3], [2, 5, 3]];
   assert.deepEqual(skyline(buildings), [[0, 3], [5, 0]]);
   assert.deepEqual(buildings, [[0, 2, 3], [2, 5, 3]]);
-  assert.deepEqual(skyline([]), []);
   const swapped = [[2, 5, 3], [0, 2, 3]];
   assert.deepEqual(skyline(swapped), [[0, 3], [5, 0]]);
   assert.deepEqual(swapped, [[2, 5, 3], [0, 2, 3]]);
+});
+
+test("flat_join_skips_a_point_1", () => {
+  assert.deepEqual(skyline([]), []);
 });

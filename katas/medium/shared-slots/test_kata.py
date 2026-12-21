@@ -14,5 +14,11 @@ def test_shared_endpoint():
     assert shared_slots(left, right) == [[2, 2]]
     assert left == [[1, 2]]
     assert right == [[2, 3]]
+
+
+def test_shared_endpoint_1():
     assert shared_slots([], [[1, 4]]) == []
+
+
+def test_shared_endpoint_2():
     assert shared_slots([[1, 10]], [[2, 3], [4, 5]]) == [[2, 3], [4, 5]]

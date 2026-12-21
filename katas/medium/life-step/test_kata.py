@@ -17,7 +17,13 @@ def test_lone_cell_dies():
     board = [[1]]
     assert life_step(board) == [[0]]
     assert board == [[1]]
+
+
+def test_lone_cell_dies_1():
     assert life_step([[1, 1], [1, 1]]) == [[1, 1], [1, 1]]
+
+
+def test_lone_cell_dies_2():
     assert life_step([]) == []
 
 def test_four_neighbors_dies():

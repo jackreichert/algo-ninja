@@ -49,3 +49,15 @@ def test_rejects_negatives():
         radix_sort([-1, 2])
     with pytest.raises(ValueError):
         radix_sort([1, -1])
+
+
+def test_public_example_1():
+    assert radix_sort([32, 5, 41, 8]) == [5, 8, 32, 41]
+
+
+def test_public_example_2():
+    assert radix_sort([0, 10, 2]) == [0, 2, 10]
+
+
+def test_public_example_3():
+    assert radix_sort([]) == []

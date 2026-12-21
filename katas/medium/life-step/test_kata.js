@@ -19,7 +19,13 @@ test("lone_cell_dies", () => {
   const board = [[1]];
   assert.deepEqual(lifeStep(board), [[0]]);
   assert.deepEqual(board, [[1]]);
+});
+
+test("lone_cell_dies_1", () => {
   assert.deepEqual(lifeStep([[1, 1], [1, 1]]), [[1, 1], [1, 1]]);
+});
+
+test("lone_cell_dies_2", () => {
   assert.deepEqual(lifeStep([]), []);
 });
 

@@ -7,24 +7,63 @@ from dojo.loader import load_kata
 route_card = load_kata(Path(__file__).parent).route_card
 
 
-def test_examples():
+def test_examples_1():
     assert route_card("in", ["out"], [("in", "a", "mid"), ("mid", "b", "out")], "ab") is True
+
+
+def test_examples_2():
     assert route_card("in", ["out"], [("in", "a", "mid"), ("mid", "b", "out")], "a") is False
+
+
+def test_examples_3():
     assert route_card("in", ["in"], [], "") is True
+
+
+def test_examples_4():
     assert route_card("in", ["out"], [], "") is False
+
+
+def test_examples_5():
     assert route_card("in", ["out"], [("in", "a", "out")], "b") is False
+
+
+def test_examples_6():
     assert route_card("in", ["out"], [("in", "a", "out"), ("in", "a", "out")], "a") is True
+
+
+def test_examples_7():
     assert route_card("in", ["out"], [("in", "😀", "out")], "😀") is True
 
 
-def test_paths():
+def test_paths_1():
     assert route_card("in", ["in"], [("in", "a", "in")], "aaa") is True
+
+
+def test_paths_2():
     assert route_card("in", ["out"], [("in", "a", "mid")], "ab") is False
+
+
+def test_paths_3():
     assert route_card("in", ["in"], [("in", "a", "out")], "a") is False
+
+
+def test_paths_4():
     assert route_card("in", [], [("in", "a", "in")], "") is False
+
+
+def test_paths_5():
     assert route_card("in", [], [], "a") is False
+
+
+def test_paths_6():
     assert route_card("in", ["out", "out"], [("in", "a", "out")], "a") is True
+
+
+def test_paths_7():
     assert route_card("In", ["out"], [("in", "a", "out")], "a") is False
+
+
+def test_paths_8():
     assert (
         route_card(
             "in",

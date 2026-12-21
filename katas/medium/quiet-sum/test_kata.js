@@ -12,17 +12,35 @@ const { quietSum } = kata;
 
 void readFileSync;
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(quietSum([2, 7, 9, 3, 1]), 12);
+});
+
+test("examples_2", () => {
   assert.equal(quietSum([1, 2]), 2);
+});
+
+test("examples_3", () => {
   assert.equal(quietSum([5]), 5);
+});
+
+test("examples_4", () => {
   assert.equal(quietSum([]), 0);
 });
 
-test("skips", () => {
+test("skips_1", () => {
   assert.equal(quietSum([4, 1, 4]), 8);
+});
+
+test("skips_2", () => {
   assert.equal(quietSum([0, 0, 0]), 0);
+});
+
+test("skips_3", () => {
   assert.equal(quietSum([2, 1, 1, 2]), 4);
+});
+
+test("skips_4", () => {
   assert.equal(quietSum([9, 1, 1, 9]), 18);
 });
 

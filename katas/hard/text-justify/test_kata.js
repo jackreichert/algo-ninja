@@ -32,3 +32,11 @@ test("last_line_stays_left_aligned", () => {
   assert.deepEqual(lines, ["What   must   be", "acknowledgment  ", "shall be        "]);
   assert.deepEqual(lines.map((line) => line.length), [16, 16, 16]);
 });
+
+test("test_public_example_1", () => {
+  assert.deepEqual(textJustify(["This", "is", "an", "example", "of", "text", "justification."], 16), ["This    is    an", "example  of text", "justification.  "]);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(textJustify(["Science", "is", "what", "we", "understand", "well", "enough", "to", "explain", "to", "a", "computer.", "Art", "is", "everything", "else", "we", "do"], 20), ["Science  is  what we", "understand      well", "enough to explain to", "a  computer.  Art is", "everything  else  we", "do                  "]);
+});

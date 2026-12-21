@@ -20,8 +20,17 @@ def test_examples():
     assert extra_road(4, roads) == [2, 0]
     assert extra_road(4, roads) is not roads[2]
     assert roads[2] == [2, 0]
+
+
+def test_examples_1():
     assert extra_road(4, [[0, 1], [1, 2], [0, 2], [2, 3]]) == [0, 2]
+
+
+def test_examples_2():
     assert extra_road(2, [[0, 1], [0, 1]]) == [0, 1]
+
+
+def test_examples_3():
     assert extra_road(1, [[0, 0]]) == [0, 0]
 
 
@@ -46,3 +55,7 @@ def test_validate_roads_after_the_first_cycle():
         extra_road(3, [[0, 1], [1, 0], [2, 3]])
     with pytest.raises(ValueError):
         extra_road(4, [[0, 1], [1, 0], [2, 3], [3, 2]])
+
+
+def test_public_example_1():
+    assert extra_road(4, [[0, 1], [1, 2], [2, 0], [2, 3]]) == [2, 0]

@@ -8,8 +8,11 @@ const kataDir = path.dirname(fileURLToPath(import.meta.url));
 const kata = await loadKata(kataDir);
 const { sampleKata } = kata;
 
-test("examples", () => {
+test("two values", () => {
   assert.equal(sampleKata([1, 2]), 3);
+});
+
+test("empty", () => {
   assert.equal(sampleKata([]), 0);
 });
 

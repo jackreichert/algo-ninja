@@ -43,3 +43,15 @@ test("rejects negatives", () => {
   assert.throws(() => radixSort([-1, 2]), Error);
   assert.throws(() => radixSort([1, -1]), Error);
 });
+
+test("test_public_example_1", () => {
+  assert.deepEqual(radixSort([32, 5, 41, 8]), [5, 8, 32, 41]);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(radixSort([0, 10, 2]), [0, 2, 10]);
+});
+
+test("test_public_example_3", () => {
+  assert.deepEqual(radixSort([]), []);
+});

@@ -34,8 +34,17 @@ def test_example():
     assert roads == snapshot
     assert cheapest_route(4, roads, 3, 3) == 0
     assert cheapest_route(4, roads, 3, 0) is None
+
+
+def test_example_1():
     assert cheapest_route(3, [[0, 1, 0], [1, 2, 0]], 0, 2) == 0
+
+
+def test_example_2():
     assert cheapest_route(2, [[0, 1, 5], [0, 1, 2]], 0, 1) == 2
+
+
+def test_example_3():
     assert cheapest_route(2, [[0, 1, 3]], 1, 0) is None
 
 
@@ -66,3 +75,15 @@ def test_zero_cost_cycle_and_parallel_roads():
 def test_reject_numeric_strings_in_roads():
     with pytest.raises(ValueError):
         cheapest_route(1, [[0, 0, "1"]], 0, 0)
+
+
+def test_public_example_1():
+    assert cheapest_route(4, [[0, 1, 1], [0, 2, 4], [1, 2, 1], [1, 3, 6], [2, 3, 2]], 0, 3) == 4
+
+
+def test_public_example_2():
+    assert cheapest_route(4, [[0, 1, 1], [0, 2, 4], [1, 2, 1], [1, 3, 6], [2, 3, 2]], 3, 3) == 0
+
+
+def test_public_example_3():
+    assert cheapest_route(4, [[0, 1, 1], [0, 2, 4], [1, 2, 1], [1, 3, 6], [2, 3, 2]], 3, 0) is None

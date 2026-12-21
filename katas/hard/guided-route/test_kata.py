@@ -54,11 +54,29 @@ def test_examples():
     plan = ["S.9", ".2E"]
     assert guided_route(plan) == 4
     assert plan == ["S.9", ".2E"]
+
+
+def test_examples_1():
     assert guided_route(["S.9E", "...."]) == 5
+
+
+def test_examples_2():
     assert guided_route(["SE"]) == 1
+
+
+def test_examples_3():
     assert guided_route(["S#E"]) is None
+
+
+def test_examples_4():
     assert guided_route(["S2E"]) == 3
+
+
+def test_examples_5():
     assert guided_route(["S", "E"]) == 1
+
+
+def test_examples_6():
     assert guided_route(["S9", ".E"]) == 2
 
 
@@ -83,3 +101,7 @@ def test_invalid():
 
 def test_cheaper_longer_detour():
     assert guided_route(["S99E", "...."]) == 5
+
+
+def test_public_example_1():
+    assert guided_route(['S.9', '.2E']) == 4

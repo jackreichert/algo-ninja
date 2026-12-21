@@ -10,14 +10,23 @@ const kata = await loadKata(kataDir);
 
 const { shortCodes } = kata;
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(shortCodes([["a", 5], ["b", 2], ["c", 1]]), 11);
+});
+
+test("examples_2", () => {
   assert.equal(shortCodes([["a", 4]]), 0);
+});
+
+test("examples_3", () => {
   assert.equal(shortCodes([["a", 1], ["b", 1]]), 2);
 });
 
-test("ties", () => {
+test("ties_1", () => {
   assert.equal(shortCodes([["a", 1], ["b", 1], ["c", 1], ["d", 1]]), 8);
+});
+
+test("ties_2", () => {
   assert.equal(shortCodes([["a", 3], ["b", 3], ["c", 3], ["d", 3]]), 24);
 });
 

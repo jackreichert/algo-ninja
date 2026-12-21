@@ -39,17 +39,32 @@ function scan(weights, days) {
 }
 
 test("examples", () => {
-  assert.equal(ferryLoad([1, 2, 3, 4, 5], 3), 6);
-  assert.equal(ferryLoad([1, 2, 3, 4, 5], 1), 15);
-  assert.equal(ferryLoad([1, 2, 3, 4, 5], 5), 5);
-  assert.equal(ferryLoad([3, 2, 2, 4, 1, 4], 3), 6);
-  assert.equal(ferryLoad([10], 1), 10);
   const weights = [4, 2, 8, 1, 3, 5];
   const snapshot = weights.slice();
   for (let days = 1; days <= weights.length; days += 1) {
     assert.equal(ferryLoad(weights, days), scan(weights, days));
   }
   assert.deepEqual(weights, snapshot);
+});
+
+test("examples_1", () => {
+  assert.equal(ferryLoad([1, 2, 3, 4, 5], 3), 6);
+});
+
+test("examples_2", () => {
+  assert.equal(ferryLoad([1, 2, 3, 4, 5], 1), 15);
+});
+
+test("examples_3", () => {
+  assert.equal(ferryLoad([1, 2, 3, 4, 5], 5), 5);
+});
+
+test("examples_4", () => {
+  assert.equal(ferryLoad([3, 2, 2, 4, 1, 4], 3), 6);
+});
+
+test("examples_5", () => {
+  assert.equal(ferryLoad([10], 1), 10);
 });
 
 test("invalid", () => {

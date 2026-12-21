@@ -40,3 +40,11 @@ def test_a_longer_list():
         raise AssertionError(
             "Return a new list. This result is the input object itself."
         )
+
+
+def test_public_example_1():
+    assert bubble_sort([5, 1, 4, 2]) == [1, 2, 4, 5]
+
+
+def test_public_example_2():
+    assert bubble_sort([]) == []

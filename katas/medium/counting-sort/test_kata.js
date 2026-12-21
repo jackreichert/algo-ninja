@@ -38,3 +38,15 @@ test("a longer list", () => {
   assert.deepEqual(values, snapshot);
   assert.notEqual(result, values);
 });
+
+test("test_public_example_1", () => {
+  assert.deepEqual(countingSort([4, 1, 3, 1, 2]), [1, 1, 2, 3, 4]);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(countingSort([-1, 2, -1]), [-1, -1, 2]);
+});
+
+test("test_public_example_3", () => {
+  assert.deepEqual(countingSort([]), []);
+});

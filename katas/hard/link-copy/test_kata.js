@@ -16,11 +16,21 @@ test("examples", () => {
   assert.notEqual(copied[0], nodes[0]);
   nodes[0][0] = 99;
   assert.equal(copied[0][0], 7);
+});
+
+test("examples_1", () => {
   assert.deepEqual(linkCopy([]), []);
 });
 
 test("self_index", () => {
-  assert.deepEqual(linkCopy([[4, 0]]), [[4, 0]]);
   const lone = [[4, null]];
   assert.notEqual(linkCopy(lone)[0], lone[0]);
+});
+
+test("self_index_1", () => {
+  assert.deepEqual(linkCopy([[4, 0]]), [[4, 0]]);
+});
+
+test("test_public_example_1", () => {
+  assert.deepEqual(linkCopy([[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]), [[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]);
 });

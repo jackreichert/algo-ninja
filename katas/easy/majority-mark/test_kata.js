@@ -8,8 +8,11 @@ import { loadKata } from "../../../dojo/load_kata.js";
 const kataDir = path.dirname(fileURLToPath(import.meta.url));
 const { majorityMark } = await loadKata(kataDir);
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(majorityMark([3, 2, 3]), 3);
+});
+
+test("examples_2", () => {
   assert.equal(majorityMark([2, 2, 1, 1, 1, 2, 2]), 2);
 });
 

@@ -19,5 +19,16 @@ test("later_ranks", () => {
   const tree = [3, [1, null, [2, null, null]], [4, null, null]];
   assert.equal(rankKey(tree, 2), 2);
   assert.equal(rankKey(tree, 4), 4);
+});
+
+test("later_ranks_1", () => {
   assert.equal(rankKey([8, null, null], 1), 8);
+});
+
+test("test_public_example_1", () => {
+  assert.deepEqual(rankKey([3, [1, null, [2, null, null]], [4, null, null]], 1), 1);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(rankKey([3, [1, null, [2, null, null]], [4, null, null]], 3), 3);
 });

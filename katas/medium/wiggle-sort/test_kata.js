@@ -8,9 +8,15 @@ import { loadKata } from "../../../dojo/load_kata.js";
 const kataDir = path.dirname(fileURLToPath(import.meta.url));
 const { wiggleSort } = await loadKata(kataDir);
 
-test("examples", () => {
+test("examples_1", () => {
   assert.deepEqual(wiggleSort([1, 5, 1, 1, 6, 4]), [1, 6, 1, 5, 1, 4]);
+});
+
+test("examples_2", () => {
   assert.deepEqual(wiggleSort([1, 3, 2, 2, 3, 1]), [2, 3, 1, 3, 1, 2]);
+});
+
+test("examples_3", () => {
   assert.deepEqual(wiggleSort([1]), [1]);
 });
 

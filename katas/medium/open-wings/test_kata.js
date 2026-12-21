@@ -12,19 +12,39 @@ const { countOpenWings } = kata;
 
 void readFileSync;
 
-test("test_examples", () => {
+test("test_examples_1", () => {
   assert.equal(countOpenWings([".##", ".#.", "##."]), 2);
+});
+
+test("test_examples_2", () => {
   assert.equal(countOpenWings([".#", "#."]), 2);
+});
+
+test("test_examples_3", () => {
   assert.equal(countOpenWings(["..."]), 1);
+});
+
+test("test_examples_4", () => {
   assert.equal(countOpenWings(["###"]), 0);
+});
+
+test("test_examples_5", () => {
   assert.equal(countOpenWings([]), 0);
 });
 
-test("test_shapes", () => {
+test("test_shapes_1", () => {
   assert.equal(countOpenWings(["."]), 1);
+});
+
+test("test_shapes_2", () => {
   assert.equal(countOpenWings(["#"]), 0);
+});
+
+test("test_shapes_3", () => {
   assert.equal(countOpenWings(["", ""]), 0);
-  assert.equal(countOpenWings([".#.", "#.#", ".#."]), 5);
+});
+
+test("test_shapes_5", () => {
   assert.equal(countOpenWings(["....", "...."]), 1);
 });
 

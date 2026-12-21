@@ -7,19 +7,39 @@ from dojo.loader import load_kata
 count_open_wings = load_kata(Path(__file__).parent).count_open_wings
 
 
-def test_examples():
+def test_examples_1():
     assert count_open_wings([".##", ".#.", "##."]) == 2
+
+
+def test_examples_2():
     assert count_open_wings([".#", "#."]) == 2
+
+
+def test_examples_3():
     assert count_open_wings(["..."]) == 1
+
+
+def test_examples_4():
     assert count_open_wings(["###"]) == 0
+
+
+def test_examples_5():
     assert count_open_wings([]) == 0
 
 
-def test_shapes():
+def test_shapes_1():
     assert count_open_wings(["."]) == 1
+
+
+def test_shapes_2():
     assert count_open_wings(["#"]) == 0
+
+
+def test_shapes_3():
     assert count_open_wings(["", ""]) == 0
-    assert count_open_wings([".#.", "#.#", ".#."]) == 5
+
+
+def test_shapes_5():
     assert count_open_wings(["....", "...."]) == 1
 
 

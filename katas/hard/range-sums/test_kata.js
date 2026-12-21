@@ -16,7 +16,16 @@ test("set_replaces_and_leaves_values", () => {
   const values = [1, 3, 5];
   assert.deepEqual(rangeSums(values, [["set", 0, 0], ["sum", 0, 2]]), [8]);
   assert.deepEqual(values, [1, 3, 5]);
+});
+
+test("set_replaces_and_leaves_values_1", () => {
   assert.deepEqual(rangeSums([4], [["sum", 0, 0]]), [4]);
+});
+
+test("set_replaces_and_leaves_values_2", () => {
   assert.deepEqual(rangeSums([1, 3, 5], [["sum", 1, 1]]), [3]);
+});
+
+test("set_replaces_and_leaves_values_3", () => {
   assert.deepEqual(rangeSums([9007199254740992, 1], [["sum", 0, 1]]), [9007199254740993n]);
 });
