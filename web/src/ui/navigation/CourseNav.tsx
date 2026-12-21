@@ -74,7 +74,7 @@ export function CourseNav({kata, onPick, languageMark}: {
           value={query} onChange={event => setQuery(event.target.value)} />
         <select aria-label="Difficulty" value={level} onChange={event => setLevel(event.target.value)}>
           <option value="">All levels</option>
-          {['easy', 'medium', 'hard'].map(name => <option key={name} value={name}>{name}</option>)}
+          {['easy', 'medium', 'hard', 'very-hard'].map(name => <option key={name} value={name}>{name}</option>)}
         </select>
         <button type="button" aria-label="Close catalog" onClick={() => dialog.current?.close()}>×</button>
       </div>

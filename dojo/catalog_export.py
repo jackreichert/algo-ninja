@@ -2,7 +2,7 @@
 
 The CLI reads source metadata through ``discover`` and does not load this
 index. The projection keeps id, slug, title, and minutes, grouped into
-easy, medium, and hard. Solutions, references, hints, walkthroughs, paths,
+easy, medium, hard, and very-hard. Solutions, references, hints, walkthroughs, paths,
 and private fixtures are not included.
 """
 

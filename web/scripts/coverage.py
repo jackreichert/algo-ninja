@@ -125,7 +125,7 @@ def check_display(native: list[dict], text: str) -> list[str]:
         faults.append("display index version")
     buckets = data.get("buckets")
     names = [bucket.get("difficulty") for bucket in buckets] if isinstance(buckets, list) else []
-    if names != ["easy", "medium", "hard"]:
+    if names != ["easy", "medium", "hard", "very-hard"]:
         return faults + ["display buckets"]
     items: list[dict] = []
     seen: set[str] = set()

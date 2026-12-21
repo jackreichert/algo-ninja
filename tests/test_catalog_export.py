@@ -31,6 +31,10 @@ SHAPE = """\
     {
       "difficulty": "hard",
       "items": []
+    },
+    {
+      "difficulty": "very-hard",
+      "items": []
     }
   ]
 }
@@ -78,7 +82,7 @@ def test_empty_index_does_not_read_the_live_catalog():
     text = export_catalog([])
     data = json.loads(text)
     assert data["version"] == 1
-    assert [bucket["difficulty"] for bucket in data["buckets"]] == ["easy", "medium", "hard"]
+    assert [bucket["difficulty"] for bucket in data["buckets"]] == ["easy", "medium", "hard", "very-hard"]
     assert all(bucket["items"] == [] for bucket in data["buckets"])
     assert "phrase-palindrome" not in text
 
@@ -114,10 +118,11 @@ def test_opposite_insertion_orders_export_the_same_bytes(tmp_path):
     assert export_catalog(first) == export_catalog(second)
     assert export_catalog(list(reversed(first))) == export_catalog(first)
     data = json.loads(export_catalog(first))
-    assert [bucket["difficulty"] for bucket in data["buckets"]] == ["easy", "medium", "hard"]
+    assert [bucket["difficulty"] for bucket in data["buckets"]] == ["easy", "medium", "hard", "very-hard"]
     assert [item["id"] for item in data["buckets"][0]["items"]] == ["10", "2", "0"]
     assert [item["id"] for item in data["buckets"][1]["items"]] == ["c"]
     assert [item["id"] for item in data["buckets"][2]["items"]] == ["b"]
+    assert data["buckets"][3]["items"] == []
     assert "old-ten" not in export_catalog(first)
     assert SENTINEL not in export_catalog(first)
     assert catalog.resolve("old-ten", first).id == "10"
@@ -133,7 +138,7 @@ def test_live_export_round_trips_legacy_identity_without_a_build_file():
     assert index.exists() is existed
     data = json.loads(text)
     assert data["version"] == 1
-    assert [bucket["difficulty"] for bucket in data["buckets"]] == ["easy", "medium", "hard"]
+    assert [bucket["difficulty"] for bucket in data["buckets"]] == ["easy", "medium", "hard", "very-hard"]
     items = [item for bucket in data["buckets"] for item in bucket["items"]]
     baseline = {f"{number:02d}" for number in range(1, 87)}
     assert baseline <= {item["id"] for item in items}
@@ -145,7 +150,7 @@ def test_live_export_round_trips_legacy_identity_without_a_build_file():
         "title": "Phrase palindrome",
         "minutes": 15,
     }
-    for difficulty, bucket in zip(("easy", "medium", "hard"), data["buckets"], strict=True):
+    for difficulty, bucket in zip(("easy", "medium", "hard", "very-hard"), data["buckets"], strict=True):
         expected = [kata.id for kata in discover() if kata.difficulty == difficulty]
         assert [item["id"] for item in bucket["items"]] == expected
     for item in items:

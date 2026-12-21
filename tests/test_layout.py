@@ -130,7 +130,7 @@ def test_catalog_has_the_starter_set():
         for path in KATAS.iterdir()
         if path.is_dir() and not path.name.startswith((".", "_"))
     }
-    assert names == {"easy", "medium", "hard"}
+    assert names == {"easy", "medium", "hard", "very-hard"}
     for kata in katas:
         assert kata.path == KATAS / kata.difficulty / kata.slug
     phrase = resolve("01-phrase-palindrome")

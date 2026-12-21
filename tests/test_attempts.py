@@ -257,7 +257,12 @@ def test_show_prints_last_solved_before_the_prompt(tmp_path, monkeypatch, capsys
     _write_sheet(kata_dir, solution="def warmer_span():\n    raise NotImplementedError\n")
     assert _show(_kata(kata_dir), lang="py") == 0
     out = capsys.readouterr().out
-    assert out.startswith("Last solved: 2026-11-25 14:39 UTC  py\n\n# Warmer span\n")
+    prompt = str((kata_dir / "prompt.md").resolve())
+    assert out.startswith("Last solved: 2026-11-25 14:39 UTC  py\n")
+    assert prompt in out
+    assert str((kata_dir / "solution.py").resolve()) in out
+    assert str((kata_dir / "solution.js").resolve()) in out
+    assert f"\n\n# Warmer span\n" in out
     assert last_solved_line("04", "js") == "Last solved: never"
 
 
@@ -273,7 +278,12 @@ def test_show_keeps_solved_at_ahead_of_a_later_archive(tmp_path, monkeypatch, ca
     kata_dir = tmp_path / "04-warmer-span"
     _write_sheet(kata_dir, solution="def warmer_span():\n    raise NotImplementedError\n")
     assert _show(_kata(kata_dir), lang="py") == 0
-    assert capsys.readouterr().out.startswith("Last solved: 2026-11-25 10:00 UTC  py  (1 solve)\n\n")
+    out = capsys.readouterr().out
+    assert out.startswith("Last solved: 2026-11-25 10:00 UTC  py  (1 solve)\n")
+    assert str((kata_dir / "prompt.md").resolve()) in out
+    assert str((kata_dir / "solution.py").resolve()) in out
+    assert str((kata_dir / "solution.js").resolve()) in out
+    assert "\n\n# Warmer span\n" in out
 
 
 def test_backfill_keeps_the_older_same_second_sheet_first(tmp_path, monkeypatch, capsys):
@@ -519,6 +529,17 @@ def test_list_and_patterns_show_both_languages(tmp_path, monkeypatch, capsys):
     assert "py open" in chart and "js solved" in chart
     assert "two pointers" in chart
     assert "0         2       1         1" in chart
+
+
+def test_list_aligns_a_long_id_with_the_slug_column(tmp_path, monkeypatch, capsys):
+    _isolate(tmp_path, monkeypatch)
+    gate = Kata("dock-light", "dock-light", "Dock light", "state machine", "easy", 15, tmp_path)
+    plain = Kata("09", "plain-stack", "Plain stack", "design / stack", "easy", 20, tmp_path)
+    assert _list([gate, plain], lang=None) == 0
+    header, first, second = capsys.readouterr().out.splitlines()[:3]
+    slug_at = header.index("slug")
+    assert first[slug_at : slug_at + len("dock-light")] == "dock-light"
+    assert second[slug_at : slug_at + len("plain-stack")] == "plain-stack"
 
 
 def test_a_passing_grade_does_not_mark_solved(tmp_path, monkeypatch, capsys):

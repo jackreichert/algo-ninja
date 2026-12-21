@@ -78,7 +78,10 @@ def main(argv: list[str] | None = None) -> int:
     nxt.add_argument("--pattern", help="Only katas whose pattern contains this text")
     _add_lang(nxt)
 
-    show = sub.add_parser("show", help="Print when you last solved a kata, then its prompt")
+    show = sub.add_parser(
+        "show",
+        help="Print when you last solved a kata, the paths of its files, then the prompt",
+    )
     show.add_argument("kata", help="Id, slug, or id-slug")
     _add_lang(show)
 
@@ -245,26 +248,41 @@ def _clear(kata: Kata, *, lang: str | None) -> int:
     return 0
 
 
+def _list_widths(katas: list[Kata]) -> tuple[int, int, int, int]:
+    id_width = max([4, *(len(kata.id) for kata in katas)])
+    slug_width = max([20, *(len(kata.slug) for kata in katas)])
+    level_width = max([8, *(len(kata.difficulty) for kata in katas)])
+    pattern_width = max([22, *(len(kata.pattern) for kata in katas)])
+    return id_width, slug_width, level_width, pattern_width
+
+
 def _list(katas: list[Kata], *, lang: str | None) -> int:
     progress = load_progress()
+    id_width, slug_width, level_width, pattern_width = _list_widths(katas)
     if lang is None:
-        print(f"{'id':<4} {'slug':<20} {'level':<8} {'min':>4}  {'pattern':<22} {'py':<6} js")
+        print(
+            f"{'id':<{id_width}} {'slug':<{slug_width}} {'level':<{level_width}} "
+            f"{'min':>4}  {'pattern':<{pattern_width}} {'py':<6} js"
+        )
         for kata in katas:
             py_status = sheet_status(progress, kata.id, "py")
             js_status = sheet_status(progress, kata.id, "js")
             print(
-                f"{kata.id:<4} {kata.slug:<20} {kata.difficulty:<8} {kata.minutes:>4}  "
-                f"{kata.pattern:<22} {py_status:<6} {js_status}"
+                f"{kata.id:<{id_width}} {kata.slug:<{slug_width}} {kata.difficulty:<{level_width}} "
+                f"{kata.minutes:>4}  {kata.pattern:<{pattern_width}} {py_status:<6} {js_status}"
             )
     else:
         if lang == "js":
             print("Language: js")
-        print(f"{'id':<4} {'slug':<20} {'level':<8} {'min':>4}  {'pattern':<22} status")
+        print(
+            f"{'id':<{id_width}} {'slug':<{slug_width}} {'level':<{level_width}} "
+            f"{'min':>4}  {'pattern':<{pattern_width}} status"
+        )
         for kata in katas:
             status = sheet_status(progress, kata.id, lang)
             print(
-                f"{kata.id:<4} {kata.slug:<20} {kata.difficulty:<8} {kata.minutes:>4}  "
-                f"{kata.pattern:<22} {status}"
+                f"{kata.id:<{id_width}} {kata.slug:<{slug_width}} {kata.difficulty:<{level_width}} "
+                f"{kata.minutes:>4}  {kata.pattern:<{pattern_width}} {status}"
             )
     print()
     print(f"Start a clock:  uv run dojo drill{_flag(lang)}")
@@ -332,6 +350,8 @@ def _print_lesson(kata: Kata) -> int:
 
 def _show(kata: Kata, *, lang: str) -> int:
     print(last_solved_line(kata.id, lang))
+    for name in ("prompt.md", "solution.py", "solution.js"):
+        print((kata.path / name).resolve())
     print()
     text = (kata.path / "prompt.md").read_text(encoding="utf-8")
     print(text, end="" if text.endswith("\n") else "\n")
