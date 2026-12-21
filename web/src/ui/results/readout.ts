@@ -19,6 +19,8 @@ function pairs(code: string): {input: string, expected: string}[] | null {
 
 // Published prompt examples only. Hidden tests stay in the result list.
 export function publishedCases(prompt: string, lang: Language, literals?: PublishedCase[]): PublishedCase[] {
+  // The adapters attach indices in this same public catalog order.
+  if (literals?.length) return literals
   const section = prompt.split(/^## /m).find(part => part.startsWith('Examples\n') || part === 'Examples')
   if (!section) return []
   const parts = section.replace(/^Examples\n?/, '').split(/^```/m)
@@ -45,10 +47,6 @@ export function publishedCases(prompt: string, lang: Language, literals?: Publis
     // makes page-wide text queries match twice.
     if (code) cases.push({prose: true})
   })
-  if (literals?.length) {
-    const calls = cases.filter(item => item.input)
-    return calls.length ? calls : literals
-  }
   if (cases.length) return cases
   if (prose.length) return [{prose: true}]
   return []

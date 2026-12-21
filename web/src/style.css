@@ -996,3 +996,8 @@ main.studio {
   header:has(.language-picker) .brand { font-size: 18px; gap: 4px; }
   .language-picker button { padding: 6px; }
 }
+
+.desk .cases button[data-outcome="passed"] { color: #9fe3bf; background: #203e36; }
+.desk .cases button[data-outcome="failed"] { color: #ffb19c; background: #502e2c; }
+.desk .cases button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
+.desk .result .case-link { color: #ffb19c; padding: 4px 8px; text-decoration: underline; }

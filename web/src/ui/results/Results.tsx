@@ -1,6 +1,6 @@
-import {useRef, useState, type KeyboardEvent} from 'react'
+import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
 import {argumentsJson, sameJson} from '../../practice/examples/call'
-import type {Result} from '../../protocol'
+import type {CaseCheck, Result} from '../../protocol'
 import type {Language, Update} from '../../session'
 import {Console} from '../console/Console'
 import {failureParts, publishedCases, type PublishedCase} from './readout'
@@ -73,44 +73,58 @@ function Failure({error}: {error: string}) {
   </>
 }
 
-function Rows({rows}: {rows: Result[]}) {
+function Rows({rows, count, open}: {rows: Result[], count: number, open: (index: number) => void}) {
   return <>
     {rows.map(row => <div className="result" data-id={row.id} data-passed={String(row.passed)} key={row.id}>
       <span className={String(row.passed)}>{row.passed ? '✓ Pass' : '× Fail'}</span> {row.id}
+      {row.checks?.filter(check => !check.passed && check.index < count).map(check =>
+        <button className="case-link" key={check.index} onClick={() => open(check.index)}>
+          View Case {check.index + 1} →
+        </button>)}
       {!row.passed && (row.error ? <Failure error={row.error} /> : <p>This test failed without a diagnostic.</p>)}
     </div>)}
   </>
 }
 
-function Cases({cases, names, argsText, exampleEnabled, onArgs}: {
+function Cases({cases, names, argsText, exampleEnabled, onArgs, index, choose, checks, failed}: {
+  index: number
+  choose: (index: number) => void
+  checks: Map<number, CaseCheck>
+  failed: boolean
   cases: PublishedCase[]
   names: readonly string[]
   argsText: string
   exampleEnabled: boolean
   onArgs: (value: string) => void
 }) {
-  const [index, setIndex] = useState(0)
+  const outcome = checks.get(index)
   if (!cases.length && !exampleEnabled) return <p>This prompt has no published examples.</p>
   const selected = cases[Math.min(index, cases.length - 1)] ?? {prose: true, input: undefined, expected: undefined}
   const published = selected.input ? argumentsJson(selected.input, names) : null
   const unchanged = published !== null && sameJson(parsedJson(argsText), parsedJson(published))
-  const showExpected = !exampleEnabled || unchanged
+  const showExpected = !exampleEnabled || unchanged || !!outcome
   return <>
     <div className="cases" role="group" aria-label="Published examples">
-      {cases.map((item, number) => <button
-        key={number}
-        type="button"
-        aria-pressed={number === Math.min(index, cases.length - 1)}
-        onClick={() => {
-          setIndex(number)
-          if (!item.input) return
-          const json = argumentsJson(item.input, names)
-          if (json !== null) onArgs(json)
-        }}>Case {number + 1}</button>)}
+      {cases.map((_, number) => {
+        const check = checks.get(number)
+        const state = !check ? 'unchecked' : check.passed ? 'passed' : 'failed'
+        return <button
+          key={number}
+          type="button"
+          aria-pressed={number === Math.min(index, cases.length - 1)}
+          data-outcome={state}
+          aria-label={`Case ${number + 1}, ${state}`}
+          onClick={() => choose(number)}>
+          <span aria-hidden="true">{!check ? '○' : check.passed ? '✓' : '×'}</span> Case {number + 1}
+        </button>
+      })}
     </div>
+    {failed && ![...checks.values()].some(check => !check.passed) &&
+      <p className="note">A test failed outside the linked examples. See Results for details.</p>}
     {!cases.length ? <p>Enter arguments as a JSON array.</p> : selected.prose ? <p className="note">This example stays in the prompt. It is not a hidden test.</p> : <dl className="comparison">
       <dt>Input</dt><dd>{selected.input}</dd>
       {showExpected && selected.expected !== undefined && <><dt>Expected</dt><dd>{selected.expected}</dd></>}
+      {outcome && <><dt>Actual</dt><dd>{outcome.actual === '' ? '""' : outcome.actual ?? 'No value returned. See Results.'}</dd></>}
     </dl>}
     {exampleEnabled && !selected.prose && !unchanged &&
       <p className="note">Custom arguments. The result is observed, not graded.</p>}
@@ -125,7 +139,7 @@ function Cases({cases, names, argsText, exampleEnabled, onArgs}: {
         value={argsText}
         onChange={event => onArgs(event.target.value)} />
     </label>}
-    <p className="note">Published examples. They are not the full test list.</p>
+    <p className="note">Published examples. They are not the full test list. Open circles mean no matching assertion ran.</p>
   </>
 }
 
@@ -151,6 +165,38 @@ export function Results({
   const [watch, setWatch] = useState({key: resetKey, starting: false})
   const tabRefs = useRef<Partial<Record<Panel, HTMLButtonElement | null>>>({})
   const cases = publishedCases(prompt, lang, literals)
+  const [index, setIndex] = useState(0)
+  const checks = new Map<number, CaseCheck>()
+  for (const row of status.rows ?? []) {
+    for (const check of row.checks ?? []) {
+      if (check.index < cases.length && checks.get(check.index)?.passed !== false) checks.set(check.index, check)
+    }
+  }
+
+  function choose(number: number) {
+    setIndex(number)
+    const input = cases[number]?.input
+    const next = input && argumentsJson(input, entryNames)
+    if (next) onArgs(next)
+  }
+
+  function openCase(number: number) {
+    choose(number)
+    setTab('Test cases')
+    tabRefs.current['Test cases']?.focus()
+  }
+
+  useEffect(() => { setIndex(0) }, [resetKey])
+  useEffect(() => {
+    const failure = [...checks.values()].find(check => !check.passed)
+    if (!failure) return
+    // Preserve hand-edited inputs. Only replace a preset with another preset.
+    const preset = cases.some(item => item.input && sameJson(parsedJson(argsText),
+      parsedJson(argumentsJson(item.input, entryNames) ?? '')))
+    if (preset) choose(failure.index)
+    else setIndex(failure.index)
+  }, [status.rows])
+
   const pending = status.phase === 'Running' || status.phase.startsWith('Starting')
   const detail = phaseDetail(status)
   const starting = status.phase.startsWith('Starting')
@@ -180,7 +226,7 @@ export function Results({
   }
 
   let resultBody = <p>No result rows for this run.</p>
-  if (status.rows?.length) resultBody = <Rows rows={status.rows} />
+  if (status.rows?.length) resultBody = <Rows rows={status.rows} count={cases.length} open={openCase} />
   else if (pending) resultBody = <p>{pendingCopy(status)}</p>
   else if (status.mode === 'example' && status.phase === 'Example') {
     resultBody = <p>The call finished. Output is in the Console and is not graded.</p>
@@ -210,6 +256,10 @@ export function Results({
         <Cases
           key={resetKey}
           cases={cases}
+          index={index}
+          checks={checks}
+          failed={status.phase === 'Failed'}
+          choose={choose}
           names={entryNames}
           argsText={argsText}
           exampleEnabled={exampleEnabled}
