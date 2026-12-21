@@ -67,7 +67,7 @@ function kataFromHash() {
 function argumentText(item: typeof catalog[number], language: Language) {
   const block = exampleBlock(item)
   const names = block.enabled ? entryNames(block.spec) : []
-  return firstArgumentText(publishedCases(item.prompt, language), names)
+  return firstArgumentText(publishedCases(item.prompt, language, item.literalCases), names)
 }
 
 function App() {
@@ -194,7 +194,7 @@ function App() {
       setStatus({phase: 'Example input', error: parsed.message, mode: 'example'})
       return
     }
-    const expected = publishedExpected(publishedCases(kata.prompt, lang), parsed.args, names)
+    const expected = publishedExpected(publishedCases(kata.prompt, lang, kata.literalCases), parsed.args, names)
     const id = ++runId.current
     const source = text
     const language = lang
@@ -289,7 +289,7 @@ function App() {
           </div>
           <h1 ref={titleRef} tabIndex={-1}>{kata.title}</h1>
           <Prompt kata={kata} lang={lang} />
-          <Guide
+          <Guide key={kata.slug}
             slug={kata.slug}
             depth={store.hintDepth(kata.id)}
             passed={!demo && store.mark(kata.id, lang)?.passed === true}
@@ -348,6 +348,7 @@ function App() {
         {!demo && <Archives items={store.archivesFor(kata.id, lang)} />}
         <Results
           prompt={kata.prompt}
+          literals={kata.literalCases}
           lang={lang}
           testCount={kata[lang].ids.length}
           status={status}

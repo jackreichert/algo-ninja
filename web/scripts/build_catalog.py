@@ -39,6 +39,39 @@ def _prompt(path: Path) -> str:
     return re.sub(r"\[([^\]]+)\]\(\.\./[^)]+\)", r"\1", prompt)
 
 
+def literal_cases(prompt, spec):
+    """Extract public input data only. Never execute example statements."""
+    section = prompt.partition("## Examples\n")[2].partition("\n## ")[0]
+    name = spec["entries"]["py"]
+    cases = []
+    for block in re.findall(r"^```python\n(.*?)^```", section, re.M | re.S):
+        try:
+            statements = ast.parse(block).body
+        except SyntaxError:
+            continue
+        bindings = {}
+        for stmt in statements:
+            if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+                bindings[stmt.targets[0].id] = stmt.value
+                continue
+            if not isinstance(stmt, ast.Expr) or not isinstance(stmt.value, ast.Compare):
+                continue
+            expr = stmt.value
+            call = expr.left
+            if (not isinstance(call, ast.Call) or not isinstance(call.func, ast.Name)
+                    or call.func.id != name or call.keywords or len(call.args) != spec["arity"]
+                    or len(expr.ops) != 1 or not isinstance(expr.ops[0], (ast.Eq, ast.Is))):
+                continue
+            try:
+                args = [ast.literal_eval(bindings.get(a.id, a) if isinstance(a, ast.Name) else a)
+                        for a in call.args]
+                values = ", ".join(json.dumps(a, ensure_ascii=False, allow_nan=False) for a in args)
+            except (TypeError, ValueError):
+                continue
+            cases.append(dict(input=f"{name}({values})", expected=ast.unparse(expr.comparators[0])))
+    return cases
+
+
 def example_spec(item):
     """Expose only simple, matching public entry points from both starters."""
     body = ast.parse(item["py"]["stub"]).body
@@ -100,6 +133,9 @@ def assemble(katas):
         spec = example_spec(item)
         if spec:
             item["example"] = spec
+            examples = literal_cases(item["prompt"], spec)
+            if examples:
+                item["literalCases"] = examples
         catalog.append(item)
     display = export_catalog(katas)
     payload = json.dumps(catalog)

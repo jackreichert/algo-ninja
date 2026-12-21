@@ -130,9 +130,10 @@ function Cases({cases, names, argsText, exampleEnabled, onArgs}: {
 }
 
 export function Results({
-  prompt, lang, testCount, status, logs, onClear, argsText, onArgs, exampleEnabled, entryNames, resetKey,
+  prompt, literals, lang, testCount, status, logs, onClear, argsText, onArgs, exampleEnabled, entryNames, resetKey,
 }: {
   prompt: string
+  literals?: PublishedCase[]
   lang: Language
   testCount: number
   status: Update
@@ -149,7 +150,7 @@ export function Results({
   const [cleared, setCleared] = useState(false)
   const [watch, setWatch] = useState({key: resetKey, starting: false})
   const tabRefs = useRef<Partial<Record<Panel, HTMLButtonElement | null>>>({})
-  const cases = publishedCases(prompt, lang)
+  const cases = publishedCases(prompt, lang, literals)
   const pending = status.phase === 'Running' || status.phase.startsWith('Starting')
   const detail = phaseDetail(status)
   const starting = status.phase.startsWith('Starting')

@@ -18,7 +18,7 @@ function pairs(code: string): {input: string, expected: string}[] | null {
 }
 
 // Published prompt examples only. Hidden tests stay in the result list.
-export function publishedCases(prompt: string, lang: Language): PublishedCase[] {
+export function publishedCases(prompt: string, lang: Language, literals?: PublishedCase[]): PublishedCase[] {
   const section = prompt.split(/^## /m).find(part => part.startsWith('Examples\n') || part === 'Examples')
   if (!section) return []
   const parts = section.replace(/^Examples\n?/, '').split(/^```/m)
@@ -45,6 +45,7 @@ export function publishedCases(prompt: string, lang: Language): PublishedCase[] 
     // makes page-wide text queries match twice.
     if (code) cases.push({prose: true})
   })
+  if (literals?.length && !cases.some(item => item.input)) return literals
   if (cases.length) return cases
   if (prose.length) return [{prose: true}]
   return []
