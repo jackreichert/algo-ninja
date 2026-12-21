@@ -38,11 +38,15 @@ function* trace(index, route) {
     }
     if (position === -1) {
       if (route[0].includes(index.nodesById.get(id).type)) visit(id, 0, step.parent, step.via)
-      for (const edge of index.outgoing.get(id) ?? []) visit(edge.to, -1, step, edge.id)
+      for (const edge of index.outgoing.get(id) ?? []) {
+        if (edge.operation !== 'fail') visit(edge.to, -1, step, edge.id)
+      }
       continue
     }
     const operations = route[position + 1]
     for (const edge of index.outgoing.get(id) ?? []) {
+      // Only an explicit failure route can use a dead-letter handoff.
+      if (edge.operation === 'fail' && !operations.includes('fail')) continue
       if (operations.includes('**')) visit(edge.to, position, step, edge.id)
       else if (!operations.includes('*') && !operations.includes(edge.operation)) continue
       if (route[position + 2].includes(index.nodesById.get(edge.to).type)) {

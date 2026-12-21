@@ -278,6 +278,12 @@ const aggregateLimit = {
       );
     }
     const budget = budgets[0];
+    // A budget reachable through one gateway cannot cover an isolated peer.
+    const detached = members.filter((member) => !reachesTarget(index, member.id, params.budget, null));
+    if (detached.length) {
+      return found("Gap", "Each gateway needs a path to the shared budget.",
+        [budget.id, ...detached.map((member) => member.id)], []);
+    }
     const missing = [budget, ...members].filter((node) => !configuredInteger(node, params.property));
     if (missing.length) {
       const status = params.whenMissing === "detail" ? "Needs detail" : "Gap";
