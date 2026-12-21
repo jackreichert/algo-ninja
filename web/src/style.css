@@ -8,7 +8,7 @@ body {
   color: var(--ink);
   font: 14px/1.58 var(--sans);
 }
-#root { max-width: 1240px; margin: auto; }
+#root { max-width: 80%; margin: auto; }
 .workspace { container: workspace / inline-size; min-width: 0; }
 header, .brand, .sections, .header-tools, .meta, .summary, .actions, footer, .file, .course {
   display: flex;
@@ -76,7 +76,8 @@ header {
 }
 main {
   display: grid;
-  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  /* The prompt stays a reading measure. Width past that goes to the editor. */
+  grid-template-columns: minmax(0, min(42%, 36rem)) minmax(0, 1fr);
   gap: 13px;
   padding: 14px;
   min-width: 0;
