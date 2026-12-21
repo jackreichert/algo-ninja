@@ -1,6 +1,7 @@
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {blankDraft, serializeDraft, type DraftExercise} from '../../../studio-core/model/draft.mjs'
 import {useCourseBundle, type LoadedBundle} from '../course/bundles'
+import {StressPanel} from '../course/StressPanel'
 import {PracticePanel} from '../decision/PracticePanel'
 import {scenarioReady} from '../decision/text'
 import {Brief} from '../inspector/Brief'
@@ -109,7 +110,7 @@ function StudioCanvas({
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (document.querySelector('.studio-dialog')) return
+      if (document.querySelector('.studio-dialog, .library-panel')) return
       if (event.key === 'Escape') {
         if (narrowRef.current && sheetRef.current) {
           event.preventDefault()
@@ -150,6 +151,12 @@ function StudioCanvas({
     return () => document.removeEventListener('keydown', onKey)
   }, [])
 
+  function armPlacement(key: string, label: string, button: HTMLButtonElement) {
+    const returnTo = narrow ? opener.current ?? button : button
+    if (narrow) closeSheet()
+    setPlacing({key, label, button: returnTo})
+  }
+
   function addAt(type: string, label: string, position: Point) {
     const ok = studio.addNode(type, label, position)
     if (!ok) return
@@ -174,7 +181,18 @@ function StudioCanvas({
 
   return <main className="studio" data-exercise={exercise.id}>
     <div className="studio-bar">
-      <h1>{title}</h1>
+      <h1 tabIndex={-1}>{title}</h1>
+      <nav aria-label="Design steps" className="studio-jumps">
+        {['Practice', ...(bundle.rubric ? ['Review'] : []), ...(bundle.stress ? ['Stress test'] : []), 'Diagram text'].map(name =>
+          <button key={name} type="button" onClick={() => {
+            const section = document.querySelector<HTMLElement>(`main.studio section[aria-label="${name}"]`)
+            if (section) {
+              section.tabIndex = -1
+              section.focus({preventScroll: true})
+              section.scrollIntoView({block: 'start'})
+            }
+          }}>{name === 'Diagram text' ? 'Export' : name}</button>)}
+      </nav>
       <button type="button" onClick={onClose}>Close design</button>
     </div>
     <div className="studio-sheet-bar">
@@ -194,7 +212,7 @@ function StudioCanvas({
         {showLibrary ? <Palette
           allowed={exercise.allowedTypes}
           onAdd={(key, label) => addAt(key, label, gridPosition(draft.nodes.length))}
-          onArm={(key, label, button) => setPlacing({key, label, button})}
+          onArm={armPlacement}
         /> : null}
       </aside>
       <StudioSurface
@@ -225,6 +243,17 @@ function StudioCanvas({
       >
         {sheet === 'brief' && narrow ? <button type="button" onClick={closeSheet}>Close brief</button> : null}
         {sheet === 'editing' && narrow ? <button type="button" onClick={closeSheet}>Close editing</button> : null}
+        {!narrow && <nav className="inspector-jumps" aria-label="Inspector">
+          {['Brief', 'Editing'].map(name =>
+            <button key={name} type="button" onClick={event => {
+              const nav = event.currentTarget.closest('nav')
+              const inspector = nav?.closest('aside')
+              const heading = inspector?.querySelector<HTMLElement>('#studio-' + name.toLowerCase())
+              if (!nav || !inspector || !heading) return
+              heading.focus({preventScroll: true})
+              inspector.scrollTop += heading.getBoundingClientRect().top - nav.getBoundingClientRect().bottom - 12
+            }}>{name}</button>)}
+        </nav>}
         {showBrief ? <Brief source={brief} /> : null}
         {showEditing ? <>
           <ListEditor
@@ -257,13 +286,22 @@ function StudioCanvas({
           {narrow ? <Palette
             allowed={exercise.allowedTypes}
             onAdd={(key, label) => addAt(key, label, gridPosition(draft.nodes.length))}
-            onArm={(key, label, button) => setPlacing({key, label, button})}
+            onArm={armPlacement}
           /> : null}
         </> : null}
       </aside>
     </div>
     {placing ? <p className="studio-place">Click the canvas to place {placing.label}. Escape cancels.</p> : null}
+    <div className="studio-summary">
+      <p className="studio-status" role="status">{statusLine(draft.nodes.length, draft.edges.length)}</p>
+      <button type="button" onClick={() => {
+        const title = document.querySelector<HTMLElement>('.studio-bar h1')
+        title?.focus({preventScroll: true})
+        title?.scrollIntoView({block: 'start'})
+      }}>Back to canvas ↑</button>
+    </div>
     <PracticePanel
+      hasReference={bundle.hasReference}
       draft={draft}
       slug={slug}
       brief={brief}
@@ -271,7 +309,7 @@ function StudioCanvas({
       onDecision={text => { studio.recordDecision(text) }}
       onNewAttempt={() => { studio.restore(blankDraft(exercise.id)) }}
     />
-    <ReviewPanel
+    {bundle.rubric != null && <ReviewPanel
       draft={draft}
       scenarioOpen={scenarioReady(draft.assumptions)}
       rubric={bundle.rubric}
@@ -281,10 +319,10 @@ function StudioCanvas({
         setMark(next)
         if (next?.focusId) studio.select({kind: 'node', id: next.focusId}, true)
       }}
-    />
+    />}
+    {bundle.stress && <StressPanel data={bundle.stress} />}
     <SaveBar {...drafts} />
     <MermaidExport draft={draft} />
-    <p className="studio-status" role="status">{statusLine(draft.nodes.length, draft.edges.length)}</p>
     {studio.error ? <p className="studio-alert" role="alert">{studio.error}</p> : null}
     <div className="studio-bytes">{serializeDraft(draft)}</div>
     {link ? <OperationDialog

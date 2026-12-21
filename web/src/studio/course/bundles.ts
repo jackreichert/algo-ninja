@@ -1,3 +1,5 @@
+import {componentRegistry} from '../../../studio-core/model/registry.mjs'
+import {readStress, type StressCase} from '../../../studio-core/scenarios/stress.mjs'
 import {useEffect, useState} from 'react'
 import {parseExercise, parseRubric} from '../../../studio-core/model/exercise.mjs'
 import type {DraftExercise} from '../canvas/commands'
@@ -8,6 +10,7 @@ type Loader = () => Promise<JsonModule>
 const exerciseFiles = import.meta.glob('../../../../system-designs/*/exercise.json') as Record<string, Loader>
 const rubricFiles = import.meta.glob('../../../../system-designs/*/rubric.json') as Record<string, Loader>
 const referenceFiles = import.meta.glob('../../../../system-designs/*/reference-design.json') as Record<string, Loader>
+const stressFiles = import.meta.glob('../../../../system-designs/*/stress.json') as Record<string, Loader>
 const scenarioFiles = import.meta.glob('../../../../system-designs/*/scenarios.json') as Record<string, Loader>
 
 export type LoadedBundle = {
@@ -15,6 +18,8 @@ export type LoadedBundle = {
   rubric: unknown
   rubricVersion: number
   capacity: boolean
+  stress?: StressCase
+  hasReference: boolean
 }
 
 export type BundleState =
@@ -34,6 +39,13 @@ export function hasCapacityScenario(slug: string): boolean {
 export async function loadCourseBundle(slug: string): Promise<LoadedBundle | null> {
   const exerciseKey = fileKey(exerciseFiles, slug, 'exercise.json')
   const rubricKey = fileKey(rubricFiles, slug, 'rubric.json')
+  // A Markdown-only question still gets an ungraded workspace.
+  if (!exerciseKey && !rubricKey && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) && slug.length <= 57) {
+    return {
+      exercise: {id: 'sketch-' + slug, allowedTypes: componentRegistry().types.map(t => t.key)},
+      rubric: null, rubricVersion: 1, capacity: false, hasReference: false,
+    }
+  }
   if (!exerciseKey || !rubricKey) return null
   const [exerciseModule, rubricModule] = await Promise.all([
     exerciseFiles[exerciseKey](),
@@ -43,7 +55,10 @@ export async function loadCourseBundle(slug: string): Promise<LoadedBundle | nul
   const rubric = parseRubric(rubricModule.default)
   if (!exercise.ok || !rubric.ok) return null
   if (rubric.rubric.exerciseId !== exercise.exercise.id) return null
+  const stressKey = fileKey(stressFiles, slug, 'stress.json')
   return {
+    stress: stressKey ? readStress((await stressFiles[stressKey]()).default, exercise.exercise.id) : undefined,
+    hasReference: !!fileKey(referenceFiles, slug, 'reference-design.json'),
     exercise: {
       id: exercise.exercise.id,
       allowedTypes: [...exercise.exercise.allowedTypes],

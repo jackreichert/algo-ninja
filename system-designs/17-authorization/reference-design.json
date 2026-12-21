@@ -1,0 +1,23 @@
+{
+  "exerciseId": "authorization",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "products", "type": "client", "label": "Documents, search and exports", "config": {}},
+    {"id": "checks", "type": "api", "label": "Permission checks", "config": {}},
+    {"id": "policy", "type": "service", "label": "Evaluate relationships", "config": {}},
+    {"id": "rules", "type": "database", "label": "Tenant permission graph", "config": {}},
+    {"id": "answers", "type": "cache", "label": "Versioned decisions", "config": {}},
+    {"id": "admin", "type": "client", "label": "Sharing controls", "config": {}},
+    {"id": "updates", "type": "api", "label": "Grant and revoke", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "products", "operation": "call", "to": "checks"},
+    {"id": "e2", "from": "checks", "operation": "call", "to": "policy"},
+    {"id": "e3", "from": "policy", "operation": "read", "to": "answers"},
+    {"id": "e4", "from": "policy", "operation": "write", "to": "answers"},
+    {"id": "e5", "from": "policy", "operation": "read", "to": "rules"},
+    {"id": "e6", "from": "admin", "operation": "call", "to": "updates"},
+    {"id": "e7", "from": "updates", "operation": "write", "to": "rules"},
+    {"id": "e8", "from": "updates", "operation": "write", "to": "answers"}
+  ]
+}

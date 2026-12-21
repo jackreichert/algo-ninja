@@ -1,3 +1,4 @@
+import {operationPath} from "./operation-path.mjs";
 import { componentRegistry, componentType, knownOperation } from "../model/registry.mjs";
 import {
   isPlainObject,
@@ -11,6 +12,7 @@ const PATTERN_NAME = /^[a-z][a-z0-9-]{0,63}$/;
 const MAX_DEPTH = 8;
 export const SEVERITY = Object.freeze(["Gap", "Needs detail", "Discuss", "Met"]);
 const PARAM_KEYS = {
+  operationPath: ["routes", "pattern", "minDestinations"],
   anyOf: ["checks", "pattern"],
   boundedFailureRoute: [
     "destinationRole",
@@ -626,6 +628,7 @@ const PREDICATES = new Map([
   ["pathCoverage", pathCoverage],
   ["recordedEvidence", recordedEvidence],
   ["requiresConfig", requiresConfig],
+  ["operationPath", operationPath],
 ]);
 
 export const PREDICATE_NAMES = Object.freeze([...PREDICATES.keys()]);

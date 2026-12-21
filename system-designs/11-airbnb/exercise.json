@@ -1,0 +1,35 @@
+{
+  "id": "airbnb",
+  "exerciseVersion": 1,
+  "title": "Design Airbnb",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "A guest can look up candidate listings."},
+    {"id": "route-2", "text": "A booking request has a durable path to reserve nights."},
+    {"id": "route-3", "text": "A guest reservation can initiate a payment."},
+    {"id": "route-4", "text": "A provider callback or a follow-up check can reconcile a payment."},
+    {"id": "discussion-1", "text": "What makes a multi-night hold succeed or fail as a unit under concurrent bookings?"},
+    {
+      "id": "discussion-2",
+      "text": "How do you handle a successful charge that arrives after another guest acquires an expired night?"
+    }
+  ]
+}

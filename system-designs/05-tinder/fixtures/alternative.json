@@ -1,0 +1,17 @@
+{
+  "exerciseId": "tinder",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "app", "type": "client", "label": "Swipe app", "config": {}},
+    {"id": "api", "type": "api", "label": "Profiles and pair decisions", "config": {}},
+    {"id": "state", "type": "database", "label": "Spatial profiles and pair records", "config": {}},
+    {"id": "cards", "type": "cache", "label": "Candidate cards", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "app", "operation": "call", "to": "api"},
+    {"id": "e2", "from": "api", "operation": "write", "to": "state"},
+    {"id": "e3", "from": "api", "operation": "read", "to": "state"},
+    {"id": "e4", "from": "api", "operation": "read", "to": "cards"},
+    {"id": "e5", "from": "api", "operation": "write", "to": "cards"}
+  ]
+}

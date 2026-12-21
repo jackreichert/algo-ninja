@@ -1,0 +1,36 @@
+{
+  "id": "twitch",
+  "exerciseVersion": 1,
+  "title": "Design Twitch",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "Live input reaches storage for recent segments."},
+    {"id": "route-2", "text": "The audience has a route to read live segments."},
+    {"id": "route-3", "text": "An incoming message can be distributed to a consumer."},
+    {"id": "route-4", "text": "Late arrivals can request recent chat history."},
+    {"id": "route-5", "text": "A message consumer can store recent history."},
+    {
+      "id": "discussion-1",
+      "text": "At a million viewers, which chat messages can you omit and which moderation actions must everyone receive?"
+    },
+    {"id": "discussion-2", "text": "What keeps a slow transcoder from pushing all viewers far behind the live edge?"}
+  ]
+}

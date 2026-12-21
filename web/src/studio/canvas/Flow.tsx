@@ -14,10 +14,11 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import './flow.css'
+import {Glyph} from './Glyph'
 import {operationsBetween, type Point, type StudioDraft} from './commands'
 import type {Selection} from './useStudio'
 
-type ComponentData = {label: string, groups: string, evidence: string}
+type ComponentData = {kind: string, label: string, groups: string, evidence: string}
 type NoteData = {text: string}
 type ComponentFlowNode = Node<ComponentData, 'component'>
 type NoteFlowNode = Node<NoteData, 'note'>
@@ -36,7 +37,7 @@ function ComponentNode({id, data}: NodeProps<ComponentFlowNode>) {
   const move = useContext(NodeKeys)
   return <div className={data.evidence ? 'studio-node is-evidence' : 'studio-node'} tabIndex={0} onKeyDown={event => move(event, id)}>
     <Handle type="target" position={Position.Left} aria-label={`Connect to ${data.label}`} />
-    <span>{data.label}</span>
+    <span className="node-title"><Glyph name={data.kind}/>{data.label}</span>
     {data.groups ? <small>{data.groups}</small> : null}
     {data.evidence ? <strong className="studio-evidence-label">{data.evidence}</strong> : null}
     <Handle type="source" position={Position.Right} aria-label={`Connect from ${data.label}`} />
@@ -152,6 +153,7 @@ export function FlowView({
           y: current.view.positions[node.id]?.[1] ?? 0,
         },
         data: {
+          kind: node.type,
           label: node.label,
           groups: current.view.groups.filter(group => group.nodeIds.includes(node.id)).map(group => group.label).join(', '),
           evidence: evidenceText,
@@ -309,7 +311,7 @@ export function FlowView({
       aria-label="Design canvas"
       proOptions={{hideAttribution: false}}
     >
-      <Background color="#aab9bc" gap={18} size={1} />
+      <Background color="#53656b" gap={22} size={1.3} />
       <ViewportPortal>
         {draft.view.groups.map(group => {
           const points = group.nodeIds.flatMap(id => {
@@ -335,7 +337,13 @@ export function FlowView({
         })}
       </ViewportPortal>
       {draft.nodes.length === 0 && draft.view.notes.length === 0
-        ? <Panel position="top-left"><p className="studio-empty">Nothing on the canvas yet.</p></Panel>
+        ? <Panel position="top-center" className="start-sketch">
+          <div className="starter-diagram" aria-hidden="true">
+            <Glyph name="client"/><span>⤏</span><Glyph name="service"/><span>⤏</span><Glyph name="database"/>
+          </div>
+          <strong>Start your diagram</strong>
+          <p>Drag a component here or select one in Components. Connect two ports to define an operation.</p>
+        </Panel>
         : null}
     </ReactFlow>
   </div></NodeKeys.Provider>
@@ -375,15 +383,15 @@ function CanvasToolbar({
   }
 
   return <div className="studio-toolbar">
-    <button type="button" onClick={onUndo} disabled={!canUndo}>Undo</button>
-    <button type="button" onClick={onRedo} disabled={!canRedo}>Redo</button>
-    <button type="button" onClick={() => void fit()}>Fit</button>
-    <button type="button" onClick={() => void zoom(1)}>Zoom in</button>
-    <button type="button" onClick={() => void zoom(-1)}>Zoom out</button>
-    <button type="button" onClick={() => pan(-80, 0)}>Pan left</button>
-    <button type="button" onClick={() => pan(80, 0)}>Pan right</button>
-    <button type="button" onClick={() => pan(0, -80)}>Pan up</button>
-    <button type="button" onClick={() => pan(0, 80)}>Pan down</button>
+    <button type="button" aria-label="Undo" title="Undo" onClick={onUndo} disabled={!canUndo}><Glyph name="Undo" /></button>
+    <button type="button" aria-label="Redo" title="Redo" onClick={onRedo} disabled={!canRedo}><Glyph name="Redo" /></button>
+    <button type="button" aria-label="Fit" title="Fit" onClick={() => void fit()}><Glyph name="Fit" /></button>
+    <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => void zoom(1)}><Glyph name="Zoom in" /></button>
+    <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => void zoom(-1)}><Glyph name="Zoom out" /></button>
+    <button type="button" aria-label="Pan left" title="Pan left" onClick={() => pan(-80, 0)}><Glyph name="Pan left" /></button>
+    <button type="button" aria-label="Pan right" title="Pan right" onClick={() => pan(80, 0)}><Glyph name="Pan right" /></button>
+    <button type="button" aria-label="Pan up" title="Pan up" onClick={() => pan(0, -80)}><Glyph name="Pan up" /></button>
+    <button type="button" aria-label="Pan down" title="Pan down" onClick={() => pan(0, 80)}><Glyph name="Pan down" /></button>
   </div>
 }
 

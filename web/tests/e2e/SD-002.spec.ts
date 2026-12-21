@@ -15,6 +15,11 @@ const typeLabels = [
   'Queue',
   'Event bus',
   'External provider',
+  'CDN',
+  'Search index',
+  'Event stream',
+  'Read replica',
+  'Geospatial index',
 ]
 
 async function draftBytes(page: Page) {

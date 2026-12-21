@@ -1,0 +1,19 @@
+{
+  "exerciseId": "algoexpert",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "browser", "type": "client", "label": "Editor", "config": {}},
+    {"id": "app", "type": "service", "label": "Practice application", "config": {}},
+    {"id": "store", "type": "database", "label": "Exercises and learner state", "config": {}},
+    {"id": "execution", "type": "external-provider", "label": "Managed code runner", "config": {}},
+    {"id": "result", "type": "api", "label": "Run results", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "browser", "operation": "call", "to": "app"},
+    {"id": "e2", "from": "app", "operation": "read", "to": "store"},
+    {"id": "e3", "from": "app", "operation": "write", "to": "store"},
+    {"id": "e4", "from": "app", "operation": "send", "to": "execution"},
+    {"id": "e5", "from": "execution", "operation": "callback", "to": "result"},
+    {"id": "e6", "from": "result", "operation": "write", "to": "store"}
+  ]
+}

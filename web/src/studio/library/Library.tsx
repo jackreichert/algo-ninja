@@ -64,7 +64,7 @@ export function Library() {
   return <main className="reader library">
     <p><a className="design-back" href="#/system-design">All questions</a></p>
     <h1>Component library</h1>
-    <p>Twelve generic types. AWS, Google Cloud, and Azure names are notes beside a type. Opening one does not add a component or change the design.</p>
+    <p>AWS, Google Cloud, and Azure names are notes beside a type. Opening one does not add a component or change the design.</p>
     <form role="search" onSubmit={event => event.preventDefault()}>
       <label className="library-search">
         Search components

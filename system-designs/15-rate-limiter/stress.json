@@ -1,0 +1,10 @@
+{
+  "exerciseId": "rate-limiter",
+  "resource": "Admission checks",
+  "arrivalRate": 900,
+  "unitRate": 200,
+  "units": 3,
+  "seconds": 60,
+  "incident": "A region loses contact with the budget owner just as its local allocation runs out.",
+  "question": "Which requests would you reject, and how would you bound overshoot while restoring service?"
+}

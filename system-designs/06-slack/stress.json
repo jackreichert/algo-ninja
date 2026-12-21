@@ -1,0 +1,10 @@
+{
+  "exerciseId": "slack",
+  "resource": "Workspace message writes",
+  "arrivalRate": 4000,
+  "unitRate": 800,
+  "units": 4,
+  "seconds": 45,
+  "incident": "A gateway reconnects during a busy channel discussion. It missed a membership removal while it was offline.",
+  "question": "How do you decide which messages each session may replay before live traffic resumes?"
+}

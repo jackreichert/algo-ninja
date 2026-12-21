@@ -1,0 +1,21 @@
+{
+  "exerciseId": "tenant-migration",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "clients", "type": "client", "label": "Clients", "config": {}},
+    {"id": "router", "type": "service", "label": "Tenant write owner", "config": {}},
+    {"id": "old", "type": "database", "label": "Shared source with version history", "config": {}},
+    {"id": "new", "type": "database", "label": "New shard", "config": {}},
+    {"id": "clock", "type": "scheduler", "label": "Batch checkpoints", "config": {}},
+    {"id": "sync", "type": "worker", "label": "Copy and poll versioned changes", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "clients", "operation": "call", "to": "router"},
+    {"id": "e2", "from": "router", "operation": "write", "to": "old"},
+    {"id": "e3", "from": "router", "operation": "write", "to": "new"},
+    {"id": "e4", "from": "clock", "operation": "schedule", "to": "sync"},
+    {"id": "e5", "from": "sync", "operation": "read", "to": "old"},
+    {"id": "e6", "from": "sync", "operation": "write", "to": "new"},
+    {"id": "e7", "from": "sync", "operation": "read", "to": "new"}
+  ]
+}

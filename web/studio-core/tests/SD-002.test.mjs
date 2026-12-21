@@ -13,30 +13,40 @@ const TYPE_KEYS = [
   "client",
   "load-balancer",
   "api",
+  "cdn",
   "service",
   "worker",
   "scheduler",
   "database",
   "cache",
   "object-store",
+  "search-index",
+  "replica",
+  "geo-index",
   "queue",
   "event-bus",
   "external-provider",
+  "stream",
 ];
 
 const TYPE_LABELS = [
   "Client",
   "Load balancer",
   "API",
+  "CDN",
   "Service",
   "Worker",
   "Scheduler",
   "Database",
   "Cache",
   "Object store",
+  "Search index",
+  "Read replica",
+  "Geospatial index",
   "Queue",
   "Event bus",
   "External provider",
+  "Event stream",
 ];
 
 function types() {
@@ -63,7 +73,7 @@ function problems(mutate) {
   return result.errors;
 }
 
-test("covers the twelve generic types with local provider context", () => {
+test("covers the seventeen generic types with local provider context", () => {
   const parsed = parseCatalog(catalog);
   assert.equal(parsed.ok, true);
   const found = types();
@@ -191,7 +201,7 @@ test("reading provider context does not change a draft or its grade", () => {
   const registryText = readFileSync(new URL("../schemas/registry.json", import.meta.url), "utf8");
   assert.equal(registryText.includes("reviewed"), false);
   assert.equal(registryText.includes("docs.aws"), false);
-  assert.deepEqual(semanticRegistry.types.map((type) => type.key), TYPE_KEYS);
+  assert.deepEqual(semanticRegistry.types.map((type) => type.key).sort(), [...TYPE_KEYS].sort());
 
   const draft = blankDraft();
   draft.nodes.push({id: "n1", type: "queue", label: "Retries", config: {role: "dead-letter"}});

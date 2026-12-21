@@ -1,0 +1,26 @@
+{
+  "reference": {
+    "route-1": "Met",
+    "route-2": "Met",
+    "route-3": "Met",
+    "route-4": "Met",
+    "discussion-1": "Discuss",
+    "discussion-2": "Discuss"
+  },
+  "alternative": {
+    "route-1": "Met",
+    "route-2": "Met",
+    "route-3": "Met",
+    "route-4": "Met",
+    "discussion-1": "Discuss",
+    "discussion-2": "Discuss"
+  },
+  "disconnected": {
+    "route-1": "Gap",
+    "route-2": "Gap",
+    "route-3": "Gap",
+    "route-4": "Gap",
+    "discussion-1": "Discuss",
+    "discussion-2": "Discuss"
+  }
+}

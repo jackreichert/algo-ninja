@@ -96,27 +96,33 @@ export function scenarioReady(assumptions: readonly string[]): boolean {
   return assumptions.some(item => item.trim() !== '')
 }
 
-export function writeDecision(answers: DecisionAnswers): string {
-  const filled = DECISION_PROMPTS.some(prompt => answers[prompt.id].trim() !== '')
+type Prompts = readonly {id: DecisionPromptId, label: string}[]
+
+export function writeDecision(answers: DecisionAnswers, prompts: Prompts = DECISION_PROMPTS): string {
+  const filled = prompts.some(prompt => answers[prompt.id].trim() !== '')
   if (!filled) return ''
-  return DECISION_PROMPTS.map(prompt => {
+  return prompts.map(prompt => {
     const body = answers[prompt.id].replace(/\s+$/g, '')
     return `${prompt.label}\n${body}`
   }).join('\n\n')
 }
 
-export function readDecision(decision: string): {answers: DecisionAnswers, unmatched: string} {
+export function readDecision(decision: string, prompts: Prompts = DECISION_PROMPTS): {answers: DecisionAnswers, unmatched: string} {
   const answers = emptyAnswers()
   if (!decision) return {answers, unmatched: ''}
-  if (!decision.startsWith(`${DECISION_PROMPTS[0].label}\n`)) return {answers, unmatched: decision}
-  for (let index = 0; index < DECISION_PROMPTS.length; index += 1) {
-    const prompt = DECISION_PROMPTS[index]
+  if (!decision.startsWith(`${prompts[0].label}\n`)) {
+    // Older saved decisions used the notification prompts for every exercise.
+    if (prompts !== DECISION_PROMPTS) return readDecision(decision)
+    return {answers, unmatched: decision}
+  }
+  for (let index = 0; index < prompts.length; index += 1) {
+    const prompt = prompts[index]
     const marker = `${prompt.label}\n`
     const start = decision.indexOf(marker)
     if (start < 0) return {answers: emptyAnswers(), unmatched: decision}
     const from = start + marker.length
-    const next = index + 1 < DECISION_PROMPTS.length
-      ? decision.indexOf(`\n\n${DECISION_PROMPTS[index + 1].label}\n`, from)
+    const next = index + 1 < prompts.length
+      ? decision.indexOf(`\n\n${prompts[index + 1].label}\n`, from)
       : decision.length
     if (next < 0) return {answers: emptyAnswers(), unmatched: decision}
     answers[prompt.id] = decision.slice(from, next)

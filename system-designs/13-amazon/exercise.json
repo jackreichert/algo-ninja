@@ -1,0 +1,38 @@
+{
+  "id": "amazon",
+  "exerciseVersion": 1,
+  "title": "Design Amazon",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "The storefront has a path to stored data for browsing."},
+    {"id": "route-2", "text": "A shopping request can reach a durable write."},
+    {"id": "route-3", "text": "A checkout request can reach the payment processor."},
+    {"id": "route-4", "text": "A payment callback or scheduled job can trigger a durable write."},
+    {
+      "id": "discussion-1",
+      "text": "Two buyers both see one unit left. What makes one reservation win even when a request is retried?"
+    },
+    {
+      "id": "discussion-2",
+      "text": "A charge succeeds after the hold expires. How does the buyer learn the outcome and who resolves the discrepancy?"
+    }
+  ]
+}

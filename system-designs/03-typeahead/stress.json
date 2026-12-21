@@ -1,0 +1,10 @@
+{
+  "exerciseId": "typeahead",
+  "resource": "Prefix lookups",
+  "arrivalRate": 5000,
+  "unitRate": 900,
+  "units": 4,
+  "seconds": 30,
+  "incident": "A title is renamed twice during a refresh. The older update arrives last.",
+  "question": "What keeps the old spelling out of suggestions, and how would you detect stale results?"
+}

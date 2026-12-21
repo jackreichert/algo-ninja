@@ -1,0 +1,10 @@
+{
+  "exerciseId": "code-deployment",
+  "resource": "Regional artifact downloads",
+  "arrivalRate": 40,
+  "unitRate": 3,
+  "units": 10,
+  "seconds": 300,
+  "incident": "A release stalls at 30 percent when a regional link fails. A second engineer starts a hotfix before the first release finishes.",
+  "question": "Which revision should the isolated hosts run when they reconnect, and what prevents a stale rollout from overwriting the hotfix?"
+}

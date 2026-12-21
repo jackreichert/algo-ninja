@@ -1,0 +1,26 @@
+{
+  "exerciseId": "netflix",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "viewer", "type": "client", "label": "Player", "config": {}},
+    {"id": "gateway", "type": "api", "label": "Playback", "config": {}},
+    {"id": "search", "type": "search-index", "label": "Title lookup", "config": {}},
+    {"id": "progress", "type": "database", "label": "Watch history", "config": {}},
+    {"id": "updates", "type": "stream", "label": "Progress updates", "config": {}},
+    {"id": "save", "type": "worker", "label": "Save position", "config": {}},
+    {"id": "edge", "type": "cdn", "label": "Regional edge", "config": {}},
+    {"id": "origin", "type": "service", "label": "Media origin", "config": {}},
+    {"id": "video", "type": "object-store", "label": "Segments", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "viewer", "operation": "call", "to": "gateway"},
+    {"id": "e2", "from": "gateway", "operation": "read", "to": "search"},
+    {"id": "e3", "from": "gateway", "operation": "read", "to": "progress"},
+    {"id": "e4", "from": "gateway", "operation": "publish", "to": "updates"},
+    {"id": "e5", "from": "updates", "operation": "deliver", "to": "save"},
+    {"id": "e6", "from": "save", "operation": "write", "to": "progress"},
+    {"id": "e7", "from": "viewer", "operation": "call", "to": "edge"},
+    {"id": "e8", "from": "edge", "operation": "call", "to": "origin"},
+    {"id": "e9", "from": "origin", "operation": "read", "to": "video"}
+  ]
+}

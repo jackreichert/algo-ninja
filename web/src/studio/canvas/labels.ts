@@ -1,4 +1,9 @@
 const TYPE_LABELS: Record<string, string> = {
+  "cdn": "CDN",
+  "search-index": "Search index",
+  "stream": "Event stream",
+  "replica": "Read replica",
+  "geo-index": "Geospatial index",
   api: 'API',
   'load-balancer': 'Load balancer',
   'object-store': 'Object store',

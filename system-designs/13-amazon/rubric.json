@@ -1,0 +1,65 @@
+{
+  "exerciseId": "amazon",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "The storefront has a path to stored data for browsing.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [
+            ["client"],
+            ["**"],
+            ["api", "service"],
+            ["read"],
+            ["cache", "database", "replica", "search-index", "object-store"]
+          ],
+          [["client"], ["call"], ["cdn"], ["read"], ["object-store", "cache"]]
+        ]
+      },
+      "onMissing": "Where can a shopper retrieve a product under heavy browsing load?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A shopping request can reach a durable write.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "onMissing": "Where does checkout find current stock and record a hold?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A checkout request can reach the payment processor.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "onMissing": "How does the purchase reach the organization collecting payment?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "A payment callback or scheduled job can trigger a durable write.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["external-provider"], ["callback"], ["api"], ["write"], ["database"]],
+          [["external-provider"], ["callback"], ["api"], ["**"], ["service", "worker"], ["write"], ["database"]],
+          [["scheduler"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]
+        ]
+      },
+      "onMissing": "If the buyer leaves, what can update the order or release an expired hold?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "Two buyers both see one unit left. What makes one reservation win even when a request is retried?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "A charge succeeds after the hold expires. How does the buyer learn the outcome and who resolves the discrepancy?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

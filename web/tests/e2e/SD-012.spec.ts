@@ -27,17 +27,17 @@ async function openDesign(page: Page, slug: string) {
   await expect(page.locator('main.studio')).toHaveAttribute('data-exercise', /.+/)
 }
 
-test('reader cases stay readers and the rate limiter bundle opens its own workspace', async ({page}) => {
+test('studios are offered across the bank and the rate limiter bundle opens its own workspace', async ({page}) => {
   const answers: string[] = []
   page.on('request', request => {
     if (request.url().includes('/system-designs/answers/')) answers.push(request.url())
   })
   await page.goto('./#/system-design/01-algoexpert')
   await expect(page.getByRole('heading', {level: 1})).toBeVisible()
-  await expect(page.getByRole('button', {name: 'Build design', exact: true})).toHaveCount(0)
+  await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
   await page.goto('./#/system-design/17-authorization')
   await expect(page.getByRole('heading', {level: 1})).toBeVisible()
-  await expect(page.getByRole('button', {name: 'Build design', exact: true})).toHaveCount(0)
+  await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
 
   await clearStudio(page)
   await openDesign(page, '15-rate-limiter')

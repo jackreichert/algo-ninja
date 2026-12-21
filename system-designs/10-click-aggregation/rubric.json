@@ -1,0 +1,74 @@
+{
+  "exerciseId": "click-aggregation",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "Incoming clicks can reach a durable record.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service"], ["write"], ["database", "object-store"]],
+          [["client"], ["**"], ["api", "service", "worker"], ["publish"], ["stream"]]
+        ]
+      },
+      "onMissing": "Which record can survive an acknowledgement followed by a crash?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "An event consumer can persist computed totals.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["stream", "event-bus"], ["deliver"], ["worker", "service"], ["write"], ["database"]],
+          [["client"], ["**"], ["database"], ["relay"], ["worker"], ["write"], ["database"]],
+          [["client"], ["**"], ["queue"], ["dequeue"], ["worker"], ["write"], ["database"]]
+        ]
+      },
+      "onMissing": "Where do computed campaign totals go?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "Advertisers can retrieve provisional counts.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [
+            ["client"],
+            ["**"],
+            ["api", "service"],
+            ["read"],
+            ["database", "replica", "cache", "search-index", "object-store"]
+          ]
+        ]
+      },
+      "onMissing": "How can a reporting request find campaign totals?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "A reconciliation job can read persistent records.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["scheduler"], ["**"], ["worker", "service"], ["read"], ["database", "object-store", "replica"]],
+          [["client"], ["**"], ["worker"], ["read"], ["database", "object-store", "replica"]]
+        ]
+      },
+      "onMissing": "Where can billing retrieve events to reproduce a disputed total?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How do retries and out-of-order arrivals affect the provisional total and the daily bill?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "What evidence distinguishes a legitimate correction from a duplicate after the billing window closes?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

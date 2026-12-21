@@ -1,0 +1,19 @@
+{
+  "exerciseId": "news-feed",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "viewer", "type": "client", "label": "Home screen", "config": {}},
+    {"id": "feed", "type": "api", "label": "Home API", "config": {}},
+    {"id": "posts", "type": "database", "label": "Posts and follows", "config": {}},
+    {"id": "merge", "type": "service", "label": "Merge followed authors", "config": {}},
+    {"id": "readcopy", "type": "replica", "label": "Recent author posts", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "viewer", "operation": "call", "to": "feed"},
+    {"id": "e2", "from": "feed", "operation": "write", "to": "posts"},
+    {"id": "e3", "from": "posts", "operation": "replicate", "to": "readcopy"},
+    {"id": "e4", "from": "feed", "operation": "call", "to": "merge"},
+    {"id": "e5", "from": "merge", "operation": "read", "to": "readcopy"},
+    {"id": "e6", "from": "merge", "operation": "read", "to": "posts"}
+  ]
+}

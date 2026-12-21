@@ -1,5 +1,4 @@
 .studio-flow { height: 560px; }
-.studio-flow .react-flow { background: #182125; height: 560px !important; }
 .studio-node {
   min-width: 132px;
   padding: 10px 14px;
@@ -52,11 +51,138 @@
   padding: 6px;
   pointer-events: none;
 }
-.studio-empty {
-  margin: 0;
-  color: #e4eaeb;
-  background: #182125cc;
-  border-radius: 8px;
-  padding: 8px 10px;
+.studio-glyph { width: 18px; height: 18px; flex: none; }
+.studio-bar h1 { flex: 1 1 240px; font: 400 26px/1.15 var(--serif); }
+.studio-jumps { display: flex; gap: 4px; }
+.studio-jumps button { background: transparent; border-color: transparent; }
+.studio-jumps button:hover, .studio-summary button:hover { text-decoration: underline; }
+.studio-jumps button:nth-child(2) { background: var(--run); color: var(--run-ink); }
+.studio-workspace { margin: 12px 12px 0; border: 1px solid var(--divider); border-radius: 12px; overflow: hidden; }
+@media (min-width: 721px) {
+  .studio .studio-workspace {
+    grid-template-columns: clamp(208px,20vw,248px) minmax(0,1fr) clamp(240px,25vw,308px);
+    min-height: 0;
+    height: clamp(540px, calc(100dvh - 195px), 960px);
+  }
+  .studio-workspace > * { min-height: 0; max-height: none; }
+  .studio-stage .studio-flow { flex: 1 1 0; min-height: 0; }
 }
-.studio-flow .react-flow__panel.top.left { pointer-events: none; }
+.studio-library, .studio-inspector { font: 14px/1.5 var(--sans); }
+.studio-library h2, .studio-inspector h2 { font: 400 23px/1.2 var(--serif); }
+.component-picker h3 {
+  margin: 18px 0 7px;
+  text-transform: uppercase;
+  font: 600 11px/1.3 var(--mono);
+  letter-spacing: .09em;
+  color: var(--muted);
+}
+.component-picker .studio-palette { display: grid; gap: 5px; }
+.studio-palette li {
+  display: flex;
+  padding: 0;
+  background: var(--paper-page);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+}
+.studio-palette button, .studio-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  min-width: 30px;
+  min-height: 38px;
+  color: var(--muted);
+}
+.studio-palette .add-part {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding-left: 8px;
+  cursor: grab;
+  color: var(--ink);
+  font-size: 13px;
+}
+.add-part .studio-glyph, .node-title .studio-glyph { color: var(--gate-active); }
+.studio-palette button:hover { background: #e6e4db; color: var(--ink); }
+.studio-toolbar { background: #222e32; border-bottom: 1px solid #435055; gap: 2px; padding: 6px; }
+.studio-toolbar button { color: #e1ebe9; min-width: 34px; min-height: 34px; }
+.studio-toolbar button:is(:nth-child(3),:nth-child(6)) { margin-left: 9px; }
+.studio-toolbar button:enabled:hover { background: #39484c; }
+.studio .studio-flow .react-flow { height: 100% !important; background: #182125; }
+.node-title, .starter-diagram { display: flex; align-items: center; gap: 10px; }
+.studio-flow .react-flow__panel.start-sketch {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(85%,320px);
+  text-align: center;
+  color: #fffdf8;
+  pointer-events: none;
+  margin: 0;
+}
+.start-sketch strong { font: 400 28px/1.2 var(--serif); }
+.start-sketch p { color: #c4d0d1; font: 14px/1.6 var(--sans); margin: 10px 0; }
+.starter-diagram { justify-content: center; margin-bottom: 20px; color: #96aaa9; }
+.starter-diagram svg { width: 44px; height: 44px; padding: 10px; background: #27363b; color: #91dfcd; border: 1px solid #506164; border-radius: 10px; }
+.starter-diagram svg:nth-of-type(2) { color: #ff936b; }
+.studio-summary { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font: 13px var(--mono); }
+.studio-summary button, .studio-summary p { background: none; border: none; color: var(--ink); }
+.studio-summary button { cursor: pointer; min-height: 44px; }
+.studio > :is(.studio-practice,.studio-review,.studio-capacity,.studio-savebar,.studio-mermaid) {
+  margin: 0 12px 12px;
+  padding: clamp(14px,2vw,30px);
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  scroll-margin-top: 10px;
+}
+@media (max-width:720px) {
+  .studio-workspace { margin: 0; border-radius: 0; }
+  .studio-bar h1 { flex-basis: 45%; font-size: 21px; }
+  .studio-jumps { order: 1; width: 100%; }
+  .studio-jumps button, .studio-sheet-bar button { flex: 1; }
+  .studio-toolbar { justify-content: center; }
+  .studio-toolbar button { min-width: 28px; min-height: 40px; }
+  .studio-palette button { min-width: 44px; min-height: 44px; }
+}
+.inspector-jumps {
+  position: sticky;
+  top: -12px;
+  display: flex;
+  gap: 6px;
+  padding: 8px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 12px;
+}
+.inspector-jumps button { flex: 1; min-height: 34px; }
+.studio-inspector { scroll-padding-top: 62px; }
+.studio-inspector a { color: var(--gate-active); }
+.studio-summary { position: sticky; top: 0; background: var(--paper-page); z-index: 2; }
+.studio > :is(.studio-practice,.studio-review,.studio-mermaid) { scroll-margin-top: 56px; }
+.studio-stress {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(14px,2vw,30px);
+  background: var(--paper);
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  margin: 0 12px 12px;
+  scroll-margin-top: 56px;
+}
+.studio-stress h2 { margin: 0; }
+.studio-stress input, .stress-result progress { accent-color: var(--gate); }
+.studio-stress input[type=range], .stress-result progress { display: block; width: 100%; margin: 10px 0; }
+.studio-stress details { grid-column: 1/-1; border-top: 1px solid var(--divider); padding-top: 14px; }
+.studio-stress summary { cursor: pointer; font-weight: 600; }
+.stress-result { background: #182125; color: #fffdf8; border-radius: 12px; padding: 24px; }
+.stress-result strong { display: block; color: #91dfcd; font: 400 clamp(22px,3vw,40px) var(--serif); margin: 12px 0; }
+.stress-result p { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .studio-stress { grid-template-columns: minmax(0,1fr); }
+  .studio-jumps button { padding: 6px 3px; font-size: 13px; }
+}

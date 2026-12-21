@@ -1,0 +1,67 @@
+{
+  "exerciseId": "code-deployment",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A release request can hand off work to a build process.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["worker"]],
+          [["client"], ["**"], ["api", "service"], ["call"], ["service"]],
+          [["client"], ["**"], ["stream", "event-bus"], ["deliver"], ["service"]],
+          [["client"], ["call"], ["service"], ["write"], ["object-store"]]
+        ]
+      },
+      "onMissing": "Which step transfers the merged revision to the builder?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "The build has a destination for its output.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["worker", "service", "api"], ["write"], ["object-store"]]]},
+      "onMissing": "Where can a completed binary survive the loss of the machine that built it?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A reachable component can read from an artifact store.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["worker", "service", "api", "cdn"], ["read"], ["object-store"]]]},
+      "onMissing": "How does an individual host or region fetch the requested version?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "The release flow can recover recorded state.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["read"], ["database", "replica"]],
+          [["scheduler"], ["**"], ["worker", "service"], ["read"], ["database", "replica"]]
+        ]
+      },
+      "onMissing": "Which component can look up the desired version after a restart?"
+    },
+    {
+      "id": "route-5",
+      "requirement": "A host or controller has a persistent progress write.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["worker", "service", "api"], ["write"], ["database"]]]},
+      "onMissing": "Where is progress recorded when one region finishes ahead of the others?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How do two hosts in different regions prove that they installed identical bytes from the approved build?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "Can a previous binary still run after the schema change, and what measurement should halt the rollout?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

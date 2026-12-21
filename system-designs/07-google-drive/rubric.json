@@ -1,0 +1,53 @@
+{
+  "exerciseId": "google-drive",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "An upload can write to durable file storage.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["object-store"]]]},
+      "onMissing": "Where do uploaded bytes survive a process restart?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A sync request can write metadata or publish a durable change.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]],
+          [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
+        ]
+      },
+      "onMissing": "Where does a rename become durable?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A reconnecting device has a path to read version records.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["read"], ["database", "replica"]]]},
+      "onMissing": "What can a device query when it comes back online?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "A download can read stored file objects.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["object-store"]]]},
+      "onMissing": "Trace a download from a second device to the stored bytes."
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "Which version appears on each device if two offline edits share the same base version?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How do you prevent a retry from exposing an incomplete upload?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

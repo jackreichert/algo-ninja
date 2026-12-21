@@ -134,7 +134,7 @@ test('build design stays on the notifications question until it is opened', asyn
   page.on('request', request => seen.push(request.url()))
   await page.goto('./#/system-design/01-algoexpert')
   await expect(page.getByRole('heading', {level: 1})).toBeVisible()
-  await expect(page.getByRole('button', {name: 'Build design', exact: true})).toHaveCount(0)
+  await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
   await expect(page.locator('main details')).toHaveCount(1)
   const preloads = await page.locator('link[rel="modulepreload"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href') ?? ''))
   expect(preloads.some(href => /studio-canvas|assets\/Canvas-/.test(href))).toBe(false)
@@ -294,7 +294,8 @@ test('a narrow viewport keeps the brief and editing available', async ({page}) =
   await page.getByRole('button', {name: 'Add API', exact: true}).tap()
   await expect(page.locator('.react-flow__node')).toHaveCount(1)
   await page.getByRole('button', {name: 'Place Queue', exact: true}).tap()
-  await page.getByRole('button', {name: 'Close components', exact: true}).tap()
+  await expect(page.getByRole('dialog', {name: 'Components'})).toHaveCount(0)
+  await expect(page.getByRole('button', {name: 'Components', exact: true})).toBeFocused()
   await page.locator('.react-flow__pane').tap({position: {x: 240, y: 280}})
   await expect(page.locator('.react-flow__node')).toHaveCount(2)
 

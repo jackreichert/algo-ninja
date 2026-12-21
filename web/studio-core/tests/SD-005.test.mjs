@@ -97,6 +97,7 @@ test("predicate names are fixed and findings use the four statuses", () => {
     "pathCoverage",
     "recordedEvidence",
     "requiresConfig",
+    "operationPath",
   ]);
   assert.deepEqual(FINDING_STATUSES, ["Met", "Gap", "Needs detail", "Discuss"]);
 });

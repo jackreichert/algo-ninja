@@ -1,0 +1,26 @@
+{
+  "exerciseId": "twitch",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "host", "type": "client", "label": "Streamer", "config": {}},
+    {"id": "video", "type": "service", "label": "Live packaging", "config": {}},
+    {"id": "origin", "type": "cache", "label": "Rolling origin", "config": {}},
+    {"id": "edge", "type": "cdn", "label": "Video edge", "config": {}},
+    {"id": "viewer", "type": "client", "label": "Player", "config": {}},
+    {"id": "chat", "type": "service", "label": "Chat connections", "config": {}},
+    {"id": "log", "type": "stream", "label": "Channel log", "config": {}},
+    {"id": "rooms", "type": "worker", "label": "Room fanout", "config": {}},
+    {"id": "tail", "type": "database", "label": "Recent messages", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "host", "operation": "call", "to": "video"},
+    {"id": "e2", "from": "video", "operation": "write", "to": "origin"},
+    {"id": "e3", "from": "viewer", "operation": "call", "to": "edge"},
+    {"id": "e4", "from": "edge", "operation": "read", "to": "origin"},
+    {"id": "e5", "from": "viewer", "operation": "call", "to": "chat"},
+    {"id": "e6", "from": "chat", "operation": "publish", "to": "log"},
+    {"id": "e7", "from": "log", "operation": "deliver", "to": "rooms"},
+    {"id": "e8", "from": "rooms", "operation": "write", "to": "tail"},
+    {"id": "e9", "from": "chat", "operation": "read", "to": "tail"}
+  ]
+}

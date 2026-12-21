@@ -88,7 +88,7 @@ test('the real course validates and the template is not a discovered question', 
   expect(result.interactive).toBe(interactive.length)
   expect(result.reader).toBe(pairs.length - interactive.length)
   expect(interactive.length).toBeGreaterThan(0)
-  expect(result.reader).toBeGreaterThan(0)
+  expect(interactive.length).toBeGreaterThanOrEqual(20)
   expect(template.startsWith(course)).toBe(false)
   expect(existsSync(join(course, 'sample-relay'))).toBe(false)
 
@@ -255,7 +255,7 @@ test('published readers keep study order and leave fixtures and reference materi
     expect(names).toContain('02-reddit-api')
     expect(names).toContain('16-notifications')
     expect(names).not.toContain('sample-relay')
-    expect(existsSync(join(course, '01-algoexpert/exercise.json'))).toBe(false)
+    expect(existsSync(join(course, '01-algoexpert/exercise.json'))).toBe(true)
     const published = textFiles(dest).map(path => readFileSync(path, 'utf8')).join('\n')
     expect(published).not.toContain(marker)
     expect(published).not.toContain(fixtureEdge)

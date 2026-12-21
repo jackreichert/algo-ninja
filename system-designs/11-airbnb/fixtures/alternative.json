@@ -1,0 +1,21 @@
+{
+  "exerciseId": "airbnb",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "guest", "type": "client", "label": "Guest app", "config": {}},
+    {"id": "site", "type": "service", "label": "Search and reserve", "config": {}},
+    {"id": "ledger", "type": "database", "label": "Listings and nights", "config": {}},
+    {"id": "send", "type": "worker", "label": "Charge reservation", "config": {}},
+    {"id": "pay", "type": "external-provider", "label": "Payments", "config": {}},
+    {"id": "receive", "type": "api", "label": "Payment results", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "guest", "operation": "call", "to": "site"},
+    {"id": "e2", "from": "site", "operation": "read", "to": "ledger"},
+    {"id": "e3", "from": "site", "operation": "write", "to": "ledger"},
+    {"id": "e4", "from": "ledger", "operation": "relay", "to": "send"},
+    {"id": "e5", "from": "send", "operation": "send", "to": "pay"},
+    {"id": "e6", "from": "pay", "operation": "callback", "to": "receive"},
+    {"id": "e7", "from": "receive", "operation": "write", "to": "ledger"}
+  ]
+}

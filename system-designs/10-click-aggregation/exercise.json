@@ -1,0 +1,38 @@
+{
+  "id": "click-aggregation",
+  "exerciseVersion": 1,
+  "title": "Design ad click aggregation",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "Incoming clicks can reach a durable record."},
+    {"id": "route-2", "text": "An event consumer can persist computed totals."},
+    {"id": "route-3", "text": "Advertisers can retrieve provisional counts."},
+    {"id": "route-4", "text": "A reconciliation job can read persistent records."},
+    {
+      "id": "discussion-1",
+      "text": "How do retries and out-of-order arrivals affect the provisional total and the daily bill?"
+    },
+    {
+      "id": "discussion-2",
+      "text": "What evidence distinguishes a legitimate correction from a duplicate after the billing window closes?"
+    }
+  ]
+}

@@ -19,7 +19,7 @@ Open [Practice](http://127.0.0.1:4196/algo-dojo/) and choose a kata with **Brows
 
 Choose **Format** or Alt+Shift+F to format the entire draft. The dedicated same-origin worker loads Prettier for JS or Ruff WebAssembly for Python on demand. A first Python format downloads roughly 11 MB of uncompressed WASM. Syntax or worker errors keep the original draft. Changing drafts or editing cancels pending formatting. Formatting does not run tests or send source to a remote service. The browser needs to serve Vite worker modules and WASM under the configured base path.
 
-Visit [Drills](http://127.0.0.1:4196/algo-dojo/#/drills) for timed or untimed practice. A drill grade leaves practice solves alone. In [System design](http://127.0.0.1:4196/algo-dojo/#/system-design), open Notifications or Rate limiter and choose **Build design** to draw, review and export a diagram. Other questions open in the reader.
+Visit [Drills](http://127.0.0.1:4196/algo-dojo/#/drills) for timed or untimed practice. A drill grade leaves practice solves alone. In [System design](http://127.0.0.1:4196/algo-dojo/#/system-design), open any question and choose **Build design**. Connect components, check structure, run a hypothetical stress test and export Mermaid. Open a reference diagram only when you want to compare approaches. A structural match cannot verify consistency, isolation or recovery guarantees.
 
 ## Keep your work
 

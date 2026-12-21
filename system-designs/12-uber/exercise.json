@@ -1,0 +1,38 @@
+{
+  "id": "uber",
+  "exerciseVersion": 1,
+  "title": "Design Uber",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "Driver reports can update a location store."},
+    {"id": "route-2", "text": "A dispatch request can retrieve nearby candidates."},
+    {"id": "route-3", "text": "An accepted trip can reach a durable record."},
+    {"id": "route-4", "text": "A trip request has a path to a payment provider."},
+    {
+      "id": "discussion-1",
+      "text": "How do you avoid assigning a driver twice when two offers are accepted nearly together?"
+    },
+    {
+      "id": "discussion-2",
+      "text": "Which locations are too old to trust and what happens when arrival estimates time out?"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## System design exercises
 
-Reader cases stay Markdown. A case opts into the studio by adding data files beside `question.md` and `answers.md`. Omit every file below and the case stays reader-only. Add some of them but not the required set, and studio validation fails. The reader build still publishes the Markdown.
+Each Markdown question and answer pair gets a sketch workspace with local drafts and Mermaid export. Use a lowercase hyphenated folder slug up to 57 characters for sketch mode. Add the full set of required JSON files to enable feedback. The validator rejects partial bundles. The reader build still publishes the Markdown.
 
 The sample bundle is `templates/system-design/sample-relay/`. It is not a course question. Do not copy it into `system-designs/`, and do not add it to the study index. `dojo.catalog.discover()` reads `katas/` only. The reader index is the `system-designs/` folders that contain a question and an answer, in folder-name order.
 
@@ -12,12 +12,13 @@ system-designs/<order>-<name>/
   answers.md               clarifying answers, then the worked review
   exercise.json            stable id, version, allowed types, requirements
   rubric.json              named checks and the question to ask when one is missed
+  stress.json              optional burst model and failure drill
   scenarios.json           optional capacity inputs, units, and one alternative
   reference-design.json    one worked graph, opened only when the learner asks
   fixtures/                CI-only graphs, capacity checks, and expected findings
 ```
 
-`16-notifications/` is the opted-in pilot and uses this shape. Copy the template, then replace the sample with the case you are adding.
+See `03-typeahead/` for a short example or `16-notifications/` for a capacity comparison. Copy the template, then replace the sample with the case you are adding.
 
 ### exercise.json
 
@@ -27,7 +28,21 @@ system-designs/<order>-<name>/
 
 `rubricVersion` is `1`. `exerciseId` matches the exercise. Each rule has `id`, `requirement`, `predicate`, `params`, and `onMissing`. `predicate` is a name. `params` is data for that name.
 
-Reviewed names are `aggregateLimit`, `anyOf`, `boundedFailureRoute`, `discuss`, `pathCoverage`, `recordedEvidence`, and `requiresConfig`.
+Reviewed names are `aggregateLimit`, `anyOf`, `boundedFailureRoute`, `discuss`, `operationPath`, `pathCoverage`, `recordedEvidence`, and `requiresConfig`.
+
+### Checking paths
+
+An `operationPath` rule accepts any one route in `params.routes`. Each route alternates lists of component types and lists of operations. A route must be reachable from a client or scheduler. This example accepts a lookup through either an API or a service.
+
+```json
+{"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["search-index", "database"]]]}
+```
+
+Use `*` for one operation and `**` for one or more hops. Use explicit operations when read and write semantics matter. Set `minDestinations` to require paths ending at distinct node IDs, for example when checking replication. Keep claims narrow. Use `discuss` for properties the graph cannot prove, such as data freshness or safe retries. Include an alternative with different routing and a failing graph with plausible but disconnected components.
+
+### Stress tests
+
+Use `stress.json` for a hypothetical burst. Supply `exerciseId`, a `resource` label, positive integer `arrivalRate` and `unitRate` in the same units per second, a positive `units` count and a duration in `seconds`. Add an `incident` and a `question` for the failure drill. The simulator assumes even load. It measures unserved work during the window without inferring anything from the learner’s graph.
 
 ### Request a predicate
 

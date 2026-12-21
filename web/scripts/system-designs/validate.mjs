@@ -9,10 +9,11 @@ import { validatePredicate } from "../../studio-core/evaluation/predicates.mjs";
 import { parseExercise, parseRubric } from "../../studio-core/model/exercise.mjs";
 import { componentType } from "../../studio-core/model/registry.mjs";
 import { findUnsafe, isPlainObject } from "../../studio-core/model/safety.mjs";
+import { readStress } from "../../studio-core/scenarios/stress.mjs";
 import { assessCapacity } from "../../studio-core/scenarios/capacity.mjs";
 
 const REQUIRED_FILES = ["exercise.json", "rubric.json", "reference-design.json"];
-const STUDIO_FILES = [...REQUIRED_FILES, "scenarios.json"];
+const STUDIO_FILES = [...REQUIRED_FILES, "scenarios.json", "stress.json"];
 const INPUT_KEYS = new Set([
   "recipients",
   "windowSeconds",
@@ -812,6 +813,17 @@ function checkExercise(ctx, slug, dir, seenIds) {
     return;
   }
 
+  if (existsSync(join(dir, "stress.json"))) {
+    const stress = readJson(join(dir, "stress.json"));
+    try {
+      readStress(stress.value, parsed.exercise.id);
+    } catch {
+      push(ctx, {
+        file: `${slug}/stress.json`, rule: "stress", code: "malformed", path: "",
+        message: "Check the exercise id, incident, question, resource and positive integer rates, units and duration.",
+      });
+    }
+  }
   if (existsSync(join(dir, "scenarios.json"))) {
     const scenario = readJson(join(dir, "scenarios.json"));
     if (!scenario.ok) {

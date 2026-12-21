@@ -1,7 +1,7 @@
 import {Component, lazy, Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode} from 'react'
 import {Markdown} from '../practice/lessons/markdown'
-import {loadAnswer, loadIndex, loadPage, loadQuestion, type DesignIndex, type DesignQuestion} from './load'
-import {offersDesign} from './pilot'
+import {loadAnswer, loadIndex, loadPage, loadQuestion, type DesignIndex} from './load'
+import {DesignIndex as Index} from './DesignIndex'
 import {answerAnchor, designRoute, withoutOpeningTitle} from './route'
 
 const Library = lazy(() => import('../studio/library/Library').then(module => ({default: module.Library})))
@@ -28,23 +28,6 @@ function Missing({message}: {message: string}) {
     <h1>System design</h1>
     <p>{message}</p>
     <a className="design-back" href="#/system-design">All questions</a>
-  </main>
-}
-
-function Index({questions}: {questions: readonly DesignQuestion[]}) {
-  useEffect(() => { document.title = 'System design · Algo Dojo' }, [])
-  return <main className="reader">
-    <h1>System design</h1>
-    <p>Open a question. The answer stays closed until you reveal it.</p>
-    <p><a className="design-back" href="#/system-design/library">Component library</a></p>
-    <ul className="design-list">
-      {questions.map(question => <li key={question.slug}>
-        <a href={`#/system-design/${question.slug}`}>
-          <span className="design-title">{question.title}</span>
-          <small>{question.excerpt}</small>
-        </a>
-      </li>)}
-    </ul>
   </main>
 }
 
@@ -95,7 +78,7 @@ function Question({slug, title}: {slug: string, title: string}) {
     setOpen(true)
   }
 
-  if (designing && offersDesign(slug)) {
+  if (designing) {
     return <CanvasBoundary>
       <Suspense fallback={<main className="studio"><h1>{title}</h1><p>Loading the canvas.</p></main>}>
         <Canvas
@@ -111,11 +94,16 @@ function Question({slug, title}: {slug: string, title: string}) {
     </CanvasBoundary>
   }
 
-  return <main className="reader" onClick={onClick}>
-    <p><a className="design-back" href="#/system-design">All questions</a></p>
-    <h1>{title}</h1>
+  return <main className="reader case-brief" onClick={onClick}>
+    <a className="design-back" aria-label="All questions" href="#/system-design">← All questions</a>
+    <div className="case-heading">
+      <h1>{title}</h1>
+      {body && <button ref={buildButton} className="studio-open" type="button" onClick={() => {
+        setDesigning(true)
+        window.scrollTo(0, 0)
+      }}>Build design</button>}
+    </div>
     {error ? <p role="alert">{error}</p> : body ? <Markdown source={withoutOpeningTitle(body)} /> : <p>Loading.</p>}
-    {body && offersDesign(slug) ? <p><button ref={buildButton} className="studio-open" type="button" onClick={() => setDesigning(true)}>Build design</button></p> : null}
     <details
       key={slug}
       open={open}

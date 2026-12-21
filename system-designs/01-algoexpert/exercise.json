@@ -1,0 +1,35 @@
+{
+  "id": "algoexpert",
+  "exerciseVersion": 1,
+  "title": "Design AlgoExpert",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "A request from the editor can reach a content read."},
+    {"id": "route-2", "text": "A request from the editor reaches durable storage for saves."},
+    {"id": "route-3", "text": "A run can reach a worker, another service or an external runner."},
+    {"id": "route-4", "text": "The execution path can record a result or return it to the application."},
+    {"id": "discussion-1", "text": "Which operations still succeed when every runner is unavailable?"},
+    {
+      "id": "discussion-2",
+      "text": "What prevents a submission from reading another learner’s files or monopolizing a runner?"
+    }
+  ]
+}

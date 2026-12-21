@@ -59,8 +59,8 @@ function draw(place: (index: number) => [number, number]): History {
 test('build design is offered when the course bundle says so', () => {
   expect(offersDesign('16-notifications')).toBe(true)
   expect(offersDesign('15-rate-limiter')).toBe(true)
-  expect(offersDesign('01-algoexpert')).toBe(false)
-  expect(offersDesign('17-authorization')).toBe(false)
+  expect(offersDesign('01-algoexpert')).toBe(true)
+  expect(offersDesign('17-authorization')).toBe(true)
   expect(offersDesign('notifications')).toBe(false)
   expect(offersDesign('rate-limiter')).toBe(false)
   expect(exercise.id).toBe('notifications')

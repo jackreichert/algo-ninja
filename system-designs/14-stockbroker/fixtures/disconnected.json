@@ -1,0 +1,25 @@
+{
+  "exerciseId": "stockbroker",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "trader", "type": "client", "label": "Trader", "config": {}},
+    {"id": "orders", "type": "api", "label": "Order intake", "config": {}},
+    {"id": "book", "type": "database", "label": "Orders, holds and executions", "config": {}},
+    {"id": "submit", "type": "worker", "label": "Submit reserved orders", "config": {}},
+    {"id": "venue", "type": "external-provider", "label": "Trading venue", "config": {}},
+    {"id": "reports", "type": "api", "label": "Execution reports", "config": {}},
+    {"id": "timer", "type": "scheduler", "label": "Unresolved orders", "config": {}},
+    {"id": "verify", "type": "worker", "label": "Check venue status", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "orders", "operation": "read", "to": "book"},
+    {"id": "e3", "from": "orders", "operation": "write", "to": "book"},
+    {"id": "e4", "from": "book", "operation": "relay", "to": "submit"},
+    {"id": "e5", "from": "submit", "operation": "send", "to": "venue"},
+    {"id": "e6", "from": "venue", "operation": "callback", "to": "reports"},
+    {"id": "e7", "from": "reports", "operation": "write", "to": "book"},
+    {"id": "e9", "from": "verify", "operation": "read", "to": "book"},
+    {"id": "e10", "from": "verify", "operation": "send", "to": "venue"},
+    {"id": "e11", "from": "verify", "operation": "write", "to": "book"}
+  ]
+}

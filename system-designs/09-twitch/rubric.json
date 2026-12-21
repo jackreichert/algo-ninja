@@ -1,0 +1,87 @@
+{
+  "exerciseId": "twitch",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "Live input reaches storage for recent segments.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["object-store"]],
+          [["client"], ["call"], ["api", "service"], ["write"], ["cache"]],
+          [["client"], ["**"], ["api", "service"], ["call"], ["worker"], ["write"], ["cache"]]
+        ]
+      },
+      "onMissing": "Where do newly encoded segments become available?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "The audience has a route to read live segments.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["cdn"], ["read"], ["object-store", "cache"]],
+          [["client"], ["**"], ["cdn"], ["call"], ["service", "api"], ["read"], ["object-store", "cache"]],
+          [["client"], ["**"], ["api", "service"], ["read"], ["object-store"]]
+        ]
+      },
+      "onMissing": "Trace a player request to the latest playable media."
+    },
+    {
+      "id": "route-3",
+      "requirement": "An incoming message can be distributed to a consumer.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["event-bus", "stream"], ["deliver"], ["worker", "service"]],
+          [["client"], ["**"], ["queue"], ["dequeue"], ["worker"]],
+          [["client"], ["**"], ["api", "service"], ["call"], ["service", "worker"], ["write"], ["database"]]
+        ]
+      },
+      "onMissing": "How does a chat message travel beyond the connection that accepted it?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "Late arrivals can request recent chat history.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["cache", "database", "replica"]]]},
+      "onMissing": "Where would a new viewer fetch the last few messages?"
+    },
+    {
+      "id": "route-5",
+      "requirement": "A message consumer can store recent history.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [
+            ["client"],
+            ["**"],
+            ["event-bus", "stream"],
+            ["deliver"],
+            ["worker", "service"],
+            ["write"],
+            ["cache", "database"]
+          ],
+          [["client"], ["**"], ["queue"], ["dequeue"], ["worker"], ["write"], ["cache", "database"]],
+          [["client"], ["**"], ["api", "service"], ["call"], ["service", "worker"], ["write"], ["database"]]
+        ]
+      },
+      "onMissing": "Where do incoming messages get recorded for a reconnecting viewer?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "At a million viewers, which chat messages can you omit and which moderation actions must everyone receive?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "What keeps a slow transcoder from pushing all viewers far behind the live edge?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

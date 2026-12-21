@@ -1,0 +1,35 @@
+{
+  "id": "stockbroker",
+  "exerciseVersion": 1,
+  "title": "Design A Stockbroker",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "The customer can submit an order that reaches a durable record."},
+    {"id": "route-2", "text": "The order flow crosses the broker boundary to the venue."},
+    {"id": "route-3", "text": "A venue callback or scheduled job can write a durable update."},
+    {"id": "route-4", "text": "There is a scheduled path to contact a venue."},
+    {"id": "discussion-1", "text": "What limits a buy when the next execution price could exceed the cash available?"},
+    {
+      "id": "discussion-2",
+      "text": "How can you tell whether a late fill has already affected the balance, and when can a customer spend the remaining funds?"
+    }
+  ]
+}

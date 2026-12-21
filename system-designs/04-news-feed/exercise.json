@@ -1,0 +1,37 @@
+{
+  "id": "news-feed",
+  "exerciseVersion": 1,
+  "title": "Design Facebook News Feed",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "Publication reaches a durable post record."},
+    {"id": "route-2", "text": "A viewer can request stored feed content."},
+    {"id": "route-3", "text": "There is a path to a feed projection or a separate read step for on-demand assembly."},
+    {
+      "id": "discussion-1",
+      "text": "What keeps a creator’s posts visible during a switch between distribution strategies?"
+    },
+    {
+      "id": "discussion-2",
+      "text": "How do pagination and deletion interact if the viewer refreshes after losing connectivity?"
+    }
+  ]
+}

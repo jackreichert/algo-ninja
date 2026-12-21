@@ -1,0 +1,35 @@
+{
+  "id": "google-drive",
+  "exerciseVersion": 1,
+  "title": "Design Google Drive",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "An upload can write to durable file storage."},
+    {"id": "route-2", "text": "A sync request can write metadata or publish a durable change."},
+    {"id": "route-3", "text": "A reconnecting device has a path to read version records."},
+    {"id": "route-4", "text": "A download can read stored file objects."},
+    {
+      "id": "discussion-1",
+      "text": "Which version appears on each device if two offline edits share the same base version?"
+    },
+    {"id": "discussion-2", "text": "How do you prevent a retry from exposing an incomplete upload?"}
+  ]
+}

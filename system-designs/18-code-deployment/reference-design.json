@@ -1,0 +1,28 @@
+{
+  "exerciseId": "code-deployment",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "developer", "type": "client", "label": "Engineer", "config": {}},
+    {"id": "control", "type": "api", "label": "Release control", "config": {}},
+    {"id": "state", "type": "database", "label": "Release history and target versions", "config": {}},
+    {"id": "builds", "type": "queue", "label": "Build requests", "config": {}},
+    {"id": "builder", "type": "worker", "label": "Build merged revision", "config": {}},
+    {"id": "artifacts", "type": "object-store", "label": "Versioned binaries", "config": {}},
+    {"id": "ready", "type": "event-bus", "label": "Build completed", "config": {}},
+    {"id": "rollout", "type": "service", "label": "Regional rollout", "config": {}},
+    {"id": "agent", "type": "worker", "label": "Host agent", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "developer", "operation": "call", "to": "control"},
+    {"id": "e2", "from": "control", "operation": "write", "to": "state"},
+    {"id": "e3", "from": "control", "operation": "enqueue", "to": "builds"},
+    {"id": "e4", "from": "builds", "operation": "dequeue", "to": "builder"},
+    {"id": "e5", "from": "builder", "operation": "write", "to": "artifacts"},
+    {"id": "e6", "from": "builder", "operation": "publish", "to": "ready"},
+    {"id": "e7", "from": "ready", "operation": "deliver", "to": "rollout"},
+    {"id": "e8", "from": "rollout", "operation": "call", "to": "agent"},
+    {"id": "e9", "from": "agent", "operation": "read", "to": "artifacts"},
+    {"id": "e10", "from": "agent", "operation": "write", "to": "state"},
+    {"id": "e11", "from": "rollout", "operation": "read", "to": "state"}
+  ]
+}

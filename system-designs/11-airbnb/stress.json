@@ -1,0 +1,10 @@
+{
+  "exerciseId": "airbnb",
+  "resource": "Listing searches",
+  "arrivalRate": 6000,
+  "unitRate": 700,
+  "units": 6,
+  "seconds": 120,
+  "incident": "Two guests check out simultaneously after seeing the same dates as available.",
+  "question": "At what point can you promise the nights to one guest and what happens to the other payment?"
+}

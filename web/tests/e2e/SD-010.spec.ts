@@ -5,7 +5,6 @@ import {expect, test, type Locator, type Page} from '@playwright/test'
 
 const MARKER = 'sd010-canary-9k3m'
 const CANVAS = /studio-canvas|\/assets\/Canvas-/
-const PREVIEW = 'http://127.0.0.1:4194/algo-dojo/'
 
 type DraftFile = {
   nodes: {id: string, label: string, type: string}[]
@@ -205,7 +204,7 @@ test('reader-only pages do not request the canvas bundle', async ({page}) => {
 test.describe('narrow keyboard session', () => {
   test.use({viewport: {width: 390, height: 844}, hasTouch: true})
 
-test('a narrow keyboard session keeps the marker local and recovers the backup', async ({page}) => {
+test('a narrow keyboard session keeps the marker local and recovers the backup', async ({page, baseURL}) => {
   const {traffic, logs} = watch(page)
   await page.addInitScript(() => {
     const original = IDBObjectStore.prototype.put
@@ -344,7 +343,7 @@ test('a narrow keyboard session keeps the marker local and recovers the backup',
   const browser = page.context().browser()
   if (!browser) throw new Error('missing browser')
   const clean = await browser.newContext({
-    baseURL: PREVIEW,
+    baseURL,
     viewport: {width: 390, height: 844},
     hasTouch: true,
   })

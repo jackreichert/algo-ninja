@@ -47,6 +47,7 @@ function SectionBody({body, error}: {body: string | null, error: string}) {
 }
 
 export function PracticePanel({
+  hasReference = true,
   draft,
   slug,
   brief,
@@ -54,6 +55,7 @@ export function PracticePanel({
   onDecision,
   onNewAttempt,
 }: {
+  hasReference?: boolean
   draft: StudioDraft
   slug: string
   brief: string
@@ -61,6 +63,8 @@ export function PracticePanel({
   onDecision: (decision: string) => void
   onNewAttempt: () => void
 }) {
+  const prompts = draft.exerciseId === 'notifications' ? DECISION_PROMPTS : DECISION_PROMPTS.map(prompt =>
+    prompt.id === 'retry' ? {...prompt, label: 'What would you do first, and why?'} : prompt)
   const clock = usePracticeClock()
   const savedAssumptions = assumptionLines(draft.assumptions)
   const [assumptionText, setAssumptionText] = useState(savedAssumptions)
@@ -70,11 +74,11 @@ export function PracticePanel({
     setAssumptionText(savedAssumptions)
   }
 
-  const [answers, setAnswers] = useState<DecisionAnswers>(() => readDecision(draft.decision).answers)
-  const [unmatched, setUnmatched] = useState(() => readDecision(draft.decision).unmatched)
+  const [answers, setAnswers] = useState<DecisionAnswers>(() => readDecision(draft.decision, prompts).answers)
+  const [unmatched, setUnmatched] = useState(() => readDecision(draft.decision, prompts).unmatched)
   const [decisionSeen, setDecisionSeen] = useState(draft.decision)
   if (draft.decision !== decisionSeen) {
-    const next = readDecision(draft.decision)
+    const next = readDecision(draft.decision, prompts)
     setDecisionSeen(draft.decision)
     setAnswers(next.answers)
     setUnmatched(next.unmatched)
@@ -102,7 +106,7 @@ export function PracticePanel({
   }
 
   function saveDecision() {
-    onDecision(writeDecision(answers))
+    onDecision(writeDecision(answers, prompts))
   }
 
   function editAnswer(id: DecisionPromptId, value: string) {
@@ -142,7 +146,7 @@ export function PracticePanel({
 
     <h3>Decision</h3>
     <p>{scenario}</p>
-    {DECISION_PROMPTS.map(prompt => <label key={prompt.id} className="studio-field">{prompt.label}
+    {prompts.map(prompt => <label key={prompt.id} className="studio-field">{prompt.label}
       <textarea
         value={answers[prompt.id]}
         onChange={event => editAnswer(prompt.id, event.target.value)}
@@ -171,9 +175,9 @@ export function PracticePanel({
       <SectionBody body={workedSection.body} error={workedSection.error} />
     </div> : null}
 
-    <button type="button" aria-expanded={diagram} onClick={() => setDiagram(open => !open)}>
+    {hasReference && <button type="button" aria-expanded={diagram} onClick={() => setDiagram(open => !open)}>
       {diagram ? 'Close reference diagram' : 'Open reference diagram'}
-    </button>
+    </button>}
     {diagram ? <ReferenceDiagram slug={slug} exerciseId={draft.exerciseId} /> : null}
   </section>
 }

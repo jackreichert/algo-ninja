@@ -1,0 +1,19 @@
+{
+  "exerciseId": "tinder",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "app", "type": "client", "label": "Swipe deck", "config": {}},
+    {"id": "deck", "type": "api", "label": "Discovery and swipes", "config": {}},
+    {"id": "nearby", "type": "geo-index", "label": "Recent locations", "config": {}},
+    {"id": "state", "type": "database", "label": "Profiles, blocks and swipes", "config": {}},
+    {"id": "match", "type": "service", "label": "Pair decision", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "deck", "operation": "write", "to": "nearby"},
+    {"id": "e3", "from": "deck", "operation": "read", "to": "nearby"},
+    {"id": "e4", "from": "deck", "operation": "read", "to": "state"},
+    {"id": "e5", "from": "deck", "operation": "call", "to": "match"},
+    {"id": "e6", "from": "match", "operation": "read", "to": "state"},
+    {"id": "e7", "from": "match", "operation": "write", "to": "state"}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "exerciseId": "typeahead",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A keystroke can reach a source of suggestions.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [
+            ["client"],
+            ["**"],
+            ["api", "service", "cdn"],
+            ["read"],
+            ["search-index", "cache", "database", "replica", "object-store"]
+          ]
+        ]
+      },
+      "onMissing": "Where can a prefix request retrieve candidate titles?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A published title has a durable destination.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["database", "object-store"]],
+          [["scheduler"], ["**"], ["worker", "service"], ["write"], ["database", "object-store"]]
+        ]
+      },
+      "onMissing": "Where does a new title become part of the catalog?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "An update can reach a suggestion store or propagate to a replica.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["worker", "api", "service"], ["write"], ["search-index", "cache", "object-store"]],
+          [["scheduler"], ["**"], ["worker", "service"], ["write"], ["search-index", "cache", "object-store"]],
+          [["client"], ["**"], ["database"], ["replicate"], ["replica"]]
+        ]
+      },
+      "onMissing": "Which operation makes a new title available to a future lookup?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How do you keep the first eight results stable when two titles have the same popularity?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How do you verify a p99 below 50 ms and a delay of at most 30 seconds from publication to suggestion?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

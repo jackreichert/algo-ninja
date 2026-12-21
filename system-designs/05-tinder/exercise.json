@@ -1,0 +1,32 @@
+{
+  "id": "tinder",
+  "exerciseVersion": 1,
+  "title": "Design Tinder",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "The deck has a path to a spatial lookup or prepared candidate list."},
+    {"id": "route-2", "text": "A request can update a discovery index or a prepared deck."},
+    {"id": "route-3", "text": "A swipe can reach persistent pair state."},
+    {"id": "route-4", "text": "A match decision can consult prior relationship state."},
+    {"id": "discussion-1", "text": "What makes simultaneous mutual swipes produce only one match?"},
+    {"id": "discussion-2", "text": "How do you keep an inbound like private until the other person reciprocates?"}
+  ]
+}

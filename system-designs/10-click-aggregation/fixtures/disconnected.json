@@ -1,0 +1,25 @@
+{
+  "exerciseId": "click-aggregation",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "source", "type": "client", "label": "Click producer", "config": {}},
+    {"id": "ingest", "type": "api", "label": "Accept events", "config": {}},
+    {"id": "log", "type": "stream", "label": "Click log", "config": {}},
+    {"id": "reduce", "type": "worker", "label": "Minute aggregation", "config": {}},
+    {"id": "archive", "type": "object-store", "label": "Replay archive", "config": {}},
+    {"id": "totals", "type": "database", "label": "Campaign totals", "config": {}},
+    {"id": "user", "type": "client", "label": "Advertiser", "config": {}},
+    {"id": "report", "type": "api", "label": "Reports", "config": {}},
+    {"id": "clock", "type": "scheduler", "label": "Daily close", "config": {}},
+    {"id": "bill", "type": "worker", "label": "Finalize bills", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "ingest", "operation": "publish", "to": "log"},
+    {"id": "e3", "from": "log", "operation": "deliver", "to": "reduce"},
+    {"id": "e4", "from": "reduce", "operation": "write", "to": "archive"},
+    {"id": "e5", "from": "reduce", "operation": "write", "to": "totals"},
+    {"id": "e7", "from": "report", "operation": "read", "to": "totals"},
+    {"id": "e9", "from": "bill", "operation": "read", "to": "archive"},
+    {"id": "e10", "from": "bill", "operation": "write", "to": "totals"}
+  ]
+}

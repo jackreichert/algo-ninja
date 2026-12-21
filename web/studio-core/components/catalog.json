@@ -402,6 +402,151 @@
           "reviewed": "2026-12-19"
         }
       ]
+    },
+    {
+      "key": "cdn",
+      "tradeoffs": [
+        "An edge hit saves an origin request. Invalidation and authorization still need a policy."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon CloudFront",
+          "link": "https://aws.amazon.com/cloudfront/",
+          "reviewed": "2026-12-20",
+          "caveat": "Check the cache key and origin access rules for private content."
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud CDN",
+          "link": "https://cloud.google.com/cdn",
+          "reviewed": "2026-12-20",
+          "caveat": "Check the cache key and origin access rules for private content."
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Front Door",
+          "link": "https://azure.microsoft.com/en-us/products/frontdoor/",
+          "reviewed": "2026-12-20",
+          "caveat": "Check the cache key and origin access rules for private content."
+        }
+      ]
+    },
+    {
+      "key": "search-index",
+      "tradeoffs": [
+        "An index can lag the source. Decide when a deletion must disappear from results."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon OpenSearch Service",
+          "link": "https://aws.amazon.com/opensearch-service/",
+          "reviewed": "2026-12-20",
+          "caveat": "Check indexing latency and query semantics before choosing a managed search engine."
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Agent Search",
+          "link": "https://cloud.google.com/generative-ai-app-builder/docs/introduction",
+          "reviewed": "2026-12-20",
+          "caveat": "Check indexing latency and query semantics before choosing a managed search engine."
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure AI Search",
+          "link": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+          "reviewed": "2026-12-20",
+          "caveat": "Check indexing latency and query semantics before choosing a managed search engine."
+        }
+      ]
+    },
+    {
+      "key": "stream",
+      "tradeoffs": [
+        "A replay can repeat side effects. Ordering usually depends on the partition key."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon Kinesis Data Streams",
+          "link": "https://aws.amazon.com/kinesis/data-streams/",
+          "reviewed": "2026-12-20",
+          "caveat": "Verify retention, ordering and replay support for your subscription or partition."
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Pub/Sub",
+          "link": "https://cloud.google.com/pubsub",
+          "reviewed": "2026-12-20",
+          "caveat": "Verify retention, ordering and replay support for your subscription or partition."
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Event Hubs",
+          "link": "https://azure.microsoft.com/en-us/products/event-hubs/",
+          "reviewed": "2026-12-20",
+          "caveat": "Verify retention, ordering and replay support for your subscription or partition."
+        }
+      ]
+    },
+    {
+      "key": "replica",
+      "tradeoffs": [
+        "A stale replica can miss an acknowledged write. Decide which reads need the primary."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "Amazon RDS read replicas",
+          "link": "https://aws.amazon.com/rds/features/read-replicas/",
+          "reviewed": "2026-12-20",
+          "caveat": "Read scaling alone does not guarantee automatic failover or zero data loss."
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "Cloud SQL replicas",
+          "link": "https://cloud.google.com/sql/docs/postgres/replication",
+          "reviewed": "2026-12-20",
+          "caveat": "Read scaling alone does not guarantee automatic failover or zero data loss."
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure Database for PostgreSQL replicas",
+          "link": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+          "reviewed": "2026-12-20",
+          "caveat": "Read scaling alone does not guarantee automatic failover or zero data loss."
+        }
+      ]
+    },
+    {
+      "key": "geo-index",
+      "tradeoffs": [
+        "Nearby candidates can move before a match is committed. Recheck eligibility before assigning work."
+      ],
+      "examples": [
+        {
+          "provider": "AWS",
+          "service": "PostGIS on Amazon RDS",
+          "link": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.PostGIS.html",
+          "reviewed": "2026-12-20",
+          "caveat": "Spatial query features vary. Benchmark update rates and distance accuracy for live matching."
+        },
+        {
+          "provider": "Google Cloud",
+          "service": "BigQuery geospatial data",
+          "link": "https://cloud.google.com/bigquery/docs/geospatial-data",
+          "reviewed": "2026-12-20",
+          "caveat": "Spatial query features vary. Benchmark update rates and distance accuracy for live matching."
+        },
+        {
+          "provider": "Azure",
+          "service": "Azure AI Search geospatial functions",
+          "link": "https://learn.microsoft.com/en-us/azure/search/search-query-odata-geo-spatial-functions",
+          "reviewed": "2026-12-20",
+          "caveat": "Spatial query features vary. Benchmark update rates and distance accuracy for live matching."
+        }
+      ]
     }
   ]
 }

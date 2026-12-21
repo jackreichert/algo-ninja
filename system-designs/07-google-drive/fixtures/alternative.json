@@ -1,0 +1,19 @@
+{
+  "exerciseId": "google-drive",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "device", "type": "client", "label": "Desktop app", "config": {}},
+    {"id": "gateway", "type": "api", "label": "Sync gateway", "config": {}},
+    {"id": "sync", "type": "service", "label": "Version control", "config": {}},
+    {"id": "meta", "type": "database", "label": "Commit log", "config": {}},
+    {"id": "bytes", "type": "object-store", "label": "File revisions", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "device", "operation": "call", "to": "gateway"},
+    {"id": "e2", "from": "gateway", "operation": "call", "to": "sync"},
+    {"id": "e3", "from": "gateway", "operation": "write", "to": "bytes"},
+    {"id": "e4", "from": "gateway", "operation": "read", "to": "bytes"},
+    {"id": "e5", "from": "sync", "operation": "read", "to": "meta"},
+    {"id": "e6", "from": "sync", "operation": "write", "to": "meta"}
+  ]
+}

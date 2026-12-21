@@ -1,0 +1,26 @@
+{
+  "exerciseId": "click-aggregation",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "source", "type": "client", "label": "Producer", "config": {}},
+    {"id": "accept", "type": "service", "label": "Collect clicks", "config": {}},
+    {"id": "events", "type": "database", "label": "Click ledger", "config": {}},
+    {"id": "process", "type": "worker", "label": "Campaign rollups", "config": {}},
+    {"id": "totals", "type": "database", "label": "Reports", "config": {}},
+    {"id": "user", "type": "client", "label": "Advertiser", "config": {}},
+    {"id": "report", "type": "service", "label": "Query totals", "config": {}},
+    {"id": "clock", "type": "scheduler", "label": "Billing cutoff", "config": {}},
+    {"id": "bill", "type": "worker", "label": "Reconcile invoices", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "source", "operation": "call", "to": "accept"},
+    {"id": "e2", "from": "accept", "operation": "write", "to": "events"},
+    {"id": "e3", "from": "events", "operation": "relay", "to": "process"},
+    {"id": "e4", "from": "process", "operation": "write", "to": "totals"},
+    {"id": "e5", "from": "user", "operation": "call", "to": "report"},
+    {"id": "e6", "from": "report", "operation": "read", "to": "totals"},
+    {"id": "e7", "from": "clock", "operation": "schedule", "to": "bill"},
+    {"id": "e8", "from": "bill", "operation": "read", "to": "events"},
+    {"id": "e9", "from": "bill", "operation": "write", "to": "totals"}
+  ]
+}

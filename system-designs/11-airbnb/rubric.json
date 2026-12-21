@@ -1,0 +1,64 @@
+{
+  "exerciseId": "airbnb",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A guest can look up candidate listings.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [
+            ["client"],
+            ["**"],
+            ["api", "service"],
+            ["read"],
+            ["geo-index", "search-index", "database", "cache", "replica"]
+          ]
+        ]
+      },
+      "onMissing": "Where does a map search find properties in the requested area?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A booking request has a durable path to reserve nights.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "onMissing": "Where does the request record a claim on the requested dates?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A guest reservation can initiate a payment.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "onMissing": "Where does the charge cross the payment boundary?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "A provider callback or a follow-up check can reconcile a payment.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["external-provider"], ["callback"], ["api"], ["write"], ["database"]],
+          [["external-provider"], ["callback"], ["api"], ["**"], ["service", "worker"], ["write"], ["database"]],
+          [["scheduler"], ["**"], ["worker", "service", "api"], ["send"], ["external-provider"]]
+        ]
+      },
+      "onMissing": "How can you reconcile a delayed payment with the original reservation?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "What makes a multi-night hold succeed or fail as a unit under concurrent bookings?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How do you handle a successful charge that arrives after another guest acquires an expired night?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

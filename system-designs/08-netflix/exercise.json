@@ -1,0 +1,31 @@
+{
+  "id": "netflix",
+  "exerciseVersion": 1,
+  "title": "Design Netflix",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "A browse or resume request has a lookup path."},
+    {"id": "route-2", "text": "A player request reaches stored media."},
+    {"id": "route-3", "text": "A playback request can persist progress."},
+    {"id": "discussion-1", "text": "How does a player respond to falling bandwidth while keeping its place?"},
+    {"id": "discussion-2", "text": "What identifies the right resume point if two devices report progress out of order?"}
+  ]
+}

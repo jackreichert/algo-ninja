@@ -408,7 +408,7 @@ test("does not alias the caller's draft", () => {
   assert.equal(parsed.document.nodes[0].config.role, "ingress");
 });
 
-test("publishes the twelve generic types used for validation", () => {
+test("publishes the seventeen generic types used for validation", () => {
   const keys = componentRegistry().types.map((type) => type.key);
   assert.deepEqual(keys, [
     "client",
@@ -423,6 +423,11 @@ test("publishes the twelve generic types used for validation", () => {
     "queue",
     "event-bus",
     "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index",
   ]);
   const queue = componentRegistry().types.find((type) => type.key === "queue");
   assert.deepEqual(queue.produces, ["dequeue", "fail"]);

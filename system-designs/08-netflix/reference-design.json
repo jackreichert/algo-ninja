@@ -1,0 +1,20 @@
+{
+  "exerciseId": "netflix",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "viewer", "type": "client", "label": "Player", "config": {}},
+    {"id": "play", "type": "api", "label": "Playback and browse", "config": {}},
+    {"id": "titles", "type": "database", "label": "Title catalog", "config": {}},
+    {"id": "resume", "type": "database", "label": "Viewing progress", "config": {}},
+    {"id": "edge", "type": "cdn", "label": "Video delivery", "config": {}},
+    {"id": "origin", "type": "object-store", "label": "Renditions", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "viewer", "operation": "call", "to": "play"},
+    {"id": "e2", "from": "play", "operation": "read", "to": "titles"},
+    {"id": "e3", "from": "play", "operation": "read", "to": "resume"},
+    {"id": "e4", "from": "play", "operation": "write", "to": "resume"},
+    {"id": "e5", "from": "viewer", "operation": "call", "to": "edge"},
+    {"id": "e6", "from": "edge", "operation": "read", "to": "origin"}
+  ]
+}

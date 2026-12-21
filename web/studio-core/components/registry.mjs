@@ -23,6 +23,11 @@ const ROLE_KEYS = new Set(["role", "summary"]);
 const EXAMPLE_KEYS = new Set(["provider", "service", "link", "caveat", "reviewed", "note"]);
 const RELATIONSHIP_NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const TYPE_LABELS = Object.freeze({
+  "cdn": "CDN",
+  "search-index": "Search index",
+  "stream": "Event stream",
+  "replica": "Read replica",
+  "geo-index": "Geospatial index",
   api: "API",
   "load-balancer": "Load balancer",
   "object-store": "Object store",

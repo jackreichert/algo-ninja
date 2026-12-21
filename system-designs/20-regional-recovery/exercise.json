@@ -1,0 +1,38 @@
+{
+  "id": "regional-recovery",
+  "exerciseVersion": 1,
+  "title": "Design regional disaster recovery",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "Checkout can record an order durably."},
+    {"id": "route-2", "text": "A durable write can propagate to another store."},
+    {"id": "route-3", "text": "Browsing has a read path outside the primary writer."},
+    {"id": "destinations", "text": "Writes or replication reach two distinct durable destinations."},
+    {
+      "id": "discussion-1",
+      "text": "Which copies must confirm an order before you acknowledge it, and what prevents two regions from both accepting writes?"
+    },
+    {
+      "id": "discussion-2",
+      "text": "At peak traffic, which operations can the surviving region admit while still meeting the ten-minute recovery target?"
+    }
+  ]
+}

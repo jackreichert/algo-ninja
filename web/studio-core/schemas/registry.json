@@ -26,7 +26,7 @@
         { "name": "refillPerSecond", "type": "integer", "minimum": 0 },
         { "name": "burstTokens", "type": "integer", "minimum": 0 }
       ],
-      "produces": ["call", "enqueue", "write", "read", "send", "fail"],
+      "produces": ["call", "enqueue", "write", "read", "send", "fail", "publish"],
       "accepts": ["call", "forward", "callback"]
     },
     {
@@ -70,7 +70,7 @@
       "group": "storage",
       "description": "Stores durable records.",
       "properties": [],
-      "produces": ["relay"],
+      "produces": ["relay", "replicate"],
       "accepts": ["write", "read"]
     },
     {
@@ -116,6 +116,64 @@
       "properties": [],
       "produces": ["callback"],
       "accepts": ["send"]
+    },
+    {
+      "key": "cdn",
+      "group": "entry",
+      "description": "Serves content near the caller and fetches misses from an origin.",
+      "properties": [],
+      "produces": [
+        "read",
+        "call"
+      ],
+      "accepts": [
+        "call"
+      ]
+    },
+    {
+      "key": "search-index",
+      "group": "storage",
+      "description": "Finds matching records by terms and ranking signals.",
+      "properties": [],
+      "produces": [],
+      "accepts": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "key": "stream",
+      "group": "delivery",
+      "description": "Retains events for independent consumers and replay.",
+      "properties": [],
+      "produces": [
+        "deliver"
+      ],
+      "accepts": [
+        "publish"
+      ]
+    },
+    {
+      "key": "replica",
+      "group": "storage",
+      "description": "Receives changes from a primary and serves reads.",
+      "properties": [],
+      "produces": [],
+      "accepts": [
+        "replicate",
+        "read"
+      ]
+    },
+    {
+      "key": "geo-index",
+      "group": "storage",
+      "description": "Locates candidates near a point or within a region.",
+      "properties": [],
+      "produces": [],
+      "accepts": [
+        "read",
+        "write"
+      ]
     }
   ]
 }
