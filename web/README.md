@@ -29,7 +29,7 @@ Use **Download backup** before changing devices, clearing browser data or switch
 
 Keep using the same host and port. For example, localhost and 127.0.0.1 use separate storage, as do different ports. Local practice state is independent of CLI history. Avoid sharing backups containing personal code.
 
-Use the preview server for this build. The sandbox pages are generated during the build. Local preview serves the five pinned Python runtime files from the installed npm package. A published build would fetch them from jsDelivr. To update Pyodide, review the version, regenerate the hashes with `node web/scripts/pin-runtime.mjs`, and verify both delivery paths.
+Use the preview server for this build. The sandbox pages are generated during the build. Local preview serves the five pinned Python runtime files from the installed npm package. The published site fetches them from jsDelivr. To update Pyodide, review the version, regenerate the hashes with `node web/scripts/pin-runtime.mjs`, and verify both delivery paths.
 
 ## Verify
 
@@ -58,8 +58,21 @@ The JS build validates the course loader and assertions with Vite's parser. Deep
 
 The trusted page only passes the selected sheet, tests and verified assets into a new opaque sandbox. A hashed controller starts a classic blob worker. JavaScript modules load from worker-local blob URLs. Python boots from verified bytes via a temporary two-URL in-memory fetch adapter, restores fetch and writes the worksheet into its virtual filesystem. The worker checks opaque origin and a blocked connection before evaluation. Its CSP intentionally rejects a data URL probe, which can produce a developer-console warning.
 
-Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. The controller terminates the worker and the page discards the frame. The parent checks test IDs, result types and output ordering. Displayed logs are bounded to 500 messages or 64 KiB, including event metadata. Hard termination can lose buffered output. The sandbox reduces access, but cannot prevent all resource exhaustion or tampered results. This is local practice, unsuitable for trusted grading. No hosted deployment has been verified.
+Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. The controller terminates the worker and the page discards the frame. The parent checks test IDs, result types and output ordering. Displayed logs are bounded to 500 messages or 64 KiB, including event metadata. Hard termination can lose buffered output. The sandbox reduces access, but cannot prevent all resource exhaustion or tampered results. This is local practice, unsuitable for trusted grading.
 
-## Compatibility
+## GitHub Pages
 
-Algo Ninja continues to use the existing GitHub Pages path `/algo-dojo/`, CLI command `dojo`, local state directory and browser storage keys. Keep the same origin to access existing progress. Export backups before changing domains.
+[Open Algo Ninja](https://jackreichert.github.io/algo-ninja/). The Pages workflow builds from `main`, scans `web/dist` and tests both runners and a studio exercise in Chromium before publishing. A pull request that changes the deployment workflow, smoke test or Vite configuration runs the build checks without deploying.
+
+The default deployment path follows the repository name. Local preview keeps `/algo-dojo/`. To verify the project path locally, use the same base for both commands.
+
+```sh
+npm --prefix web run build -- --base=/algo-ninja/
+npm --prefix web run preview -- --base=/algo-ninja/ --port 4216 --strictPort
+```
+
+From another terminal run `node web/scripts/pages-smoke.mjs http://127.0.0.1:4216/algo-ninja/`. To verify the hosted Python downloads, repeat with the live HTTPS URL. The smoke test needs Playwright Chromium and uses a fresh browser profile.
+
+Keep the Pages publishing source set to GitHub Actions. For a future root custom domain, set the repository variable `PAGES_BASE_PATH` to `/` and rerun the workflow from `main` when switching domains. Export practice and studio backups before changing origins.
+
+To recover a prior release, revert the faulty change through a pull request and verify the automatic deployment. If the issue is a temporary build failure, rerun the workflow on `main`. A failed preflight leaves the previous site in place.
