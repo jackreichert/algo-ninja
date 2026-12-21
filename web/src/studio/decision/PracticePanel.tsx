@@ -178,6 +178,6 @@ export function PracticePanel({
     {hasReference && <button type="button" aria-expanded={diagram} onClick={() => setDiagram(open => !open)}>
       {diagram ? 'Close reference diagram' : 'Open reference diagram'}
     </button>}
-    {diagram ? <ReferenceDiagram slug={slug} exerciseId={draft.exerciseId} /> : null}
+    {diagram ? <ReferenceDiagram draft={draft} slug={slug} exerciseId={draft.exerciseId} /> : null}
   </section>
 }

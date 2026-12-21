@@ -36,6 +36,8 @@ for (const slug of readdirSync(root).filter(name => existsSync(join(root, name, 
     expect(requested.some(url => /reference-design-|system-designs\/answers\//.test(url))).toBe(false)
     await button('Open reference diagram').click()
     await expect(page.locator('[data-reference]')).toHaveAttribute('data-nodes', String(reference.nodes.length))
+    await expect(page.getByRole('img', {name: 'Reference design'}).locator('rect')).toHaveCount(reference.nodes.length)
+    await expect(page.getByRole('img', {name: 'Reference design'}).locator('path[marker-end]')).toHaveCount(reference.edges.length)
     expect(await bytes.textContent()).toBe(before)
   })
 }
