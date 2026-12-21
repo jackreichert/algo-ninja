@@ -1,5 +1,7 @@
 # Algo Ninja
 
+[Practice in your browser](https://jackreichert.github.io/algo-ninja/) · [Browser setup and backups](web/README.md)
+
 Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, an idea lecture, and a walkthrough you open when you want the code. The worksheet is `solution.py` or `solution.js`.
 
 The set follows the category map on [AlgoExpert](https://www.algoexpert.io/questions) and the pattern groups in the [Blind 75](https://neetcode.io/practice/practice/blind75). Prompts and tests here are original. The algorithms are the standard ones those lists use. Nothing in this repo is copied from those sites.

@@ -1,42 +1,70 @@
-# Build the static site and upload web/dist as a workflow artifact.
-# workflow_dispatch only. Do not run this workflow for the BD-014 record.
-# There is no deploy job, no Pages environment, and no repository secret.
-# actions: write is only so the workflow token can upload the artifact.
-
 name: pages
 
 on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - ".github/workflows/pages.yml"
+      - "web/vite.config.ts"
+      - "web/scripts/pages-smoke.mjs"
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      SITE_BASE: ${{ vars.PAGES_BASE_PATH || format('/{0}/', github.event.repository.name) }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: web/package-lock.json
-
-      - name: Install the browser package
-        run: npm --prefix web ci
-
-      - name: Build the site
-        run: npm --prefix web run build
-
-      - name: Upload the site artifact
-        uses: actions/upload-artifact@v4
+      - run: npm --prefix web ci
+      - name: Build and scan the public site
+        run: |
+          npm --prefix web run build -- --base="$SITE_BASE"
+          python3 web/scripts/coverage.py --artifact web/dist
+      - name: Install Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Exercise both runners and the design studio
+        run: |
+          npm --prefix web run preview -- --base="$SITE_BASE" --port 4216 --strictPort &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          url="http://127.0.0.1:4216$SITE_BASE"
+          curl --fail --silent --show-error --retry 10 --retry-connrefused "$url" -o /dev/null
+          node web/scripts/pages-smoke.mjs "$url"
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          name: algo-dojo-pages
           path: web/dist
-          if-no-files-found: error
-          retention-days: 5
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy the verified artifact
+        id: publish
+        uses: actions/deploy-pages@v4

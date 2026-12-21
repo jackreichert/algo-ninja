@@ -71,8 +71,10 @@ export default defineConfig({
       }
     },
     configurePreviewServer(server) {
+      const runtime = server.config.base + 'runtime/'
       server.middlewares.use((req,res,next)=>{
-        const match = req.url?.match(/^\/algo-dojo\/runtime\/(pyodide\.mjs|pyodide\.asm\.(js|wasm)|python_stdlib\.zip|pyodide-lock\.json)$/)
+        if (!req.url?.startsWith(runtime)) return next()
+        const match = req.url.slice(runtime.length).match(/^(pyodide\.mjs|pyodide\.asm\.(js|wasm)|python_stdlib\.zip|pyodide-lock\.json)$/)
         if (!match) return next()
         res.setHeader('Cache-Control','private,max-age=3600')
         createReadStream('node_modules/pyodide/'+match[1]).on('error',next).pipe(res)
