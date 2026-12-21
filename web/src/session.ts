@@ -1,3 +1,4 @@
+import {javascriptLanguage} from '@codemirror/lang-javascript'
 import type {ConsoleLine} from './ui/console/model'
 import worker from './worker.js?raw'
 import js from './javascript-worker.js?raw'
@@ -11,6 +12,7 @@ export type Update = {
   phase: string
   rows?: Result[]
   error?: string
+  line?: number
   startup?: number
   elapsed?: number
   mode?: 'suite' | 'example'
@@ -55,7 +57,8 @@ function launch(lang:Language, source:string, job:Job, update:(s:Update)=>void, 
   let running=0, seq=0, sent=false
   let deadline=window.setTimeout(()=>end('Startup timed out'),30000)
   const ids = job.kind==='suite' ? job.ids : []
-  function end(phase:string, error?:string, rows?:Result[], value?:string) {
+  const lineCount = source.split('\n').length
+  function end(phase:string, error?:string, rows?:Result[], value?:string, line?: number) {
     if(abort.signal.aborted) return
     abort.abort()
     clearTimeout(deadline)
@@ -63,7 +66,7 @@ function launch(lang:Language, source:string, job:Job, update:(s:Update)=>void, 
     port1.close()
     frame.remove()
     update({
-      phase, error, rows, mode:job.kind,
+      phase, error, rows, line, mode:job.kind,
       ...(value === undefined ? {} : {value}),
       startup:running ? running-start : undefined,
       elapsed:running ? performance.now()-running : undefined,
@@ -114,9 +117,22 @@ function launch(lang:Language, source:string, job:Job, update:(s:Update)=>void, 
         log(job.kind==='example' ? 'Output limit reached.' : 'Output limit reached. Tests continue.')
         break
       case 'timeout': end('Timed out'); break
-      case 'error': end(running?'Run error':'Startup error', String(data.message).slice(0,8192)); break
+      case 'error': {
+        let line = running && Number.isSafeInteger(data.line) && data.line > 0 && data.line <= lineCount
+          ? data.line : undefined
+        // Chromium can omit the location on a failed module import. Only use a
+        // syntax position when the editor parser also finds a malformed token.
+        if (running && !line && lang === 'js' && data.syntax === true) {
+          javascriptLanguage.parser.parse(source).iterate({enter(node) {
+            if (line || !node.type.isError) return
+            line = source.slice(0, node.from).split('\n').length
+          }})
+        }
+        end(running?'Run error':'Startup error', String(data.message).slice(0,8192), undefined, undefined, line)
+        break
+      }
       case 'result':
-        if(job.kind!=='suite' || !running || !validResults(data.rows, ids)) return end('Invalid test results')
+        if(job.kind!=='suite' || !running || !validResults(data.rows, ids, lineCount)) return end('Invalid test results')
         end(data.rows.every((r:Result)=>r.passed)?'Passed':'Failed', undefined, data.rows)
         break
       case 'example':

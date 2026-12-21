@@ -1,3 +1,4 @@
+import {LineLink} from '../editor/LineLink'
 import {useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
 import type {CaseCheck} from '../../protocol'
 import type {PublishedCase} from '../results/readout'
@@ -91,7 +92,7 @@ export function Console({
             data-passed={check?.passed} onClick={() => openCase(number)}>
             Case {number + 1}{check ? check.passed ? ' · Pass' : ' · Fail' : ''}
           </button>}
-          {group.title}
+          <LineLink line={check?.line} /> {group.title}
         </p>
         {item?.input && check && !check.passed && <div className="console-comparison">
           <div>{item.input}</div>

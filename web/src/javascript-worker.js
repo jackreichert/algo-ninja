@@ -32,9 +32,23 @@ export function preview(args) {
   }
 }
 
-async function loadModule(text) {
+// One worker runs one sheet. Keep the sheet URL separate from the test module.
+let sheetURL;
+function learnerLine(error) {
+  if (!sheetURL) return;
+  if (error?.fileName === sheetURL && error.lineNumber) return error.lineNumber;
+  for (const frame of String(error?.stack ?? "").split("\n")) {
+    const start = frame.indexOf(sheetURL + ":");
+    if (start < 0 || !/^(?:\s*at .*|.*@)$/.test(frame.slice(0, start))) continue;
+    const location = /^:(\d+):\d+\)?$/.exec(frame.slice(start + sheetURL.length));
+    if (location) return Number(location[1]);
+  }
+}
+
+async function loadModule(text, learner = false) {
   const url = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
   try {
+    if (learner) sheetURL = url;
     return await import(url);
   } finally {
     URL.revokeObjectURL(url);
@@ -142,7 +156,7 @@ export async function runSuite(suite, register, sheet, source, setId, setCase = 
       results.push({ id, passed: true });
     } catch (error) {
       const message = String(error).slice(0, 1024);
-      results.push({ id, passed: false, error: message });
+      results.push({ id, passed: false, error: message, line: learnerLine(error) });
       report(message, id, checks.find(check => !check.passed)?.index);
     } finally {
       if (checks.length) results[results.length - 1].checks = checks;
@@ -160,7 +174,7 @@ async function execute(source, tests, assets, emit, ready) {
     console[channel] = (...args) => emit(channel, preview(args), testId, caseIndex);
   }
   ready();
-  const sheet = await loadModule(source);
+  const sheet = await loadModule(source, true);
   return runSuite(suite, harness.register, sheet, source,
     id => { testId = id; }, index => { caseIndex = index; },
     (message, id, index) => emit("error", message, id, index));
@@ -175,7 +189,7 @@ export async function executeExample(source, example, _assets, emit, ready) {
     console[channel] = (...items) => emit(channel, preview(items), testId);
   }
   ready();
-  const sheet = await loadModule(source);
+  const sheet = await loadModule(source, true);
   const fn = sheet[entry];
   if (typeof fn !== "function") throw new Error("Missing function export " + entry);
   return preview([await fn(...args)]);

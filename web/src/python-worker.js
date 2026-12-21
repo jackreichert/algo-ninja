@@ -33,6 +33,15 @@ async function loadPython(assets) {
   }
 }
 
+// Pyodide prints the innermost frame last. Only the worksheet has this path.
+function learnerLine(error) {
+  let line
+  for (const frame of String(error?.message).matchAll(/^  File "\/kata\/solution\.py", line (\d+)(?:, in .*)?$/gm)) {
+    line = Number(frame[1])
+  }
+  return line
+}
+
 async function execute(source, tests, assets, emit, ready) {
   const py = await loadPython(assets)
   return runPythonSuite(py, source, tests, emit, ready)
@@ -148,7 +157,7 @@ list(cases)
       const kind = error.type === 'AssertionError' ? 'Assertion failed' : 'Runtime error'
       const failed = py.runPython('next((c["index"] for c in _checks if not c["passed"]), None)')
       emit('stderr', error.message, id, failed ?? undefined)
-      result = { id, passed: false, error: kind + ': ' + error.message.slice(-1000) }
+      result = { id, passed: false, line: learnerLine(error), error: kind + ': ' + error.message.slice(-1000) }
     }
     const checks = JSON.parse(py.runPython('json.dumps(_checks)'))
     if (checks.length) result.checks = checks

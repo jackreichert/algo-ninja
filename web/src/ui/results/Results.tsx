@@ -1,3 +1,4 @@
+import {LineLink} from '../editor/LineLink'
 import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
 import {argumentsJson, sameJson} from '../../practice/examples/call'
 import type {CaseCheck, Result} from '../../protocol'
@@ -64,14 +65,14 @@ function pendingCopy(status: Update) {
   return 'Running tests.'
 }
 
-function Failure({error}: {error: string}) {
+function Failure({error, line}: {error: string, line?: number}) {
   const parts = failureParts(error)
   return <>
     {parts.actual !== undefined && parts.expected !== undefined && <dl className="comparison">
       <dt>Actual</dt><dd>{parts.actual}</dd>
       <dt>Expected</dt><dd>{parts.expected}</dd>
     </dl>}
-    <p className="diagnostic-label">Diagnostic</p>
+    <p className="diagnostic-label">Diagnostic <LineLink line={line} /></p>
     <pre className="diagnostic">{parts.diagnostic}</pre>
   </>
 }
@@ -84,7 +85,7 @@ function Rows({rows, count, open}: {rows: Result[], count: number, open: (index:
         <button className="case-link" key={check.index} onClick={() => open(check.index)}>
           View Case {check.index + 1} →
         </button>)}
-      {!row.passed && (row.error ? <Failure error={row.error} /> : <p>This test failed without a diagnostic.</p>)}
+      {!row.passed && (row.error ? <Failure line={row.line} error={row.error} /> : <p>This test failed without a diagnostic.</p>)}
     </div>)}
   </>
 }
@@ -135,9 +136,10 @@ function Cases({visible, cases, names, argsText, exampleEnabled, onArgs, index, 
         </button>
       })}
     </div>
+    {selected.input && <LineLink line={outcome?.line} />}
     {selected.testName ? <div className="suite-check">
       <p>Check · {selected.testName.replace(/^test_/, '').replaceAll('_', ' ')}</p>
-      {row?.error ? <Failure error={row.error} /> :
+      {row?.error ? <Failure line={row.line} error={row.error} /> :
         <p className="note">{row ? row.passed ? 'Passed.' : 'This check failed.' : 'Use Run tests to check this scenario.'}</p>}
     </div> : <dl className="comparison">
       <dt>Input</dt><dd>{selected.input}</dd>
@@ -196,7 +198,7 @@ export function Results({
   const checks = new Map<number, CaseCheck>()
   for (const row of status.rows ?? []) {
     for (const check of row.checks ?? []) {
-      if (check.index < cases.length && checks.get(check.index)?.passed !== false) checks.set(check.index, check)
+      if (check.index < cases.length && checks.get(check.index)?.passed !== false) checks.set(check.index, {...check, line: row.line})
     }
   }
 
@@ -275,7 +277,7 @@ export function Results({
       {detail && <small className="detail">{detail}</small>}
       {status.startup !== undefined && <small>{status.startup.toFixed(0)} ms startup · {status.elapsed?.toFixed(0)} ms run</small>}
     </div>
-    {status.error && <pre className="run-error">{status.error}</pre>}
+    {status.error && <pre className="run-error"><LineLink line={status.line} /> {status.error}</pre>}
     <div className="content">
       {/* Stay mounted so choosing a case is not reset by a console visit, and does not run. */}
       <div className="panel" hidden={tab !== 'Test cases'}>

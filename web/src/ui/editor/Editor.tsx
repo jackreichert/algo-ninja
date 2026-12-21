@@ -2,6 +2,7 @@ import {useEffect, useMemo, useLayoutEffect, useRef, useState, type KeyboardEven
 import type {Language} from '../../session'
 
 import {edit, highlight, widths, historyFor, moveHistory, record, type Edit} from './editing'
+import {LineNavigation} from './LineLink'
 import './editor.css'
 
 type Caret = {start: number, end: number, scroll: number}
@@ -23,10 +24,11 @@ function holdRunButton(button: HTMLButtonElement | null) {
 }
 
 export function Editor({
-  lang, draftKey, pageKey, fileLabel, text, busy, retry, notice, demoLabel, onDemo,
+  errorLines, lang, draftKey, pageKey, fileLabel, text, busy, retry, notice, demoLabel, onDemo,
   onText, onRun, onStop, onLeave, onRedo, redoNote, phase,
   exampleEnabled, exampleReason, onExample, children,
 }: {
+  errorLines: Set<number | undefined>
   lang: Language
   draftKey: string
   pageKey: string
@@ -81,6 +83,17 @@ export function Editor({
     if (bottom > node.scrollTop + node.clientHeight) node.scrollTop = bottom - node.clientHeight + 6
     else if (bottom - lineHeight < node.scrollTop) node.scrollTop = Math.max(0, bottom - 2 * lineHeight)
     if (lines[lines.length - 1].trim() === '') node.scrollLeft = 0
+  }
+
+  function selectLine(number: number) {
+    const node = area.current
+    const doc = history.current?.doc
+    if (!node || !doc || number < 1 || number > doc.lines || node.value !== text) return
+    const {from, to} = doc.line(number)
+    node.focus()
+    showSelection(node, {text, start: from, end: to})
+    node.scrollLeft = 0
+    syncScroll()
   }
 
   function travel(forward: boolean) {
@@ -267,7 +280,8 @@ export function Editor({
     </div>
     {formatNote && <p className="format-note" aria-live="polite">{formatNote}</p>}
     <div className="source" data-lang={lang}>
-      <pre ref={numbers} aria-hidden="true" className="numbers">{text.split('\n').map((_,i) => i+1).join('\n')}</pre>
+      <pre ref={numbers} aria-hidden="true" className="numbers">{text.split('\n').map((_, i) =>
+        errorLines.has(i + 1) ? <mark key={i}>{i ? '\n' : ''}{i + 1}</mark> : (i ? '\n' : '') + (i + 1))}</pre>
       <pre ref={mirror} aria-hidden="true" className="syntax">{tokens.map(token =>
         <span key={token.start} className={token.style}>{token.text}</span>)}{'\n'}</pre>
       <textarea
@@ -311,7 +325,7 @@ export function Editor({
         <button ref={runRef} type="button" className="run" tabIndex={0} onClick={onPrimary}>{mark}  {action}</button>
       </div>
     </div>
-    {children}
+    <LineNavigation.Provider value={selectLine}>{children}</LineNavigation.Provider>
     <dialog
       ref={redoDialog}
       className="confirm"

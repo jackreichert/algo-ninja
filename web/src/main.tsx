@@ -311,6 +311,7 @@ function App() {
         </section>
       </article>
       <Editor
+        errorLines={new Set([status.line, ...(status.rows ?? []).map(row => row.line)])}
         lang={lang}
         draftKey={demo ? 'demo/' + lang : key}
         pageKey={kata.slug}

@@ -36,3 +36,10 @@
   .source pre { display: none; }
   .source textarea { color: CanvasText; }
 }
+
+.desk button.diagnostic-line {
+  color: #ffb19c;
+  padding: 3px 6px;
+  text-decoration: underline;
+}
+.source .numbers mark { color: #181f24; background: #ffb19c; }

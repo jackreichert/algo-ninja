@@ -74,6 +74,6 @@ self.onmessage = async ({data, ports}) => {
       post({type:'result', rows})
     } else throw new Error('Runner request must be a suite or one example.')
   } catch (error) {
-    post({type:'error',message:String(error).slice(0,8192)})
+    post({type:'error',line:learnerLine(error),syntax:error instanceof SyntaxError,message:String(error).slice(0,8192)})
   }
 }
