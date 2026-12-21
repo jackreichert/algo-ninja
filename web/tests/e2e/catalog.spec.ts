@@ -26,6 +26,8 @@ test('catalog, draft isolation, direct links and cancellation', async ({page}) =
   await expect(editor).toHaveValue(/def is_empty/)
   await page.reload()
   await expect(page.locator('h1')).toHaveText('Ring queue')
+  await expect(editor).toHaveValue(/def is_empty/)
+  await page.getByRole('button',{name:/JavaScript/}).click()
   await expect(editor).toHaveValue('while(true){}')
   await page.setViewportSize({width:390,height:844})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)

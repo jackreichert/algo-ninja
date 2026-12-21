@@ -25,11 +25,12 @@ export function Art({src, className}: {src: string, className: string}) {
 
 export type ClockState = 'idle' | 'running' | 'untimed' | 'over-budget' | 'graded'
 
-export function Shell({section, practiceHref, children, timer, drills}: {
+export function Shell({section, practiceHref, children, timer, drills, languagePicker}: {
   section: Section
   practiceHref: string
   children: ReactNode
   timer: {label: string, state: ClockState}
+  languagePicker?: ReactNode
   drills?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -60,6 +61,7 @@ export function Shell({section, practiceHref, children, timer, drills}: {
         <Art className="mark" src={publicAsset('art/torii.svg')} />
         Algo Ninja
       </a>
+      {section === 'practice' && languagePicker}
       <div className="header-tools">
         <div
           className="timer-slot"

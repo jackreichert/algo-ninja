@@ -1,3 +1,4 @@
+import {LanguagePicker, preferredLanguage} from './ui/shell/LanguagePicker'
 import {useEffect, useRef, useState, type ChangeEvent} from 'react'
 import {createRoot} from 'react-dom/client'
 import catalog from './generated.json'
@@ -90,11 +91,11 @@ function App() {
   const [backupNote, setBackupNote] = useState('')
   const [redoNote, setRedoNote] = useState('')
   const backupFile = useRef<HTMLInputElement>(null)
-  const [lang, setLang] = useState<Language>('js')
+  const [lang, setLang] = useState<Language>(preferredLanguage)
   const [demos, setDemos] = useState(intro)
   const [status, setStatus] = useState<Update>(idle)
   const [logs, setLogs] = useState<string[]>([])
-  const [argsText, setArgsText] = useState(() => argumentText(kataFromHash(), 'js'))
+  const [argsText, setArgsText] = useState(() => argumentText(kata, lang))
   const stop = useRef<(() => void) | undefined>(undefined)
   const runId = useRef(0)
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -273,6 +274,11 @@ function App() {
 
   return <Shell
     section={section}
+    languagePicker={<LanguagePicker lang={lang} onLanguage={next => {
+      invalidate()
+      setRedoNote('')
+      setLang(next)
+    }} />}
     practiceHref={'#' + kata.slug}
     timer={timer}
     drills={<Drills catalog={catalog} store={store} onChange={() => {
@@ -312,7 +318,6 @@ function App() {
         notice={demo ? 'Logging demo. Separate from your worksheet.' : solveRule}
         demoLabel={hasDemo ? (demo ? 'My worksheet' : 'Logging demo') : undefined}
         onDemo={hasDemo ? () => { invalidate(); setDemo(value => !value) } : undefined}
-        onLanguage={next => { if (next !== lang) { invalidate(); setRedoNote(''); setLang(next) } }}
         onText={onText}
         onRun={start}
         onExample={startExample}

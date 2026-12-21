@@ -4,9 +4,6 @@ import type {Language} from '../../session'
 import {edit, highlight, widths, historyFor, moveHistory, record, type Edit} from './editing'
 import './editor.css'
 
-const languages = ['js', 'py'] as const
-const languageName: Record<Language, string> = {js: 'JavaScript', py: 'Python'}
-
 type Caret = {start: number, end: number, scroll: number}
 
 function restoreCaret(node: HTMLTextAreaElement | null, saved: Caret | undefined) {
@@ -25,17 +22,9 @@ function holdRunButton(button: HTMLButtonElement | null) {
   button.focus()
 }
 
-function step(index: number, key: string, count: number) {
-  if (key === 'ArrowRight' || key === 'ArrowDown') return (index + 1) % count
-  if (key === 'ArrowLeft' || key === 'ArrowUp') return (index - 1 + count) % count
-  if (key === 'Home') return 0
-  if (key === 'End') return count - 1
-  return undefined
-}
-
 export function Editor({
   lang, draftKey, pageKey, fileLabel, text, busy, retry, notice, demoLabel, onDemo,
-  onLanguage, onText, onRun, onStop, onLeave, onRedo, redoNote, phase,
+  onText, onRun, onStop, onLeave, onRedo, redoNote, phase,
   exampleEnabled, exampleReason, onExample, children,
 }: {
   lang: Language
@@ -48,7 +37,6 @@ export function Editor({
   notice: string
   demoLabel?: string
   onDemo?: () => void
-  onLanguage: (lang: Language) => void
   onText: (value: string) => void
   onRun: () => void
   onStop: () => void
@@ -114,7 +102,6 @@ export function Editor({
   const formatter = useRef<Worker | null>(null)
   const [tabMoves, setTabMoves] = useState(false)
   const expandRef = useRef<HTMLButtonElement>(null)
-  const languageRefs = useRef<Partial<Record<Language, HTMLButtonElement | null>>>({})
   const carets = useRef<Record<string, Caret>>({})
   const runRef = useRef<HTMLButtonElement>(null)
   const redoRef = useRef<HTMLButtonElement>(null)
@@ -200,24 +187,6 @@ export function Editor({
     queueMicrotask(() => holdRunButton(button))
   }
 
-  function selectLanguage(next: Language) {
-    if (next === lang) {
-      languageRefs.current[next]?.focus()
-      return
-    }
-    saveCaret()
-    onLanguage(next)
-    languageRefs.current[next]?.focus()
-  }
-
-  function onLanguageKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    if (event.altKey || event.ctrlKey || event.metaKey) return
-    const next = step(index, event.key, languages.length)
-    if (next === undefined) return
-    event.preventDefault()
-    selectLanguage(languages[next])
-  }
-
   function leaveExpanded() {
     setExpanded(false)
     expandRef.current?.focus()
@@ -279,18 +248,7 @@ export function Editor({
   }, [expanded])
 
   return <div className="desk" data-expanded={expanded ? 'true' : 'false'}>
-    {/* Buttons, not tab roles: UI-002 and the runner proofs address these by button name. */}
-    <nav aria-label="Language">
-      {languages.map((item, index) => <button
-        key={item}
-        type="button"
-        ref={node => { languageRefs.current[item] = node }}
-        aria-pressed={item === lang}
-        tabIndex={item === lang ? 0 : -1}
-        onKeyDown={event => onLanguageKey(event, index)}
-        onClick={() => selectLanguage(item)}>
-        <b className={item}>{item.toUpperCase()}</b>{languageName[item]}
-      </button>)}
+    <nav aria-label="Editor tools">
       <div className="nav-tools">
         {demoLabel && onDemo && <button type="button" className="switch" onClick={() => { saveCaret(); onDemo() }}>{demoLabel}</button>}
         <button
