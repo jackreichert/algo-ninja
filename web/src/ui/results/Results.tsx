@@ -2,6 +2,7 @@ import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
 import {argumentsJson, sameJson} from '../../practice/examples/call'
 import type {CaseCheck, Result} from '../../protocol'
 import type {Language, Update} from '../../session'
+import {Tray} from './Tray'
 import {Console} from '../console/Console'
 import {failureParts, publishedCases, type PublishedCase} from './readout'
 
@@ -232,7 +233,7 @@ export function Results({
     resultBody = <p>The call finished. Output is in the Console and is not graded.</p>
   } else if (status.phase === 'Ready') resultBody = <p>Run all {testCount} tests. Results show up here.</p>
 
-  return <div className="tray">
+  return <Tray>
     <nav aria-label="Editor panels">
       {tabs.map((name, index) => <button
         key={name}
@@ -268,5 +269,5 @@ export function Results({
       <div className="panel" hidden={tab !== 'Results'}>{resultBody}</div>
       <Console logs={logs} cleared={cleared} active={tab === 'Console'} hidden={tab !== 'Console'} />
     </div>
-  </div>
+  </Tray>
 }

@@ -237,7 +237,26 @@ textarea {
   margin: 4px 0 0;
   white-space: pre-wrap;
 }
-.tray { background: var(--tray); border-top: 1px solid #38464a; }
+.tray { background: var(--tray); flex: none; }
+.tray-divider {
+  display: grid;
+  place-items: center;
+  height: 18px;
+  border-top: 1px solid #425258;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+.tray-divider::after {
+  content: "";
+  width: 48px;
+  height: 4px;
+  border-radius: 4px;
+  background: #81959d;
+}
+.tray-divider:is(:hover, :focus-visible, :active)::after { background: var(--run); }
+.tray-divider:focus-visible { outline: 2px solid var(--run); outline-offset: -2px; }
+@media (pointer: coarse) { .tray-divider { height: 28px; } }
 .summary { padding: 14px 20px 5px; font-size: 14px; flex-wrap: wrap; }
 .summary small { color: var(--editor-muted); }
 .summary small.detail { margin-left: 0; }
@@ -246,7 +265,7 @@ textarea {
   flex-direction: column;
   padding: 0 20px 15px;
   overflow: hidden;
-  height: 167px;
+  height: var(--output-height, 167px);
   min-width: 0;
   max-width: 100%;
   font-size: 13px;
