@@ -2,7 +2,10 @@
 
 Data classes stay on the worksheet. Tests build nodes and then check identity,
 for example ``merged is left``. A service class has a public method, so each
-call runs on a worksheet instance and a reference instance.
+call runs on a worksheet instance and a reference instance. A method that
+returns one of those instances returns another paired object, so a chained
+call such as ``root.left(2).left(4)`` reaches both trees. Returning the
+receiver returns the same paired object.
 
 Arguments are copied before the worksheet runs. The reference sees that copy.
 The worksheet sees the original objects. The test sees the worksheet's result.
@@ -86,6 +89,8 @@ def _pair_class(name: str, solution_cls: type, reference_cls: type) -> type:
         if not attr_name.startswith("_")
         and isinstance(attr, (types.FunctionType, classmethod, staticmethod))
     ]
+    # The methods close over this cell. It is filled once the paired type exists.
+    paired_cell: list[type] = []
 
     def __init__(self, *args, **kwargs):
         boxes: dict[str, object] = {}
@@ -105,26 +110,80 @@ def _pair_class(name: str, solution_cls: type, reference_cls: type) -> type:
 
     namespace: dict[str, object] = {"__init__": __init__, "__repr__": __repr__}
     for method_name in method_names:
-        namespace[method_name] = _paired_method(name, method_name)
+        namespace[method_name] = _paired_method(
+            name,
+            method_name,
+            solution_cls,
+            reference_cls,
+            paired_cell,
+        )
     paired = type(name, (), namespace)
     paired.__qualname__ = name
+    paired_cell.append(paired)
     return paired
 
 
-def _paired_method(class_name: str, method_name: str):
+def _paired_method(
+    class_name: str,
+    method_name: str,
+    solution_cls: type,
+    reference_cls: type,
+    paired_cell: list[type],
+):
     label = f"{class_name}.{method_name}"
 
     def method(self, *args, **kwargs):
-        return _call_both(
-            label,
-            lambda call_args, call_kwargs: getattr(self._solution, method_name)(*call_args, **call_kwargs),
-            lambda call_args, call_kwargs: getattr(self._reference, method_name)(*call_args, **call_kwargs),
+        cloned_args, cloned_kwargs = _clone_call(args, kwargs)
+        solution_error, solution_result = _invoke(
+            lambda call_args, call_kwargs: getattr(self._solution, method_name)(
+                *call_args, **call_kwargs
+            ),
             args,
             kwargs,
+        )
+        reference_error, reference_result = _invoke(
+            lambda call_args, call_kwargs: getattr(self._reference, method_name)(
+                *call_args, **call_kwargs
+            ),
+            cloned_args,
+            cloned_kwargs,
+        )
+        if solution_error is not None and reference_error is not None:
+            if type(solution_error) is type(reference_error):
+                raise solution_error
+        elif (
+            solution_error is None
+            and reference_error is None
+            and _same(solution_result, reference_result)
+        ):
+            return _rejoin(
+                self,
+                solution_result,
+                reference_result,
+                solution_cls,
+                reference_cls,
+                paired_cell[0],
+            )
+        raise AssertionError(
+            f"{label} disagrees with the reference: "
+            f"{_outcome(solution_error, solution_result)} vs "
+            f"{_outcome(reference_error, reference_result)}"
         )
 
     method.__name__ = method_name
     return method
+
+
+def _rejoin(proxy, solution_result, reference_result, solution_cls, reference_cls, paired_cls):
+    if solution_result is proxy._solution and reference_result is proxy._reference:
+        return proxy
+    if isinstance(solution_result, solution_cls) and isinstance(reference_result, reference_cls):
+        # Skip __init__. That constructor would build a new pair of trees.
+        child = paired_cls.__new__(paired_cls)
+        child._solution = solution_result
+        child._reference = reference_result
+        return child
+    return solution_result
 
 
 def _call_both(label: str, solution_call, reference_call, args, kwargs):

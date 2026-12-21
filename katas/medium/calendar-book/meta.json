@@ -1,0 +1,21 @@
+{
+  "id": "185",
+  "slug": "calendar-book",
+  "title": "Calendar book",
+  "pattern": "intervals",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11850,
+  "skills": {
+    "concepts": [
+      "interval-sweeps",
+      "intervals"
+    ],
+    "structures": [
+      "interval"
+    ],
+    "techniques": [
+      "sorting"
+    ]
+  }
+}

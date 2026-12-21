@@ -1,0 +1,10 @@
+{
+  "exerciseId": "news-feed",
+  "resource": "Home feed requests",
+  "arrivalRate": 40000,
+  "unitRate": 3000,
+  "units": 10,
+  "seconds": 90,
+  "incident": "A creator posts while distribution is ten minutes behind. Readers can still open the creator’s profile.",
+  "question": "What should the home feed show, and how can recovery avoid showing that post twice?"
+}

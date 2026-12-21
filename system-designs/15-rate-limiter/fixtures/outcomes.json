@@ -1,0 +1,74 @@
+{
+  "reference": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Met",
+    "copied-refill": "Met",
+    "partition": "Discuss",
+    "shared-burst": "Met",
+    "shared-refill": "Met"
+  },
+  "weighted-split": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Met",
+    "copied-refill": "Met",
+    "partition": "Discuss",
+    "shared-burst": "Met",
+    "shared-refill": "Met"
+  },
+  "skew": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Met",
+    "copied-refill": "Met",
+    "partition": "Discuss",
+    "shared-burst": "Met",
+    "shared-refill": "Met"
+  },
+  "partition": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Met",
+    "copied-refill": "Met",
+    "partition": "Discuss",
+    "shared-burst": "Met",
+    "shared-refill": "Met"
+  },
+  "disconnected-decoy": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Met",
+    "copied-refill": "Met",
+    "partition": "Discuss",
+    "shared-burst": "Met",
+    "shared-refill": "Met"
+  },
+  "uncoordinated": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Gap",
+    "copied-refill": "Gap",
+    "partition": "Discuss",
+    "shared-burst": "Gap",
+    "shared-refill": "Gap"
+  },
+  "burst-over": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Met",
+    "copied-refill": "Met",
+    "partition": "Discuss",
+    "shared-burst": "Gap",
+    "shared-refill": "Met"
+  },
+  "refill-over": {
+    "admission-latency": "Discuss",
+    "billing-cap": "Discuss",
+    "copied-burst": "Met",
+    "copied-refill": "Met",
+    "partition": "Discuss",
+    "shared-burst": "Met",
+    "shared-refill": "Gap"
+  }
+}

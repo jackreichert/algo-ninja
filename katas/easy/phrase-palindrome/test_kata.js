@@ -12,21 +12,42 @@ const { phrasePalindrome } = kata;
 
 void readFileSync;
 
-test("test_examples", () => {
+test("test_panama", () => {
   assert.equal(phrasePalindrome("A man, a plan, a canal: Panama"), true);
+});
+
+test("test_race_a_car", () => {
   assert.equal(phrasePalindrome("race a car"), false);
+});
+
+test("test_empty", () => {
   assert.equal(phrasePalindrome(""), true);
+});
+
+test("test_zero_letter", () => {
   assert.equal(phrasePalindrome("0P"), false);
 });
 
-test("test_edges", () => {
+test("test_single_letter", () => {
   assert.equal(phrasePalindrome("a"), true);
+});
+
+test("test_mixed_case", () => {
   assert.equal(phrasePalindrome("Aa"), true);
+});
+
+test("test_different_letters", () => {
   assert.equal(phrasePalindrome("ab"), false);
+});
+
+test("test_punctuation_only", () => {
   assert.equal(phrasePalindrome(".,"), true);
+});
+
+test("test_middle_digit", () => {
   assert.equal(phrasePalindrome("A b1b a"), true);
 });
 
-test("digits matter across punctuation", () => {
+test("test_digits_across_punctuation", () => {
   assert.deepEqual(phrasePalindrome("1-a-2"), false);
 });

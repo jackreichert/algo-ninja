@@ -1,0 +1,2 @@
+def phrase_palindrome(text):
+    return False

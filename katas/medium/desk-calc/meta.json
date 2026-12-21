@@ -1,0 +1,21 @@
+{
+  "id": "164",
+  "slug": "desk-calc",
+  "title": "Desk calc",
+  "pattern": "stack",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11640,
+  "skills": {
+    "concepts": [
+      "expression-evaluation",
+      "stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "parsing"
+    ]
+  }
+}

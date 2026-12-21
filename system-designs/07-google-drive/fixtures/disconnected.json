@@ -1,0 +1,20 @@
+{
+  "exerciseId": "google-drive",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "device", "type": "client", "label": "Sync client", "config": {}},
+    {"id": "sync", "type": "api", "label": "File sync", "config": {}},
+    {"id": "meta", "type": "database", "label": "Versions and changes", "config": {}},
+    {"id": "bytes", "type": "object-store", "label": "File chunks", "config": {}},
+    {"id": "wake", "type": "event-bus", "label": "Committed changes", "config": {}},
+    {"id": "push", "type": "worker", "label": "Notify devices", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "sync", "operation": "write", "to": "bytes"},
+    {"id": "e3", "from": "sync", "operation": "read", "to": "bytes"},
+    {"id": "e4", "from": "sync", "operation": "write", "to": "meta"},
+    {"id": "e5", "from": "sync", "operation": "read", "to": "meta"},
+    {"id": "e6", "from": "sync", "operation": "publish", "to": "wake"},
+    {"id": "e7", "from": "wake", "operation": "deliver", "to": "push"}
+  ]
+}

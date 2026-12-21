@@ -1,0 +1,71 @@
+{
+  "exerciseId": "news-feed",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "Publication reaches a durable post record.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["database", "object-store"]],
+          [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
+        ]
+      },
+      "onMissing": "Where can a post be recovered after its author gets confirmation?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A viewer can request stored feed content.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [
+            ["client"],
+            ["**"],
+            ["api", "service"],
+            ["read"],
+            ["cache", "database", "replica", "search-index", "object-store"]
+          ]
+        ]
+      },
+      "onMissing": "How does a returning viewer retrieve the next page?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "There is a path to a feed projection or a separate read step for on-demand assembly.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["worker", "service", "api"], ["write"], ["cache", "search-index"]],
+          [["client"], ["**"], ["worker"], ["write"], ["database"]],
+          [
+            ["client"],
+            ["**"],
+            ["api", "service"],
+            ["call"],
+            ["service"],
+            ["read"],
+            ["database", "replica", "cache", "search-index"]
+          ],
+          [["client"], ["**"], ["api", "service"], ["read"], ["replica"]]
+        ]
+      },
+      "onMissing": "What operation prepares a timeline or reads posts for an on-demand merge?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "What keeps a creator’s posts visible during a switch between distribution strategies?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How do pagination and deletion interact if the viewer refreshes after losing connectivity?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

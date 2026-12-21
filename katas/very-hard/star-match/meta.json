@@ -1,0 +1,21 @@
+{
+  "id": "147",
+  "slug": "star-match",
+  "title": "Star match",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11470,
+  "skills": {
+    "concepts": [
+      "sequence-alignment",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "exerciseId": "algoexpert",
+  "resource": "Run attempts",
+  "arrivalRate": 200,
+  "unitRate": 2,
+  "units": 60,
+  "seconds": 600,
+  "incident": "A runner finishes a job just after its lease expires. A replacement has already started the same run.",
+  "question": "Which result reaches the editor, and how does a later submission stay safe?"
+}

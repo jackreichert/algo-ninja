@@ -1,0 +1,21 @@
+{
+  "id": "148",
+  "slug": "balloon-burst",
+  "title": "Balloon burst",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11480,
+  "skills": {
+    "concepts": [
+      "interval-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

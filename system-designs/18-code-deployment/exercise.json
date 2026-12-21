@@ -1,0 +1,39 @@
+{
+  "id": "code-deployment",
+  "exerciseVersion": 1,
+  "title": "Design A Code-Deployment System",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "A release request can hand off work to a build process."},
+    {"id": "route-2", "text": "The build has a destination for its output."},
+    {"id": "route-3", "text": "A reachable component can read from an artifact store."},
+    {"id": "route-4", "text": "The release flow can recover recorded state."},
+    {"id": "route-5", "text": "A host or controller has a persistent progress write."},
+    {
+      "id": "discussion-1",
+      "text": "How do two hosts in different regions prove that they installed identical bytes from the approved build?"
+    },
+    {
+      "id": "discussion-2",
+      "text": "Can a previous binary still run after the schema change, and what measurement should halt the rollout?"
+    }
+  ]
+}

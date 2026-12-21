@@ -1,0 +1,21 @@
+{
+  "exerciseId": "algoexpert",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "browser", "type": "client", "label": "Practice editor", "config": {}},
+    {"id": "practice", "type": "api", "label": "Practice API", "config": {}},
+    {"id": "library", "type": "object-store", "label": "Published exercises", "config": {}},
+    {"id": "work", "type": "database", "label": "Code and progress", "config": {}},
+    {"id": "runs", "type": "queue", "label": "Pending runs", "config": {}},
+    {"id": "runner", "type": "worker", "label": "Isolated execution", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "practice", "operation": "read", "to": "library"},
+    {"id": "e3", "from": "practice", "operation": "read", "to": "work"},
+    {"id": "e4", "from": "practice", "operation": "write", "to": "work"},
+    {"id": "e5", "from": "practice", "operation": "enqueue", "to": "runs"},
+    {"id": "e6", "from": "runs", "operation": "dequeue", "to": "runner"},
+    {"id": "e7", "from": "runner", "operation": "read", "to": "library"},
+    {"id": "e8", "from": "runner", "operation": "write", "to": "work"}
+  ]
+}

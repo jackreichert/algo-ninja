@@ -99,3 +99,11 @@ def _around(items: list[int], index: int) -> str:
     start = max(index - 3, 0)
     stop = min(index + 4, len(items))
     return repr(items[start:stop]) + f" (indexes {start}..{stop - 1})"
+
+
+def test_public_example_1():
+    assert selection_sort([5, 1, 4, 2]) == [1, 2, 4, 5]
+
+
+def test_public_example_2():
+    assert selection_sort([3, 3, 1]) == [1, 3, 3]

@@ -5,5 +5,10 @@
   "pattern": "design / search tree",
   "difficulty": "medium",
   "minutes": 35,
-  "order": 4400
+  "order": 4400,
+  "skills": {
+    "concepts": ["data-structure", "search-order", "deletion"],
+    "structures": ["binary-search-tree"],
+    "techniques": ["tree-search", "inorder-traversal"]
+  }
 }

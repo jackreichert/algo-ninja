@@ -5,5 +5,10 @@
   "pattern": "binary search",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 2900
+  "order": 2900,
+  "skills": {
+    "concepts": ["sorted-order", "bounds"],
+    "structures": ["array"],
+    "techniques": ["binary-search"]
+  }
 }

@@ -1,0 +1,32 @@
+{
+  "id": "reddit-api",
+  "exerciseVersion": 1,
+  "title": "Design The Reddit API",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "A community request can write a record or append an event."},
+    {"id": "route-2", "text": "The listing has a read path to a cache, index, object store or replica."},
+    {"id": "route-3", "text": "A reader can query stored records."},
+    {"id": "route-4", "text": "The design includes a way to populate a secondary read store."},
+    {"id": "discussion-1", "text": "How does a repeated request to clear a vote affect the score?"},
+    {"id": "discussion-2", "text": "What keeps a changing hot score from repeating posts across page boundaries?"}
+  ]
+}

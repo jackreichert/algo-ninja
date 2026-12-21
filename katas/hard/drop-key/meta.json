@@ -1,0 +1,21 @@
+{
+  "id": "102",
+  "slug": "drop-key",
+  "title": "Drop key",
+  "pattern": "binary search tree",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11020,
+  "skills": {
+    "concepts": [
+      "tree-order",
+      "binary-search-tree"
+    ],
+    "structures": [
+      "binary-tree"
+    ],
+    "techniques": [
+      "traversal"
+    ]
+  }
+}

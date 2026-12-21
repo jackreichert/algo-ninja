@@ -5,5 +5,10 @@
   "pattern": "graph a-star",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 8500
+  "order": 8500,
+  "skills": {
+    "concepts": ["shortest-paths", "grid-adjacency", "heuristic-distance"],
+    "structures": ["grid", "priority-queue"],
+    "techniques": ["a-star"]
+  }
 }

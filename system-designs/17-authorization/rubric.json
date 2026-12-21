@@ -1,0 +1,47 @@
+{
+  "exerciseId": "authorization",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A product can call a permission endpoint directly or through a gateway.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["call"], ["api", "service"]],
+          [["client"], ["call"], ["load-balancer"], ["forward"], ["api", "service"]],
+          [["client"], ["call"], ["cdn"], ["call"], ["api", "service"]]
+        ]
+      },
+      "onMissing": "How does a product reach its point of authorization?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A caller can reach a policy read outside the decision cache.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["read"], ["database", "replica"]]]},
+      "onMissing": "What can answer a check when there is no prior decision to reuse?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A caller can reach a durable policy write.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "onMissing": "How does removing a member change what future checks can observe?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How will you prove that private reads, search snippets and exports honor revocation within five seconds, even with cached decisions?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "A group includes itself through another group. How do you bound evaluation while keeping tenants isolated?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

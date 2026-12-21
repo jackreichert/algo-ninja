@@ -1,6 +1,16 @@
 # Needle scan
 
-Find the first index where `needle` occurs inside `haystack`. Characters must match in order, with nothing skipped. Return `-1` when the needle does not occur. An empty needle occurs at index 0.
+Return the earliest position where `needle` appears as a block inside `haystack`.
+
+## What you are given
+
+`haystack` is the text you search. `needle` is the block you look for.
+
+A block is contiguous. Its characters sit next to each other, in order. Nothing inside the block is skipped. Other characters may sit before the block and after it.
+
+A position counts characters from zero. A Unicode code point is one character. `é` is one character. `😀` is one character in both languages. In JavaScript, the two storage units of an emoji are still one position.
+
+Match the characters exactly. `A` is not `a`.
 
 ## Contract
 
@@ -12,27 +22,46 @@ def needle_scan(haystack: str, needle: str) -> int:
 export function needleScan(haystack, needle) {}
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+Return the smallest index at which a block equal to `needle` begins. If the block begins in more than one place, return the earliest index.
 
-Match Unicode code points. The index is a code-point index, not a UTF-16 code-unit index.
+An empty needle is found at index `0`, even when the haystack is empty. Return `-1` when no block matches. A needle longer than the haystack does not match, unless that needle is empty.
 
 ## Examples
 
-```python
-needle_scan("abcabca", "bca") == 1
-needle_scan("aaaa", "aa") == 0
-needle_scan("abc", "") == 0
-needle_scan("abc", "d") == -1
+```text
+a b c a b c a
+0 1 2 3 4 5 6
+  b c a
+        b c a
 ```
+
+`needle_scan("abcabca", "bca")` is `1`. The same block also begins at `4`. Return `1`.
+
+```python
+needle_scan("aaaa", "aa") == 0
+needle_scan("aaa", "aa") == 0
+needle_scan("abacaba", "aca") == 2
+needle_scan("abc", "") == 0
+needle_scan("", "") == 0
+needle_scan("abc", "d") == -1
+needle_scan("abc", "abcd") == -1
+needle_scan("éé", "é") == 0
+```
+
+In `"aaaa"`, the block `"aa"` begins at 0, at 1, and at 2. Those blocks overlap. Return `0`.
+
+In `"abacaba"`, `"aca"` begins at index 2. The `a` at index 0 is followed by `b`, not by `c`.
 
 ## Constraints
 
 - `0 <= len(haystack), len(needle) <= 100_000`
-- Aim for O(len(haystack) + len(needle)). Checking every start is the slow version.
+- Aim for O(len(haystack) + len(needle)) time.
 
 ## In the interview
 
-A rolling hash can skip starts that cannot match. What does it cost you when two different windows share a hash?
+How would you report all matching positions, including overlaps? What should the result be for `'aaaa'` and `'aa'`?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 71

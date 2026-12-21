@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -11,8 +12,8 @@ def test_is_hand_written():
     if os.environ.get("DOJO_REFERENCE") == "1":
         return
     source = Path(__file__).with_name("solution.py").read_text(encoding="utf-8")
-    for banned in ('deque',):
-        assert banned not in source, 'Write the ring. The tests reject deque.'
+    assert not re.search(r"\bdeque\b", source), "Write the ring. The tests reject deque."
+
 
 def test_uses_the_structure():
     if os.environ.get("DOJO_REFERENCE") == "1":

@@ -1,0 +1,21 @@
+{
+  "id": "119",
+  "slug": "mixed-orders",
+  "title": "Mixed orders",
+  "pattern": "backtracking",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11190,
+  "skills": {
+    "concepts": [
+      "enumeration",
+      "backtracking"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "backtracking"
+    ]
+  }
+}

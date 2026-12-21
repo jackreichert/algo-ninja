@@ -1,0 +1,21 @@
+{
+  "id": "160",
+  "slug": "sum-picks",
+  "title": "Sum picks",
+  "pattern": "backtracking",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11600,
+  "skills": {
+    "concepts": [
+      "enumeration",
+      "backtracking"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "backtracking"
+    ]
+  }
+}

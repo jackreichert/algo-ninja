@@ -1,0 +1,21 @@
+{
+  "id": "167",
+  "slug": "rock-crash",
+  "title": "Rock crash",
+  "pattern": "stack",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11670,
+  "skills": {
+    "concepts": [
+      "stack-simulation",
+      "stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "simulation"
+    ]
+  }
+}

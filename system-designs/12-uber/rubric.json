@@ -1,0 +1,60 @@
+{
+  "exerciseId": "uber",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "Driver reports can update a location store.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["geo-index", "cache", "search-index"]],
+          [["client"], ["**"], ["worker"], ["write"], ["database"]],
+          [["client"], ["**"], ["service"], ["call"], ["service"], ["write"], ["database"]]
+        ]
+      },
+      "onMissing": "Where does a newly reported position become searchable?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A dispatch request can retrieve nearby candidates.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["read"], ["geo-index", "cache", "search-index"]],
+          [["client"], ["**"], ["worker"], ["read"], ["database", "replica"]],
+          [["client"], ["**"], ["service"], ["call"], ["service"], ["read"], ["database", "replica"]]
+        ]
+      },
+      "onMissing": "What does dispatch query when a rider requests a pickup?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "An accepted trip can reach a durable record.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "onMissing": "Where will a restarted dispatcher find the accepted trip?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "A trip request has a path to a payment provider.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "onMissing": "Trace the request from trip completion to the payment boundary."
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How do you avoid assigning a driver twice when two offers are accepted nearly together?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "Which locations are too old to trust and what happens when arrival estimates time out?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

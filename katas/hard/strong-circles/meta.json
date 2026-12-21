@@ -5,5 +5,10 @@
   "pattern": "graph",
   "difficulty": "hard",
   "minutes": 35,
-  "order": 5700
+  "order": 5700,
+  "skills": {
+    "concepts": ["strong-connectivity", "reachability"],
+    "structures": ["directed-graph"],
+    "techniques": ["depth-first-search"]
+  }
 }

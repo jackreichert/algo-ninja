@@ -1,0 +1,10 @@
+{
+  "exerciseId": "amazon",
+  "resource": "Flash sale checkout attempts",
+  "arrivalRate": 12000,
+  "unitRate": 900,
+  "units": 10,
+  "seconds": 120,
+  "incident": "The processor approves a payment but the response is lost. The buyer taps Buy again just as a hold expires.",
+  "question": "What does each attempt return, and how do you prevent a second charge or a sale of released inventory?"
+}

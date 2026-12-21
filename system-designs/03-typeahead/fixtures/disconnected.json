@@ -1,0 +1,18 @@
+{
+  "exerciseId": "typeahead",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "user", "type": "client", "label": "Title search", "config": {}},
+    {"id": "titles", "type": "api", "label": "Catalog and suggestions", "config": {}},
+    {"id": "catalog", "type": "database", "label": "Published titles", "config": {}},
+    {"id": "builder", "type": "worker", "label": "Prefix updates", "config": {}},
+    {"id": "prefixes", "type": "search-index", "label": "Ranked prefixes", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "titles", "operation": "write", "to": "catalog"},
+    {"id": "e3", "from": "titles", "operation": "read", "to": "catalog"},
+    {"id": "e4", "from": "catalog", "operation": "relay", "to": "builder"},
+    {"id": "e5", "from": "builder", "operation": "write", "to": "prefixes"},
+    {"id": "e6", "from": "titles", "operation": "read", "to": "prefixes"}
+  ]
+}

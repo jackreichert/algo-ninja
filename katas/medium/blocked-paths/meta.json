@@ -1,0 +1,21 @@
+{
+  "id": "155",
+  "slug": "blocked-paths",
+  "title": "Blocked paths",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11550,
+  "skills": {
+    "concepts": [
+      "grid-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "matrix"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

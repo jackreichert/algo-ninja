@@ -1,0 +1,25 @@
+{
+  "exerciseId": "regional-recovery",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "buyer", "type": "client", "label": "Buyer", "config": {}},
+    {"id": "routing", "type": "load-balancer", "label": "Regional routing", "config": {}},
+    {"id": "checkout", "type": "api", "label": "Active checkout", "config": {}},
+    {"id": "standby", "type": "api", "label": "Recovery checkout", "config": {}},
+    {"id": "leader", "type": "database", "label": "Order and payment intent leader", "config": {}},
+    {"id": "east", "type": "replica", "label": "Second voting region", "config": {}},
+    {"id": "west", "type": "replica", "label": "Third voting region", "config": {}},
+    {"id": "browse", "type": "cache", "label": "Browse snapshot", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "buyer", "operation": "call", "to": "routing"},
+    {"id": "e2", "from": "routing", "operation": "forward", "to": "checkout"},
+    {"id": "e3", "from": "routing", "operation": "forward", "to": "standby"},
+    {"id": "e4", "from": "checkout", "operation": "read", "to": "browse"},
+    {"id": "e5", "from": "standby", "operation": "read", "to": "browse"},
+    {"id": "e6", "from": "checkout", "operation": "write", "to": "leader"},
+    {"id": "e7", "from": "standby", "operation": "write", "to": "leader"},
+    {"id": "e8", "from": "leader", "operation": "replicate", "to": "east"},
+    {"id": "e9", "from": "leader", "operation": "replicate", "to": "west"}
+  ]
+}

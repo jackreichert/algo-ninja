@@ -5,5 +5,10 @@
   "pattern": "design / binary tree",
   "difficulty": "easy",
   "minutes": 25,
-  "order": 4100
+  "order": 4100,
+  "skills": {
+    "concepts": ["data-structure", "tree-traversal", "parent-child"],
+    "structures": ["binary-tree"],
+    "techniques": ["depth-first-search"]
+  }
 }

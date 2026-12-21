@@ -1,0 +1,9 @@
+{
+  "id": "03",
+  "slug": "gamma-window",
+  "title": "Gamma window",
+  "pattern": "windows",
+  "difficulty": "medium",
+  "minutes": 25,
+  "order": 300
+}

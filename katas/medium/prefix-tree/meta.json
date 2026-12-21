@@ -5,5 +5,10 @@
   "pattern": "trie",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 5100
+  "order": 5100,
+  "skills": {
+    "concepts": ["data-structure", "prefixes", "exact-matching"],
+    "structures": ["trie", "string"],
+    "techniques": ["tree-search"]
+  }
 }

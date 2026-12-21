@@ -5,5 +5,10 @@
   "pattern": "design / heap",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 1300
+  "order": 1300,
+  "skills": {
+    "concepts": ["data-structure", "heap-order", "parent-child"],
+    "structures": ["array", "min-heap"],
+    "techniques": ["sifting"]
+  }
 }

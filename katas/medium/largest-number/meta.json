@@ -1,0 +1,24 @@
+{
+  "id": "195",
+  "slug": "largest-number",
+  "title": "Largest number",
+  "pattern": "sorting",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11950,
+  "skills": {
+    "concepts": [
+      "custom-ordering",
+      "layout",
+      "sorting"
+    ],
+    "structures": [
+      "array",
+      "string"
+    ],
+    "techniques": [
+      "sorting",
+      "greedy"
+    ]
+  }
+}

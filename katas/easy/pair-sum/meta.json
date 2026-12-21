@@ -5,5 +5,10 @@
   "pattern": "hash map",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 2500
+  "order": 2500,
+  "skills": {
+    "concepts": ["target-sums", "index-tracking"],
+    "structures": ["array", "hash-table"],
+    "techniques": ["complement-lookup"]
+  }
 }

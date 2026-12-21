@@ -1,0 +1,52 @@
+# Native CLI checks for shared course and tooling changes.
+# No frontend install. This change does not migrate the catalog, so there is
+# no upgrade or rollback rehearsal in this job.
+
+name: cli
+
+on:
+  push:
+    paths: &shared
+      - "dojo/**"
+      - "katas/**"
+      - "tests/**"
+      - "lessons/**"
+      - "system-designs/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "package.json"
+      - "package-lock.json"
+      - "README.md"
+      - ".github/workflows/cli.yml"
+  pull_request:
+    paths: *shared
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install the documented native toolchain
+        run: uv sync --frozen
+      - name: Module and console-script entry points
+        run: |
+          uv run --frozen python -m dojo --help
+          uv run --frozen dojo --help
+      - name: Native tests
+        # Contribution tests load Vite and run after npm ci in parity.yml.
+        run: uv run --frozen pytest -q tests --ignore=tests/test_contributions.py
+      - name: JavaScript comparison tests
+        run: node --test tests/compare.test.js

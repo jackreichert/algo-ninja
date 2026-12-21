@@ -1,0 +1,21 @@
+{
+  "id": "150",
+  "slug": "egg-trials",
+  "title": "Egg trials",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11500,
+  "skills": {
+    "concepts": [
+      "interval-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

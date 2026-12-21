@@ -1,0 +1,21 @@
+{
+  "id": "118",
+  "slug": "digit-words",
+  "title": "Digit words",
+  "pattern": "backtracking",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11180,
+  "skills": {
+    "concepts": [
+      "enumeration",
+      "backtracking"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "backtracking"
+    ]
+  }
+}

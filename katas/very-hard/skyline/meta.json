@@ -1,0 +1,24 @@
+{
+  "id": "186",
+  "slug": "skyline",
+  "title": "Skyline",
+  "pattern": "sweep / heap",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11860,
+  "skills": {
+    "concepts": [
+      "heap-ordering",
+      "interval-sweeps",
+      "sweep-heap"
+    ],
+    "structures": [
+      "heap",
+      "interval"
+    ],
+    "techniques": [
+      "priority-queue",
+      "sorting"
+    ]
+  }
+}

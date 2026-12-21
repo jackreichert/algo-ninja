@@ -1,0 +1,18 @@
+{
+  "exerciseId": "reddit-api",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "reader", "type": "client", "label": "Web or mobile", "config": {}},
+    {"id": "posts", "type": "api", "label": "Community API", "config": {}},
+    {"id": "state", "type": "database", "label": "Posts, comments and votes", "config": {}},
+    {"id": "rank", "type": "worker", "label": "Ranking updates", "config": {}},
+    {"id": "pages", "type": "cache", "label": "Listing pages", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "posts", "operation": "write", "to": "state"},
+    {"id": "e3", "from": "posts", "operation": "read", "to": "state"},
+    {"id": "e4", "from": "state", "operation": "relay", "to": "rank"},
+    {"id": "e5", "from": "rank", "operation": "write", "to": "pages"},
+    {"id": "e6", "from": "posts", "operation": "read", "to": "pages"}
+  ]
+}

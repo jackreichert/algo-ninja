@@ -5,5 +5,10 @@
   "pattern": "bits",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 800
+  "order": 800,
+  "skills": {
+    "concepts": ["unpaired-elements", "bitwise-operations"],
+    "structures": ["array"],
+    "techniques": ["xor"]
+  }
 }

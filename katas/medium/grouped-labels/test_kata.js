@@ -18,14 +18,29 @@ test("examples", () => {
     ["tan", "nat"],
     ["bat"],
   ]);
+});
+
+test("examples_1", () => {
   assert.deepEqual(groupedLabels(["", ""]), [["", ""]]);
+});
+
+test("examples_2", () => {
   assert.deepEqual(groupedLabels([]), []);
 });
 
-test("order case and duplicates", () => {
+test("order case and duplicates_1", () => {
   assert.deepEqual(groupedLabels(["bat", "tab", "act"]), [["bat", "tab"], ["act"]]);
+});
+
+test("order case and duplicates_2", () => {
   assert.deepEqual(groupedLabels(["Ab", "bA", "ab"]), [["Ab", "bA"], ["ab"]]);
+});
+
+test("order case and duplicates_3", () => {
   assert.deepEqual(groupedLabels(["aa", "aa"]), [["aa", "aa"]]);
+});
+
+test("order case and duplicates_4", () => {
   assert.deepEqual(groupedLabels(["a"]), [["a"]]);
 });
 

@@ -1,0 +1,59 @@
+{
+  "exerciseId": "tinder",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "The deck has a path to a spatial lookup or prepared candidate list.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["geo-index", "search-index", "cache", "replica"]]]},
+      "onMissing": "Where does a radius query look up candidates before checking previous swipes?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A request can update a discovery index or a prepared deck.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["geo-index", "search-index", "cache"]],
+          [["client"], ["**"], ["database"], ["replicate"], ["replica"]],
+          [["scheduler"], ["**"], ["worker", "service"], ["write"], ["cache", "search-index", "geo-index"]]
+        ]
+      },
+      "onMissing": "How can a changed location reach the candidate read path?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A swipe can reach persistent pair state.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]],
+          [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
+        ]
+      },
+      "onMissing": "Where does a swipe survive a lost response?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "A match decision can consult prior relationship state.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["read"], ["database", "replica"]]]},
+      "onMissing": "Where can the decision check for an earlier swipe or block?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "What makes simultaneous mutual swipes produce only one match?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How do you keep an inbound like private until the other person reciprocates?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

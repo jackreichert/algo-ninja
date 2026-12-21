@@ -1,0 +1,23 @@
+{
+  "id": "196",
+  "slug": "queue-rebuild",
+  "title": "Queue rebuild",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11960,
+  "skills": {
+    "concepts": [
+      "greedy-distribution",
+      "custom-ordering",
+      "greedy"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "greedy",
+      "sorting"
+    ]
+  }
+}

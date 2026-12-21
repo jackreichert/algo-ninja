@@ -1,0 +1,23 @@
+{
+  "id": "194",
+  "slug": "wiggle-sort",
+  "title": "Wiggle sort",
+  "pattern": "sorting",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11940,
+  "skills": {
+    "concepts": [
+      "selection",
+      "custom-ordering",
+      "sorting"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "partitioning",
+      "sorting"
+    ]
+  }
+}

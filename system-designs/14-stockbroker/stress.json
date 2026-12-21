@@ -1,0 +1,10 @@
+{
+  "exerciseId": "stockbroker",
+  "resource": "Opening bell order attempts",
+  "arrivalRate": 3500,
+  "unitRate": 600,
+  "units": 5,
+  "seconds": 90,
+  "incident": "The venue receives an order during a timeout. A retry returns the original order ID and two copies of one execution arrive.",
+  "question": "What can the customer safely see and spend while you reconcile the order?"
+}

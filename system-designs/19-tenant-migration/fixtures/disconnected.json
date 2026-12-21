@@ -1,0 +1,24 @@
+{
+  "exerciseId": "tenant-migration",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "app", "type": "client", "label": "Tenant clients", "config": {}},
+    {"id": "routing", "type": "api", "label": "Tenant routing", "config": {}},
+    {"id": "source", "type": "database", "label": "Shared source", "config": {}},
+    {"id": "target", "type": "database", "label": "Tenant shard", "config": {}},
+    {"id": "start", "type": "scheduler", "label": "Tenant copy window", "config": {}},
+    {"id": "copy", "type": "worker", "label": "Snapshot and verify", "config": {}},
+    {"id": "changes", "type": "queue", "label": "Source changes", "config": {}},
+    {"id": "apply", "type": "worker", "label": "Replay changes", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "routing", "operation": "write", "to": "source"},
+    {"id": "e3", "from": "routing", "operation": "write", "to": "target"},
+    {"id": "e5", "from": "copy", "operation": "read", "to": "source"},
+    {"id": "e6", "from": "copy", "operation": "write", "to": "target"},
+    {"id": "e7", "from": "source", "operation": "relay", "to": "changes"},
+    {"id": "e8", "from": "changes", "operation": "dequeue", "to": "apply"},
+    {"id": "e9", "from": "apply", "operation": "write", "to": "target"},
+    {"id": "e10", "from": "copy", "operation": "read", "to": "target"}
+  ]
+}

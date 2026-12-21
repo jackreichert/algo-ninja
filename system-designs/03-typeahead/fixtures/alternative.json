@@ -1,0 +1,17 @@
+{
+  "exerciseId": "typeahead",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "user", "type": "client", "label": "Catalog UI", "config": {}},
+    {"id": "api", "type": "api", "label": "Prefix and title queries", "config": {}},
+    {"id": "titles", "type": "database", "label": "Titles with ordered prefix keys", "config": {}},
+    {"id": "copy", "type": "replica", "label": "Query copy", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "user", "operation": "call", "to": "api"},
+    {"id": "e2", "from": "api", "operation": "write", "to": "titles"},
+    {"id": "e3", "from": "api", "operation": "read", "to": "titles"},
+    {"id": "e4", "from": "titles", "operation": "replicate", "to": "copy"},
+    {"id": "e5", "from": "api", "operation": "read", "to": "copy"}
+  ]
+}

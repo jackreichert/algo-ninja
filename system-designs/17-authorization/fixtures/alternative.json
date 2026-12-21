@@ -1,0 +1,16 @@
+{
+  "exerciseId": "authorization",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "apps", "type": "client", "label": "Product services", "config": {}},
+    {"id": "edge", "type": "load-balancer", "label": "Policy endpoint", "config": {}},
+    {"id": "authority", "type": "service", "label": "Check and edit relations", "config": {}},
+    {"id": "data", "type": "database", "label": "Authoritative relationships", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "apps", "operation": "call", "to": "edge"},
+    {"id": "e2", "from": "edge", "operation": "forward", "to": "authority"},
+    {"id": "e3", "from": "authority", "operation": "read", "to": "data"},
+    {"id": "e4", "from": "authority", "operation": "write", "to": "data"}
+  ]
+}

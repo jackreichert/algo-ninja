@@ -1,0 +1,22 @@
+{
+  "exerciseId": "slack",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "member", "type": "client", "label": "Workspace app", "config": {}},
+    {"id": "gateway", "type": "api", "label": "Messages and history", "config": {}},
+    {"id": "history", "type": "database", "label": "Channel log and read cursors", "config": {}},
+    {"id": "dispatch", "type": "worker", "label": "Committed message dispatch", "config": {}},
+    {"id": "events", "type": "stream", "label": "Channel events", "config": {}},
+    {"id": "live", "type": "service", "label": "Connected sessions", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "member", "operation": "call", "to": "gateway"},
+    {"id": "e2", "from": "gateway", "operation": "write", "to": "history"},
+    {"id": "e3", "from": "gateway", "operation": "read", "to": "history"},
+    {"id": "e4", "from": "history", "operation": "relay", "to": "dispatch"},
+    {"id": "e5", "from": "dispatch", "operation": "publish", "to": "events"},
+    {"id": "e6", "from": "events", "operation": "deliver", "to": "live"},
+    {"id": "e7", "from": "member", "operation": "call", "to": "live"},
+    {"id": "e8", "from": "live", "operation": "read", "to": "history"}
+  ]
+}

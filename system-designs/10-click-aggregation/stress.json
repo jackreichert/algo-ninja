@@ -1,0 +1,10 @@
+{
+  "exerciseId": "click-aggregation",
+  "resource": "Incoming click events",
+  "arrivalRate": 200000,
+  "unitRate": 18000,
+  "units": 10,
+  "seconds": 60,
+  "incident": "A consumer restarts after saving totals but before confirming its last batch.",
+  "question": "How do you replay the batch and demonstrate that each billable click counted once?"
+}

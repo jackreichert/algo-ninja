@@ -5,5 +5,10 @@
   "pattern": "stack",
   "difficulty": "easy",
   "minutes": 15,
-  "order": 1400
+  "order": 1400,
+  "skills": {
+    "concepts": ["nesting", "matching-delimiters"],
+    "structures": ["stack", "string"],
+    "techniques": ["linear-scan"]
+  }
 }

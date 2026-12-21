@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 6700
+  "order": 6700,
+  "skills": {
+    "concepts": ["sorting", "partitioning"],
+    "structures": ["array"],
+    "techniques": ["quick-sort", "divide-and-conquer"]
+  }
 }

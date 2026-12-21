@@ -1,0 +1,54 @@
+{
+  "exerciseId": "stockbroker",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "The customer can submit an order that reaches a durable record.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "onMissing": "Where could the broker recover a locally accepted order after a crash?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "The order flow crosses the broker boundary to the venue.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "onMissing": "Where does the trade leave the broker for execution?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A venue callback or scheduled job can write a durable update.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["external-provider"], ["callback"], ["api"], ["write"], ["database"]],
+          [["external-provider"], ["callback"], ["api"], ["**"], ["worker", "service"], ["write"], ["database"]],
+          [["scheduler"], ["**"], ["api", "worker", "service"], ["write"], ["database"]]
+        ]
+      },
+      "onMissing": "How does a later fill or reconciliation result become part of the order history?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "There is a scheduled path to contact a venue.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["scheduler"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "onMissing": "What initiates a status check when a report never arrives?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "What limits a buy when the next execution price could exceed the cash available?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How can you tell whether a late fill has already affected the balance, and when can a customer spend the remaining funds?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

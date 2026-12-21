@@ -43,3 +43,19 @@ test("long equal run", () => {
   const values = Array(1500).fill(7);
   assert.deepEqual(quickSort(values), values);
 });
+
+test("test_public_example_1", () => {
+  assert.deepEqual(quickSort([5, 1, 4, 2, 3]), [1, 2, 3, 4, 5]);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(quickSort([3, 3, 1]), [1, 3, 3]);
+});
+
+test("test_public_example_3", () => {
+  assert.deepEqual(quickSort([2, -1, 2]), [-1, 2, 2]);
+});
+
+test("test_public_example_4", () => {
+  assert.deepEqual(quickSort([]), []);
+});

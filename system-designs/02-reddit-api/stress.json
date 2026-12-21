@@ -1,0 +1,10 @@
+{
+  "exerciseId": "reddit-api",
+  "resource": "Community listing reads",
+  "arrivalRate": 10000,
+  "unitRate": 1500,
+  "units": 5,
+  "seconds": 120,
+  "incident": "A viral thread keeps accepting vote changes while the hot listing stops refreshing for two minutes.",
+  "question": "What will the voter see on refresh, and how will you reconcile counts without double counting?"
+}

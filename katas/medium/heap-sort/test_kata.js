@@ -38,3 +38,19 @@ test("a longer list", () => {
   assert.deepEqual(values, snapshot);
   assert.notEqual(result, values);
 });
+
+test("test_public_example_1", () => {
+  assert.deepEqual(heapSort([5, 1, 4, 2, 3]), [1, 2, 3, 4, 5]);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(heapSort([3, 1, 2]), [1, 2, 3]);
+});
+
+test("test_public_example_3", () => {
+  assert.deepEqual(heapSort([2, -1, 2]), [-1, 2, 2]);
+});
+
+test("test_public_example_4", () => {
+  assert.deepEqual(heapSort([]), []);
+});

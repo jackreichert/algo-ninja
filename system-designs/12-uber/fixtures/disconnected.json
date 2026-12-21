@@ -1,0 +1,23 @@
+{
+  "exerciseId": "uber",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "driver", "type": "client", "label": "Driver app", "config": {}},
+    {"id": "track", "type": "api", "label": "Location intake", "config": {}},
+    {"id": "nearby", "type": "geo-index", "label": "Available drivers", "config": {}},
+    {"id": "rider", "type": "client", "label": "Rider app", "config": {}},
+    {"id": "trip", "type": "api", "label": "Trip requests", "config": {}},
+    {"id": "match", "type": "service", "label": "Match and dispatch", "config": {}},
+    {"id": "ledger", "type": "database", "label": "Trip assignments", "config": {}},
+    {"id": "pay", "type": "external-provider", "label": "Payments", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "track", "operation": "write", "to": "nearby"},
+    {"id": "e4", "from": "trip", "operation": "call", "to": "match"},
+    {"id": "e5", "from": "match", "operation": "read", "to": "nearby"},
+    {"id": "e6", "from": "match", "operation": "write", "to": "ledger"},
+    {"id": "e8", "from": "trip", "operation": "read", "to": "ledger"},
+    {"id": "e9", "from": "trip", "operation": "write", "to": "ledger"},
+    {"id": "e10", "from": "trip", "operation": "send", "to": "pay"}
+  ]
+}

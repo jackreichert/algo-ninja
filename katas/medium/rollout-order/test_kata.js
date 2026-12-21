@@ -10,33 +10,60 @@ const kataDir = path.dirname(fileURLToPath(import.meta.url));
 const kata = await loadKata(kataDir);
 const { rolloutOrder } = kata;
 
-test("test_examples", () => {
+test("test_examples_1", () => {
   assert.deepEqual(
     rolloutOrder(["web", "api", "db"], [["db", "api"], ["db", "web"]]),
     ["db", "api", "web"],
   );
+});
+
+test("test_examples_2", () => {
   assert.deepEqual(rolloutOrder(["b", "a"], []), ["a", "b"]);
+});
+
+test("test_examples_3", () => {
   assert.equal(rolloutOrder(["a", "b"], [["a", "b"], ["b", "a"]]), null);
+});
+
+test("test_examples_4", () => {
   assert.equal(rolloutOrder(["a"], [["a", "a"]]), null);
+});
+
+test("test_examples_5", () => {
   assert.deepEqual(rolloutOrder([], []), []);
 });
 
-test("test_tie_break_and_duplicate_edges", () => {
+test("test_tie_break_and_duplicate_edges_1", () => {
   assert.deepEqual(rolloutOrder(["c", "b", "a"], [["a", "c"]]), ["a", "b", "c"]);
+});
+
+test("test_tie_break_and_duplicate_edges_2", () => {
   assert.deepEqual(rolloutOrder(["a", "b"], [["a", "b"], ["a", "b"]]), ["a", "b"]);
+});
+
+test("test_tie_break_and_duplicate_edges_3", () => {
   assert.deepEqual(
     rolloutOrder(["a", "b", "c"], [["a", "b"], ["b", "c"]]),
     ["a", "b", "c"],
   );
 });
 
-test("test_rejects_bad_graphs", () => {
+test("test_rejects_bad_graphs_1", () => {
   assert.equal(rolloutOrder(["a", "a"], []), null);
+});
+
+test("test_rejects_bad_graphs_2", () => {
   assert.equal(rolloutOrder(["a"], [["a", "b"]]), null);
+});
+
+test("test_rejects_bad_graphs_3", () => {
   assert.equal(
     rolloutOrder(["a", "b", "c"], [["a", "b"], ["b", "c"], ["c", "a"]]),
     null,
   );
+});
+
+test("test_rejects_bad_graphs_4", () => {
   assert.equal(rolloutOrder(["a", "b"], [["b", "missing"]]), null);
 });
 

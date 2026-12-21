@@ -1,0 +1,21 @@
+{
+  "id": "200",
+  "slug": "text-justify",
+  "title": "Text justify",
+  "pattern": "strings",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 12000,
+  "skills": {
+    "concepts": [
+      "layout",
+      "strings"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "greedy"
+    ]
+  }
+}

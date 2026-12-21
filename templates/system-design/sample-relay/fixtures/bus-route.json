@@ -1,0 +1,19 @@
+{
+  "exerciseId": "sample-relay",
+  "exerciseVersion": 1,
+  "nodes": [
+    { "id": "client", "type": "client", "label": "Caller", "config": {} },
+    { "id": "intake", "type": "api", "label": "Intake", "config": {} },
+    { "id": "gate", "type": "service", "label": "Gate", "config": {} },
+    { "id": "bus", "type": "event-bus", "label": "Bus", "config": {} },
+    { "id": "runner", "type": "worker", "label": "Runner", "config": {} },
+    { "id": "vendor", "type": "external-provider", "label": "Vendor", "config": {} }
+  ],
+  "edges": [
+    { "id": "c-in", "from": "client", "to": "intake", "operation": "call" },
+    { "id": "c-gate", "from": "intake", "to": "gate", "operation": "call" },
+    { "id": "p-bus", "from": "gate", "to": "bus", "operation": "publish" },
+    { "id": "d-run", "from": "bus", "to": "runner", "operation": "deliver" },
+    { "id": "s-out", "from": "runner", "to": "vendor", "operation": "send" }
+  ]
+}

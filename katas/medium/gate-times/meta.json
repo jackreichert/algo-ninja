@@ -1,0 +1,21 @@
+{
+  "id": "106",
+  "slug": "gate-times",
+  "title": "Gate times",
+  "pattern": "graph bfs",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11060,
+  "skills": {
+    "concepts": [
+      "wavefronts",
+      "graph-bfs"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "breadth-first-search"
+    ]
+  }
+}

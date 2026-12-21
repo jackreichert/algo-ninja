@@ -1,0 +1,21 @@
+{
+  "id": "171",
+  "slug": "straight-hand",
+  "title": "Straight hand",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11710,
+  "skills": {
+    "concepts": [
+      "scheduling",
+      "greedy"
+    ],
+    "structures": [
+      "heap"
+    ],
+    "techniques": [
+      "greedy"
+    ]
+  }
+}

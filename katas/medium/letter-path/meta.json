@@ -5,5 +5,10 @@
   "pattern": "backtracking",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 7500
+  "order": 7500,
+  "skills": {
+    "concepts": ["grid-adjacency", "path-constraints", "visited-cells"],
+    "structures": ["grid", "string"],
+    "techniques": ["backtracking", "depth-first-search"]
+  }
 }

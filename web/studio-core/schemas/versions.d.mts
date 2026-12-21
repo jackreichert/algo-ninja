@@ -1,0 +1,5 @@
+export const SUPPORTED_SCHEMA_VERSIONS: readonly number[]
+export const SUPPORTED_EXERCISE_VERSIONS: readonly number[]
+export const SUPPORTED_RUBRIC_VERSIONS: readonly number[]
+export const SUPPORTED_REGISTRY_VERSIONS: readonly number[]
+export const SUPPORTED_SCENARIO_VERSIONS: readonly number[]

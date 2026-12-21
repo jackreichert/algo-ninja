@@ -1,0 +1,21 @@
+{
+  "exerciseId": "regional-recovery",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "buyer", "type": "client", "label": "Buyer", "config": {}},
+    {"id": "shop", "type": "service", "label": "Multi-region checkout", "config": {}},
+    {"id": "orders", "type": "database", "label": "Current order leader", "config": {}},
+    {"id": "second", "type": "replica", "label": "Second region", "config": {}},
+    {"id": "third", "type": "replica", "label": "Third region", "config": {}},
+    {"id": "edge", "type": "cdn", "label": "Catalog edge", "config": {}},
+    {"id": "catalog", "type": "object-store", "label": "Catalog snapshots", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "buyer", "operation": "call", "to": "shop"},
+    {"id": "e2", "from": "shop", "operation": "write", "to": "orders"},
+    {"id": "e3", "from": "orders", "operation": "replicate", "to": "second"},
+    {"id": "e4", "from": "orders", "operation": "replicate", "to": "third"},
+    {"id": "e5", "from": "buyer", "operation": "call", "to": "edge"},
+    {"id": "e6", "from": "edge", "operation": "read", "to": "catalog"}
+  ]
+}

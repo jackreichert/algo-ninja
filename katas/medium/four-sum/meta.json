@@ -1,0 +1,21 @@
+{
+  "id": "91",
+  "slug": "four-sum",
+  "title": "Four sum",
+  "pattern": "two pointers",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 10910,
+  "skills": {
+    "concepts": [
+      "sum-search",
+      "two-pointers"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "two-pointers"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "exerciseId": "amazon",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "shopper", "type": "client", "label": "Shopper", "config": {}},
+    {"id": "shop", "type": "api", "label": "Storefront", "config": {}},
+    {"id": "catalog", "type": "cache", "label": "Product pages", "config": {}},
+    {"id": "cart", "type": "database", "label": "Saved carts", "config": {}},
+    {"id": "checkout", "type": "service", "label": "Checkout", "config": {}},
+    {"id": "orders", "type": "database", "label": "Stock holds and orders", "config": {}},
+    {"id": "payments", "type": "external-provider", "label": "Payment processor", "config": {}},
+    {"id": "expiry", "type": "scheduler", "label": "Hold expiry", "config": {}},
+    {"id": "release", "type": "worker", "label": "Release unpaid holds", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "shop", "operation": "read", "to": "catalog"},
+    {"id": "e3", "from": "shop", "operation": "write", "to": "cart"},
+    {"id": "e4", "from": "shop", "operation": "call", "to": "checkout"},
+    {"id": "e5", "from": "checkout", "operation": "read", "to": "cart"},
+    {"id": "e6", "from": "checkout", "operation": "read", "to": "orders"},
+    {"id": "e7", "from": "checkout", "operation": "write", "to": "orders"},
+    {"id": "e8", "from": "checkout", "operation": "send", "to": "payments"},
+    {"id": "e9", "from": "payments", "operation": "callback", "to": "shop"},
+    {"id": "e11", "from": "release", "operation": "read", "to": "orders"},
+    {"id": "e12", "from": "release", "operation": "write", "to": "orders"}
+  ]
+}

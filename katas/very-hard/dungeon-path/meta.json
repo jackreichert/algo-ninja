@@ -1,0 +1,21 @@
+{
+  "id": "151",
+  "slug": "dungeon-path",
+  "title": "Dungeon path",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11510,
+  "skills": {
+    "concepts": [
+      "grid-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "matrix"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

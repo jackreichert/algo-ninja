@@ -1,0 +1,21 @@
+{
+  "id": "168",
+  "slug": "fit-block",
+  "title": "Fit block",
+  "pattern": "dynamic programming",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11680,
+  "skills": {
+    "concepts": [
+      "sequence-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

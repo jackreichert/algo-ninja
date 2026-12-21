@@ -5,5 +5,10 @@
   "pattern": "intervals",
   "difficulty": "medium",
   "minutes": 20,
-  "order": 1900
+  "order": 1900,
+  "skills": {
+    "concepts": ["intervals", "overlapping-ranges", "endpoint-rules"],
+    "structures": ["array"],
+    "techniques": ["sorting", "merging"]
+  }
 }

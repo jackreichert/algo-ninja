@@ -1,0 +1,18 @@
+{
+  "exerciseId": "news-feed",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "viewer", "type": "client", "label": "Feed reader", "config": {}},
+    {"id": "feed", "type": "api", "label": "Publish and read", "config": {}},
+    {"id": "posts", "type": "database", "label": "Posts and follows", "config": {}},
+    {"id": "fanout", "type": "worker", "label": "Timeline distribution", "config": {}},
+    {"id": "timelines", "type": "cache", "label": "Viewer timelines", "config": {}}
+  ],
+  "edges": [
+    {"id": "e2", "from": "feed", "operation": "write", "to": "posts"},
+    {"id": "e3", "from": "feed", "operation": "read", "to": "posts"},
+    {"id": "e4", "from": "posts", "operation": "relay", "to": "fanout"},
+    {"id": "e5", "from": "fanout", "operation": "write", "to": "timelines"},
+    {"id": "e6", "from": "feed", "operation": "read", "to": "timelines"}
+  ]
+}

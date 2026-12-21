@@ -1,0 +1,18 @@
+{
+  "exerciseId": "slack",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "member", "type": "client", "label": "Desktop app", "config": {}},
+    {"id": "api", "type": "api", "label": "Workspace gateway", "config": {}},
+    {"id": "history", "type": "database", "label": "Messages and cursors", "config": {}},
+    {"id": "live", "type": "service", "label": "Channel sessions", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "member", "operation": "call", "to": "api"},
+    {"id": "e2", "from": "api", "operation": "write", "to": "history"},
+    {"id": "e3", "from": "api", "operation": "read", "to": "history"},
+    {"id": "e4", "from": "api", "operation": "call", "to": "live"},
+    {"id": "e5", "from": "member", "operation": "call", "to": "live"},
+    {"id": "e6", "from": "live", "operation": "read", "to": "history"}
+  ]
+}

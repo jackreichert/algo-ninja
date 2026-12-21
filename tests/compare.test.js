@@ -60,6 +60,42 @@ test("reports when the two sides do not both return", () => {
   assert.throws(() => onlySheet.boom(1), /raised Error/);
 });
 
+test("a chained service call follows the returned child", () => {
+  class Node {
+    constructor(value) {
+      this._value = value;
+      this._left = null;
+    }
+
+    left(value) {
+      if (this._left !== null) {
+        throw new Error("taken");
+      }
+      const child = new Node(value);
+      this._left = child;
+      return child;
+    }
+
+    values() {
+      const found = [];
+      if (this._left !== null) {
+        found.push(...this._left.values());
+      }
+      found.push(this._value);
+      return found;
+    }
+
+    again() {
+      return this;
+    }
+  }
+  const { Node: Paired } = pairExports({ Node }, { Node });
+  const root = new Paired(1);
+  assert.equal(root.again(), root);
+  root.left(2).left(4);
+  assert.deepEqual(root.values(), [4, 2, 1]);
+});
+
 test("service methods follow both instances", () => {
   class SheetBox {
     constructor() {

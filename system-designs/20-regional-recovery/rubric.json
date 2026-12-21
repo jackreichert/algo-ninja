@@ -1,0 +1,81 @@
+{
+  "exerciseId": "regional-recovery",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "Checkout can record an order durably.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "onMissing": "Where is a purchase recorded before the customer receives a confirmation?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A durable write can propagate to another store.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"], ["replicate"], ["replica"]],
+          [
+            ["client"],
+            ["**"],
+            ["api", "service", "worker"],
+            ["write"],
+            ["database"],
+            ["relay"],
+            ["worker"],
+            ["write"],
+            ["database"]
+          ],
+          [
+            ["client"],
+            ["**"],
+            ["api", "service", "worker"],
+            ["write"],
+            ["database"],
+            ["relay"],
+            ["queue"],
+            ["dequeue"],
+            ["worker"],
+            ["write"],
+            ["database"]
+          ]
+        ]
+      },
+      "onMissing": "Trace the path from a checkout write to the copy that must survive regional loss."
+    },
+    {
+      "id": "route-3",
+      "requirement": "Browsing has a read path outside the primary writer.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["cache", "replica", "object-store", "search-index"]]]
+      },
+      "onMissing": "How can a buyer retrieve a product while checkout is recovering?"
+    },
+    {
+      "id": "destinations",
+      "requirement": "Writes or replication reach two distinct durable destinations.",
+      "predicate": "operationPath",
+      "params": {
+        "minDestinations": 2,
+        "routes": [[["api", "service", "worker"], ["write"], ["database"]], [["database"], ["replicate"], ["replica"]]]
+      },
+      "onMissing": "Does the second path actually reach a different store?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "Which copies must confirm an order before you acknowledge it, and what prevents two regions from both accepting writes?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "At peak traffic, which operations can the surviving region admit while still meeting the ten-minute recovery target?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

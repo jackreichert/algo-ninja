@@ -1,0 +1,21 @@
+{
+  "id": "146",
+  "slug": "pattern-match",
+  "title": "Pattern match",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11460,
+  "skills": {
+    "concepts": [
+      "sequence-alignment",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

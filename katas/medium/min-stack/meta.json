@@ -5,5 +5,10 @@
   "pattern": "design / stack",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 3200
+  "order": 3200,
+  "skills": {
+    "concepts": ["data-structure", "last-in-first-out", "minimum-tracking"],
+    "structures": ["stack"],
+    "techniques": ["invariant-maintenance"]
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "exerciseId": "google-drive",
+  "resource": "Upload chunks",
+  "arrivalRate": 2400,
+  "unitRate": 250,
+  "units": 8,
+  "seconds": 90,
+  "incident": "The upload finishes, but the connection drops just before the client receives confirmation.",
+  "question": "How can the device retry without creating an extra version or losing an edit?"
+}

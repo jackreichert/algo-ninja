@@ -5,5 +5,10 @@
   "pattern": "design / queue",
   "difficulty": "easy",
   "minutes": 25,
-  "order": 1000
+  "order": 1000,
+  "skills": {
+    "concepts": ["data-structure", "first-in-first-out", "wraparound", "capacity"],
+    "structures": ["array", "queue", "circular-buffer"],
+    "techniques": ["modular-arithmetic", "invariant-maintenance"]
+  }
 }

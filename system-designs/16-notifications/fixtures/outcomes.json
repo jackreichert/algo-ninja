@@ -1,0 +1,111 @@
+{
+  "reference": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Met"
+  },
+  "shared-scheduler": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Met"
+  },
+  "disconnected-decoy": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Met"
+  },
+  "queues-only": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Gap"
+  },
+  "scheduler-not-enforced": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Gap"
+  },
+  "missing-route": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Gap",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Met"
+  },
+  "missing-retry": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Needs detail",
+    "urgent-reservation": "Met"
+  },
+  "consent-bypass": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Gap",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Met",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Met"
+  },
+  "unguarded-provider": {
+    "acceptance-latency": "Discuss",
+    "ambiguous-send": "Discuss",
+    "bulk-failure": "Met",
+    "consent-and-expiry": "Met",
+    "delivery-bulk": "Met",
+    "delivery-urgent": "Met",
+    "guarded-dispatch": "Gap",
+    "urgent-failure": "Met",
+    "urgent-reservation": "Met"
+  },
+  "highlights": {
+    "consent-bypass": {
+      "ruleId": "consent-and-expiry",
+      "edge": "skip-provider"
+    },
+    "unguarded-provider": {
+      "ruleId": "guarded-dispatch",
+      "edge": "skip-worker"
+    }
+  }
+}

@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 1700
+  "order": 1700,
+  "skills": {
+    "concepts": ["sorting", "sorted-prefix"],
+    "structures": ["array"],
+    "techniques": ["insertion-sort"]
+  }
 }

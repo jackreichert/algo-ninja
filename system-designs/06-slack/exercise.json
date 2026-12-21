@@ -1,0 +1,34 @@
+{
+  "id": "slack",
+  "exerciseVersion": 1,
+  "title": "Design Slack",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "A submitted message has a durable history path."},
+    {"id": "route-2", "text": "Reconnecting members can retrieve missed history."},
+    {"id": "route-3", "text": "A message can reach a downstream delivery handler."},
+    {
+      "id": "discussion-1",
+      "text": "How does a reconnecting device avoid both gaps and duplicates at the live delivery boundary?"
+    },
+    {"id": "discussion-2", "text": "How do multiple devices advance a channel’s read cursor without moving it backward?"}
+  ]
+}

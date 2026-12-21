@@ -1,0 +1,78 @@
+{
+  "exerciseId": "tenant-migration",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "An application write reaches a durable tenant store.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "onMissing": "How does a tenant request reach its current write destination?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A worker or scheduled task can read records, or replication supplies a copy.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["scheduler"], ["**"], ["worker", "service", "api"], ["read"], ["database", "replica"]],
+          [["worker"], ["read"], ["database", "replica"]],
+          [["database"], ["replicate"], ["replica"]]
+        ]
+      },
+      "onMissing": "What initiates a read of existing rows for the initial copy?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A change relay, replication link or scheduled job can write a copy.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["database"], ["relay"], ["worker"], ["write"], ["database"]],
+          [["database"], ["relay"], ["queue"], ["dequeue"], ["worker"], ["write"], ["database"]],
+          [["database"], ["replicate"], ["replica"]],
+          [["scheduler"], ["**"], ["worker", "service"], ["write"], ["database"]]
+        ]
+      },
+      "onMissing": "How can a record from the old system reach its new home?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "A change relay reaches a consumer, or a recurring job can read changes.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["database"], ["relay"], ["queue"], ["dequeue"], ["worker"]],
+          [["database"], ["relay"], ["worker"]],
+          [["database"], ["replicate"], ["replica"]],
+          [["scheduler"], ["**"], ["worker", "service"], ["read"], ["database"]]
+        ]
+      },
+      "onMissing": "What picks up changes made while the bulk copy is running?"
+    },
+    {
+      "id": "destinations",
+      "requirement": "Writes or replication reach two distinct durable destinations.",
+      "predicate": "operationPath",
+      "params": {
+        "minDestinations": 2,
+        "routes": [[["api", "service", "worker"], ["write"], ["database"]], [["database"], ["replicate"], ["replica"]]]
+      },
+      "onMissing": "Does the second path actually reach a different store?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "What proves the source and destination are distinct, and how do you fence stale writers after cutover?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How do you demonstrate that updates and deletes survived at the same point in time within a 30-second pause?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "193",
+  "slug": "max-chunks",
+  "title": "Max chunks",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11930,
+  "skills": {
+    "concepts": [
+      "greedy-distribution",
+      "greedy"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "greedy"
+    ]
+  }
+}

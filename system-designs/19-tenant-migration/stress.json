@@ -1,0 +1,10 @@
+{
+  "exerciseId": "tenant-migration",
+  "resource": "Change replay in MB",
+  "arrivalRate": 8,
+  "unitRate": 3,
+  "units": 2,
+  "seconds": 3600,
+  "incident": "A replay worker restarts after applying a batch but before recording its position. A delete in that batch follows a large update.",
+  "question": "What prevents a replay from restoring deleted data, and what would force you to postpone cutover?"
+}

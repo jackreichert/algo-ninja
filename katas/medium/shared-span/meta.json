@@ -1,0 +1,21 @@
+{
+  "id": "125",
+  "slug": "shared-span",
+  "title": "Shared span",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11250,
+  "skills": {
+    "concepts": [
+      "sequence-alignment",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

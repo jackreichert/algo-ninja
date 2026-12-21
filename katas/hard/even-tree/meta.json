@@ -5,5 +5,10 @@
   "pattern": "design / search tree",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 4500
+  "order": 4500,
+  "skills": {
+    "concepts": ["data-structure", "search-order", "height-balance"],
+    "structures": ["binary-search-tree"],
+    "techniques": ["tree-rotations", "invariant-maintenance"]
+  }
 }

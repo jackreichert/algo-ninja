@@ -5,5 +5,10 @@
   "pattern": "design / linked list",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 3700
+  "order": 3700,
+  "skills": {
+    "concepts": ["data-structure", "node-links", "head-tail", "deletion"],
+    "structures": ["doubly-linked-list"],
+    "techniques": ["pointer-updates"]
+  }
 }

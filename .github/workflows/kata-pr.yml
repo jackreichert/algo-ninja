@@ -1,0 +1,114 @@
+# Validate a kata contribution.
+# Read-only checkout. No deployment credentials and no secrets.
+# This job does not publish the site. The private-marker scan reuses
+# web/scripts/coverage.py and web/tests/parity/test_coverage.py.
+# It does not launch the Chromium catalog matrix.
+
+name: kata-pr
+
+on:
+  pull_request:
+    paths:
+      - "katas/**"
+      - "templates/kata/**"
+      - "lessons/idea-ladders.json"
+      - "dojo/ladders.py"
+      - "tests/test_ladders.py"
+      - "dojo/catalog.py"
+      - "dojo/contributions.py"
+      - "dojo/practice.py"
+      - "tests/test_contributions.py"
+      - "tests/test_layout.py"
+      - "web/scripts/py_catalog.py"
+      - "web/scripts/js_catalog.py"
+      - "web/scripts/js_catalog.mjs"
+      - "web/scripts/coverage.py"
+      - "web/scripts/build_catalog.py"
+      - "web/tests/parity/test_coverage.py"
+      - "CONTRIBUTING.md"
+      - ".github/pull_request_template.md"
+      - ".github/workflows/kata-pr.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install the native toolchain
+        run: uv sync --frozen
+
+      - name: Validate skill tags and idea ladders
+        run: |
+          uv run --frozen python -m dojo.ladders
+          uv run --frozen pytest -q tests/test_ladders.py
+
+      - name: Install the browser package
+        run: npm --prefix web ci
+
+      - name: Check kata contributions
+        env:
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha }}"
+          if ! [[ "$base" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            base="HEAD"
+          fi
+          uv run --frozen python -m dojo.contributions --base-ref "$base"
+
+      - name: Native reference suites
+        env:
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+          DOJO_REFERENCE: "1"
+          DOJO_SUBMIT: ""
+        run: |
+          set -euo pipefail
+          uv run --frozen pytest -q katas
+          node --test katas/*/*/test_kata.js
+
+      - name: Browser adapter and private-marker coverage
+        env:
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+        run: uv run --frozen pytest -q web/tests/parity/test_coverage.py --override-ini=addopts=
+
+      - name: Build the public site locally
+        env:
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+        run: npm --prefix web run build
+
+      - name: Scan the build artifact
+        env:
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+        run: uv run --frozen python web/scripts/coverage.py --artifact web/dist
+
+      - name: Refuse a tracked generated index
+        run: |
+          set -euo pipefail
+          tracked="$(git ls-files -- web/src/generated.json web/.generated/catalog.json catalog.json katas/catalog.json)"
+          if [ -n "$tracked" ]; then
+            echo "contributors must not edit a generated index:" >&2
+            printf '%s\n' "$tracked" >&2
+            exit 1
+          fi

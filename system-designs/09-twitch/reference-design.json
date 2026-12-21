@@ -1,0 +1,28 @@
+{
+  "exerciseId": "twitch",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "host", "type": "client", "label": "Broadcaster", "config": {}},
+    {"id": "ingest", "type": "service", "label": "Live ingest", "config": {}},
+    {"id": "encode", "type": "worker", "label": "Encode qualities", "config": {}},
+    {"id": "origin", "type": "object-store", "label": "Recent segments", "config": {}},
+    {"id": "edge", "type": "cdn", "label": "Live edge", "config": {}},
+    {"id": "viewer", "type": "client", "label": "Audience", "config": {}},
+    {"id": "chat", "type": "api", "label": "Chat gateway", "config": {}},
+    {"id": "fanout", "type": "event-bus", "label": "Room messages", "config": {}},
+    {"id": "room", "type": "service", "label": "Room delivery", "config": {}},
+    {"id": "tail", "type": "cache", "label": "Recent chat", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "host", "operation": "call", "to": "ingest"},
+    {"id": "e2", "from": "ingest", "operation": "call", "to": "encode"},
+    {"id": "e3", "from": "encode", "operation": "write", "to": "origin"},
+    {"id": "e4", "from": "viewer", "operation": "call", "to": "edge"},
+    {"id": "e5", "from": "edge", "operation": "read", "to": "origin"},
+    {"id": "e6", "from": "viewer", "operation": "call", "to": "chat"},
+    {"id": "e7", "from": "chat", "operation": "publish", "to": "fanout"},
+    {"id": "e8", "from": "fanout", "operation": "deliver", "to": "room"},
+    {"id": "e9", "from": "room", "operation": "write", "to": "tail"},
+    {"id": "e10", "from": "chat", "operation": "read", "to": "tail"}
+  ]
+}

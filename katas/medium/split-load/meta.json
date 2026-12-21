@@ -1,0 +1,21 @@
+{
+  "id": "94",
+  "slug": "split-load",
+  "title": "Split load",
+  "pattern": "search / answer",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 10940,
+  "skills": {
+    "concepts": [
+      "boundary-search",
+      "search-answer"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "binary-search"
+    ]
+  }
+}

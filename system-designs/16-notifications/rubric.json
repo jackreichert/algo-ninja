@@ -1,0 +1,120 @@
+{
+  "rubricVersion": 1,
+  "exerciseId": "notifications",
+  "rules": [
+    {
+      "id": "delivery-urgent",
+      "requirement": "Urgent work can reach a provider from intake.",
+      "predicate": "pathCoverage",
+      "params": {
+        "mode": "any",
+        "traffic": "urgent",
+        "from": { "type": "client" },
+        "to": { "type": "external-provider" }
+      },
+      "onMissing": "Which path carries urgent work to the provider?"
+    },
+    {
+      "id": "delivery-bulk",
+      "requirement": "Bulk work can reach a provider from intake.",
+      "predicate": "pathCoverage",
+      "params": {
+        "mode": "any",
+        "traffic": "bulk",
+        "from": { "type": "client" },
+        "to": { "type": "external-provider" }
+      },
+      "onMissing": "Which path carries bulk work to the provider?"
+    },
+    {
+      "id": "urgent-reservation",
+      "requirement": "Urgent traffic keeps at least 500 requests per second by lane budgets or by a scheduler reservation that reaches delivery.",
+      "predicate": "anyOf",
+      "params": {
+        "checks": [
+          {
+            "predicate": "requiresConfig",
+            "params": {
+              "from": { "type": "client" },
+              "traffic": "urgent",
+              "node": { "type": "queue", "config": { "lane": "urgent" } },
+              "property": "budgetPerSecond",
+              "minimum": 500,
+              "whenMissing": "gap"
+            }
+          },
+          {
+            "predicate": "requiresConfig",
+            "params": {
+              "traffic": "urgent",
+              "node": { "type": "scheduler" },
+              "property": "reservationPerSecond",
+              "minimum": 500,
+              "whenMissing": "gap",
+              "reaches": { "type": "external-provider" }
+            }
+          }
+        ]
+      },
+      "onMissing": "What enforces the urgent share of provider capacity?"
+    },
+    {
+      "id": "urgent-failure",
+      "requirement": "Each reachable urgent dispatcher has a positive attempt limit and a failure destination.",
+      "predicate": "boundedFailureRoute",
+      "params": {
+        "traffic": "urgent",
+        "destinationRole": "dead-letter"
+      },
+      "onMissing": "After the last retry, where does the failed urgent send go?"
+    },
+    {
+      "id": "bulk-failure",
+      "requirement": "Each reachable bulk dispatcher has a positive attempt limit and a failure destination.",
+      "predicate": "boundedFailureRoute",
+      "params": {
+        "traffic": "bulk",
+        "destinationRole": "dead-letter"
+      },
+      "onMissing": "After the last retry, where does the failed bulk send go?"
+    },
+    {
+      "id": "consent-and-expiry",
+      "requirement": "Every provider route passes a preference and expiry check.",
+      "predicate": "pathCoverage",
+      "params": {
+        "mode": "all",
+        "from": { "type": "client" },
+        "to": { "type": "external-provider" },
+        "through": { "type": "service" }
+      },
+      "onMissing": "Which provider route skips the preference and expiry check?"
+    },
+    {
+      "id": "guarded-dispatch",
+      "requirement": "Every provider route passes through a dispatcher.",
+      "predicate": "pathCoverage",
+      "params": {
+        "mode": "all",
+        "from": { "type": "client" },
+        "to": { "type": "external-provider" },
+        "through": { "type": "worker" }
+      },
+      "onMissing": "Which provider route never reaches a dispatcher?"
+    },
+    {
+      "id": "acceptance-latency",
+      "requirement": "A 30-second acceptance target needs latency evidence.",
+      "predicate": "discuss",
+      "params": { "topic": "acceptance-latency" },
+      "onMissing": "What measurement shows whether urgent acceptance meets 30 seconds?"
+    },
+    {
+      "id": "ambiguous-send",
+      "requirement": "A timeout does not show which sends the provider accepted.",
+      "predicate": "discuss",
+      "params": { "topic": "ambiguous-send" },
+      "onMissing": "How do you tell an untouched send from one the provider may have accepted?"
+    }
+  ]
+}

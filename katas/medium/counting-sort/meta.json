@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 6800
+  "order": 6800,
+  "skills": {
+    "concepts": ["sorting", "value-range", "negative-numbers"],
+    "structures": ["array"],
+    "techniques": ["counting-sort", "frequency-counting"]
+  }
 }

@@ -5,5 +5,10 @@
   "pattern": "graph dijkstra",
   "difficulty": "medium",
   "minutes": 35,
-  "order": 8300
+  "order": 8300,
+  "skills": {
+    "concepts": ["shortest-paths", "nonnegative-weights"],
+    "structures": ["directed-graph", "priority-queue"],
+    "techniques": ["dijkstra", "edge-relaxation"]
+  }
 }

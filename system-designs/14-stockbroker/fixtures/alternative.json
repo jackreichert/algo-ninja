@@ -1,0 +1,18 @@
+{
+  "exerciseId": "stockbroker",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "customer", "type": "client", "label": "Customer", "config": {}},
+    {"id": "broker", "type": "api", "label": "Broker", "config": {}},
+    {"id": "ledger", "type": "database", "label": "Order ledger", "config": {}},
+    {"id": "exchange", "type": "external-provider", "label": "Exchange", "config": {}},
+    {"id": "recheck", "type": "scheduler", "label": "Poll unresolved trades", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "customer", "operation": "call", "to": "broker"},
+    {"id": "e2", "from": "broker", "operation": "read", "to": "ledger"},
+    {"id": "e3", "from": "broker", "operation": "write", "to": "ledger"},
+    {"id": "e4", "from": "broker", "operation": "send", "to": "exchange"},
+    {"id": "e5", "from": "recheck", "operation": "call", "to": "broker"}
+  ]
+}

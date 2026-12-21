@@ -1,0 +1,19 @@
+:root {
+  --paper-page: #f4f2eb;
+  --paper: #fffdf8;
+  --divider: #e4e2d9;
+  --ink: #202728;
+  --muted: #626963;
+  --gate: #e45531;
+  --gate-active: #a4371c;
+  --editor: #182125;
+  --editor-line: #233036;
+  --tray: #202b30;
+  --editor-text: #e4eaeb;
+  --editor-muted: #aab9bc;
+  --run: #ff8059;
+  --run-ink: #201b18;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Georgia, "Iowan Old Style", Palatino, serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}

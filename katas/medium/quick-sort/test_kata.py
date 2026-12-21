@@ -45,3 +45,19 @@ def test_a_longer_list():
 def test_long_equal_run():
     values = [7] * 1500
     assert quick_sort(values) == values
+
+
+def test_public_example_1():
+    assert quick_sort([5, 1, 4, 2, 3]) == [1, 2, 3, 4, 5]
+
+
+def test_public_example_2():
+    assert quick_sort([3, 3, 1]) == [1, 3, 3]
+
+
+def test_public_example_3():
+    assert quick_sort([2, -1, 2]) == [-1, 2, 2]
+
+
+def test_public_example_4():
+    assert quick_sort([]) == []

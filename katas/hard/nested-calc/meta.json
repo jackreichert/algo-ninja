@@ -1,0 +1,23 @@
+{
+  "id": "165",
+  "slug": "nested-calc",
+  "title": "Nested calc",
+  "pattern": "stack",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11650,
+  "skills": {
+    "concepts": [
+      "expression-evaluation",
+      "stack-simulation",
+      "stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "parsing",
+      "simulation"
+    ]
+  }
+}

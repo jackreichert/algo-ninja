@@ -5,5 +5,10 @@
   "pattern": "tree bfs",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 4300
+  "order": 4300,
+  "skills": {
+    "concepts": ["tree-traversal", "levels"],
+    "structures": ["binary-tree", "queue"],
+    "techniques": ["breadth-first-search"]
+  }
 }

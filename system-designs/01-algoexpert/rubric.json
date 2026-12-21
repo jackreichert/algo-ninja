@@ -1,0 +1,61 @@
+{
+  "exerciseId": "algoexpert",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A request from the editor can reach a content read.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["database", "object-store", "cache"]]]},
+      "onMissing": "Where does a learner opening a question get its text?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A request from the editor reaches durable storage for saves.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service"], ["write"], ["database", "object-store"]]]},
+      "onMissing": "Where does a save survive a restart?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A run can reach a worker, another service or an external runner.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["worker", "external-provider"]],
+          [["client"], ["**"], ["api", "service"], ["call"], ["service"]]
+        ]
+      },
+      "onMissing": "Trace one Run click to the process that executes it."
+    },
+    {
+      "id": "route-4",
+      "requirement": "The execution path can record a result or return it to the application.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["worker"], ["write"], ["database", "object-store"]],
+          [["client"], ["**"], ["worker"], ["publish"], ["event-bus", "stream"]],
+          [["client"], ["**"], ["external-provider"], ["callback"], ["api"]],
+          [["client"], ["**"], ["api", "service"], ["call"], ["service"]],
+          [["client"], ["**"], ["worker"], ["call"], ["api", "service"]]
+        ]
+      },
+      "onMissing": "How does a finished run report its outcome?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "Which operations still succeed when every runner is unavailable?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "What prevents a submission from reading another learner’s files or monopolizing a runner?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

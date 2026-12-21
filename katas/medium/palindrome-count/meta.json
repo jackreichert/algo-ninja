@@ -1,0 +1,21 @@
+{
+  "id": "142",
+  "slug": "palindrome-count",
+  "title": "Palindrome count",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11420,
+  "skills": {
+    "concepts": [
+      "palindromic-substrings",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "substring-expansion"
+    ]
+  }
+}

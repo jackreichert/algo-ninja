@@ -1,0 +1,30 @@
+{
+  "exerciseId": "notifications",
+  "exerciseVersion": 1,
+  "nodes": [
+    { "id": "client", "type": "client", "label": "Product client", "config": {} },
+    { "id": "intake", "type": "api", "label": "Intake", "config": { "role": "ingress" } },
+    { "id": "urgent-queue", "type": "queue", "label": "Urgent lane", "config": { "lane": "urgent", "budgetPerSecond": 500 } },
+    { "id": "bulk-queue", "type": "queue", "label": "Bulk lane", "config": { "lane": "bulk", "budgetPerSecond": 1500 } },
+    { "id": "urgent-worker", "type": "worker", "label": "Urgent dispatcher", "config": { "lane": "urgent", "attemptLimit": 3 } },
+    { "id": "bulk-worker", "type": "worker", "label": "Bulk dispatcher", "config": { "lane": "bulk", "attemptLimit": 3 } },
+    { "id": "urgent-hold", "type": "queue", "label": "Urgent failures", "config": { "role": "dead-letter" } },
+    { "id": "bulk-hold", "type": "queue", "label": "Bulk failures", "config": { "role": "dead-letter" } },
+    { "id": "gate", "type": "service", "label": "Preference and expiry", "config": {} },
+    { "id": "provider", "type": "external-provider", "label": "Provider", "config": {} }
+  ],
+  "edges": [
+    { "id": "c-urgent", "from": "client", "to": "intake", "operation": "call", "traffic": "urgent" },
+    { "id": "c-bulk", "from": "client", "to": "intake", "operation": "call", "traffic": "bulk" },
+    { "id": "q-urgent", "from": "intake", "to": "urgent-queue", "operation": "enqueue", "traffic": "urgent" },
+    { "id": "q-bulk", "from": "intake", "to": "bulk-queue", "operation": "enqueue", "traffic": "bulk" },
+    { "id": "d-urgent", "from": "urgent-queue", "to": "urgent-worker", "operation": "dequeue", "traffic": "urgent" },
+    { "id": "d-bulk", "from": "bulk-queue", "to": "bulk-worker", "operation": "dequeue", "traffic": "bulk" },
+    { "id": "f-urgent", "from": "urgent-worker", "to": "urgent-hold", "operation": "fail", "traffic": "urgent" },
+    { "id": "f-bulk", "from": "bulk-worker", "to": "bulk-hold", "operation": "fail", "traffic": "bulk" },
+    { "id": "g-urgent", "from": "urgent-worker", "to": "gate", "operation": "call", "traffic": "urgent" },
+    { "id": "g-bulk", "from": "bulk-worker", "to": "gate", "operation": "call", "traffic": "bulk" },
+    { "id": "s-urgent", "from": "gate", "to": "provider", "operation": "send", "traffic": "urgent" },
+    { "id": "s-bulk", "from": "gate", "to": "provider", "operation": "send", "traffic": "bulk" }
+  ]
+}

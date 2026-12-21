@@ -1,0 +1,25 @@
+{
+  "exerciseId": "code-deployment",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "engineer", "type": "client", "label": "Engineer", "config": {}},
+    {"id": "release", "type": "service", "label": "Release coordinator", "config": {}},
+    {"id": "builder", "type": "worker", "label": "Builder", "config": {}},
+    {"id": "bucket", "type": "object-store", "label": "Artifact archive", "config": {}},
+    {"id": "manifest", "type": "database", "label": "Desired versions", "config": {}},
+    {"id": "poll", "type": "scheduler", "label": "Host polling interval", "config": {}},
+    {"id": "host", "type": "worker", "label": "Host reconciler", "config": {}},
+    {"id": "edge", "type": "cdn", "label": "Regional distribution", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "engineer", "operation": "call", "to": "release"},
+    {"id": "e2", "from": "release", "operation": "call", "to": "builder"},
+    {"id": "e3", "from": "builder", "operation": "write", "to": "bucket"},
+    {"id": "e4", "from": "builder", "operation": "write", "to": "manifest"},
+    {"id": "e5", "from": "poll", "operation": "schedule", "to": "host"},
+    {"id": "e6", "from": "host", "operation": "read", "to": "manifest"},
+    {"id": "e7", "from": "host", "operation": "call", "to": "edge"},
+    {"id": "e8", "from": "edge", "operation": "read", "to": "bucket"},
+    {"id": "e9", "from": "host", "operation": "write", "to": "manifest"}
+  ]
+}

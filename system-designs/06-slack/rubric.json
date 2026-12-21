@@ -1,0 +1,58 @@
+{
+  "exerciseId": "slack",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A submitted message has a durable history path.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["database", "object-store"]],
+          [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
+        ]
+      },
+      "onMissing": "What survives if the accepting gateway immediately restarts?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "Reconnecting members can retrieve missed history.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service"], ["read"], ["database", "replica", "object-store"]],
+          [["client"], ["**"], ["stream"], ["deliver"], ["service"]]
+        ]
+      },
+      "onMissing": "How can a returning member read messages from before the disconnect?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A message can reach a downstream delivery handler.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["stream", "event-bus"], ["deliver"], ["service", "worker"]],
+          [["client"], ["**"], ["api", "service", "worker"], ["call"], ["service"]],
+          [["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]],
+          [["client"], ["**"], ["queue"], ["dequeue"], ["worker"]]
+        ]
+      },
+      "onMissing": "Trace a message beyond the accepting gateway toward an online member."
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How does a reconnecting device avoid both gaps and duplicates at the live delivery boundary?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "How do multiple devices advance a channel’s read cursor without moving it backward?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

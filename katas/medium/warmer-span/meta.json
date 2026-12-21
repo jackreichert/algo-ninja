@@ -5,5 +5,10 @@
   "pattern": "monotonic stack",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 3300
+  "order": 3300,
+  "skills": {
+    "concepts": ["next-greater-element", "index-tracking"],
+    "structures": ["array", "stack"],
+    "techniques": ["monotonic-stack"]
+  }
 }

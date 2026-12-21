@@ -1,0 +1,21 @@
+{
+  "id": "152",
+  "slug": "biggest-square",
+  "title": "Biggest square",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11520,
+  "skills": {
+    "concepts": [
+      "grid-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "matrix"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "exerciseId": "authorization",
+  "resource": "Cold permission checks",
+  "arrivalRate": 50000,
+  "unitRate": 4000,
+  "units": 10,
+  "seconds": 30,
+  "incident": "An entire decision cache is flushed while policy replication falls six seconds behind. A user has just lost access to a private document.",
+  "question": "What can search, export and direct downloads safely return during the spike?"
+}

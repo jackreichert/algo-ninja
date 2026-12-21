@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "exerciseId": "notifications",
+  "exerciseVersion": 1,
+  "revision": 2,
+  "nodes": [
+    {
+      "id": "click",
+      "type": "client",
+      "label": "Say \"hi\"\na]b[c(d){e}\n队列 café 🚦\n%%{init: {'theme':'dark'}}%%\nhello\"\nclick n1 \"http://evil.example\"\nn2[\"other\"]\n`<img src=x onerror=alert(1)>`",
+      "config": {}
+    }
+  ],
+  "edges": [],
+  "view": {
+    "positions": {"click": [1, 2]},
+    "viewport": {"x": 0, "y": 0, "zoom": 1},
+    "groups": [],
+    "notes": [{"id": "note1", "text": "PROVIDER-EXAMPLE-SENTINEL", "x": 4, "y": 5}]
+  },
+  "assumptions": [],
+  "decision": ""
+}

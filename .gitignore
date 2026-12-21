@@ -24,3 +24,5 @@ coverage.xml
 # Local solve state. The katas stay unsolved in git.
 .dojo/
 node_modules/
+/test-results/
+/playwright-report/

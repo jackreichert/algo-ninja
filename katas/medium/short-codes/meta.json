@@ -5,5 +5,10 @@
   "pattern": "heap",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 6600
+  "order": 6600,
+  "skills": {
+    "concepts": ["prefix-codes", "weighted-cost"],
+    "structures": ["priority-queue", "binary-tree"],
+    "techniques": ["greedy", "huffman-coding"]
+  }
 }

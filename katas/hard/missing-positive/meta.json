@@ -1,0 +1,21 @@
+{
+  "id": "176",
+  "slug": "missing-positive",
+  "title": "Missing positive",
+  "pattern": "arrays",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11760,
+  "skills": {
+    "concepts": [
+      "array-invariants",
+      "arrays"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "candidate-tracking"
+    ]
+  }
+}

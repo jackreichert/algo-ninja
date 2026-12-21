@@ -1,0 +1,13 @@
+{
+  "id": "sample-kata",
+  "slug": "sample-kata",
+  "title": "Sample kata",
+  "pattern": "running total",
+  "difficulty": "easy",
+  "minutes": 15,
+  "skills": {
+    "concepts": ["accumulation"],
+    "structures": ["array"],
+    "techniques": ["linear-scan"]
+  }
+}

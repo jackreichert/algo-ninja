@@ -1,0 +1,21 @@
+{
+  "id": "190",
+  "slug": "reverse-pairs",
+  "title": "Reverse pairs",
+  "pattern": "sorting",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11900,
+  "skills": {
+    "concepts": [
+      "range-counting",
+      "sorting"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "range-query"
+    ]
+  }
+}

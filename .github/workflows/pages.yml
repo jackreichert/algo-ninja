@@ -1,0 +1,42 @@
+# Build the static site and upload web/dist as a workflow artifact.
+# workflow_dispatch only. Do not run this workflow for the BD-014 record.
+# There is no deploy job, no Pages environment, and no repository secret.
+# actions: write is only so the workflow token can upload the artifact.
+
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install the browser package
+        run: npm --prefix web ci
+
+      - name: Build the site
+        run: npm --prefix web run build
+
+      - name: Upload the site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: algo-dojo-pages
+          path: web/dist
+          if-no-files-found: error
+          retention-days: 5

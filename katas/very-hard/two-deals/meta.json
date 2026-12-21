@@ -1,0 +1,21 @@
+{
+  "id": "183",
+  "slug": "two-deals",
+  "title": "Two deals",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11830,
+  "skills": {
+    "concepts": [
+      "trading",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "state-transitions"
+    ]
+  }
+}

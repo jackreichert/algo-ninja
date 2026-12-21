@@ -1,0 +1,21 @@
+{
+  "id": "88",
+  "slug": "live-tally",
+  "title": "Live tally",
+  "pattern": "state machine",
+  "difficulty": "easy",
+  "minutes": 20,
+  "order": 860,
+  "skills": {
+    "concepts": [
+      "state-machines",
+      "state-machine"
+    ],
+    "structures": [
+      "state"
+    ],
+    "techniques": [
+      "transitions"
+    ]
+  }
+}

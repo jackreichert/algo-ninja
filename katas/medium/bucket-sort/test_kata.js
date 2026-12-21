@@ -43,3 +43,15 @@ test("rejects negatives", () => {
   assert.throws(() => bucketSort([-1, 2]), Error);
   assert.throws(() => bucketSort([1, -1]), Error);
 });
+
+test("test_public_example_1", () => {
+  assert.deepEqual(bucketSort([8, 1, 4, 9, 2]), [1, 2, 4, 8, 9]);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(bucketSort([0, 0, 3]), [0, 0, 3]);
+});
+
+test("test_public_example_3", () => {
+  assert.deepEqual(bucketSort([]), []);
+});

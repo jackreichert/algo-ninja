@@ -10,15 +10,27 @@ const kata = await loadKata(kataDir);
 
 const { barSpan } = kata;
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(barSpan([1, 3, 2, 1]), 4);
+});
+
+test("examples_2", () => {
   assert.equal(barSpan([2, 1, 2]), 3);
+});
+
+test("examples_3", () => {
   assert.equal(barSpan([]), 0);
 });
 
-test("equals and zeros", () => {
+test("equals and zeros_1", () => {
   assert.equal(barSpan([2, 2, 2]), 6);
+});
+
+test("equals and zeros_2", () => {
   assert.equal(barSpan([0, 0]), 0);
+});
+
+test("equals and zeros_3", () => {
   assert.equal(barSpan([4]), 4);
 });
 

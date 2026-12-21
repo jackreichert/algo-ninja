@@ -1,0 +1,21 @@
+{
+  "id": "103",
+  "slug": "shape-rebuild",
+  "title": "Shape rebuild",
+  "pattern": "binary tree",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11030,
+  "skills": {
+    "concepts": [
+      "tree-order",
+      "binary-tree"
+    ],
+    "structures": [
+      "binary-tree"
+    ],
+    "techniques": [
+      "traversal"
+    ]
+  }
+}

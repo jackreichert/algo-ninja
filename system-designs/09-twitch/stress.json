@@ -1,0 +1,10 @@
+{
+  "exerciseId": "twitch",
+  "resource": "Incoming chat messages",
+  "arrivalRate": 9000,
+  "unitRate": 1000,
+  "units": 6,
+  "seconds": 30,
+  "incident": "One room receives a burst of chat while moderators are removing abusive messages.",
+  "question": "How will a reconnecting viewer avoid seeing content that has already been removed?"
+}

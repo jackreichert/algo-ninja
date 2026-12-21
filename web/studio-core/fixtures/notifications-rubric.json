@@ -1,0 +1,13 @@
+{
+  "rubricVersion": 1,
+  "exerciseId": "notifications",
+  "rules": [
+    {
+      "id": "urgent-failure",
+      "requirement": "A repeatedly failing urgent job must leave the active delivery path.",
+      "predicate": "boundedFailureRoute",
+      "params": { "traffic": "urgent", "destinationRole": "dead-letter" },
+      "onMissing": "After the last retry, where does the failed password reset go?"
+    }
+  ]
+}

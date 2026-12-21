@@ -70,11 +70,29 @@ test("examples", () => {
   const plan = ["S.9", ".2E"];
   assert.equal(guidedRoute(plan), 4);
   assert.deepEqual(plan, ["S.9", ".2E"]);
+});
+
+test("examples_1", () => {
   assert.equal(guidedRoute(["S.9E", "...."]), 5);
+});
+
+test("examples_2", () => {
   assert.equal(guidedRoute(["SE"]), 1);
+});
+
+test("examples_3", () => {
   assert.equal(guidedRoute(["S#E"]), null);
+});
+
+test("examples_4", () => {
   assert.equal(guidedRoute(["S2E"]), 3);
+});
+
+test("examples_5", () => {
   assert.equal(guidedRoute(["S", "E"]), 1);
+});
+
+test("examples_6", () => {
   assert.equal(guidedRoute(["S9", ".E"]), 2);
 });
 
@@ -101,4 +119,8 @@ test("invalid", () => {
 
 test("cheaper longer detour", () => {
   assert.deepEqual(guidedRoute(["S99E", "...."]), 5);
+});
+
+test("test_public_example_1", () => {
+  assert.deepEqual(guidedRoute(["S.9", ".2E"]), 4);
 });

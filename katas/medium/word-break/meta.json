@@ -1,0 +1,21 @@
+{
+  "id": "139",
+  "slug": "word-break",
+  "title": "Word break",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11390,
+  "skills": {
+    "concepts": [
+      "segmentation",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
+}

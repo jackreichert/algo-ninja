@@ -1,0 +1,21 @@
+{
+  "id": "115",
+  "slug": "roll-hash",
+  "title": "Roll hash",
+  "pattern": "string search",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11150,
+  "skills": {
+    "concepts": [
+      "substring-search",
+      "string-search"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "rolling-hash"
+    ]
+  }
+}

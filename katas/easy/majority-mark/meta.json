@@ -1,0 +1,21 @@
+{
+  "id": "174",
+  "slug": "majority-mark",
+  "title": "Majority mark",
+  "pattern": "arrays",
+  "difficulty": "easy",
+  "minutes": 20,
+  "order": 11740,
+  "skills": {
+    "concepts": [
+      "array-invariants",
+      "arrays"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "candidate-tracking"
+    ]
+  }
+}

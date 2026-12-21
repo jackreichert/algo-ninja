@@ -1,0 +1,21 @@
+{
+  "id": "87",
+  "slug": "dock-light",
+  "title": "Dock light",
+  "pattern": "state machine",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 850,
+  "skills": {
+    "concepts": [
+      "state-machines",
+      "state-machine"
+    ],
+    "structures": [
+      "state"
+    ],
+    "techniques": [
+      "transitions"
+    ]
+  }
+}

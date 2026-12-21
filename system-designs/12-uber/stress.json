@@ -1,0 +1,10 @@
+{
+  "exerciseId": "uber",
+  "resource": "Driver location updates",
+  "arrivalRate": 25000,
+  "unitRate": 3000,
+  "units": 7,
+  "seconds": 90,
+  "incident": "A city falls behind on location reports. Older updates arrive after newer ones.",
+  "question": "How will dispatch keep a stale update from making an unavailable driver appear nearby?"
+}

@@ -1,0 +1,10 @@
+{
+  "exerciseId": "netflix",
+  "resource": "Origin segment requests",
+  "arrivalRate": 18000,
+  "unitRate": 2000,
+  "units": 6,
+  "seconds": 120,
+  "incident": "A regional delivery cache loses its most popular title just before a premiere.",
+  "question": "Which requests would you prioritize while the cache recovers, and how would you measure the effect on startup time?"
+}

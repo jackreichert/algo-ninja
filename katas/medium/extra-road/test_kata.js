@@ -22,8 +22,17 @@ test("examples", () => {
   assert.deepEqual(extraRoad(4, roads), [2, 0]);
   assert.notEqual(extraRoad(4, roads), roads[2]);
   assert.deepEqual(roads[2], [2, 0]);
+});
+
+test("examples_1", () => {
   assert.deepEqual(extraRoad(4, [[0, 1], [1, 2], [0, 2], [2, 3]]), [0, 2]);
+});
+
+test("examples_2", () => {
   assert.deepEqual(extraRoad(2, [[0, 1], [0, 1]]), [0, 1]);
+});
+
+test("examples_3", () => {
   assert.deepEqual(extraRoad(1, [[0, 0]]), [0, 0]);
 });
 
@@ -41,4 +50,8 @@ test("reject numeric strings in roads", () => {
 test("validate roads after the first cycle", () => {
   assert.throws(() => extraRoad(3, [[0, 1], [1, 0], [2, 3]]), Error);
   assert.throws(() => extraRoad(4, [[0, 1], [1, 0], [2, 3], [3, 2]]), Error);
+});
+
+test("test_public_example_1", () => {
+  assert.deepEqual(extraRoad(4, [[0, 1], [1, 2], [2, 0], [2, 3]]), [2, 0]);
 });

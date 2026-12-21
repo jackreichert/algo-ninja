@@ -1,0 +1,23 @@
+{
+  "id": "143",
+  "slug": "palindrome-cuts",
+  "title": "Palindrome cuts",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11430,
+  "skills": {
+    "concepts": [
+      "segmentation",
+      "palindromic-substrings",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "dynamic-programming",
+      "substring-expansion"
+    ]
+  }
+}

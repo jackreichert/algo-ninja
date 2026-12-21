@@ -1,0 +1,10 @@
+.tray .cases {
+  position: relative;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #647a84 transparent;
+  padding: 5px;
+}
+.tray .cases button { flex: none; }
+.tray .suite-check { overflow-wrap: anywhere; }

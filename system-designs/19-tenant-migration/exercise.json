@@ -1,0 +1,39 @@
+{
+  "id": "tenant-migration",
+  "exerciseVersion": 1,
+  "title": "Design a live tenant migration",
+  "allowedTypes": [
+    "client",
+    "load-balancer",
+    "api",
+    "service",
+    "worker",
+    "scheduler",
+    "database",
+    "cache",
+    "object-store",
+    "queue",
+    "event-bus",
+    "external-provider",
+    "cdn",
+    "search-index",
+    "stream",
+    "replica",
+    "geo-index"
+  ],
+  "requirements": [
+    {"id": "route-1", "text": "An application write reaches a durable tenant store."},
+    {"id": "route-2", "text": "A worker or scheduled task can read records, or replication supplies a copy."},
+    {"id": "route-3", "text": "A change relay, replication link or scheduled job can write a copy."},
+    {"id": "route-4", "text": "A change relay reaches a consumer, or a recurring job can read changes."},
+    {"id": "destinations", "text": "Writes or replication reach two distinct durable destinations."},
+    {
+      "id": "discussion-1",
+      "text": "What proves the source and destination are distinct, and how do you fence stale writers after cutover?"
+    },
+    {
+      "id": "discussion-2",
+      "text": "How do you demonstrate that updates and deletes survived at the same point in time within a 30-second pause?"
+    }
+  ]
+}

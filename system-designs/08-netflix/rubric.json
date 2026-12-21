@@ -1,0 +1,41 @@
+{
+  "exerciseId": "netflix",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A browse or resume request has a lookup path.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["database", "replica", "cache", "search-index"]]]},
+      "onMissing": "Where do you look up available titles and the last stop position for a profile?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "A player request reaches stored media.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["cdn", "service", "api"], ["read"], ["object-store"]]]},
+      "onMissing": "Where do the bytes for the next few seconds of playback come from?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A playback request can persist progress.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database", "object-store"]]]},
+      "onMissing": "How does the stop position survive the end of a session?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How does a player respond to falling bandwidth while keeping its place?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "What identifies the right resume point if two devices report progress out of order?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

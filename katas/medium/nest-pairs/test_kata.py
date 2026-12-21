@@ -7,9 +7,15 @@ kata = load_kata(Path(__file__).parent)
 nest_pairs = kata.nest_pairs
 
 
-def test_examples():
+def test_examples_1():
     assert nest_pairs(2) == ["(())", "()()"]
+
+
+def test_examples_2():
     assert nest_pairs(1) == ["()"]
+
+
+def test_examples_3():
     assert nest_pairs(0) == [""]
 
 

@@ -1,0 +1,10 @@
+{
+  "exerciseId": "notifications",
+  "resource": "Delivery attempts",
+  "arrivalRate": 2500,
+  "unitRate": 500,
+  "units": 4,
+  "seconds": 120,
+  "incident": "A provider accepts messages but delays its delivery receipts for twenty minutes.",
+  "question": "How would you protect urgent traffic without turning delayed receipts into duplicate sends?"
+}

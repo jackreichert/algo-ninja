@@ -1,0 +1,21 @@
+{
+  "id": "99",
+  "slug": "stale-cache",
+  "title": "Stale cache",
+  "pattern": "design / cache",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 10990,
+  "skills": {
+    "concepts": [
+      "linked-mutation",
+      "design-cache"
+    ],
+    "structures": [
+      "linked-list"
+    ],
+    "techniques": [
+      "pointer-rewiring"
+    ]
+  }
+}

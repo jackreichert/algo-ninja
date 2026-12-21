@@ -5,5 +5,10 @@
   "pattern": "two pointers",
   "difficulty": "medium",
   "minutes": 20,
-  "order": 400
+  "order": 400,
+  "skills": {
+    "concepts": ["area-maximization", "bounds"],
+    "structures": ["array"],
+    "techniques": ["two-pointers"]
+  }
 }

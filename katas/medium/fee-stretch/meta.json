@@ -1,0 +1,21 @@
+{
+  "id": "182",
+  "slug": "fee-stretch",
+  "title": "Fee stretch",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11820,
+  "skills": {
+    "concepts": [
+      "trading",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "state-transitions"
+    ]
+  }
+}

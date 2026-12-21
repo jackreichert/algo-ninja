@@ -1,0 +1,21 @@
+{
+  "id": "131",
+  "slug": "rank-key",
+  "title": "Rank key",
+  "pattern": "binary search tree",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11310,
+  "skills": {
+    "concepts": [
+      "tree-order",
+      "binary-search-tree"
+    ],
+    "structures": [
+      "binary-tree"
+    ],
+    "techniques": [
+      "traversal"
+    ]
+  }
+}

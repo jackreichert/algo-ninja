@@ -1,8 +1,28 @@
 # Chain map
 
-Build a hash map. Keys are strings. Values are integers. You choose the buckets.
+Build an empty map from string keys to integer values. Keys that land in the same bucket stay independent.
 
-First unique, kata 24, and pair sum, kata 25, spend a map. This kata builds one.
+## What is stored
+
+A map stores pairs. Each pair is one string key and one integer value. Lookup is by the key, not by a position in line.
+
+You keep a list of buckets. You choose how many buckets to start with. A hash turns a key into a bucket number. The same key always picks the same bucket. Two different keys may pick the same bucket.
+
+Each bucket holds the pairs that picked it. A shared bucket is not a reason to drop one of them. `get`, `has`, and `delete` must tell the pairs apart by the key itself.
+
+`put` adds a key, or replaces the value of a key that is already there. A new key increases the size by 1. A replacement leaves the size unchanged and does not affect any other key.
+
+`get` returns the integer stored for that key. `has` is true exactly when the key is present. `delete` removes that pair. `size` is the number of distinct keys still stored, not a total of the values.
+
+A missing key makes `get` and `delete` raise `KeyError` in Python or throw `Error` in JavaScript. The map stays as it was. `has` on a missing key returns false and does not raise.
+
+An empty string is a real key. It is not the same as a missing key. A stored `0` is a real value. `has` is true for that key. `0` does not mean missing.
+
+The key `"__proto__"` is an ordinary string. Its characters do not make it special. You can store `0` under it, delete it, and store a new value later.
+
+The map must accept more keys than the bucket count you started with. Growing the bucket list must not drop a pair or change its value. After the buckets change, `get` still finds each key that is still stored.
+
+The tests read `solution.py` and reject `dict`, `{}`, and `defaultdict`. The tests read `solution.js` and reject `new Map` and `new WeakMap`.
 
 ## Contract
 
@@ -25,28 +45,29 @@ export class ChainMap {
 }
 ```
 
-The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `KeyError`.
-
-`put` stores a pair. A second `put` for the same key replaces the value and leaves the size unchanged. `get` returns the stored value. `delete` removes the key. `has` reports whether the key is present. `size` is the number of stored keys.
-
-`get` and `delete` raise `KeyError` when the key is absent. The empty string is a valid key.
-
-Use a list of buckets. Each bucket holds the pairs that hash to that slot. Grow the bucket list when it gets crowded, and place every pair again.
-
-The tests read `solution.py` and reject `dict`, `{}`, and `defaultdict`. The JavaScript tests read `solution.js` and reject `new Map` and `new WeakMap`.
+Python uses `True` and `False`. JavaScript uses `true` and `false`.
 
 ## Examples
 
-Put `"a"` at 1 and `"b"` at 2. Get `"a"` returns 1. Put `"a"` at 3. Get `"a"` returns 3, and the size is still 2. Delete `"b"`. `has("b")` is false, and the size is 1.
+`put("a", 1)`, then `put("b", 2)`. `get("a")` returns `1`. `size` is `2`. `put("a", 3)` changes `get("a")` to `3`. `size` stays `2`. `delete("b")` leaves `has("b")` false and `size` at `1`.
+
+A new map has `size` `0`. `has("a")` is false. `get("a")` raises. `delete("a")` raises. `size` is still `0`.
+
+`put("", 5)`. `get("")` returns `5`, and `has("")` is true. `delete("")` leaves `has("")` false.
+
+Put `"k0"` through `"k39"` with values `0` through `39`. `put("k0", 100)` leaves `size` at `40`, `get("k0")` at `100`, and `get("k39")` at `39`. `delete("k20")` leaves `has("k20")` false and `size` at `39`. `get("k20")` raises. `put("k20", 7)` makes `get("k20")` return `7` and `size` return `40`.
+
+`put("__proto__", 0)`. `has("__proto__")` is true. `delete("__proto__")` makes `has` false. `put("__proto__", 3)` makes `get` return `3` and `size` return `1`.
 
 ## Constraints
 
-- Aim for O(1) average time per call after the map grows with the number of keys.
-- A scan of every stored pair is the slow version.
+- Aim for O(1) average time per operation as the map grows.
 
 ## In the interview
 
-All keys happen to land in the same bucket. What happens to lookup time? Explain why doubling the table may leave the problem unchanged and how you would detect that.
+Suppose all keys land in one bucket. How does that affect lookup time? Would increasing the bucket count always help?
+
+Edit `solution.py` or `solution.js`.
 
 ```bash
 uv run dojo test 12

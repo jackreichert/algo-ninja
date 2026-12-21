@@ -1,0 +1,10 @@
+{
+  "exerciseId": "regional-recovery",
+  "resource": "Recovery region requests",
+  "arrivalRate": 8000,
+  "unitRate": 5000,
+  "units": 1,
+  "seconds": 600,
+  "incident": "The primary region can still reach some buyers but has lost contact with its peers. The recovery region receives the entire peak load.",
+  "question": "Who may still acknowledge orders, and how will you handle demand that exceeds the surviving capacity?"
+}

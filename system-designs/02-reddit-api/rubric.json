@@ -1,0 +1,61 @@
+{
+  "exerciseId": "reddit-api",
+  "rubricVersion": 1,
+  "rules": [
+    {
+      "id": "route-1",
+      "requirement": "A community request can write a record or append an event.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service"], ["write"], ["database"]],
+          [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
+        ]
+      },
+      "onMissing": "Which endpoint can accept a post, comment or vote?"
+    },
+    {
+      "id": "route-2",
+      "requirement": "The listing has a read path to a cache, index, object store or replica.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["cache", "replica", "search-index", "object-store"]]]
+      },
+      "onMissing": "Where can a burst of listing reads go if the main records are busy?"
+    },
+    {
+      "id": "route-3",
+      "requirement": "A reader can query stored records.",
+      "predicate": "operationPath",
+      "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["database", "replica"]]]},
+      "onMissing": "How does reopening a thread recover the reader’s vote?"
+    },
+    {
+      "id": "route-4",
+      "requirement": "The design includes a way to populate a secondary read store.",
+      "predicate": "operationPath",
+      "params": {
+        "routes": [
+          [["client"], ["**"], ["api", "service", "worker"], ["write"], ["cache", "search-index", "object-store"]],
+          [["client"], ["**"], ["database"], ["replicate"], ["replica"]],
+          [["scheduler"], ["**"], ["worker", "service"], ["write"], ["cache", "search-index", "object-store"]]
+        ]
+      },
+      "onMissing": "How does a new post become available on the listing read path?"
+    },
+    {
+      "id": "discussion-1",
+      "requirement": "How does a repeated request to clear a vote affect the score?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    },
+    {
+      "id": "discussion-2",
+      "requirement": "What keeps a changing hot score from repeating posts across page boundaries?",
+      "predicate": "discuss",
+      "params": {},
+      "onMissing": "Explain your decision and how you would test it."
+    }
+  ]
+}

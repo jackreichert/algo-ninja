@@ -115,3 +115,11 @@ function sameList(left, right) {
   }
   return true;
 }
+
+test("test_public_example_1", () => {
+  assert.deepEqual(selectionSort([5, 1, 4, 2]), [1, 2, 4, 5]);
+});
+
+test("test_public_example_2", () => {
+  assert.deepEqual(selectionSort([3, 3, 1]), [1, 3, 3]);
+});

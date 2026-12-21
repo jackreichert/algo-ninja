@@ -1,0 +1,19 @@
+{
+  "exerciseId": "reddit-api",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "reader", "type": "client", "label": "Mobile app", "config": {}},
+    {"id": "gateway", "type": "api", "label": "Community API", "config": {}},
+    {"id": "writer", "type": "service", "label": "Mutations", "config": {}},
+    {"id": "state", "type": "database", "label": "Community records", "config": {}},
+    {"id": "readcopy", "type": "replica", "label": "Read model", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "reader", "operation": "call", "to": "gateway"},
+    {"id": "e2", "from": "gateway", "operation": "call", "to": "writer"},
+    {"id": "e3", "from": "writer", "operation": "write", "to": "state"},
+    {"id": "e4", "from": "state", "operation": "replicate", "to": "readcopy"},
+    {"id": "e5", "from": "gateway", "operation": "read", "to": "readcopy"},
+    {"id": "e6", "from": "gateway", "operation": "read", "to": "state"}
+  ]
+}

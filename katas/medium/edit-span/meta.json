@@ -5,5 +5,10 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 8100
+  "order": 8100,
+  "skills": {
+    "concepts": ["edit-distance", "minimum-cost"],
+    "structures": ["string", "matrix"],
+    "techniques": ["dynamic-programming"]
+  }
 }

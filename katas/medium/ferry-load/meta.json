@@ -5,5 +5,10 @@
   "pattern": "search / answer",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 3100
+  "order": 3100,
+  "skills": {
+    "concepts": ["capacity", "feasibility", "monotonicity"],
+    "structures": ["array"],
+    "techniques": ["binary-search", "greedy"]
+  }
 }

@@ -1,0 +1,21 @@
+{
+  "id": "104",
+  "slug": "wild-prefix",
+  "title": "Wild prefix",
+  "pattern": "trie",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11040,
+  "skills": {
+    "concepts": [
+      "prefix-search",
+      "trie"
+    ],
+    "structures": [
+      "trie"
+    ],
+    "techniques": [
+      "prefix-matching"
+    ]
+  }
+}

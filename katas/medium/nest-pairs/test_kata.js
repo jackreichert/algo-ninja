@@ -10,9 +10,15 @@ const kata = await loadKata(kataDir);
 
 const { nestPairs } = kata;
 
-test("examples", () => {
+test("examples_1", () => {
   assert.deepEqual(nestPairs(2), ["(())", "()()"]);
+});
+
+test("examples_2", () => {
   assert.deepEqual(nestPairs(1), ["()"]);
+});
+
+test("examples_3", () => {
   assert.deepEqual(nestPairs(0), [""]);
 });
 

@@ -18,15 +18,39 @@ function slow(left, right) {
   return Math.max(slow(left.slice(1), right), slow(left, right.slice(1)));
 }
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(commonThread("ace", "abcde"), 3);
+});
+
+test("examples_2", () => {
   assert.equal(commonThread("axbycz", "abc"), 3);
+});
+
+test("examples_3", () => {
   assert.equal(commonThread("abc", "def"), 0);
+});
+
+test("examples_4", () => {
   assert.equal(commonThread("abc", "abc"), 3);
+});
+
+test("examples_5", () => {
   assert.equal(commonThread("", "abc"), 0);
+});
+
+test("examples_6", () => {
   assert.equal(commonThread("abc", ""), 0);
+});
+
+test("examples_7", () => {
   assert.equal(commonThread("A", "a"), 0);
+});
+
+test("examples_8", () => {
   assert.equal(commonThread("abc", "cba"), 1);
+});
+
+test("examples_9", () => {
   assert.equal(commonThread("ac", "abc"), 2);
 });
 
@@ -39,4 +63,8 @@ test("matches the slow walk on short labels", () => {
 
 test("skip in both labels and count code points", () => {
   assert.deepEqual(commonThread("a😀xb", "y😀b"), 2);
+});
+
+test("test_public_example_1", () => {
+  assert.deepEqual(commonThread("axb", "ayb"), 2);
 });

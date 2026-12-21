@@ -1,0 +1,21 @@
+{
+  "id": "166",
+  "slug": "drop-digits",
+  "title": "Drop digits",
+  "pattern": "stack",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11660,
+  "skills": {
+    "concepts": [
+      "ordered-stacks",
+      "stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "monotonic-stack"
+    ]
+  }
+}

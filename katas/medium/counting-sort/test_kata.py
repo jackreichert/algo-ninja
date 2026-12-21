@@ -40,3 +40,15 @@ def test_a_longer_list():
         raise AssertionError(
             "Return a new list. This result is the input object itself."
         )
+
+
+def test_public_example_1():
+    assert counting_sort([4, 1, 3, 1, 2]) == [1, 1, 2, 3, 4]
+
+
+def test_public_example_2():
+    assert counting_sort([-1, 2, -1]) == [-1, -1, 2]
+
+
+def test_public_example_3():
+    assert counting_sort([]) == []

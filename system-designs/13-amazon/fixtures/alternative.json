@@ -1,0 +1,21 @@
+{
+  "exerciseId": "amazon",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "buyer", "type": "client", "label": "Buyer", "config": {}},
+    {"id": "store", "type": "api", "label": "Shopping and checkout", "config": {}},
+    {"id": "state", "type": "database", "label": "Products, carts and holds", "config": {}},
+    {"id": "settle", "type": "worker", "label": "Charge authorized orders", "config": {}},
+    {"id": "processor", "type": "external-provider", "label": "Card network", "config": {}},
+    {"id": "changes", "type": "queue", "label": "Order changes", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "buyer", "operation": "call", "to": "store"},
+    {"id": "e2", "from": "store", "operation": "read", "to": "state"},
+    {"id": "e3", "from": "store", "operation": "write", "to": "state"},
+    {"id": "e4", "from": "state", "operation": "relay", "to": "changes"},
+    {"id": "e5", "from": "changes", "operation": "dequeue", "to": "settle"},
+    {"id": "e6", "from": "settle", "operation": "send", "to": "processor"},
+    {"id": "e7", "from": "processor", "operation": "callback", "to": "store"}
+  ]
+}

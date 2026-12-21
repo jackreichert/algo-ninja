@@ -1,0 +1,10 @@
+{
+  "exerciseId": "tinder",
+  "resource": "Swipe decisions",
+  "arrivalRate": 15000,
+  "unitRate": 2400,
+  "units": 5,
+  "seconds": 60,
+  "incident": "A delayed location report arrives after a newer report from a different city.",
+  "question": "Which location determines the next deck, and what happens to already downloaded cards?"
+}

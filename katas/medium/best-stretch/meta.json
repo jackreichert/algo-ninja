@@ -5,5 +5,10 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 20,
-  "order": 700
+  "order": 700,
+  "skills": {
+    "concepts": ["contiguous-subarrays", "maximum-sum"],
+    "structures": ["array"],
+    "techniques": ["dynamic-programming"]
+  }
 }

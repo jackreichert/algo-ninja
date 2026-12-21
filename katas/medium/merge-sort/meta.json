@@ -5,5 +5,10 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 1800
+  "order": 1800,
+  "skills": {
+    "concepts": ["sorting", "merging"],
+    "structures": ["array"],
+    "techniques": ["divide-and-conquer", "merge-sort"]
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "exerciseId": "uber",
+  "exerciseVersion": 1,
+  "nodes": [
+    {"id": "driver", "type": "client", "label": "Driver app", "config": {}},
+    {"id": "track", "type": "service", "label": "Live positions", "config": {}},
+    {"id": "updates", "type": "stream", "label": "Driver reports", "config": {}},
+    {"id": "index", "type": "worker", "label": "Refresh availability", "config": {}},
+    {"id": "nearby", "type": "cache", "label": "Location cells", "config": {}},
+    {"id": "rider", "type": "client", "label": "Rider app", "config": {}},
+    {"id": "trip", "type": "service", "label": "Dispatch and trips", "config": {}},
+    {"id": "ledger", "type": "database", "label": "Trips", "config": {}},
+    {"id": "charge", "type": "worker", "label": "Charge trip", "config": {}},
+    {"id": "pay", "type": "external-provider", "label": "Payments", "config": {}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "driver", "operation": "call", "to": "track"},
+    {"id": "e2", "from": "track", "operation": "publish", "to": "updates"},
+    {"id": "e3", "from": "updates", "operation": "deliver", "to": "index"},
+    {"id": "e4", "from": "index", "operation": "write", "to": "nearby"},
+    {"id": "e5", "from": "rider", "operation": "call", "to": "trip"},
+    {"id": "e6", "from": "driver", "operation": "call", "to": "trip"},
+    {"id": "e7", "from": "trip", "operation": "read", "to": "nearby"},
+    {"id": "e8", "from": "trip", "operation": "write", "to": "ledger"},
+    {"id": "e9", "from": "trip", "operation": "read", "to": "ledger"},
+    {"id": "e10", "from": "ledger", "operation": "relay", "to": "charge"},
+    {"id": "e11", "from": "charge", "operation": "send", "to": "pay"}
+  ]
+}

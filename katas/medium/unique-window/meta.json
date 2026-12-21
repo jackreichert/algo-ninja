@@ -5,5 +5,10 @@
   "pattern": "sliding window",
   "difficulty": "medium",
   "minutes": 25,
-  "order": 2700
+  "order": 2700,
+  "skills": {
+    "concepts": ["unique-elements", "contiguous-substrings"],
+    "structures": ["string", "hash-table"],
+    "techniques": ["sliding-window"]
+  }
 }

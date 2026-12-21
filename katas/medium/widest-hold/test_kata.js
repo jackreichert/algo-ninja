@@ -10,15 +10,27 @@ const kata = await loadKata(kataDir);
 
 const { widestHold } = kata;
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(widestHold([1, 3, 2, 5, 4]), 9);
+});
+
+test("examples_2", () => {
   assert.equal(widestHold([2, 1, 2]), 4);
+});
+
+test("examples_3", () => {
   assert.equal(widestHold([5]), 0);
+});
+
+test("examples_4", () => {
   assert.equal(widestHold([]), 0);
 });
 
-test("equals and a tall middle", () => {
+test("equals and a tall middle_1", () => {
   assert.equal(widestHold([4, 9, 4]), 8);
+});
+
+test("equals and a tall middle_2", () => {
   assert.equal(widestHold([1, 2, 4, 3]), 4);
 });
 

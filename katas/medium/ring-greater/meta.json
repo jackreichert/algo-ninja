@@ -1,0 +1,21 @@
+{
+  "id": "95",
+  "slug": "ring-greater",
+  "title": "Ring greater",
+  "pattern": "monotonic stack",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 10950,
+  "skills": {
+    "concepts": [
+      "ordered-stacks",
+      "monotonic-stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "monotonic-stack"
+    ]
+  }
+}

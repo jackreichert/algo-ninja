@@ -1,6 +1,6 @@
-# Algo Dojo
+# Algo Ninja
 
-Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, and a walkthrough you open when you want the lesson. The worksheet is `solution.py` or `solution.js`.
+Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, an idea lecture, and a walkthrough you open when you want the code. The worksheet is `solution.py` or `solution.js`.
 
 The set follows the category map on [AlgoExpert](https://www.algoexpert.io/questions) and the pattern groups in the [Blind 75](https://neetcode.io/practice/practice/blind75). Prompts and tests here are original. The algorithms are the standard ones those lists use. Nothing in this repo is copied from those sites.
 
@@ -15,7 +15,7 @@ uv run dojo next
 uv run dojo show 01
 ```
 
-`show` prints when you last solved it, then the prompt. The same text is `katas/easy/phrase-palindrome/prompt.md`. A kata you have not solved prints `Last solved: never`.
+`show` prints when you last solved it, the paths of the prompt and both solution files, then the prompt. The same text is `katas/easy/phrase-palindrome/prompt.md`. A kata you have not solved prints `Last solved: never`.
 
 Write your code in `katas/easy/phrase-palindrome/solution.py`. Save that file. Run:
 
@@ -47,7 +47,13 @@ uv run dojo clear 01
 uv run dojo clear 01 --lang py
 ```
 
-Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
+Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When you want the idea before you code, read `lesson.md`. It says what the object is, why it is worth having, and where it is used. The first lines say whether that lecture names the move that solves the kata.
+
+```bash
+uv run dojo lesson 41
+```
+
+When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. That write-up has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
 
 ```bash
 uv run dojo next
@@ -58,6 +64,7 @@ uv run dojo next
 | File | What you do with it |
 |---|---|
 | `prompt.md` | Read the question. |
+| `lesson.md` | The idea lecture. `dojo lesson 41` prints it. If the top says the lecture gives away the answer, it names the move. |
 | `solution.py` | Python sheet. The tests load it. |
 | `stub.py` | Leave it. It stays blank. `dojo redo` copies it over `solution.py`. |
 | `solution.js` | JavaScript sheet. `dojo test 01 --lang js` loads it. |
@@ -65,7 +72,7 @@ uv run dojo next
 | `hints.md` | Leave it closed. `dojo hint 01` prints one nudge. |
 | `test_kata.py` | Leave it. These are the Python checks. |
 | `test_kata.js` | Leave it. These are the JavaScript checks. |
-| `walkthrough.md` | Open after you have a solution, or when you want the lesson. Part 1 is the problem and the gotchas. Part 2 walks the solutions. Part 3 is the code. The lesson code is Python. |
+| `walkthrough.md` | Open after you have a solution, or when you want the code. Part 1 is the problem and the gotchas. Part 2 walks the solutions. Part 3 is the code. The code is Python. |
 | `lessons/write-the-sheet.md` | How the sheet should read: names, depth, and comments. Open it with any walkthrough. |
 | `interview.md` | Sort katas only. Say it while you write the sheet. Open it with the lesson. |
 | `reference.py` | Leave it closed. `dojo check` runs the tests on it. `dojo submit` compares your calls with it. |
@@ -118,7 +125,7 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 
 ## Catalog
 
-`order` in `meta.json` is the course position. `dojo next` walks that order. A kata lives in `katas/easy`, `katas/medium`, or `katas/hard`, under its slug. Reordering changes `order` and leaves the folder where it is.
+`order` in `meta.json` is the course position. `dojo next` walks that order. A kata lives in `katas/easy`, `katas/medium`, `katas/hard`, or `katas/very-hard`, under its slug. Reordering changes `order` and leaves the folder where it is.
 
 | Id | Kata | Pattern | Level | Minutes |
 |---|---|---|---|---|
@@ -130,6 +137,9 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 | 06 | Products aside | arrays | medium | 25 |
 | 07 | Best stretch | dynamic programming | medium | 20 |
 | 08 | Lone signal | bits | easy | 15 |
+| 87 | Dock light | state machine | easy | 15 |
+| 88 | Live tally | state machine | easy | 20 |
+| 89 | Route card | state machine | medium | 30 |
 | 09 | Plain stack | design / stack | easy | 20 |
 | 10 | Ring queue | design / queue | easy | 25 |
 | 11 | Singly list | design / linked list | easy | 25 |
@@ -208,12 +218,125 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 | 84 | Refund route | graph bellman-ford | hard | 35 |
 | 85 | Guided route | graph a-star | hard | 40 |
 | 86 | Pipe flow | graph flow | hard | 40 |
+| 90 | Sorted pair | two pointers | easy | 20 |
+| 91 | Four sum | two pointers | medium | 30 |
+| 92 | Lower bound | binary search | easy | 20 |
+| 93 | Rotated minimum | binary search | medium | 30 |
+| 94 | Split load | search / answer | medium | 30 |
+| 95 | Ring greater | monotonic stack | medium | 30 |
+| 96 | Short cover | sliding window | hard | 40 |
+| 97 | Block reverse | linked list | medium | 30 |
+| 98 | Merge lanes | heap | hard | 40 |
+| 99 | Stale cache | design / cache | very-hard | 50 |
+| 100 | Tree width | binary tree | medium | 30 |
+| 101 | Zigzag rows | tree bfs | medium | 30 |
+| 102 | Drop key | binary search tree | hard | 40 |
+| 103 | Shape rebuild | binary tree | hard | 40 |
+| 104 | Wild prefix | trie | medium | 30 |
+| 105 | Toll maze | graph bfs | medium | 30 |
+| 106 | Gate times | graph bfs | medium | 30 |
+| 107 | Sealed region | grid graph | medium | 30 |
+| 108 | Spiral read | matrix | medium | 30 |
+| 109 | Alien order | topological sort | very-hard | 50 |
+| 110 | Bridge roads | graph | very-hard | 50 |
+| 111 | Friend groups | graphs / union find | medium | 30 |
+| 112 | Wire span | graph | hard | 40 |
+| 113 | Order pick | sorting | medium | 30 |
+| 114 | Band median | heap | very-hard | 50 |
+| 115 | Roll hash | string search | medium | 30 |
+| 116 | Same span | string search | medium | 30 |
+| 117 | Choice set | backtracking | medium | 30 |
+| 118 | Digit words | backtracking | medium | 30 |
+| 119 | Mixed orders | backtracking | medium | 30 |
+| 120 | Board words | backtracking | very-hard | 50 |
+| 121 | Ring stretch | dynamic programming | medium | 30 |
+| 122 | Long rise | dynamic programming | hard | 40 |
+| 123 | Coin ways | dynamic programming | medium | 30 |
+| 124 | Sign ways | dynamic programming | medium | 30 |
+| 125 | Shared span | dynamic programming | medium | 30 |
+| 126 | One edit | two pointers | easy | 20 |
+| 127 | Stop budget | graph bellman-ford | very-hard | 50 |
+| 128 | All pairs | graph | hard | 40 |
+| 129 | Team match | graph | very-hard | 50 |
+| 130 | Link copy | linked list | hard | 40 |
+| 131 | Rank key | binary search tree | medium | 30 |
+| 132 | Side view | tree bfs | medium | 30 |
+| 133 | Jump reach | greedy | medium | 30 |
+| 134 | Fewest jumps | greedy | medium | 30 |
+| 135 | One trade | dynamic programming | easy | 20 |
+| 136 | House circle | dynamic programming | medium | 30 |
+| 137 | Cool down | dynamic programming | medium | 30 |
+| 138 | Digit ways | dynamic programming | medium | 30 |
+| 139 | Word break | dynamic programming | medium | 30 |
+| 140 | Square sums | dynamic programming | medium | 30 |
+| 141 | Long palindrome | dynamic programming | medium | 30 |
+| 142 | Palindrome count | dynamic programming | medium | 30 |
+| 143 | Palindrome cuts | dynamic programming | very-hard | 50 |
+| 144 | Weave text | dynamic programming | very-hard | 50 |
+| 145 | Counted thread | dynamic programming | very-hard | 50 |
+| 146 | Pattern match | dynamic programming | very-hard | 50 |
+| 147 | Star match | dynamic programming | very-hard | 50 |
+| 148 | Balloon burst | dynamic programming | very-hard | 50 |
+| 149 | Chain cost | dynamic programming | very-hard | 50 |
+| 150 | Egg trials | dynamic programming | very-hard | 50 |
+| 151 | Dungeon path | dynamic programming | very-hard | 50 |
+| 152 | Biggest square | dynamic programming | medium | 30 |
+| 153 | Filled rectangle | dynamic programming | very-hard | 50 |
+| 154 | Path count | dynamic programming | easy | 20 |
+| 155 | Blocked paths | dynamic programming | medium | 30 |
+| 156 | Cheap path | dynamic programming | medium | 30 |
+| 157 | Cherry run | dynamic programming | very-hard | 50 |
+| 158 | Queen board | backtracking | hard | 40 |
+| 159 | Grid fill | backtracking | very-hard | 50 |
+| 160 | Sum picks | backtracking | medium | 30 |
+| 161 | Word ladder | graph bfs | very-hard | 50 |
+| 162 | Two oceans | graph bfs | medium | 30 |
+| 163 | Ticket loop | graph | very-hard | 50 |
+| 164 | Desk calc | stack | medium | 30 |
+| 165 | Nested calc | stack | hard | 40 |
+| 166 | Drop digits | stack | medium | 30 |
+| 167 | Rock crash | stack | medium | 30 |
+| 168 | Fit block | dynamic programming | hard | 40 |
+| 169 | Keep apart | greedy | medium | 30 |
+| 170 | Fleet time | stack | medium | 30 |
+| 171 | Straight hand | greedy | medium | 30 |
+| 172 | Fair shares | greedy | medium | 30 |
+| 173 | Gas loop | greedy | medium | 30 |
+| 174 | Majority mark | arrays | easy | 20 |
+| 175 | Next order | arrays | medium | 30 |
+| 176 | Missing positive | arrays | hard | 40 |
+| 177 | Zero rows | matrix | medium | 30 |
+| 178 | Life step | matrix | medium | 30 |
+| 179 | Consecutive run | hash map | medium | 30 |
+| 180 | Band sum | hash map | medium | 30 |
+| 181 | Product run | dynamic programming | medium | 30 |
+| 182 | Fee stretch | dynamic programming | medium | 30 |
+| 183 | Two deals | dynamic programming | very-hard | 50 |
+| 184 | Shared slots | intervals | medium | 30 |
+| 185 | Calendar book | intervals | medium | 30 |
+| 186 | Skyline | sweep / heap | very-hard | 50 |
+| 187 | Twin median | binary search | very-hard | 50 |
+| 188 | Bit counts | bits | easy | 20 |
+| 189 | Range sums | binary indexed tree | hard | 40 |
+| 190 | Reverse pairs | sorting | hard | 40 |
+| 191 | Hull points | geometry | very-hard | 50 |
+| 192 | Expression ways | dynamic programming | hard | 40 |
+| 193 | Max chunks | greedy | medium | 30 |
+| 194 | Wiggle sort | sorting | medium | 30 |
+| 195 | Largest number | sorting | medium | 30 |
+| 196 | Queue rebuild | greedy | medium | 30 |
+| 197 | Min arrows | intervals | medium | 30 |
+| 198 | Meeting free | intervals | easy | 20 |
+| 199 | Task gaps | greedy | medium | 30 |
+| 200 | Text justify | strings | hard | 40 |
 
 01–08 are the first scans: a phrase, a subsequence, squared values, two water problems, a product of the other values, one running stretch, and a lone signal.
 
+Dock light, live tally, and route card come next. Their ids are 87, 88, and 89. A state machine is one current mode and a rule for the next input. Dock light only changes mode. Live tally also folds a total. Route card reads the rules from the input, so a new mode is another row. `uv run dojo next --pattern "state machine"` walks those three.
+
 09–13 are the containers you build on a list: a plain stack, a ring queue, a singly linked list, a chain map, and a minimum heap. Each of those worksheets rejects the library structure.
 
-14 is brackets. It spends the stack from kata 09.
+14 is brackets. It spends the stack from kata 09. The openers still waiting have no fixed bound, so one mode is not enough.
 
 15–18 are the first sorts you write by hand: bubble, selection, insertion, and merge. The later sorts wait until the idea they use is already in the set. The heap is kata 13.
 
@@ -243,6 +366,8 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 
 83–86 are routes: the cheapest toll, a refund that can loop, a guided walk, and pipe flow. After pipe flow, read [When to stop](lessons/when-to-stop.md).
 
+90–200 are a second pass. They sit after pipe flow, so `dojo next` still walks the open kata with the smallest `order` in the first course. The new set repeats earlier ideas under a tighter bound or a different shape, then adds classics that were not in 01–89. Very-hard katas live in `katas/very-hard`. Ids 01–89 were not renumbered.
+
 Say the slow version, then the cost, then the better version, before you write code. `uv run dojo drill --pair` is the 45-minute shape.
 
 ## System design
@@ -259,7 +384,8 @@ Each folder has `question.md` and `answers.md`. The answers file locks the clari
 uv run dojo list          # catalog, with a Python column and a JavaScript column
 uv run dojo patterns      # open and solved counts by pattern and language
 uv run dojo next          # first open kata, skipping a blank redo
-uv run dojo show 01       # last solved, then the prompt
+uv run dojo show 01       # last solved, paths of the prompt and both sheets, then the prompt
+uv run dojo lesson 41     # idea lecture. The top says if it names the move
 uv run dojo attempts      # every archived sheet
 uv run dojo attempts 01   # one kata, oldest first
 uv run dojo attempts 01 2 # print the second archived sheet
@@ -283,6 +409,7 @@ uv run pytest             # layout checks only; stubs stay blank
 ```text
 katas/easy/phrase-palindrome/
   prompt.md         # the question
+  lesson.md         # what it is, why it matters, how it is used
   solution.py       # Python sheet
   stub.py           # the blank Python sheet, restored by `dojo redo`
   solution.js       # JavaScript sheet

@@ -10,15 +10,27 @@ const kata = await loadKata(kataDir);
 
 const { thinSchedule } = kata;
 
-test("examples", () => {
+test("examples_1", () => {
   assert.equal(thinSchedule([[1, 4], [2, 3], [4, 6]]), 1);
+});
+
+test("examples_2", () => {
   assert.equal(thinSchedule([[1, 2], [2, 3]]), 1);
+});
+
+test("examples_3", () => {
   assert.equal(thinSchedule([[1, 2], [3, 4]]), 0);
+});
+
+test("examples_4", () => {
   assert.equal(thinSchedule([]), 0);
 });
 
-test("unsorted and nested", () => {
+test("unsorted and nested_1", () => {
   assert.equal(thinSchedule([[5, 6], [1, 2], [2, 3]]), 1);
+});
+
+test("unsorted and nested_2", () => {
   assert.equal(thinSchedule([[1, 10], [2, 3], [4, 5]]), 1);
 });
 

@@ -5,5 +5,10 @@
   "pattern": "binary search tree",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 4600
+  "order": 4600,
+  "skills": {
+    "concepts": ["search-order", "nearest-value", "tie-breaking"],
+    "structures": ["binary-search-tree"],
+    "techniques": ["tree-search"]
+  }
 }

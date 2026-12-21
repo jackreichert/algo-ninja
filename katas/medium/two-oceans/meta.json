@@ -1,0 +1,21 @@
+{
+  "id": "162",
+  "slug": "two-oceans",
+  "title": "Two oceans",
+  "pattern": "graph bfs",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11620,
+  "skills": {
+    "concepts": [
+      "wavefronts",
+      "graph-bfs"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "breadth-first-search"
+    ]
+  }
+}

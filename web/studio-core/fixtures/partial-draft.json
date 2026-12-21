@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "exerciseId": "notifications",
+  "exerciseVersion": 1,
+  "revision": 1,
+  "nodes": [
+    { "id": "n1", "type": "api", "label": "Intake", "config": { "role": "ingress" } },
+    { "id": "n2", "type": "queue", "label": "Urgent jobs", "config": { "lane": "urgent" } },
+    { "id": "n3", "type": "worker", "label": "Sender", "config": {} }
+  ],
+  "edges": [
+    { "id": "e1", "from": "n1", "to": "n2", "operation": "enqueue", "traffic": "urgent" }
+  ],
+  "view": {
+    "positions": { "n1": [40, 80], "n2": [310, 80] },
+    "viewport": { "x": 0, "y": 0, "zoom": 1 },
+    "groups": [{ "id": "g1", "label": "entry", "nodeIds": ["n1"] }],
+    "notes": [{ "id": "note1", "text": "Layout note", "x": 12, "y": 4 }]
+  },
+  "assumptions": ["Assumption text survives the round trip."],
+  "decision": "Learner decision text survives the round trip."
+}

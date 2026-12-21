@@ -1,0 +1,21 @@
+{
+  "id": "129",
+  "slug": "team-match",
+  "title": "Team match",
+  "pattern": "graph",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11290,
+  "skills": {
+    "concepts": [
+      "matching",
+      "graph"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "augmenting-path"
+    ]
+  }
+}
