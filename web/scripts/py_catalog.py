@@ -43,10 +43,11 @@ def py_ids(tests: str) -> list[str]:
     return names
 
 
-def link_examples(tests, entry, examples):
+def link_examples(tests, entry, examples, case_ids):
     """Annotate direct public checks only, preserving assert and early exits."""
     import json
     lookup = {case["input"].partition("(")[2][:-1]: i for i, case in enumerate(examples)}
+    case_ids.extend([None] * len(examples))
     tree = ast.parse(tests)
     for fn in tree.body:
         if not isinstance(fn, ast.FunctionDef) or not fn.name.startswith("test_"):
@@ -67,6 +68,10 @@ def link_examples(tests, entry, examples):
                 continue
             if key not in lookup:
                 continue
+            index = lookup[key]
+            if len(fn.body) != 1 or case_ids[index] is not None:
+                raise ValueError(f"Give public case {index + 1} its own unique test in {entry}")
+            case_ids[index] = fn.name
             wrapper = ast.parse(f"with _dojo_case({lookup[key]}) as _capture: pass").body[0]
             expr.left = ast.Call(func=ast.Name(id="_capture", ctx=ast.Load()), args=[call], keywords=[])
             wrapper.body = [stmt]

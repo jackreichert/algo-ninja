@@ -131,3 +131,19 @@ test('every supported kata supplies runnable published inputs for both languages
     }
   }
 })
+
+test('the footer includes every native check once and keeps public calls first', () => {
+  const catalog = JSON.parse(readFileSync('src/generated.json', 'utf8'))
+  for (const kata of catalog) {
+    for (const lang of ['js', 'py']) {
+      const {ids, caseIds, tests} = kata[lang]
+      const label = kata.slug + '.' + lang
+      expect([...caseIds].sort(), label).toEqual([...ids].sort())
+      expect(new Set(caseIds).size, label).toBe(ids.length)
+      const source = lang === 'js' ? JSON.parse(tests).body : tests
+      const markers = lang === 'js' ? /assert\.published\((\d+),/g : /with _dojo_case\((\d+)\)/g
+      const indices = Array.from(String(source).matchAll(markers), hit => Number(hit[1]))
+      expect(indices.sort((a,b) => a-b), label).toEqual((kata.literalCases ?? []).map((_: unknown,i: number) => i))
+    }
+  }
+})

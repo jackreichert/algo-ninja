@@ -87,11 +87,12 @@ export function adaptJavaScript(tests) {
 
 
 // Wrap only direct equality checks with literal inputs from the published examples.
-// An exception still ends the test, leaving subsequent checks unreported.
+// Each published input must belong to a single independent test.
 export function linkExamples(suite, entry, examples) {
   const lookup = new Map(examples.map(({input}, index) => [
     JSON.stringify(JSON.parse("[" + input.slice(input.indexOf("(") + 1, -1) + "]")), index,
   ]));
+  suite.caseIds = Array(examples.length).fill(null);
   const source = suite.body;
   const code = node => source.slice(node.start, node.end);
   const edits = [];
@@ -109,6 +110,10 @@ export function linkExamples(suite, entry, examples) {
       catch { continue; }
       const index = lookup.get(JSON.stringify(args));
       if (index === undefined) continue;
+      if (test.arguments[1].body.body.length !== 1 || suite.caseIds[index] !== null) {
+        throw new Error(`Give public case ${index + 1} its own unique test in ${entry}`);
+      }
+      suite.caseIds[index] = test.arguments[0].value;
       edits.push([check.start, check.end,
         "assert.published(" + index + ", () => " + source.slice(check.start, call.start) +
         "assert.capture(" + code(call) + ")" + source.slice(call.end, check.end) + ")"]);

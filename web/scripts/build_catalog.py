@@ -127,7 +127,7 @@ def assemble(katas):
                 if not ids or len(set(ids)) != len(ids):
                     raise ValueError("Missing or duplicate tests")
                 stub = (kata.path / f"stub.{lang}").read_text(encoding="utf8")
-                item[lang] = dict(stub=stub, tests=tests, ids=ids)
+                item[lang] = dict(stub=stub, tests=tests, ids=ids, caseIds=[])
             except Exception as error:
                 raise ValueError(f"{kata.key} ({lang}): {error}") from error
         spec = example_spec(item)
@@ -136,12 +136,25 @@ def assemble(katas):
             examples = literal_cases(item["prompt"], spec)
             if examples:
                 item["literalCases"] = examples
-                item["py"]["tests"] = link_examples(item["py"]["tests"], spec["entries"]["py"], examples)
+                item["py"]["tests"] = link_examples(
+                    item["py"]["tests"], spec["entries"]["py"], examples, item["py"]["caseIds"]
+                )
         catalog.append(item)
     linked = link_js_examples(catalog)
     for item in catalog:
         if item["id"] in linked:
-            item["js"]["tests"] = linked[item["id"]]
+            suite = json.loads(linked[item["id"]])
+            item["js"]["caseIds"] = suite.pop("caseIds")
+            item["js"]["tests"] = json.dumps(suite, ensure_ascii=False)
+        for lang in ("js", "py"):
+            suite = item[lang]
+            public = suite["caseIds"]
+            if None in public:
+                raise ValueError(f"{item['slug']} ({lang}): missing standalone test for case {public.index(None) + 1}")
+            # Number public examples in prompt order, then remaining tests in native order.
+            suite["caseIds"] = public + [name for name in suite["ids"] if name not in public]
+            if sorted(suite["caseIds"]) != sorted(suite["ids"]):
+                raise ValueError(f"{item['slug']} ({lang}): ambiguous case mapping")
     display = export_catalog(katas)
     payload = json.dumps(catalog)
     if MARKER in display or MARKER in payload:
