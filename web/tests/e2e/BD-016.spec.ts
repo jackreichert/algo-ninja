@@ -319,7 +319,7 @@ test('classes retain full tests and list functions support examples', async ({pa
   await page.getByRole('button', {name: 'Run example'}).click()
   await expect(page.getByRole('status')).toHaveText('Example')
   await expect(await consoleOutput(page)).toContainText('observed  3')
-  await page.getByRole('button', {name: 'Python', exact: true}).click()
+  await page.getByRole('button', {name: 'Python'}).click()
   await page.getByLabel('Code editor').fill('def bubble_sort(values):\n    return len(values)')
   await page.getByRole('button', {name: 'Test cases'}).click()
   await page.getByLabel('Example arguments').fill('[[3,1,2]]')
