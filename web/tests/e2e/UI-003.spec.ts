@@ -122,7 +122,7 @@ test('phone width reserves console beside the cases and can leave the expanded e
   await page.getByRole('button', {name: 'Test cases'}).click()
   await expect(page.locator('.desk').getByRole('button', {name: /^Case 1,/})).toBeVisible()
   await expect(page.locator('.desk')).toContainText('A man, a plan, a canal: Panama')
-  await expect(page.locator('.desk')).toContainText('They are not the full test list.')
+  await expect(page.locator('.desk')).toContainText('Each case counts once.')
   const desk = await page.locator('.desk').boundingBox()
   expect(desk).not.toBeNull()
   expect(desk!.x).toBeGreaterThanOrEqual(0)

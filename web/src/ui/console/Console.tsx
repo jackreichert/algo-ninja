@@ -93,7 +93,7 @@ export function Console({
           </button>}
           {group.title}
         </p>
-        {item && check && !check.passed && <div className="console-comparison">
+        {item?.input && check && !check.passed && <div className="console-comparison">
           <div>{item.input}</div>
           <div>Expected {item.expected} · Actual {check.actual === '' ? '""' : check.actual ?? 'No value returned'}</div>
         </div>}

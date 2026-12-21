@@ -69,7 +69,7 @@ test('storage denial still allows in-session language changes', async ({page}) =
 })
 
 for (const language of ['JavaScript', 'Python']) {
-  test(language + ' separates console lines within grouped assertions', async ({page}) => {
+  test(language + ' runs every independent example after an earlier failure', async ({page}) => {
     await page.goto('./#subsequence')
     await page.getByRole('button', {name: language}).click()
     const draft = language === 'JavaScript'
@@ -78,14 +78,40 @@ for (const language of ['JavaScript', 'Python']) {
     await page.getByLabel('Code editor').fill(draft)
     await page.locator('.run').click()
     await expect(page.getByRole('status')).toHaveText(/^Failed/)
-    await expect(page.locator('.cases button').nth(2)).toHaveAttribute('data-outcome', 'unchecked')
+    await expect(page.locator('.cases button').nth(2)).toHaveAttribute('data-outcome', 'passed')
+    await expect(page.locator('.cases button')).toHaveCount(10)
     await page.getByRole('button', {name: /^Console/}).click()
-    const groups = page.locator('.console-group[data-group="test_examples"]')
-    await expect(groups).toHaveCount(2)
+    const groups = page.locator('.console-group')
+    await expect(groups).toHaveCount(10)
     await expect(groups.first()).toContainText('Case 1 · Pass')
-    await expect(groups.last()).toContainText('Case 2 · Fail')
+    await expect(groups.nth(1)).toContainText('Case 2 · Fail')
+    await expect(groups.nth(2)).toContainText('Case 3 · Pass')
     await expect(groups.first()).toContainText('marker')
     await expect(groups.last()).toContainText('marker')
-    await expect(page.locator('[data-group="test_skips_and_duplicates"] .console-case')).toHaveCount(0)
+    await groups.last().getByRole('button', {name: 'Case 10 · Fail'}).click()
+    await expect(page.locator('.suite-check')).toBeVisible()
+    await expect(page.getByRole('button', {name: 'Run example'})).toBeDisabled()
+  })
+}
+
+for (const language of ['JavaScript', 'Python']) {
+  test(language + ' links a stateful check to its console error and results row', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844})
+    await page.goto('./#plain-stack')
+    await page.getByRole('button', {name: language}).click()
+    await page.locator('.run').click()
+    await expect(page.getByRole('status')).toHaveText(/^Failed/)
+    const cases = page.locator('.cases button')
+    await expect(cases).toHaveCount(5)
+    await expect(cases.nth(1)).toHaveAttribute('data-outcome', 'failed')
+    await page.getByRole('button', {name: /^Console/}).click()
+    await page.getByRole('button', {name: 'Case 2 · Fail', exact: true}).click()
+    await expect(cases.nth(1)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.suite-check')).toContainText('example')
+    await expect(page.locator('.suite-check .diagnostic')).toBeVisible()
+    await expect(page.getByLabel('Example arguments')).toHaveCount(0)
+    await page.getByRole('button', {name: 'Results', exact: true}).click()
+    await page.getByRole('button', {name: /View Case 3 /}).click()
+    await expect(cases.nth(2)).toHaveAttribute('aria-pressed', 'true')
   })
 }

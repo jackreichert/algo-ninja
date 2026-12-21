@@ -21,8 +21,23 @@ type Job =
   | {kind:'suite', tests:string, ids:string[]}
   | {kind:'example', entry:string, args:unknown[]}
 
-export function run(suite:{tests:string, ids:string[]}, lang:Language, source:string, update:(s:Update)=>void, log:(line:ConsoleLine)=>void) {
-  return launch(lang, source, {kind:'suite', tests:suite.tests, ids:suite.ids}, update, log)
+export function run(suite:{tests:string, ids:string[], caseIds?:string[]}, lang:Language, source:string, update:(s:Update)=>void, log:(line:ConsoleLine)=>void) {
+  // Native test IDs also identify checks that have no standalone public input.
+  // Never infer a case from assertion text, timing, or the order of log messages.
+  const order = suite.caseIds ?? suite.ids
+  const positions = new Map(order.map((name, index) => [name, index]))
+  return launch(lang, source, {kind:'suite', tests:suite.tests, ids:suite.ids}, next => {
+    if (!next.rows) return update(next)
+    const rows = next.rows.map(row => {
+      const index = positions.get(row.id)!
+      const actual = row.checks?.find(check => check.index === index)?.actual
+      return {...row, checks: [{index, passed: row.passed, actual}]}
+    })
+    update({...next, rows})
+  }, line => {
+    if (typeof line === 'string') return log(line)
+    log({...line, caseIndex: positions.get(line.group)})
+  })
 }
 
 export function runExample(example:{entry:string, args:unknown[]}, lang:Language, source:string, update:(s:Update)=>void, log:(line:ConsoleLine)=>void) {

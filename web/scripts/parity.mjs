@@ -67,6 +67,11 @@ function checkManifests() {
     for (const lang of ['js','py']) {
       const ids = item?.[lang]?.ids || []
       const expected = kata[lang].reference
+      kata[lang].caseIds = item?.[lang]?.caseIds || []
+      if (new Set(kata[lang].caseIds).size !== ids.length ||
+          kata[lang].caseIds.length !== ids.length || ids.some(id => !kata[lang].caseIds.includes(id))) {
+        fail(kata.slug + '.' + lang, 'footer case inventory differs from the suite')
+      }
       const label = kata.slug + '.' + lang
       const seen = new Set()
       for (const id of ids) {
@@ -92,7 +97,8 @@ async function check(page, kata, lang, fixture, logging = false) {
     const status = document.querySelector('[role=status]')?.textContent
     return status && !/^(Ready|Starting|Running)/.test(status)
   }, null, {timeout:38000})
-  const {rows,status} = await page.evaluate(() => ({
+  const {rows,status,outcomes} = await page.evaluate(() => ({
+    outcomes: Array.from(document.querySelectorAll('.cases button'), button => button.dataset.outcome),
     rows: Array.from(document.querySelectorAll('.result'), row => ({
       id:row.dataset.id, passed:row.dataset.passed
     })),
@@ -104,6 +110,12 @@ async function check(page, kata, lang, fixture, logging = false) {
     return
   }
   compare(label,kata[lang][fixture],rows,status)
+  const ordered = kata[lang].caseIds
+  if (outcomes.length !== ordered.length) fail(label, 'incorrect number of footer cases')
+  ordered.forEach((id, index) => {
+    const expected = kata[lang][fixture][id] ? 'passed' : 'failed'
+    if (outcomes[index] !== expected) fail(label, 'case ' + (index + 1) + ' expected ' + expected)
+  })
   if (!logging) counts[lang] += rows.length
 }
 

@@ -96,6 +96,7 @@ function App() {
   const [demos, setDemos] = useState(intro)
   const [status, setStatus] = useState<Update>(idle)
   const [logs, setLogs] = useState<ConsoleLine[]>([])
+  const [selectedCase, setSelectedCase] = useState(0)
   const [argsText, setArgsText] = useState(() => argumentText(kata, lang))
   const stop = useRef<(() => void) | undefined>(undefined)
   const runId = useRef(0)
@@ -109,6 +110,7 @@ function App() {
   const names = offer.enabled ? entryNames(offer.spec) : []
 
   useEffect(() => {
+    setSelectedCase(0)
     setArgsText(argumentText(kata, lang))
   }, [kata, lang])
 
@@ -322,8 +324,8 @@ function App() {
         onText={onText}
         onRun={start}
         onExample={startExample}
-        exampleEnabled={offer.enabled}
-        exampleReason={offer.enabled ? undefined : offer.reason}
+        exampleEnabled={offer.enabled && selectedCase < (kata.literalCases?.length ?? 0)}
+        exampleReason={offer.enabled ? 'Choose a published input to run one example.' : offer.reason}
         onStop={() => stop.current?.()}
         onLeave={() => titleRef.current?.focus()}
         onRedo={demo ? undefined : () => {
@@ -353,10 +355,11 @@ function App() {
         phase={status.phase}>
         {!demo && <Archives items={store.archivesFor(kata.id, lang)} />}
         <Results
-          prompt={kata.prompt}
           literals={kata.literalCases}
           lang={lang}
-          testCount={kata[lang].ids.length}
+          caseIds={kata[lang].caseIds}
+          index={selectedCase}
+          setIndex={setSelectedCase}
           status={status}
           logs={logs}
           onClear={() => setLogs([])}

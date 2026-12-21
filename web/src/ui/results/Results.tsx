@@ -3,9 +3,10 @@ import {argumentsJson, sameJson} from '../../practice/examples/call'
 import type {CaseCheck, Result} from '../../protocol'
 import type {Language, Update} from '../../session'
 import {Tray} from './Tray'
+import './cases.css'
 import type {ConsoleLine} from '../console/model'
 import {Console} from '../console/Console'
-import {failureParts, publishedCases, type PublishedCase} from './readout'
+import {failureParts, type PublishedCase} from './readout'
 
 const tabs = ['Test cases', 'Results', 'Console'] as const
 type Panel = typeof tabs[number]
@@ -88,25 +89,38 @@ function Rows({rows, count, open}: {rows: Result[], count: number, open: (index:
   </>
 }
 
-function Cases({cases, names, argsText, exampleEnabled, onArgs, index, choose, checks, failed}: {
+function Cases({visible, cases, names, argsText, exampleEnabled, onArgs, index, choose, checks, rows}: {
+  visible: boolean
   index: number
   choose: (index: number) => void
   checks: Map<number, CaseCheck>
-  failed: boolean
+  rows?: Result[]
   cases: PublishedCase[]
   names: readonly string[]
   argsText: string
   exampleEnabled: boolean
   onArgs: (value: string) => void
 }) {
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const bar = strip.current
+    const active = bar?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (!visible || !bar || !active) return
+    const left = active.offsetLeft
+    if (left < bar.scrollLeft || left + active.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollLeft = left - (bar.clientWidth - active.offsetWidth) / 2
+    }
+    if (bar.parentElement) bar.parentElement.scrollTop = 0
+  }, [visible, index, rows])
   const outcome = checks.get(index)
   if (!cases.length && !exampleEnabled) return <p>This prompt has no published examples.</p>
-  const selected = cases[Math.min(index, cases.length - 1)] ?? {prose: true, input: undefined, expected: undefined}
+  const selected = cases[Math.min(index, cases.length - 1)] ?? {}
+  const row = selected.testName ? rows?.find(item => item.id === selected.testName) : undefined
   const published = selected.input ? argumentsJson(selected.input, names) : null
   const unchanged = published !== null && sameJson(parsedJson(argsText), parsedJson(published))
   const showExpected = !exampleEnabled || unchanged || !!outcome
   return <>
-    <div className="cases" role="group" aria-label="Published examples">
+    <div ref={strip} className="cases" role="group" aria-label="Test cases">
       {cases.map((_, number) => {
         const check = checks.get(number)
         const state = !check ? 'unchecked' : check.passed ? 'passed' : 'failed'
@@ -121,16 +135,18 @@ function Cases({cases, names, argsText, exampleEnabled, onArgs, index, choose, c
         </button>
       })}
     </div>
-    {failed && ![...checks.values()].some(check => !check.passed) &&
-      <p className="note">A test failed outside the linked examples. See Results for details.</p>}
-    {!cases.length ? <p>Enter arguments as a JSON array.</p> : selected.prose ? <p className="note">This example stays in the prompt. It is not a hidden test.</p> : <dl className="comparison">
+    {selected.testName ? <div className="suite-check">
+      <p>Check · {selected.testName.replace(/^test_/, '').replaceAll('_', ' ')}</p>
+      {row?.error ? <Failure error={row.error} /> :
+        <p className="note">{row ? row.passed ? 'Passed.' : 'This check failed.' : 'Use Run tests to check this scenario.'}</p>}
+    </div> : <dl className="comparison">
       <dt>Input</dt><dd>{selected.input}</dd>
       {showExpected && selected.expected !== undefined && <><dt>Expected</dt><dd>{selected.expected}</dd></>}
       {outcome && <><dt>Actual</dt><dd>{outcome.actual === '' ? '""' : outcome.actual ?? 'No value returned. See Results.'}</dd></>}
     </dl>}
-    {exampleEnabled && !selected.prose && !unchanged &&
+    {exampleEnabled && !selected.testName && !selected.prose && !unchanged &&
       <p className="note">Custom arguments. The result is observed, not graded.</p>}
-    {exampleEnabled && <label className="args-label">
+    {exampleEnabled && !selected.testName && <label className="args-label">
       Arguments
       <textarea
         className="args"
@@ -141,17 +157,18 @@ function Cases({cases, names, argsText, exampleEnabled, onArgs, index, choose, c
         value={argsText}
         onChange={event => onArgs(event.target.value)} />
     </label>}
-    <p className="note">Published examples. They are not the full test list. Open circles mean no matching assertion ran.</p>
+    <p className="note">Each case counts once. Open circles are unchecked.</p>
   </>
 }
 
 export function Results({
-  prompt, literals, lang, testCount, status, logs, onClear, argsText, onArgs, exampleEnabled, entryNames, resetKey,
+  literals, lang, caseIds, index, setIndex, status, logs, onClear, argsText, onArgs, exampleEnabled, entryNames, resetKey,
 }: {
-  prompt: string
   literals?: PublishedCase[]
   lang: Language
-  testCount: number
+  caseIds: string[]
+  index: number
+  setIndex: (index: number) => void
   status: Update
   logs: ConsoleLine[]
   onClear: () => void
@@ -166,7 +183,9 @@ export function Results({
   const [cleared, setCleared] = useState(false)
   const [watch, setWatch] = useState({key: resetKey, starting: false})
   const tabRefs = useRef<Partial<Record<Panel, HTMLButtonElement | null>>>({})
-  const cases = publishedCases(prompt, lang, literals).map(item => {
+  const cases: PublishedCase[] = caseIds.map((id, number) => {
+    const item = literals?.[number]
+    if (!item) return {testName: id}
     if (lang !== 'js' || !item.input || !entryNames.length) return item
     const args = argumentsJson(item.input, entryNames)
     if (!args) return item
@@ -174,7 +193,6 @@ export function Results({
       ? item.expected.toLowerCase() : item.expected === 'None' ? 'null' : item.expected
     return {...item, input: `${entryNames[0]}(${args.slice(1, -1)})`, expected}
   })
-  const [index, setIndex] = useState(0)
   const checks = new Map<number, CaseCheck>()
   for (const row of status.rows ?? []) {
     for (const check of row.checks ?? []) {
@@ -195,9 +213,8 @@ export function Results({
     tabRefs.current['Test cases']?.focus()
   }
 
-  useEffect(() => { setIndex(0) }, [resetKey])
   useEffect(() => {
-    const failure = [...checks.values()].find(check => !check.passed)
+    const failure = [...checks.values()].sort((a, b) => a.index - b.index).find(check => !check.passed)
     if (!failure) return
     // Preserve hand-edited inputs. Only replace a preset with another preset.
     const preset = cases.some(item => item.input && sameJson(parsedJson(argsText),
@@ -239,7 +256,7 @@ export function Results({
   else if (pending) resultBody = <p>{pendingCopy(status)}</p>
   else if (status.mode === 'example' && status.phase === 'Example') {
     resultBody = <p>The call finished. Output is in the Console and is not graded.</p>
-  } else if (status.phase === 'Ready') resultBody = <p>Run all {testCount} tests. Results show up here.</p>
+  } else if (status.phase === 'Ready') resultBody = <p>Run all {caseIds.length} tests. Results show up here.</p>
 
   return <Tray>
     <nav aria-label="Editor panels">
@@ -263,11 +280,12 @@ export function Results({
       {/* Stay mounted so choosing a case is not reset by a console visit, and does not run. */}
       <div className="panel" hidden={tab !== 'Test cases'}>
         <Cases
+          visible={tab === 'Test cases'}
           key={resetKey}
           cases={cases}
           index={index}
           checks={checks}
-          failed={status.phase === 'Failed'}
+          rows={status.rows}
           choose={choose}
           names={entryNames}
           argsText={argsText}

@@ -2,7 +2,7 @@ import type {Language} from '../../session'
 
 const pairLine = /^(\S.*?) (==|is) (\S.*)$/
 
-export type PublishedCase = {input?: string, expected?: string, prose?: boolean}
+export type PublishedCase = {input?: string, expected?: string, prose?: boolean, testName?: string}
 export type FailureParts = {actual?: string, expected?: string, diagnostic: string}
 
 function pairs(code: string): {input: string, expected: string}[] | null {
