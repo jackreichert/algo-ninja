@@ -11,7 +11,7 @@ async function noHorizontalScroll(page: Page) {
 }
 
 test('desktop shell uses the paper palette and a 42/58 split', async ({page}) => {
-  await page.setViewportSize({width: 1024, height: 2400})
+  await page.setViewportSize({width: 1200, height: 2400})
   await page.goto('./')
   await expect(page.getByRole('link', {name: 'Algo Ninja', exact: true})).toBeVisible()
   await expect(page.locator('.brand .mark')).toBeVisible()
@@ -88,19 +88,26 @@ test('narrow widths stack the panels and open sections from the menu', async ({p
 })
 
 test('the workspace breaks at 870 and 735 without horizontal scrolling', async ({page}) => {
-  await page.setViewportSize({width: 871, height: 4000})
+  // Container queries use the workspace width, which can be narrower than the window.
+  await page.setViewportSize({width: 1200, height: 4000})
   await page.goto('./')
+  const workspace = page.locator('.workspace')
+  async function resizeWorkspace(width: number) {
+    await workspace.evaluate((element, px) => { element.style.width = px + 'px' }, width)
+    await expect(workspace).toHaveCSS('width', width + 'px')
+  }
+  await resizeWorkspace(871)
   expect(await columns(page)).toBe(2)
   await expect(page.locator('main')).toHaveCSS('gap', '13px')
   await expect(page.getByRole('button', {name: 'Menu', exact: true})).toBeHidden()
-  await page.setViewportSize({width: 870, height: 4000})
+  await resizeWorkspace(870)
   expect(await columns(page)).toBe(2)
   await expect(page.locator('main')).toHaveCSS('gap', '9px')
   await expect(page.locator('main')).toHaveCSS('padding-left', '9px')
-  await page.setViewportSize({width: 736, height: 4000})
+  await resizeWorkspace(736)
   expect(await columns(page)).toBe(2)
   await expect(page.getByRole('link', {name: 'Practice', exact: true})).toBeVisible()
-  await page.setViewportSize({width: 735, height: 4000})
+  await resizeWorkspace(735)
   expect(await columns(page)).toBe(1)
   await expect(page.locator('header')).toHaveCSS('height', '56px')
   await expect(page.getByRole('button', {name: 'Menu', exact: true})).toBeVisible()
@@ -108,6 +115,7 @@ test('the workspace breaks at 870 and 735 without horizontal scrolling', async (
   await expect(page.locator('article')).toHaveCount(1)
   await expect(page.getByLabel('Code editor')).toHaveCount(1)
   await noHorizontalScroll(page)
+  await workspace.evaluate(element => element.style.removeProperty('width'))
   await page.setViewportSize({width: 320, height: 4000})
   expect(await columns(page)).toBe(1)
   await noHorizontalScroll(page)
