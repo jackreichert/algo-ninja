@@ -1,0 +1,9 @@
+{
+  "id": "97",
+  "slug": "block-reverse",
+  "title": "Block reverse",
+  "pattern": "linked list",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 10970
+}

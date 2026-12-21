@@ -1,0 +1,9 @@
+{
+  "id": "98",
+  "slug": "merge-lanes",
+  "title": "Merge lanes",
+  "pattern": "heap",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 10980
+}

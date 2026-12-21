@@ -2,6 +2,18 @@
 
 Count the separate wings of open floor in a rectangular floor plan.
 
+## What you are given
+
+`plan` is a list of strings. Each string is one row. Each character is one cell. Rows are not nested lists.
+
+`.` is open floor. `#` is a wall. No other character is a cell.
+
+A wing is a set of open cells that can reach each other. One step moves up, down, left, or right, and only onto open floor. You may not step through a wall or past the edge. Cells that touch only at a corner are not connected. Diagonal contact does not join a wing.
+
+An isolated open cell is a wing of its own. The result is how many wings there are. It is not the number of open cells, unless every open cell is isolated.
+
+Walls are not wings. A plan with no open cells has zero wings. That includes an empty plan, a plan whose rows are empty strings, and a plan made only of walls. Empty rows are valid when they all have the same length. They are not an error.
+
 ## Contract
 
 ```python
@@ -12,41 +24,55 @@ def count_open_wings(plan: list[str]) -> int:
 export function countOpenWings(plan) {}
 ```
 
-Each string in `plan` is a row. A `.` marks open floor and a `#` marks a wall.
+Return the number of wings.
 
-Two open cells belong to the same wing exactly when a path of open cells connects them. Each step must go up, down, left or right. Diagonal contact does not count. An isolated open cell forms a wing of its own.
-
-Return the number of wings. Return `0` for an empty plan, a plan of empty rows or a plan made entirely of walls.
-
-Raise `ValueError` if row lengths differ or any symbol is neither `.` nor `#`. Leave `plan` unchanged.
+Raise `ValueError` when row lengths differ or any character is not `.` or `#`. Leave `plan` unchanged.
 
 In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
 ```text
-.##
-.#.
-##.
+. # #
+. # .
+# # .
 ```
 
-The two open cells on the left form one wing and the two on the right form another. The middle column separates them, so the result is 2.
+The two open cells on the left share a side, so they are one wing. The two open cells on the right share a side, so they are another wing. The middle column is a wall. The result is 2, not 4.
 
 ```text
-.#
-#.
+. #
+# .
 ```
 
-The open cells meet only at a corner. The result is 2.
+The open cells meet only at a corner. The result is 2, not 1.
+
+```text
+. # .
+# . #
+. # .
+```
+
+Five open cells. Each pair that looks close meets only at a corner. The result is 5, not 1.
 
 ```python
 count_open_wings([".##", ".#.", "##."]) == 2
 count_open_wings([".#", "#."]) == 2
+count_open_wings([".#.", "#.#", ".#."]) == 5
 count_open_wings(["..."]) == 1
+count_open_wings(["....", "...."]) == 1
 count_open_wings(["###"]) == 0
+count_open_wings(["#"]) == 0
 count_open_wings([]) == 0
+count_open_wings(["", ""]) == 0
 count_open_wings(["."]) == 1
 ```
+
+`["..."]` is one row of open floor, one wing. Two full rows of open floor are still one wing, because each cell can step to a neighbor. `["", ""]` has two rows and no cells, so it has no wings.
+
+After `count_open_wings([".#", "#."])` the plan is still `[".#", "#."]`.
+
+`["..", "."]` raises because the rows have different lengths. `[".x"]` raises because `x` is not a cell.
 
 ## Constraints
 

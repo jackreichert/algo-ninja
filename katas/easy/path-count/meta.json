@@ -1,0 +1,9 @@
+{
+  "id": "154",
+  "slug": "path-count",
+  "title": "Path count",
+  "pattern": "dynamic programming",
+  "difficulty": "easy",
+  "minutes": 20,
+  "order": 11540
+}

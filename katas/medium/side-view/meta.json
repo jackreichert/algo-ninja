@@ -1,0 +1,9 @@
+{
+  "id": "132",
+  "slug": "side-view",
+  "title": "Side view",
+  "pattern": "tree bfs",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11320
+}

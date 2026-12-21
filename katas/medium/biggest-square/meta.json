@@ -1,0 +1,9 @@
+{
+  "id": "152",
+  "slug": "biggest-square",
+  "title": "Biggest square",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11520
+}

@@ -1,0 +1,9 @@
+{
+  "id": "138",
+  "slug": "digit-ways",
+  "title": "Digit ways",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11380
+}

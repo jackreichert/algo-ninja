@@ -1,0 +1,9 @@
+{
+  "id": "108",
+  "slug": "spiral-read",
+  "title": "Spiral read",
+  "pattern": "matrix",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11080
+}

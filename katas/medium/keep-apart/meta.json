@@ -1,0 +1,9 @@
+{
+  "id": "169",
+  "slug": "keep-apart",
+  "title": "Keep apart",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11690
+}

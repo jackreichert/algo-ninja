@@ -1,0 +1,9 @@
+{
+  "id": "170",
+  "slug": "fleet-time",
+  "title": "Fleet time",
+  "pattern": "stack",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11700
+}

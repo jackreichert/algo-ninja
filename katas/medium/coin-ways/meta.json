@@ -1,0 +1,9 @@
+{
+  "id": "123",
+  "slug": "coin-ways",
+  "title": "Coin ways",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11230
+}

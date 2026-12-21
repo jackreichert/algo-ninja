@@ -1,6 +1,18 @@
 # First unique
 
-Return the earliest character in `text` that occurs exactly once in the entire string.
+Return the earliest character in `text` that occurs exactly once in the whole string.
+
+## What you are counting
+
+Read the whole string before you choose. A character qualifies when its total count is exactly one. Among those, return the one that sits furthest left.
+
+This is not the first character that was new at the moment you reached it. In `"abacab"`, `a` is new when it first appears, and `b` is new when it first appears. Both appear again later, so neither qualifies. `c` appears once, so the result is `"c"`.
+
+Matching is case-sensitive. `A` and `a` are different characters. A space is a character. In `"  a "` the space occurs three times and `a` occurs once, so the result is `"a"`.
+
+Count characters the way a reader counts them. `😀` is one character. In JavaScript, the string's `.length` counts that emoji as two units. Do not use that count. `"a😀a"` returns `"😀"`.
+
+Return the character itself, as a one-character string. Return `None` in Python or `null` in JavaScript when no character occurs once, including when the string is empty.
 
 ## Contract
 
@@ -12,8 +24,6 @@ def first_unique(text: str) -> str | None:
 export function firstUnique(text) {}
 ```
 
-Matching is case-sensitive, and spaces count as characters. Return the character itself. If none qualifies, including when the string is empty, return `None` in Python or `null` in JavaScript.
-
 ## Examples
 
 ```python
@@ -21,9 +31,14 @@ first_unique("abacab") == "c"
 first_unique("aabb") is None
 first_unique("") is None
 first_unique("Aa") == "A"
+first_unique("aabbc") == "c"
+first_unique("x") == "x"
+first_unique("  a ") == "a"
+first_unique("zzy") == "y"
+first_unique("a😀a") == "😀"
 ```
 
-In `"abacab"`, both `a` and `b` repeat. In `"Aa"`, both characters qualify, so the earlier one wins.
+In `"Aa"`, both characters occur once, so the earlier one, `"A"`, wins. In `"aabb"`, every character occurs twice. In `"aabbc"` and `"zzy"`, the unique character is the last one.
 
 ## Constraints
 

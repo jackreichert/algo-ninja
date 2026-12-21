@@ -1,6 +1,16 @@
 # Letter path
 
-Return whether you can spell `word` on the board by moving between cells that share a side.
+Return whether `word` can be spelled by a path on the board.
+
+## What a path is
+
+The board is a grid of cells. Each inner list is one row, read left to right. The next list is the row below.
+
+Two cells share a side when one sits directly above, below, left, or right of the other. Cells that touch only at a corner do not share a side. A move cannot go diagonally.
+
+A path is a sequence of cells. Each step moves to a cell that shares a side with the current cell. A path cannot use the same cell twice.
+
+Each cell holds one character, and each step of the path matches one character of the word, in order. A Unicode code point is one character. Match it exactly. `A` is not `a`.
 
 ## Contract
 
@@ -12,24 +22,46 @@ def letter_path(board: list[list[str]], word: str) -> bool:
 export function letterPath(board, word) {}
 ```
 
-Start at any cell. Match one Unicode code point per cell in order, respecting case. Each move goes up, down, left or right. A path cannot use the same cell twice.
+You may start at any cell. Return `True` when some path spells `word`. Return `False` when none does.
 
-An empty word matches even on an empty board. A nonempty word cannot match a board with no cells.
+An empty word matches even on a board with no cells. You take no steps. A nonempty word cannot match a board with no cells.
 
-Raise `ValueError` if rows differ in length or any cell is not a single Unicode code point. Leave `board` unchanged.
+Raise `ValueError` when the rows have different lengths, or when any cell is not exactly one character. `BB` is two characters. Leave `board` unchanged.
 
-In JavaScript, throw `Error` for `ValueError`.
+In JavaScript, throw `Error` for `ValueError`. Return `true` or `false`.
 
 ## Examples
+
+```text
+A B
+C D
+```
 
 ```python
 letter_path([["A", "B"], ["C", "D"]], "ABD") is True
 letter_path([["A", "B"], ["C", "D"]], "ABC") is False
 letter_path([["A", "B"], ["C", "D"]], "ABA") is False
 letter_path([["A"]], "") is True
+letter_path([], "") is True
+letter_path([], "A") is False
 ```
 
-`ABD` walks right, then down. `ABC` would require a diagonal move from `B` to `C`. `ABA` would reuse `A`.
+`ABD` starts at `A`, steps right to `B`, then steps down to `D`. `ABC` would need a step from `B` to `C`. Those cells meet only at a corner. `ABA` would use the `A` cell twice.
+
+```text
+A B C
+D E F
+G H I
+```
+
+`ABEHI` is a path: `A` to `B` to `E` to `H` to `I`. `ABEHIA` is not. The only `A` was already used.
+
+```python
+letter_path([["A", "B", "C"], ["D", "E", "F"], ["G", "H", "I"]], "ABEHI") is True
+letter_path([["A", "B", "C"], ["D", "E", "F"], ["G", "H", "I"]], "ABEHIA") is False
+```
+
+`letter_path([["A", "BB"]], "A")` raises. `letter_path([["A", "B"], ["C"]], "A")` raises. The second board has a row of length 2 and a row of length 1.
 
 ## Constraints
 

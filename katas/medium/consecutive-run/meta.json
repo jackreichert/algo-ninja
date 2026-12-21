@@ -1,0 +1,9 @@
+{
+  "id": "179",
+  "slug": "consecutive-run",
+  "title": "Consecutive run",
+  "pattern": "hash map",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11790
+}

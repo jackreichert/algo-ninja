@@ -1,0 +1,9 @@
+{
+  "id": "134",
+  "slug": "fewest-jumps",
+  "title": "Fewest jumps",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11340
+}

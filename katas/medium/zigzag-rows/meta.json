@@ -1,0 +1,9 @@
+{
+  "id": "101",
+  "slug": "zigzag-rows",
+  "title": "Zigzag rows",
+  "pattern": "tree bfs",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11010
+}

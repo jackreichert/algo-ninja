@@ -1,0 +1,9 @@
+{
+  "id": "107",
+  "slug": "sealed-region",
+  "title": "Sealed region",
+  "pattern": "grid graph",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11070
+}

@@ -1,0 +1,9 @@
+{
+  "id": "180",
+  "slug": "band-sum",
+  "title": "Band sum",
+  "pattern": "hash map",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11800
+}

@@ -1,0 +1,9 @@
+{
+  "id": "117",
+  "slug": "choice-set",
+  "title": "Choice set",
+  "pattern": "backtracking",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11170
+}

@@ -1,0 +1,9 @@
+{
+  "id": "172",
+  "slug": "fair-shares",
+  "title": "Fair shares",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11720
+}

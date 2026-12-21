@@ -1,6 +1,35 @@
 # Relay cycle
 
-Determine whether a singly linked list contains a cycle reachable from its head.
+Determine whether a singly linked list contains a cycle you can reach from its head.
+
+## What a cycle is
+
+You do not build the node class. It is already in the sheet. Each node stores an integer and one link, `next`. The link is empty, or it is another node.
+
+Start at the head and follow `next`. A cycle means you reach a node you have already reached on that walk. The repeated thing is the node itself, not the integer stored in it.
+
+```text
+1 -> 2 -> 3 -> None          no cycle
+1 -> 1 -> 1 -> None          no cycle
+1 -> 1                       cycle, the node points at itself
+1 -> 2 -> back to 1          cycle
+```
+
+The second row is three different nodes that all store `1`. Same numbers are not a cycle. The third row is one node whose `next` is itself.
+
+The cycle does not have to include the head. This list cycles, because the last link returns to the node `2`:
+
+```text
+1 -> 2 -> 3 -> 4
+     ^         |
+     +---------+
+```
+
+Return `False` when the walk reaches an empty link, and when the head itself is empty. Return `True` when the walk repeats a node.
+
+Leave every node and every link unchanged. A check that finds a cycle must not break it.
+
+In JavaScript, use `null` for `None`.
 
 ## Contract
 
@@ -23,22 +52,13 @@ export class Relay {
 export function hasCycle(head) {}
 ```
 
-Return `True` if following `next` leads back to a previously reached node, including a node that points to itself. Different nodes may hold the same value.
-
-Return `False` if the list ends at `None` or the head is `None`. Leave all nodes and links unchanged.
-
-In JavaScript, use `null` for `None`.
-
 ## Examples
 
-```text
-1 -> 2 -> 3 -> None          False
-1 -> 2 -> 3 -> 2             True
-1 -> 1                       True
-None                         False
-```
+An empty head is `False`. One node whose `next` is empty is `False`. `1 -> 2 -> 3 -> None` is `False`. `1 -> 1 -> 1 -> None`, three different nodes, is `False`.
 
-Here the numbers label nodes. In the second row the last link points back to node `2`. The third row shows a self-link. Two distinct nodes both holding `1` followed by `None` would give `False`.
+One node that points at itself is `True`. `1 -> 2` with the second node pointing back at the first is `True`. The four-node picture above is `True`.
+
+Two nodes that both store `5` and point at each other are `True`. After the check, the first still points at the second, and the second still points at the first.
 
 ## Constraints
 

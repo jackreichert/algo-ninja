@@ -1,0 +1,9 @@
+{
+  "id": "104",
+  "slug": "wild-prefix",
+  "title": "Wild prefix",
+  "pattern": "trie",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11040
+}

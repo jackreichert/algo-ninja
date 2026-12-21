@@ -1,0 +1,9 @@
+{
+  "id": "124",
+  "slug": "sign-ways",
+  "title": "Sign ways",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11240
+}

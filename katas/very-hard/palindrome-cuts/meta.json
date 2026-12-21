@@ -1,0 +1,9 @@
+{
+  "id": "143",
+  "slug": "palindrome-cuts",
+  "title": "Palindrome cuts",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11430
+}

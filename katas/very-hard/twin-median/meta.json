@@ -1,0 +1,9 @@
+{
+  "id": "187",
+  "slug": "twin-median",
+  "title": "Twin median",
+  "pattern": "binary search",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11870
+}

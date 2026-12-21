@@ -1,0 +1,9 @@
+{
+  "id": "110",
+  "slug": "bridge-roads",
+  "title": "Bridge roads",
+  "pattern": "graph",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11100
+}

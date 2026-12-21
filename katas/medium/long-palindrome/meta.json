@@ -1,0 +1,9 @@
+{
+  "id": "141",
+  "slug": "long-palindrome",
+  "title": "Long palindrome",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11410
+}

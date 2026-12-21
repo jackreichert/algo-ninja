@@ -1,6 +1,18 @@
 # Ordered tree
 
-Decide whether a binary tree satisfies the strict ordering of a binary search tree.
+Decide whether a binary tree is strictly ordered. Strict means smaller on the left and larger on the right, with no equal values.
+
+## What you are given
+
+You do not build the tree. Each node stores an integer, a left link, and a right link. A link is empty, or it is another node.
+
+The root is the node you are handed. A missing root means there is no tree.
+
+A subtree is a child plus every node you reach by following links downward from that child.
+
+The order is about whole subtrees. It is not enough that each child sits on a legal side of its own parent. A value deep on the left still has to be smaller than every ancestor it sits under. A value deep on the right still has to be larger than every ancestor it sits under.
+
+Equal values are not ordered. A copy of a value anywhere in that node's subtree fails, including a child with the same value.
 
 ## Contract
 
@@ -24,24 +36,28 @@ export class Node {
 export function orderedTree(root) {}
 ```
 
-Return `True` if every node meets both conditions below and `False` otherwise.
+Return `True` when every node meets both rules below. Return `False` otherwise.
 
 - Every value in its left subtree is smaller than its value.
 - Every value in its right subtree is larger than its value.
 
-Duplicates violate the ordering. An empty tree is ordered. Leave the tree unchanged.
+An empty tree is ordered. A single node is ordered. Leave every node unchanged.
+
+In JavaScript, a missing root is `null`. Return booleans, not `null`.
 
 ## Examples
 
 ```text
-    8
-   / \
-  3   10
- / \    \
-1   6    14
+        8
+       / \
+      3   10
+     / \    \
+    1   6    14
+       / \
+      4   7
 ```
 
-The first tree returns `True`.
+This tree is ordered. 4 and 7 sit under 6, and all four of 1, 4, 6, and 7 are smaller than 8. 14 is larger than 10, and both are larger than 8.
 
 ```text
     5
@@ -51,9 +67,43 @@ The first tree returns `True`.
     3   6
 ```
 
-The second tree returns `False`. Both `4` and `3` are in the right subtree of `5`, yet both are smaller than `5`.
+This tree is not ordered. 4 is the right child of 5, but 4 is smaller than 5. 3 is also in that right subtree and is smaller than 5.
 
-A single node is ordered. A node with a child of the same value is not.
+Comparing a parent only with its own children is not the check. This tree fails even though each child is on a legal side of its parent:
+
+```text
+  5
+ /
+3
+ \
+  6
+```
+
+3 is smaller than 5, and 6 is larger than 3. 6 is still in the left subtree of 5, and 6 is not smaller than 5.
+
+The same kind of failure on the right:
+
+```text
+10
+ \
+  20
+ /
+15
+/
+9
+```
+
+20 is larger than 10, 15 is smaller than 20, and 9 is smaller than 15. 9 is still in the right subtree of 10, and 9 is not larger than 10.
+
+A child equal to its parent fails on either side. Both of these are unordered:
+
+```text
+  2          2
+ /            \
+2              2
+```
+
+The left drawing is a left child. The right drawing is a right child. A node `0` with left `-2` and right `2` is ordered. Negative values are ordinary integers. The right child `2` is larger than `0`. A right child equal to its parent would not be.
 
 ## Constraints
 

@@ -1,0 +1,9 @@
+{
+  "id": "109",
+  "slug": "alien-order",
+  "title": "Alien order",
+  "pattern": "topological sort",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11090
+}

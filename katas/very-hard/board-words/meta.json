@@ -1,0 +1,9 @@
+{
+  "id": "120",
+  "slug": "board-words",
+  "title": "Board words",
+  "pattern": "backtracking",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11200
+}

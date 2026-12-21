@@ -1,0 +1,9 @@
+{
+  "id": "115",
+  "slug": "roll-hash",
+  "title": "Roll hash",
+  "pattern": "string search",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11150
+}

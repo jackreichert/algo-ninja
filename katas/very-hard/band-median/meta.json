@@ -1,0 +1,9 @@
+{
+  "id": "114",
+  "slug": "band-median",
+  "title": "Band median",
+  "pattern": "heap",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11140
+}

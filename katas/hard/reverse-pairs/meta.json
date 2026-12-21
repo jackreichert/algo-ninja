@@ -1,0 +1,9 @@
+{
+  "id": "190",
+  "slug": "reverse-pairs",
+  "title": "Reverse pairs",
+  "pattern": "sorting",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11900
+}

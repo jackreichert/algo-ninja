@@ -1,0 +1,9 @@
+{
+  "id": "93",
+  "slug": "rotated-min",
+  "title": "Rotated minimum",
+  "pattern": "binary search",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 10930
+}

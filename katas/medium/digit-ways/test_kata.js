@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import path from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+import { loadKata } from "../../../dojo/load_kata.js";
+
+const kataDir = path.dirname(fileURLToPath(import.meta.url));
+const { digitWays } = await loadKata(kataDir);
+
+test("examples", () => {
+  assert.equal(digitWays("12"), 2);
+  assert.equal(digitWays("226"), 3);
+  assert.equal(digitWays("06"), 0);
+  assert.equal(digitWays(""), 1);
+});
+
+test("zero_and_twenty_seven", () => {
+  assert.equal(digitWays("10"), 1);
+  assert.equal(digitWays("27"), 1);
+  assert.equal(digitWays("0"), 0);
+});
+
+test("long_run_of_ones", () => {
+  assert.equal(digitWays("1".repeat(78)), 14472334024676221n);
+});

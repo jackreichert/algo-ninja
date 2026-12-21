@@ -1,0 +1,9 @@
+{
+  "id": "159",
+  "slug": "grid-fill",
+  "title": "Grid fill",
+  "pattern": "backtracking",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11590
+}

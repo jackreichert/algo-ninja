@@ -1,0 +1,9 @@
+{
+  "id": "149",
+  "slug": "chain-cost",
+  "title": "Chain cost",
+  "pattern": "dynamic programming",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11490
+}

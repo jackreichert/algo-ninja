@@ -1,0 +1,9 @@
+{
+  "id": "113",
+  "slug": "order-pick",
+  "title": "Order pick",
+  "pattern": "sorting",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11130
+}

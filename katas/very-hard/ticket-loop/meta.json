@@ -1,0 +1,9 @@
+{
+  "id": "163",
+  "slug": "ticket-loop",
+  "title": "Ticket loop",
+  "pattern": "graph",
+  "difficulty": "very-hard",
+  "minutes": 50,
+  "order": 11630
+}

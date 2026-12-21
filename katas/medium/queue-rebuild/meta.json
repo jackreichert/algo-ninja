@@ -1,0 +1,9 @@
+{
+  "id": "196",
+  "slug": "queue-rebuild",
+  "title": "Queue rebuild",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11960
+}

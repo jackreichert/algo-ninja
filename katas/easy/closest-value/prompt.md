@@ -1,6 +1,16 @@
 # Closest value
 
-Find the value in a binary search tree of distinct integers that is closest to a target.
+Find the stored integer closest to a target. The tree is a binary search tree of distinct integers.
+
+## What you are given
+
+You do not build the tree. Each node stores an integer, a left link, and a right link. A link is empty, or it is another node.
+
+The root is the node you are handed. A missing root means there is no tree.
+
+The tree is ordered by value. Every integer in a node's left subtree is smaller than that node's value. Every integer in its right subtree is larger. The subtree is the child you reach through that link, plus every node below that child. The rule covers every value down there, not only the child itself.
+
+Distance is the absolute difference between a stored integer and the target. `10` and `12` differ by 2. `-8` and `-5` differ by 3. Distance is not the number of links you walk.
 
 ## Contract
 
@@ -24,11 +34,13 @@ export class Node {
 export function closestValue(root, target) {}
 ```
 
-Return the stored integer with the smallest absolute difference from `target`. If two values tie, return the smaller one. Return `None` for an empty tree.
+Return the stored integer with the smallest distance to `target`. If two stored integers are equally far, return the smaller integer. An exact match has distance 0 and wins.
 
-At every node, all values in the left subtree are smaller and all values in the right subtree are larger than the node's value.
+Return `None` for an empty tree.
 
-In JavaScript, use `null` for `None`.
+The tie break is the smaller stored integer. It is not the node closer to the root. It is not the node you would visit last.
+
+In JavaScript, a missing root is `null`, and the function returns `null` for `None`.
 
 ## Examples
 
@@ -44,12 +56,31 @@ In JavaScript, use `null` for `None`.
 closest_value(root, 12) == 10
 closest_value(root, 7) == 6
 closest_value(root, 16) == 15
+closest_value(root, 6) == 6
 closest_value(None, 1) is None
 ```
 
-`12` is 2 away from 10 and 3 away from 15. `7` is 1 away from 6 and 3 away from 4 and 10.
+`12` is 2 away from 10 and 3 away from 15, so 10 wins. `7` is 1 away from 6 and 3 away from 4 and from 10. `16` is 1 away from 15 and 6 away from 22. A target that is already stored returns that integer.
 
-In a separate tree with only 10 and 14, both values are 2 away from `12`. The smaller value, 10, wins the tie.
+A tree that holds only 10 and 14, with 10 on the left of 14:
+
+```text
+  14
+ /
+10
+```
+
+Both values are 2 away from 12. The smaller value, 10, wins. The parent does not win a tie just by being the parent.
+
+```text
+ -8
+   \
+   -2
+```
+
+`-8` and `-2` are both 3 away from `-5`. The smaller value, `-8`, wins. `-2` is not the answer just because it sits lower in the tree.
+
+A single node `3` returns `3` for a target of `100`.
 
 ## Constraints
 

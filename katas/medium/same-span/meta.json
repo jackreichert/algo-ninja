@@ -1,0 +1,9 @@
+{
+  "id": "116",
+  "slug": "same-span",
+  "title": "Same span",
+  "pattern": "string search",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11160
+}

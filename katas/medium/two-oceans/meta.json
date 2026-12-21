@@ -1,0 +1,9 @@
+{
+  "id": "162",
+  "slug": "two-oceans",
+  "title": "Two oceans",
+  "pattern": "graph bfs",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11620
+}

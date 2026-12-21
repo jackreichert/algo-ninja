@@ -1,0 +1,9 @@
+{
+  "id": "173",
+  "slug": "gas-loop",
+  "title": "Gas loop",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11730
+}

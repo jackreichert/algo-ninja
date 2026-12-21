@@ -1,0 +1,9 @@
+{
+  "id": "90",
+  "slug": "sorted-pair",
+  "title": "Sorted pair",
+  "pattern": "two pointers",
+  "difficulty": "easy",
+  "minutes": 20,
+  "order": 10900
+}

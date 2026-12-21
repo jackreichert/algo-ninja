@@ -1,0 +1,9 @@
+{
+  "id": "189",
+  "slug": "range-sums",
+  "title": "Range sums",
+  "pattern": "binary indexed tree",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11890
+}

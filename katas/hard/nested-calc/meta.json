@@ -1,0 +1,9 @@
+{
+  "id": "165",
+  "slug": "nested-calc",
+  "title": "Nested calc",
+  "pattern": "stack",
+  "difficulty": "hard",
+  "minutes": 40,
+  "order": 11650
+}

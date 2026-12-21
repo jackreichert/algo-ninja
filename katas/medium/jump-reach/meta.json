@@ -1,0 +1,9 @@
+{
+  "id": "133",
+  "slug": "jump-reach",
+  "title": "Jump reach",
+  "pattern": "greedy",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11330
+}

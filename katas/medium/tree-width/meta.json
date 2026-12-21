@@ -1,0 +1,9 @@
+{
+  "id": "100",
+  "slug": "tree-width",
+  "title": "Tree width",
+  "pattern": "binary tree",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11000
+}

@@ -1,0 +1,9 @@
+{
+  "id": "111",
+  "slug": "friend-groups",
+  "title": "Friend groups",
+  "pattern": "graphs / union find",
+  "difficulty": "medium",
+  "minutes": 30,
+  "order": 11110
+}
