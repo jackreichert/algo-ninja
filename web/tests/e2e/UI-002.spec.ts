@@ -82,7 +82,7 @@ test('the last kata is the end of the catalog, not the last folder', async ({pag
   await page.setViewportSize({width: 1024, height: 900})
   await page.goto('./#' + last.slug)
   await expect(page.getByRole('heading', {level: 1, name: last.title})).toBeVisible()
-  await expect(page.getByText(`Kata ${last.id} of ${catalog.length}`)).toBeVisible()
+  await expect(page.getByText(`Kata ${String(catalog.length).padStart(2, '0')} of ${catalog.length}`)).toBeVisible()
   await expect(page.getByText('End of the course')).toBeVisible()
   await expect(page.getByRole('link', {name: /Next kata/})).toHaveCount(0)
   await expect(page.getByRole('link', {name: '← Previous'})).toHaveAttribute('href', '#' + beforeLast.slug)

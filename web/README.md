@@ -15,6 +15,10 @@ npm --prefix web run preview -- --port 4196 --strictPort
 
 Open [Practice](http://127.0.0.1:4196/algo-dojo/) and choose a kata with **Browse**. Edit the worksheet, press **Run tests** or Ctrl/Command + Enter, and inspect **Results** and **Console**. **Stop** interrupts a run. Changing the sheet or language cancels it. Kata 01 offers a separate **Logging demo** and **Run example** with custom arguments. Neither updates progress.
 
+**Editing** — Tab indents a selection or inserts spaces to the next stop. Shift+Tab outdents. Enter uses the active language (two spaces for JavaScript, four for Python). Ctrl+M switches Tab to focus navigation. Escape leaves the editor. Use Ctrl/Command+Z and Shift+Ctrl/Command+Z for undo and redo within a sheet. Switching worksheets resets undo history.
+
+Choose **Format** or Alt+Shift+F to format the entire draft. The dedicated same-origin worker loads Prettier for JS or Ruff WebAssembly for Python on demand. A first Python format downloads roughly 11 MB of uncompressed WASM. Syntax or worker errors keep the original draft. Changing drafts or editing cancels pending formatting. Formatting does not run tests or send source to a remote service. The browser needs to serve Vite worker modules and WASM under the configured base path.
+
 Visit [Drills](http://127.0.0.1:4196/algo-dojo/#/drills) for timed or untimed practice. A drill grade leaves practice solves alone. In [System design](http://127.0.0.1:4196/algo-dojo/#/system-design), open Notifications or Rate limiter and choose **Build design** to draw, review and export a diagram. Other questions open in the reader.
 
 ## Keep your work

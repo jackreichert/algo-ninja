@@ -1,5 +1,8 @@
-import {useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
+import {useEffect, useMemo, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 import type {Language} from '../../session'
+
+import {edit, highlight, widths, historyFor, moveHistory, record, type Edit} from './editing'
+import './editor.css'
 
 const languages = ['js', 'py'] as const
 const languageName: Record<Language, string> = {js: 'JavaScript', py: 'Python'}
@@ -59,6 +62,57 @@ export function Editor({
   children: ReactNode
 }) {
   const area = useRef<HTMLTextAreaElement>(null)
+  const history = useRef<ReturnType<typeof historyFor> | null>(null)
+  const sheet = useRef(draftKey)
+  // Reset when changing worksheets or restoring a stub. Never undo across drafts.
+  useLayoutEffect(() => {
+    if (sheet.current !== draftKey || history.current?.doc.toString() !== text) {
+      history.current = historyFor(text)
+      sheet.current = draftKey
+    }
+  }, [text, draftKey])
+
+  function change(next: Edit, separate: boolean) {
+    const node = area.current
+    if (!node || !history.current) return
+    if (separate) history.current = history.current.update({
+      selection: {anchor: node.selectionStart, head: node.selectionEnd},
+    }).state
+    history.current = record(history.current, next, separate)
+    if (next.text !== text) onText(next.text)
+    if (separate) showSelection(node, next)
+  }
+
+  function showSelection(node: HTMLTextAreaElement, next: Edit) {
+    if (node.value !== next.text) node.value = next.text
+    node.setSelectionRange(next.start, next.end)
+    const lines = next.text.slice(0, next.end).split('\n')
+    const style = getComputedStyle(node)
+    const lineHeight = parseFloat(style.lineHeight)
+    const bottom = lines.length * lineHeight + parseFloat(style.paddingTop)
+    if (bottom > node.scrollTop + node.clientHeight) node.scrollTop = bottom - node.clientHeight + 6
+    else if (bottom - lineHeight < node.scrollTop) node.scrollTop = Math.max(0, bottom - 2 * lineHeight)
+    if (lines[lines.length - 1].trim() === '') node.scrollLeft = 0
+  }
+
+  function travel(forward: boolean) {
+    const node = area.current
+    if (!node || !history.current) return
+    const next = moveHistory(history.current, forward)
+    if (next === history.current) return
+    history.current = next
+    const value = next.doc.toString()
+    onText(value)
+    showSelection(node, {text: value, start: next.selection.main.from, end: next.selection.main.to})
+  }
+
+  const mirror = useRef<HTMLPreElement>(null)
+  const numbers = useRef<HTMLPreElement>(null)
+  const tokens = useMemo(() => highlight(text, lang), [text, lang])
+  const [formatNote, setFormatNote] = useState('')
+  const formatTimer = useRef<number | undefined>(undefined)
+  const formatter = useRef<Worker | null>(null)
+  const [tabMoves, setTabMoves] = useState(false)
   const expandRef = useRef<HTMLButtonElement>(null)
   const languageRefs = useRef<Partial<Record<Language, HTMLButtonElement | null>>>({})
   const carets = useRef<Record<string, Caret>>({})
@@ -69,6 +123,57 @@ export function Editor({
   const action = busy ? 'Stop' : retry ? 'Retry' : 'Run tests'
   const mark = busy ? '■' : retry ? '↻' : '▶'
 
+  function syncScroll() {
+    const node = area.current
+    if (!node || !numbers.current || !mirror.current) return
+    mirror.current.scrollTop = numbers.current.scrollTop = node.scrollTop
+    mirror.current.scrollLeft = node.scrollLeft
+  }
+  useLayoutEffect(syncScroll, [text, draftKey, expanded])
+  useLayoutEffect(() => {
+    setFormatNote('')
+    return () => {
+      window.clearTimeout(formatTimer.current)
+      formatter.current?.terminate()
+      formatter.current = null
+    }
+  }, [text, draftKey, pageKey, busy])
+
+  function formatSheet() {
+    if (formatter.current || busy || !text.trim()) return
+    const node = area.current
+    if (!node) return
+    const unavailable = 'Formatter unavailable. Your code is unchanged.'
+    try {
+      const worker = new Worker(new URL('./formatter.worker.ts', import.meta.url), {type: 'module'})
+      formatter.current = worker
+      setFormatNote('Formatting…')
+      formatTimer.current = window.setTimeout(() => finish(unavailable), 20000)
+      function finish(message: string) {
+        if (formatter.current !== worker) return false
+        window.clearTimeout(formatTimer.current)
+        worker.terminate()
+        formatter.current = null
+        setFormatNote(message)
+        return true
+      }
+      worker.onerror = () => finish(unavailable)
+      worker.onmessage = ({data}) => {
+        if (!finish(data.error ?? '') || data.error || node.value !== text) return
+        if (data.text === text) { setFormatNote('Already formatted.'); return }
+        const caret = Math.min(node.selectionStart, data.text.length)
+        node.focus({preventScroll: true})
+        change({text: data.text, start: caret, end: caret}, true)
+      }
+      worker.postMessage({lang, text})
+    } catch {
+      window.clearTimeout(formatTimer.current)
+      formatter.current?.terminate()
+      formatter.current = null
+      setFormatNote(unavailable)
+    }
+  }
+
   function saveCaret() {
     const node = area.current
     if (!node) return
@@ -78,7 +183,7 @@ export function Editor({
   // The value swap resets the caret. Put the saved position back before paint, then again
   // after browsers that clear scroll once the new value is committed.
   useLayoutEffect(() => { restoreCaret(area.current, carets.current[draftKey]) }, [draftKey])
-  useEffect(() => { restoreCaret(area.current, carets.current[draftKey]) }, [draftKey])
+  useEffect(() => { restoreCaret(area.current, carets.current[draftKey]); syncScroll() }, [draftKey])
   useEffect(() => { setExpanded(false) }, [pageKey])
   // WebKit can leave activeElement on body after the runner frame is removed, even when
   // document.hasFocus() is still true. Playwright then reports the run button inactive.
@@ -119,10 +224,37 @@ export function Editor({
   }
 
   function onEditorKey(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.nativeEvent.isComposing) return
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && ['z', 'y'].includes(event.key.toLowerCase())) {
+      event.preventDefault()
+      travel(event.shiftKey || event.key.toLowerCase() === 'y')
+      return
+    }
+    if (event.ctrlKey && event.key.toLowerCase() === 'm') {
+      event.preventDefault()
+      setTabMoves(value => !value)
+      return
+    }
+    if (event.altKey && event.shiftKey && event.code === "KeyF") {
+      event.preventDefault()
+      formatSheet()
+      return
+    }
     if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
       event.preventDefault()
       onRun()
       return
+    }
+    if (event.key === 'Tab' && tabMoves) return
+    if (!event.metaKey && !event.ctrlKey && !event.altKey &&
+        ['Tab', 'Enter', 'Backspace', '(', '[', '{', ')', ']', '}'].includes(event.key)) {
+      const node = event.currentTarget
+      const next = edit(lang, node.value, node.selectionStart, node.selectionEnd, event.key, event.shiftKey)
+      if (next) {
+        event.preventDefault()
+        change(next, true)
+        return
+      }
     }
     if (event.key !== 'Escape') return
     event.preventDefault()
@@ -170,17 +302,34 @@ export function Editor({
           onClick={() => setExpanded(value => !value)}>{expanded ? 'Exit' : 'Expand'}</button>
       </div>
     </nav>
-    <div className="file">{fileLabel} <span>Editable</span></div>
-    <textarea
-      ref={area}
-      aria-label="Code editor"
-      spellCheck={false}
-      autoCapitalize="off"
-      autoCorrect="off"
-      value={text}
-      onBlur={saveCaret}
-      onKeyDown={onEditorKey}
-      onChange={event => onText(event.target.value)} />
+    <div className="file">{fileLabel}
+      <span className="editor-help" id="editor-help">{tabMoves ? 'Tab moves focus' : widths[lang] + ' spaces'} · Ctrl+M toggles Tab · Esc exits</span>
+      <button type="button" className="format" title="Format code (Alt+Shift+F)"
+        disabled={busy || !text.trim() || formatNote === 'Formatting…'} onClick={formatSheet}>Format</button>
+    </div>
+    {formatNote && <p className="format-note" aria-live="polite">{formatNote}</p>}
+    <div className="source" data-lang={lang}>
+      <pre ref={numbers} aria-hidden="true" className="numbers">{text.split('\n').map((_,i) => i+1).join('\n')}</pre>
+      <pre ref={mirror} aria-hidden="true" className="syntax">{tokens.map(token =>
+        <span key={token.start} className={token.style}>{token.text}</span>)}{'\n'}</pre>
+      <textarea
+        wrap="off"
+        aria-describedby="editor-help"
+        onScroll={syncScroll}
+        aria-keyshortcuts="Control+M Alt+Shift+F Control+Enter Meta+Enter Escape"
+        ref={area}
+        aria-label="Code editor"
+        spellCheck={false}
+        autoCapitalize="off"
+        autoCorrect="off"
+        value={text}
+        onBlur={saveCaret}
+        onKeyDown={onEditorKey}
+        onChange={event => {
+          const {value, selectionStart, selectionEnd} = event.currentTarget
+          change({text: value, start: selectionStart, end: selectionEnd}, false)
+        }} />
+    </div>
     <div className="actions">
       <span>
         {notice}

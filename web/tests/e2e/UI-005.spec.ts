@@ -98,6 +98,11 @@ async function expectFocusRing(locator: Locator) {
 async function tabTo(page: Page, locator: Locator) {
   for (let step = 0; step < 40; step += 1) {
     if (await locator.evaluate(el => el === document.activeElement)) return
+    const editor = page.getByLabel('Code editor')
+    if (await editor.evaluateAll(nodes => nodes.includes(document.activeElement as HTMLElement)) &&
+        !(await page.locator('#editor-help').innerText()).includes('moves focus')) {
+      await page.keyboard.press('Control+m')
+    }
     await page.keyboard.press('Tab')
   }
   await expect(locator).toBeFocused()

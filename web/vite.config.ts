@@ -16,6 +16,7 @@ const hash = createHash('sha256').update(controller).digest('base64')
 
 export default defineConfig({
   base: '/algo-dojo/',
+  worker: {format: 'es'},
   // The exercise file lives beside the course, outside this package root.
   server: {fs: {allow: ['.', '..']}},
   build: {

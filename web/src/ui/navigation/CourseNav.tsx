@@ -25,8 +25,8 @@ export function CourseNav({kata, onPick, languageMark}: {
 
   function open() {
     dialog.current?.showModal()
-    // showModal moves focus on its own; the search field is the first stop.
-    window.setTimeout(() => search.current?.focus(), 0)
+    // Focus synchronously so a delayed callback cannot steal the first Tab.
+    search.current?.focus()
   }
 
   function onClose() {
