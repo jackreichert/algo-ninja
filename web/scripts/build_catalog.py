@@ -161,14 +161,16 @@ def publish_guides(katas, guide_dir: Path, media_dir: Path) -> None:
     """
     _check_parser()
     walks = [(kata.path / "walkthrough.md").read_text(encoding="utf8") for kata in katas]
-    lessons = _linked_lessons(walks)
+    studies = [(kata.path / "lesson.md").read_text(encoding="utf8") for kata in katas]
+    lessons = _linked_lessons(walks + studies)
     payload = {
         "lessons": lessons,
         "katas": [{
             "slug": kata.slug,
             "hints": (kata.path / "hints.md").read_text(encoding="utf8"),
             "walkthrough": walk,
-        } for kata, walk in zip(katas, walks)],
+            "study": study,
+        } for kata, walk, study in zip(katas, walks, studies)],
     }
     parsed = _extract(payload)
     blob = json.dumps(parsed)
@@ -177,7 +179,7 @@ def publish_guides(katas, guide_dir: Path, media_dir: Path) -> None:
     by_slug = {item["slug"]: item for item in parsed["katas"]}
     if set(by_slug) != {kata.slug for kata in katas}:
         raise ValueError("guide extract did not cover the catalog")
-    for kata, walk in zip(katas, walks):
+    for kata, walk, study in zip(katas, walks, studies):
         item = by_slug[kata.slug]
         hints = (kata.path / "hints.md").read_text(encoding="utf8")
         if item["hints"] != split_hints(hints) or item["followups"] != extract_followups(walk):
@@ -208,6 +210,10 @@ def publish_guides(katas, guide_dir: Path, media_dir: Path) -> None:
             encoding="utf8",
         )
         (guide_dir / f"{kata.slug}.lesson.json").write_text(
+            json.dumps({"markdown": item["study"]}, ensure_ascii=False) + "\n",
+            encoding="utf8",
+        )
+        (guide_dir / f"{kata.slug}.walkthrough.json").write_text(
             json.dumps({"markdown": item["lesson"]}, ensure_ascii=False) + "\n",
             encoding="utf8",
         )

@@ -47,9 +47,14 @@ export function loadGuide(slug: string): Promise<GuideText> {
   return pending
 }
 
+export function loadKataLesson(slug: string) {
+  if (!SLUG.test(slug)) return Promise.reject(new Error('unsafe lesson'))
+  return loadMarkdown(`guide/${slug}.lesson.json`, `study:${slug}`)
+}
+
 export function loadWalkthrough(slug: string): Promise<string> {
   if (!SLUG.test(slug)) return Promise.reject(new Error('unsafe slug'))
-  return loadMarkdown(`guide/${slug}.lesson.json`, `walk:${slug}`)
+  return loadMarkdown(`guide/${slug}.walkthrough.json`, `walk:${slug}`)
 }
 
 export function loadLesson(name: string): Promise<string> {

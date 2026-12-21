@@ -35,8 +35,11 @@ test('a pass shows follow-ups and leaves the walkthrough closed', async ({page})
   await page.reload()
   await expect(followups).toBeVisible()
   await expect(page.locator('[data-walkthrough]')).toHaveCount(0)
-  await page.getByRole('button', {name: 'Lesson', exact: true}).click()
+  await page.getByRole('button', {name: 'Walkthrough', exact: true}).click()
   await expect(page.locator('[data-walkthrough]')).toBeVisible()
+  await page.getByRole('button', {name: 'Lesson', exact: true}).click()
+  await expect(page.locator('[data-study]')).toBeVisible()
+  await expect(page.locator('[data-walkthrough]')).toHaveCount(0)
 })
 
 test('a sort lesson opens its local animation under the site prefix', async ({page}) => {
@@ -46,7 +49,7 @@ test('a sort lesson opens its local animation under the site prefix', async ({pa
     await expect(page.locator('[data-hint]')).toHaveCount(count)
   }
   await expect(page.locator('[data-walkthrough]')).toHaveCount(0)
-  await page.getByRole('button', {name: 'Lesson', exact: true}).click()
+  await page.getByRole('button', {name: 'Walkthrough', exact: true}).click()
   const image = page.locator('[data-walkthrough] img')
   await expect(image).toHaveAttribute('src', /\/algo-dojo\/media\/bubble-sort\/sort\.gif$/)
   await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)

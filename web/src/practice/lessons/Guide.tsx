@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react'
-import {lessonTitle, loadGuide, loadLesson, loadWalkthrough, type GuideText} from './course'
+import {lessonTitle, loadGuide, loadKataLesson, loadLesson, loadWalkthrough, type GuideText} from './course'
 import {Markdown} from './markdown'
 
 export function Guide({
@@ -16,6 +16,8 @@ export function Guide({
   onReveal: () => void
 }) {
   const [guide, setGuide] = useState<GuideText | null>(null)
+  const [isStudy, setIsStudy] = useState(false)
+  const request = useRef(0)
   const [walkthrough, setWalkthrough] = useState<string | null>(null)
   const [shared, setShared] = useState<string | null>(null)
   const [hintError, setHintError] = useState('')
@@ -69,12 +71,18 @@ export function Guide({
     })
   }
 
-  function onLesson() {
+  function onLesson(study: boolean) {
+    const current = ++request.current
     if (lessonRoute) location.hash = `#${slug}`
     setLessonError('')
-    loadWalkthrough(slug).then(next => {
+    setWalkthrough(null)
+    const load = study ? loadKataLesson : loadWalkthrough
+    load(slug).then(next => {
+      if (request.current !== current) return
+      setIsStudy(study)
       setWalkthrough(next)
     }, () => {
+      if (request.current !== current) return
       setWalkthrough(null)
       setLessonError('The lesson could not be loaded.')
     })
@@ -93,7 +101,7 @@ export function Guide({
       <h2>Follow-ups</h2>
       <Markdown source={followups} />
     </section>}
-    {showWalkthrough && <section aria-label="Lesson" data-walkthrough>
+    {showWalkthrough && <section aria-label={isStudy ? 'Lesson' : 'Walkthrough'} data-study={isStudy || undefined} data-walkthrough={!isStudy || undefined}>
       <Markdown source={walkthrough} />
     </section>}
     {lessonRoute && shared && <article aria-label={lessonTitle(shared)} data-lesson={lessonRoute}>
@@ -107,7 +115,10 @@ export function Guide({
         {hintError && <span role="alert">{hintError}</span>}
       </span>
       <span data-slot="lesson">
-        {lessonReady && <button type="button" onClick={onLesson}>Lesson</button>}
+        {lessonReady && <>
+          <button type="button" onClick={() => onLesson(true)}>Lesson</button>
+          <button type="button" onClick={() => onLesson(false)}>Walkthrough</button>
+        </>}
         {lessonError && <span role="alert">{lessonError}</span>}
       </span>
     </div>

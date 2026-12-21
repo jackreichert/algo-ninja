@@ -39,7 +39,7 @@ export function rewriteCourseMarkdown(markdown: string, slug: string, lessons: R
   })
 }
 
-export type KataSource = {slug: string, hints: string, walkthrough: string}
+export type KataSource = {slug: string, hints: string, walkthrough: string, study?: string}
 
 export function extractCourse(input: {lessons: Record<string, string>, katas: KataSource[]}) {
   const names = new Set(Object.keys(input.lessons))
@@ -57,6 +57,7 @@ export function extractCourse(input: {lessons: Record<string, string>, katas: Ka
       hints: splitHints(kata.hints),
       followups,
       followupsMarkdown: rewriteCourseMarkdown(followups, kata.slug, names),
+      study: rewriteCourseMarkdown(kata.study ?? "", kata.slug, names),
       lesson: rewriteCourseMarkdown(kata.walkthrough, kata.slug, names),
     }
   })
