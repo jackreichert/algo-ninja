@@ -175,3 +175,20 @@ test('resizing keeps the same prompt and editor mounted', async ({page}) => {
     await noHorizontalScroll(page)
   }
 })
+
+test('wide screens keep the workspace at 80% and give extra room to the editor', async ({page}) => {
+  await page.setViewportSize({width: 1920, height: 2400})
+  await page.goto('./')
+  await expect(page.getByLabel('Code editor')).toBeVisible()
+  const widths = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    workspace: document.querySelector('.workspace')!.getBoundingClientRect().width,
+    prompt: document.querySelector('article')!.getBoundingClientRect().width,
+    rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
+  }))
+  expect(Math.abs(widths.workspace - widths.viewport * 0.8)).toBeLessThan(1)
+  expect(widths.prompt).toBeCloseTo(36 * widths.rem, 0)
+  const editor = await page.locator('.desk').boundingBox()
+  expect(editor!.width).toBeGreaterThan(widths.workspace / 2)
+  await noHorizontalScroll(page)
+})
