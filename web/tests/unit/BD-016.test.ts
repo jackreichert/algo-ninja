@@ -1,6 +1,8 @@
 import {readFileSync} from 'node:fs'
 import {expect, test} from 'vitest'
 import {
+  argumentsJson,
+  entryNames,
   exampleBlock,
   exampleSpec,
   firstArgumentText,
@@ -110,4 +112,22 @@ test('an example request is not a suite request', () => {
   expect(py).not.toMatch(/\$\{args/)
   expect(py).not.toMatch(/source\s*\+/)
   expect(worker).not.toMatch(/source\s*\+/)
+})
+
+test('every supported kata supplies runnable published inputs for both languages', () => {
+  const catalog = JSON.parse(readFileSync('src/generated.json', 'utf8'))
+  for (const kata of catalog) {
+    const block = exampleBlock(kata)
+    if (!block.enabled) continue
+    const names = entryNames(block.spec)
+    for (const lang of ['js', 'py'] as const) {
+      const cases = publishedCases(kata.prompt, lang, kata.literalCases)
+      expect(cases.length, kata.slug).toBeGreaterThan(0)
+      for (const item of cases) {
+        const text = argumentsJson(item.input ?? '', names)
+        expect(text, kata.slug).not.toBeNull()
+        expect(parseExampleArgs(text!, block.spec).ok, kata.slug).toBe(true)
+      }
+    }
+  }
 })

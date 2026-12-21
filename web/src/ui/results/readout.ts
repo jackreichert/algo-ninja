@@ -45,7 +45,10 @@ export function publishedCases(prompt: string, lang: Language, literals?: Publis
     // makes page-wide text queries match twice.
     if (code) cases.push({prose: true})
   })
-  if (literals?.length && !cases.some(item => item.input)) return literals
+  if (literals?.length) {
+    const calls = cases.filter(item => item.input)
+    return calls.length ? calls : literals
+  }
   if (cases.length) return cases
   if (prose.length) return [{prose: true}]
   return []
