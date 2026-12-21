@@ -109,12 +109,28 @@ export async function runSuite(suite, register, sheet, source, setId) {
       return source;
     },
   };
-  register((id, run) => cases.push({ id, run }), assertions, sheet, editorFS);
+  let checks;
+  let current;
+  const tracked = {
+    ...assertions,
+    published(index, check) {
+      current = {index, passed: false};
+      checks.push(current);
+      check();
+      current.passed = true;
+    },
+    capture(value) {
+      current.actual = preview([value]).slice(0, 512);
+      return value;
+    },
+  };
+  register((id, run) => cases.push({ id, run }), tracked, sheet, editorFS);
   if (cases.length !== suite.names.length || cases.some(({ id }, i) => id !== suite.names[i])) {
     throw new Error("Unexpected JavaScript test registrations");
   }
   const results = [];
   for (const { id, run } of cases) {
+    checks = [];
     setId(id);
     try {
       await run();
@@ -122,6 +138,7 @@ export async function runSuite(suite, register, sheet, source, setId) {
     } catch (error) {
       results.push({ id, passed: false, error: String(error).slice(0, 1024) });
     } finally {
+      if (checks.length) results[results.length - 1].checks = checks;
       setId(undefined);
     }
   }

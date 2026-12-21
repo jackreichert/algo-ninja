@@ -84,3 +84,38 @@ export function adaptJavaScript(tests) {
   }
   return { names, exports, body };
 }
+
+
+// Wrap only direct equality checks with literal inputs from the published examples.
+// An exception still ends the test, leaving subsequent checks unreported.
+export function linkExamples(suite, entry, examples) {
+  const lookup = new Map(examples.map(({input}, index) => [
+    JSON.stringify(JSON.parse("[" + input.slice(input.indexOf("(") + 1, -1) + "]")), index,
+  ]));
+  const source = suite.body;
+  const code = node => source.slice(node.start, node.end);
+  const edits = [];
+  for (const statement of parseAst(source).body) {
+    const test = statement.expression;
+    if (test?.callee?.name !== "test") continue;
+    for (const item of test.arguments[1].body.body ?? []) {
+      const check = item.expression;
+      if (check?.callee?.object?.name !== "assert" ||
+          !["equal", "deepEqual"].includes(check.callee.property.name)) continue;
+      const call = check.arguments[0];
+      if (call?.callee?.name !== entry) continue;
+      let args;
+      try { args = call.arguments.map(arg => JSON.parse(code(arg))); }
+      catch { continue; }
+      const index = lookup.get(JSON.stringify(args));
+      if (index === undefined) continue;
+      edits.push([check.start, check.end,
+        "assert.published(" + index + ", () => " + source.slice(check.start, call.start) +
+        "assert.capture(" + code(call) + ")" + source.slice(call.end, check.end) + ")"]);
+    }
+  }
+  for (const [start, end, value] of edits.reverse()) {
+    suite.body = suite.body.slice(0, start) + value + suite.body.slice(end);
+  }
+  return suite;
+}

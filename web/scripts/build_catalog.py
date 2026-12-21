@@ -10,8 +10,8 @@ from pathlib import Path
 WEB = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WEB / "scripts"))
 sys.path.insert(0, str(WEB.parent))
-from js_catalog import js_suites
-from py_catalog import py_ids
+from js_catalog import js_suites, link_js_examples
+from py_catalog import py_ids, link_examples
 
 from dojo.catalog import KATAS, validate
 from dojo.catalog_export import export_catalog
@@ -136,7 +136,12 @@ def assemble(katas):
             examples = literal_cases(item["prompt"], spec)
             if examples:
                 item["literalCases"] = examples
+                item["py"]["tests"] = link_examples(item["py"]["tests"], spec["entries"]["py"], examples)
         catalog.append(item)
+    linked = link_js_examples(catalog)
+    for item in catalog:
+        if item["id"] in linked:
+            item["js"]["tests"] = linked[item["id"]]
     display = export_catalog(katas)
     payload = json.dumps(catalog)
     if MARKER in display or MARKER in payload:

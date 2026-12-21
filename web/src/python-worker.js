@@ -90,6 +90,24 @@ sys.path.insert(0, "/kata")
   try {
     ids = py.runPython(`
 import test_kata
+from contextlib import contextmanager
+import json, reprlib
+_checks = []
+
+@contextmanager
+def _dojo_case(index):
+    row = dict(index=index, passed=False)
+    _checks.append(row)
+    def capture(value):
+        try:
+            row["actual"] = reprlib.repr(value)[:512]
+        except Exception:
+            row["actual"] = "[Unprintable]"
+        return value
+    yield capture
+    row["passed"] = True
+
+test_kata._dojo_case = _dojo_case
 cases = {name: fn for name, fn in vars(test_kata).items()
          if name.startswith("test_") and callable(fn)}
 
@@ -116,14 +134,19 @@ list(cases)
   return ids.map(id => {
     testId = id
     py.globals.set('test_name', id)
+    py.runPython('_checks.clear()')
+    let result
     try {
       py.runPython('getattr(test_kata, test_name)()')
-      return { id, passed: true }
+      result = { id, passed: true }
     } catch (error) {
       const kind = error.type === 'AssertionError' ? 'Assertion failed' : 'Runtime error'
       emit('stderr', error.message, id)
-      return { id, passed: false, error: kind + ': ' + error.message.slice(-1000) }
+      result = { id, passed: false, error: kind + ': ' + error.message.slice(-1000) }
     }
+    const checks = JSON.parse(py.runPython('json.dumps(_checks)'))
+    if (checks.length) result.checks = checks
+    return result
   })
 }
 

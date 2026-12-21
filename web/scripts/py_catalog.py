@@ -41,3 +41,34 @@ def py_ids(tests: str) -> list[str]:
     if not names:
         raise ValueError("No Python tests found")
     return names
+
+
+def link_examples(tests, entry, examples):
+    """Annotate direct public checks only, preserving assert and early exits."""
+    import json
+    lookup = {case["input"].partition("(")[2][:-1]: i for i, case in enumerate(examples)}
+    tree = ast.parse(tests)
+    for fn in tree.body:
+        if not isinstance(fn, ast.FunctionDef) or not fn.name.startswith("test_"):
+            continue
+        for pos, stmt in enumerate(fn.body):
+            if not isinstance(stmt, ast.Assert) or not isinstance(stmt.test, ast.Compare):
+                continue
+            expr = stmt.test
+            call = expr.left
+            if (len(expr.ops) != 1 or not isinstance(expr.ops[0], (ast.Eq, ast.Is))
+                    or not isinstance(call, ast.Call) or not isinstance(call.func, ast.Name)
+                    or call.func.id != entry or call.keywords):
+                continue
+            try:
+                key = ", ".join(json.dumps(ast.literal_eval(arg), ensure_ascii=False, allow_nan=False)
+                                for arg in call.args)
+            except (ValueError, TypeError):
+                continue
+            if key not in lookup:
+                continue
+            wrapper = ast.parse(f"with _dojo_case({lookup[key]}) as _capture: pass").body[0]
+            expr.left = ast.Call(func=ast.Name(id="_capture", ctx=ast.Load()), args=[call], keywords=[])
+            wrapper.body = [stmt]
+            fn.body[pos] = wrapper
+    return ast.unparse(ast.fix_missing_locations(tree)) + "\n"
