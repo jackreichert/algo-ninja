@@ -32,6 +32,11 @@ Return the new list. An empty input returns a new empty list.
 
 ## Examples
 
+```python
+selection_sort([5, 1, 4, 2]) == [1, 2, 4, 5]
+selection_sort([3, 3, 1]) == [1, 3, 3]
+```
+
 `[5, 1, 4, 2]` returns `[1, 2, 4, 5]`. The list you passed is still `[5, 1, 4, 2]`.
 
 `[3, 3, 1]` returns `[1, 3, 3]`. Both `3`s stay.

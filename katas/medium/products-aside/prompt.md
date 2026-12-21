@@ -30,6 +30,14 @@ Return the new list of products.
 
 ## Examples
 
+```python
+products_aside([1, 2, 3, 4]) == [24, 12, 8, 6]
+products_aside([0, 1, 2]) == [2, 0, 0]
+products_aside([0, 0, 2]) == [0, 0, 0]
+products_aside([]) == []
+products_aside([7]) == [1]
+```
+
 `[1, 2, 3, 4]` gives `[24, 12, 8, 6]`.
 
 - Index 0 skips `1` and multiplies `2 * 3 * 4`.

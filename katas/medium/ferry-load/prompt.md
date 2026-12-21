@@ -39,6 +39,10 @@ Return the minimum limit as an integer.
 
 ## Examples
 
+```python
+ferry_load([1, 2, 3, 4, 5], 3) == 6
+```
+
 `ferry_load([1, 2, 3, 4, 5], 3)` is `6`. One schedule is `[1, 2, 3]`, then `[4]`, then `[5]`. Limit `5` needs four days: `[1, 2]`, `[3]`, `[4]`, `[5]`.
 
 `ferry_load([1, 2, 3, 4, 5], 1)` is `15`, the total.

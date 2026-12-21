@@ -32,6 +32,12 @@ Return the new schedule.
 
 ## Examples
 
+```python
+splice_block([(1, 4), (8, 10)], (3, 9)) == [(1, 10)]
+splice_block([(1, 2), (5, 6)], (9, 10)) == [(1, 2), (5, 6), (9, 10)]
+splice_block([], (1, 2)) == [(1, 2)]
+```
+
 ```text
 1  2  3  4  5  6  7  8  9  10
 [-----------]

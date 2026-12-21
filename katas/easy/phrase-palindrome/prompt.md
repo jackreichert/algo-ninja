@@ -26,6 +26,13 @@ Return true for a palindrome and false otherwise. Python uses `True` and `False`
 
 ## Examples
 
+```python
+phrase_palindrome("A man, a plan, a canal: Panama") is True
+phrase_palindrome("race a car") is False
+phrase_palindrome("") is True
+phrase_palindrome("0P") is False
+```
+
 `"A man, a plan, a canal: Panama"` keeps the letters `amanaplanacanalpanama`. The comma, the colon, and the spaces are skipped. The capitals match the same letters in lowercase. That string reads the same backward. The result is true.
 
 `"race a car"` keeps `r, a, c, e, a, c, a, r`. From the back, the fourth character is `a`. From the front, the fourth is `e`. They differ. The result is false.

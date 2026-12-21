@@ -30,6 +30,15 @@ Return the total water. Return `0` for an empty row.
 
 ## Examples
 
+```python
+caught_rain([2, 0, 1, 0, 3]) == 5
+caught_rain([3, 0, 0, 3]) == 6
+caught_rain([1, 2, 3]) == 0
+caught_rain([1, 0, 4, 0, 2]) == 3
+caught_rain([2, 0, 3, 0, 4, 0, 2]) == 7
+caught_rain([2, 3, 0, 4, 0, 0, 2]) == 7
+```
+
 ```text
 index:  0 1 2 3 4
 height: 2 0 1 0 3

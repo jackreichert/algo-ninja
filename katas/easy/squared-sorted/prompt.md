@@ -28,6 +28,12 @@ You may rely on the input already being nondecreasing.
 
 ## Examples
 
+```python
+squared_sorted([-4, -1, 0, 3, 10]) == [0, 1, 9, 16, 100]
+squared_sorted([-7, -3, 2, 3, 11]) == [4, 9, 9, 49, 121]
+squared_sorted([]) == []
+```
+
 `[-4, -1, 0, 3, 10]` squares to `16, 1, 0, 9, 100` in input order. Nondecreasing order is `[0, 1, 9, 16, 100]`.
 
 `[-7, -3, 2, 3, 11]` squares to `49, 9, 4, 9, 121`. Both `-3` and `3` contribute a `9`. The result is `[4, 9, 9, 49, 121]`.

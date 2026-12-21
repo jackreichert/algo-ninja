@@ -28,6 +28,13 @@ Return true when `sequence` is a subsequence of `values`. Otherwise return false
 
 ## Examples
 
+```python
+contains_subsequence([5, 1, 22, 25, 6, -1, 8, 10], [1, 6, -1, 10]) is True
+contains_subsequence([5, 1, 22, 25, 6, -1, 8, 10], [1, 6, 10, -1]) is False
+contains_subsequence([1, 2, 3], []) is True
+contains_subsequence([], [1]) is False
+```
+
 `values` is `[5, 1, 22, 25, 6, -1, 8, 10]`.
 
 `[1, 6, -1, 10]` is true. One way to choose positions is the `1`, then the later `6`, then the later `-1`, then the later `10`. The `5`, `22`, `25`, and `8` are skipped. Each chosen position is to the right of the one before it.

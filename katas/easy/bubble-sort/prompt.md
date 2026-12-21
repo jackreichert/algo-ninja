@@ -30,6 +30,11 @@ Return the new list. An empty input returns a new empty list.
 
 ## Examples
 
+```python
+bubble_sort([5, 1, 4, 2]) == [1, 2, 4, 5]
+bubble_sort([]) == []
+```
+
 `[5, 1, 4, 2]` returns `[1, 2, 4, 5]`. The list you passed is still `[5, 1, 4, 2]`.
 
 `[]` returns a new `[]`. `[1]` returns a new `[1]`.

@@ -32,6 +32,11 @@ Return the new list. An empty input returns a new empty list.
 
 ## Examples
 
+```python
+merge_sort([5, 1, 4, 2, 3]) == [1, 2, 3, 4, 5]
+merge_sort([2, 2, 1]) == [1, 2, 2]
+```
+
 `[5, 1, 4, 2, 3]` returns `[1, 2, 3, 4, 5]`. The list you passed is still `[5, 1, 4, 2, 3]`.
 
 `[2, 2, 1]` returns `[1, 2, 2]`. Both `2`s stay.

@@ -26,6 +26,12 @@ Return the ID that occurs once.
 
 ## Examples
 
+```python
+lone_signal([7, 3, 5, 3, 7]) == 5
+lone_signal([4]) == 4
+lone_signal([0, 0, 8]) == 8
+```
+
 `[7, 3, 5, 3, 7]` returns `5`. The two `7`s are a pair. The two `3`s are a pair. `5` occurs once, in the middle.
 
 `[4]` returns `4`. A single ID is its own answer.

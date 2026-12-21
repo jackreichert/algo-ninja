@@ -35,6 +35,14 @@ Return true when the brackets match, and false otherwise. Python uses `True` and
 
 ## Examples
 
+```python
+brackets_match("([]){}") is True
+brackets_match("([)]") is False
+brackets_match("(") is False
+brackets_match("") is True
+brackets_match("a") is False
+```
+
 `"([]){}"` is true. The square pair is inside the round pair, and that whole pair finishes before the curly pair.
 
 `"([)]"` is false. The pairs cross.

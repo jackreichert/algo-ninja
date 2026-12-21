@@ -28,6 +28,13 @@ Return the largest sum.
 
 ## Examples
 
+```python
+best_stretch([1, -2, 3, 4, -1]) == 7
+best_stretch([-2, -1, -3]) == -1
+best_stretch([4]) == 4
+best_stretch([5, -1, 2]) == 6
+```
+
 `[1, -2, 3, 4, -1]` returns `7`, from `3 + 4`.
 
 - `3 + 4 + -1` is `6`.

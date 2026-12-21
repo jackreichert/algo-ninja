@@ -30,6 +30,13 @@ Return the smallest positive amount you cannot make.
 
 ## Examples
 
+```python
+unmakeable_change([1, 2, 5]) == 4
+unmakeable_change([1, 1, 1, 1]) == 5
+unmakeable_change([2]) == 1
+unmakeable_change([]) == 1
+```
+
 `[1, 2, 5]` can make `1`, `2`, and `1 + 2 = 3`. It cannot make `4`. The `5` is already larger than `4`, and `1 + 2` falls short of `4`. The answer is `4`, even though `5`, `6`, `7`, and `8` are possible.
 
 `[1, 1, 1, 1]` is four separate coins. They make `1`, `2`, `3`, and `4`. They cannot make `5`. The answer is `5`.

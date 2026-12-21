@@ -43,6 +43,10 @@ In JavaScript, throw `Error` for `ValueError`.
 
 ## Examples
 
+```python
+extra_road(4, [[0, 1], [1, 2], [2, 0], [2, 3]]) == [2, 0]
+```
+
 Four towns, roads `[[0, 1], [1, 2], [2, 0], [2, 3]]`.
 
 `[0, 1]` joins 0 and 1. `[1, 2]` joins 2 to that group. `[2, 0]` finds 2 and 0 already joined, so it closes the cycle `0—1—2—0`. `[2, 3]` then joins 3. One cycle, and all four towns are connected. The result is `[2, 0]`, a new list. It is not the row sitting in the input, even though that row is also `[2, 0]`. The input is unchanged. The extra road is not `[2, 3]`.

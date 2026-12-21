@@ -36,6 +36,12 @@ Return the largest capacity, or `0` when there are fewer than two walls.
 
 ## Examples
 
+```python
+widest_hold([1, 3, 2, 5, 4]) == 9
+widest_hold([2, 1, 2]) == 4
+widest_hold([5]) == 0
+```
+
 ```text
 index:  0  1  2  3  4
 height: 1  3  2  5  4

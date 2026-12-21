@@ -34,6 +34,12 @@ Return the minimum number of blocks removed.
 
 ## Examples
 
+```python
+thin_schedule([(1, 4), (2, 3), (4, 6)]) == 1
+thin_schedule([(1, 2), (2, 3)]) == 1
+thin_schedule([(1, 2), (3, 4)]) == 0
+```
+
 ```text
 1  2  3  4  5  6
 [-----------]

@@ -28,6 +28,10 @@ Return `0` when either label is empty. Return `0` when the labels share no chara
 
 ## Examples
 
+```python
+common_thread("axb", "ayb") == 2
+```
+
 `common_thread("axb", "ayb")` is `2`. Skip `x` and `y`. The thread is `a`, then `b`.
 
 `common_thread("ace", "abcde")` is `3`. The thread is `a`, `c`, `e`. The `b` and `d` in the second label are skipped.

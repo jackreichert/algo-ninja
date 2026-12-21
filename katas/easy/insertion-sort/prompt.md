@@ -30,6 +30,11 @@ Return the new list. An empty input returns a new empty list.
 
 ## Examples
 
+```python
+insertion_sort([5, 1, 4, 2]) == [1, 2, 4, 5]
+insertion_sort([2, 2, 1]) == [1, 2, 2]
+```
+
 `[5, 1, 4, 2]` returns `[1, 2, 4, 5]`. The list you passed is still `[5, 1, 4, 2]`.
 
 `[2, 2, 1]` returns `[1, 2, 2]`. Both `2`s stay.
