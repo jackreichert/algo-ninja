@@ -40,7 +40,7 @@ function Question({slug, title}: {slug: string, title: string}) {
   const [scrollTo, setScrollTo] = useState<string | null>(null)
   const [designing, setDesigning] = useState(false)
   const buildButton = useRef<HTMLButtonElement>(null)
-  useEffect(() => { document.title = title + ' · Algo Dojo' }, [title])
+  useEffect(() => { document.title = title + ' · Algo Ninja' }, [title])
   useEffect(() => {
     let live = true
     loadQuestion(slug).then(markdown => {
@@ -121,7 +121,7 @@ function Question({slug, title}: {slug: string, title: string}) {
 function Page({slug, title}: {slug: string, title: string}) {
   const [body, setBody] = useState<string | null>(null)
   const [error, setError] = useState('')
-  useEffect(() => { document.title = title + ' · Algo Dojo' }, [title])
+  useEffect(() => { document.title = title + ' · Algo Ninja' }, [title])
   useEffect(() => {
     let live = true
     loadPage(slug).then(markdown => {

@@ -6,7 +6,7 @@ test('an untimed one-kata drill shows the timer and leaves the sheet', async ({p
   await editor.fill('leave this sheet')
   await page.getByRole('link', {name: 'Drills', exact: true}).click()
   await expect(page.getByRole('heading', {level: 1, name: 'Drills'})).toBeVisible()
-  await expect(page).toHaveTitle('Drills · Algo Dojo')
+  await expect(page).toHaveTitle('Drills · Algo Ninja')
   await expect(page.getByRole('button', {name: 'Python'})).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('checkbox', {name: 'Timed'}).uncheck()
   await page.getByRole('button', {name: 'Start drill'}).click()

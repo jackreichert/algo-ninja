@@ -1,4 +1,4 @@
-# Algo Dojo
+# Algo Ninja
 
 Choose the workflow from the user’s request. A request to practice, solve or discuss a kata uses **Tutor** below. An explicit request to develop the project, implement a ticket, maintain course tooling or review a change uses **Development**. A kata ID used as a test fixture in a development ticket does not start a tutoring session. If intent is unclear, preserve the learner’s work and avoid revealing solutions.
 

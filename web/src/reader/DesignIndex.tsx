@@ -32,7 +32,7 @@ function SignalArt({variant}: {variant: number}) {
 
 export function DesignIndex({questions}: {questions: readonly DesignQuestion[]}) {
   const [query, setQuery] = useState('')
-  useEffect(() => { document.title = 'System design · Algo Dojo' }, [])
+  useEffect(() => { document.title = 'System design · Algo Ninja' }, [])
   const labs = questions.filter(item => ['15-rate-limiter', '16-notifications'].includes(item.slug))
   const needle = query.trim().toLowerCase()
   const matches = questions.filter(q => [q.title,q.excerpt,q.slug].some(text => text.toLowerCase().includes(needle)))

@@ -78,8 +78,8 @@ function App() {
   const [, refreshProgress] = useState(0)
   const timer = useDrillClock(store)
   useEffect(() => {
-    if (section === 'drills') document.title = 'Drills · Algo Dojo'
-    if (section === 'practice') document.title = kata.title + ' · Algo Dojo'
+    if (section === 'drills') document.title = 'Drills · Algo Ninja'
+    if (section === 'practice') document.title = kata.title + ' · Algo Ninja'
   }, [kata, section])
   const hasDemo = kata.slug === 'phrase-palindrome'
   const [showDemo, setDemo] = useState(false)
@@ -233,7 +233,7 @@ function App() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'algo-dojo-backup.json'
+    link.download = 'algo-ninja-backup.json'
     document.body.append(link)
     link.click()
     link.remove()

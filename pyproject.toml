@@ -1,5 +1,5 @@
 [project]
-name = "algo-dojo"
+name = "algo-ninja"
 version = "0.1.0"
 description = "Coding katas for interview practice: a prompt, tests, and a walkthrough."
 readme = "README.md"

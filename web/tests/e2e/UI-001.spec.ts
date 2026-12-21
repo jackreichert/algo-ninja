@@ -13,7 +13,7 @@ async function noHorizontalScroll(page: Page) {
 test('desktop shell uses the paper palette and a 42/58 split', async ({page}) => {
   await page.setViewportSize({width: 1024, height: 2400})
   await page.goto('./')
-  await expect(page.getByRole('link', {name: 'Algo Dojo', exact: true})).toBeVisible()
+  await expect(page.getByRole('link', {name: 'Algo Ninja', exact: true})).toBeVisible()
   await expect(page.locator('.brand .mark')).toBeVisible()
   await expect(page.locator('.brand .mark')).toHaveAttribute('src', '/algo-dojo/art/torii.svg')
   await expect(page.locator('article .scene')).toHaveAttribute('src', '/algo-dojo/art/mountains.svg')
@@ -121,7 +121,7 @@ test('missing artwork leaves the wordmark, prompt and navigation usable', async 
   await page.setViewportSize({width: 1024, height: 1600})
   await page.goto('./')
   await expect(page.locator('.art-fallback')).toHaveCount(2)
-  await expect(page.getByRole('link', {name: 'Algo Dojo', exact: true})).toBeVisible()
+  await expect(page.getByRole('link', {name: 'Algo Ninja', exact: true})).toBeVisible()
   await expect(page.getByRole('heading', {level: 1, name: 'Phrase palindrome'})).toBeVisible()
   await page.getByRole('link', {name: 'System design', exact: true}).click()
   await expect(page.getByRole('heading', {level: 1, name: 'System design'})).toBeVisible()

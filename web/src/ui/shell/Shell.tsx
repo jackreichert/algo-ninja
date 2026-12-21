@@ -58,7 +58,7 @@ export function Shell({section, practiceHref, children, timer, drills}: {
     <header>
       <a className="brand" href={practiceHref} onClick={() => setOpen(false)}>
         <Art className="mark" src={publicAsset('art/torii.svg')} />
-        Algo Dojo
+        Algo Ninja
       </a>
       <div className="header-tools">
         <div

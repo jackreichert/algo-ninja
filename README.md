@@ -1,4 +1,4 @@
-# Algo Dojo
+# Algo Ninja
 
 Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, an idea lecture, and a walkthrough you open when you want the code. The worksheet is `solution.py` or `solution.js`.
 

@@ -1,4 +1,4 @@
-# Algo Dojo · Local practice and design studio
+# Algo Ninja · Local practice and design studio
 
 Browse the course by title, ID or difficulty and run each kata in JavaScript or Python. The build uses the native catalog order, public prompts, blank stubs and course tests.
 The browser stores practice locally. It never edits CLI sheets or records CLI progress.
@@ -59,3 +59,7 @@ The JS build validates the course loader and assertions with Vite's parser. Deep
 The trusted page only passes the selected sheet, tests and verified assets into a new opaque sandbox. A hashed controller starts a classic blob worker. JavaScript modules load from worker-local blob URLs. Python boots from verified bytes via a temporary two-URL in-memory fetch adapter, restores fetch and writes the worksheet into its virtual filesystem. The worker checks opaque origin and a blocked connection before evaluation. Its CSP intentionally rejects a data URL probe, which can produce a developer-console warning.
 
 Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. The controller terminates the worker and the page discards the frame. The parent checks test IDs, result types and output ordering. Displayed logs are bounded to 500 messages or 64 KiB, including event metadata. Hard termination can lose buffered output. The sandbox reduces access, but cannot prevent all resource exhaustion or tampered results. This is local practice, unsuitable for trusted grading. No hosted deployment has been verified.
+
+## Compatibility
+
+Algo Ninja continues to use the existing GitHub Pages path `/algo-dojo/`, CLI command `dojo`, local state directory and browser storage keys. Keep the same origin to access existing progress. Export backups before changing domains.

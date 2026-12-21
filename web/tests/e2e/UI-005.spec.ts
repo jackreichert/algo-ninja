@@ -132,7 +132,7 @@ for (const width of widths) {
     await withinViewport(page, editor)
     await expectNoOverlap([redo, example, run])
     expect(overlaps(await boxOf(editor), await boxOf(run))).toBe(false)
-    const brand = page.getByRole('link', {name: 'Algo Dojo', exact: true})
+    const brand = page.getByRole('link', {name: 'Algo Ninja', exact: true})
     const menu = page.getByRole('button', {name: 'Menu', exact: true})
     await reachable(page, brand)
     if (await menu.isVisible()) await expectNoOverlap([brand, menu])

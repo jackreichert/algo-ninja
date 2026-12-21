@@ -41,7 +41,7 @@ export function Library() {
   const bytes = serializeDraft(draft)
 
   useEffect(() => {
-    document.title = 'Component library · Algo Dojo'
+    document.title = 'Component library · Algo Ninja'
   }, [])
 
   const close = useCallback(() => {
