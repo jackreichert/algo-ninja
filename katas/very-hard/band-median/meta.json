@@ -5,5 +5,20 @@
   "pattern": "heap",
   "difficulty": "very-hard",
   "minutes": 50,
-  "order": 11140
+  "order": 11140,
+  "skills": {
+    "concepts": [
+      "window-aggregation",
+      "heap-ordering",
+      "heap"
+    ],
+    "structures": [
+      "hash-map",
+      "heap"
+    ],
+    "techniques": [
+      "sliding-window",
+      "priority-queue"
+    ]
+  }
 }

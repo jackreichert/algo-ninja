@@ -5,5 +5,17 @@
   "pattern": "backtracking",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11180
+  "order": 11180,
+  "skills": {
+    "concepts": [
+      "enumeration",
+      "backtracking"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "backtracking"
+    ]
+  }
 }

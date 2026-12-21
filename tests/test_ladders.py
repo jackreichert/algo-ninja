@@ -9,9 +9,9 @@ from dojo.catalog_export import export_catalog
 from dojo.ladders import Step, load_ladders, options
 
 
-def test_original_course_coverage_and_private_tags():
+def test_snapshot_course_coverage_and_private_tags():
     katas = discover()
-    original = {f"{n:02d}" for n in range(1, 87)}
+    original = {f"{n:02d}" for n in range(1, 201)}
     paths = load_ladders(reversed(katas))
     assert original <= set().union(*paths.values())
     assert all(k.skills.concepts and k.skills.structures and k.skills.techniques

@@ -5,5 +5,17 @@
   "pattern": "stack",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11640
+  "order": 11640,
+  "skills": {
+    "concepts": [
+      "expression-evaluation",
+      "stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "parsing"
+    ]
+  }
 }

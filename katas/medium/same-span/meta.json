@@ -5,5 +5,17 @@
   "pattern": "string search",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11160
+  "order": 11160,
+  "skills": {
+    "concepts": [
+      "substring-search",
+      "string-search"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "rolling-hash"
+    ]
+  }
 }

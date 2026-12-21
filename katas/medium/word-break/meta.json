@@ -5,5 +5,17 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11390
+  "order": 11390,
+  "skills": {
+    "concepts": [
+      "segmentation",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
 }

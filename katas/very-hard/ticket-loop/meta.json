@@ -5,5 +5,17 @@
   "pattern": "graph",
   "difficulty": "very-hard",
   "minutes": 50,
-  "order": 11630
+  "order": 11630,
+  "skills": {
+    "concepts": [
+      "directed-traversal",
+      "graph"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "graph-ordering"
+    ]
+  }
 }

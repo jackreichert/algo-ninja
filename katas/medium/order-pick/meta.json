@@ -5,5 +5,19 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11130
+  "order": 11130,
+  "skills": {
+    "concepts": [
+      "selection",
+      "geometric-order",
+      "sorting"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "partitioning",
+      "sorting"
+    ]
+  }
 }

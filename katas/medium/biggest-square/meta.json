@@ -5,5 +5,17 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11520
+  "order": 11520,
+  "skills": {
+    "concepts": [
+      "grid-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "matrix"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
 }

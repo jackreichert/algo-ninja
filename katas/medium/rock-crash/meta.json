@@ -5,5 +5,17 @@
   "pattern": "stack",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11670
+  "order": 11670,
+  "skills": {
+    "concepts": [
+      "stack-simulation",
+      "stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "simulation"
+    ]
+  }
 }

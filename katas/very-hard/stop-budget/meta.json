@@ -5,5 +5,17 @@
   "pattern": "graph bellman-ford",
   "difficulty": "very-hard",
   "minutes": 50,
-  "order": 11270
+  "order": 11270,
+  "skills": {
+    "concepts": [
+      "routing",
+      "graph-bellman-ford"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "relaxation"
+    ]
+  }
 }

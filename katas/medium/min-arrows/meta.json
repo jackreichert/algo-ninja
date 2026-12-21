@@ -5,5 +5,17 @@
   "pattern": "intervals",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11970
+  "order": 11970,
+  "skills": {
+    "concepts": [
+      "interval-sweeps",
+      "intervals"
+    ],
+    "structures": [
+      "interval"
+    ],
+    "techniques": [
+      "sorting"
+    ]
+  }
 }

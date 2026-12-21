@@ -5,5 +5,17 @@
   "pattern": "strings",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 12000
+  "order": 12000,
+  "skills": {
+    "concepts": [
+      "layout",
+      "strings"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "greedy"
+    ]
+  }
 }

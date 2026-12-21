@@ -5,5 +5,17 @@
   "pattern": "binary indexed tree",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 11890
+  "order": 11890,
+  "skills": {
+    "concepts": [
+      "range-counting",
+      "binary-indexed-tree"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "range-query"
+    ]
+  }
 }

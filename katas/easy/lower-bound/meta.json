@@ -5,5 +5,17 @@
   "pattern": "binary search",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 10920
+  "order": 10920,
+  "skills": {
+    "concepts": [
+      "boundary-search",
+      "binary-search"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "binary-search"
+    ]
+  }
 }

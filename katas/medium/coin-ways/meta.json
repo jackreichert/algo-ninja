@@ -5,5 +5,17 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11230
+  "order": 11230,
+  "skills": {
+    "concepts": [
+      "counting-states",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
 }

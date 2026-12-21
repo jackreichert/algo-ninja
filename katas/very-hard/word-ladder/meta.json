@@ -5,5 +5,17 @@
   "pattern": "graph bfs",
   "difficulty": "very-hard",
   "minutes": 50,
-  "order": 11610
+  "order": 11610,
+  "skills": {
+    "concepts": [
+      "wavefronts",
+      "graph-bfs"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "breadth-first-search"
+    ]
+  }
 }

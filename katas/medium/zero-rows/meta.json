@@ -5,5 +5,17 @@
   "pattern": "matrix",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11770
+  "order": 11770,
+  "skills": {
+    "concepts": [
+      "matrix-traversal",
+      "matrix"
+    ],
+    "structures": [
+      "matrix"
+    ],
+    "techniques": [
+      "simulation"
+    ]
+  }
 }

@@ -5,5 +5,17 @@
   "pattern": "sliding window",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 10960
+  "order": 10960,
+  "skills": {
+    "concepts": [
+      "window-aggregation",
+      "sliding-window"
+    ],
+    "structures": [
+      "hash-map"
+    ],
+    "techniques": [
+      "sliding-window"
+    ]
+  }
 }

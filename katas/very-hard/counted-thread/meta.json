@@ -5,5 +5,17 @@
   "pattern": "dynamic programming",
   "difficulty": "very-hard",
   "minutes": 50,
-  "order": 11450
+  "order": 11450,
+  "skills": {
+    "concepts": [
+      "sequence-alignment",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
 }

@@ -5,5 +5,17 @@
   "pattern": "topological sort",
   "difficulty": "very-hard",
   "minutes": 50,
-  "order": 11090
+  "order": 11090,
+  "skills": {
+    "concepts": [
+      "directed-traversal",
+      "topological-sort"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "graph-ordering"
+    ]
+  }
 }

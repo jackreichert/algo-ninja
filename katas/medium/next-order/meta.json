@@ -5,5 +5,17 @@
   "pattern": "arrays",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11750
+  "order": 11750,
+  "skills": {
+    "concepts": [
+      "array-invariants",
+      "arrays"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "candidate-tracking"
+    ]
+  }
 }

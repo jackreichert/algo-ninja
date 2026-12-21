@@ -5,5 +5,17 @@
   "pattern": "graphs / union find",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11110
+  "order": 11110,
+  "skills": {
+    "concepts": [
+      "connectivity",
+      "graphs-union-find"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "component-tracking"
+    ]
+  }
 }

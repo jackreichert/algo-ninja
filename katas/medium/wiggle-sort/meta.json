@@ -5,5 +5,19 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11940
+  "order": 11940,
+  "skills": {
+    "concepts": [
+      "selection",
+      "custom-ordering",
+      "sorting"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "partitioning",
+      "sorting"
+    ]
+  }
 }

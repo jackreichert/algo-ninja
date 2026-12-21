@@ -5,5 +5,20 @@
   "pattern": "sorting",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11950
+  "order": 11950,
+  "skills": {
+    "concepts": [
+      "custom-ordering",
+      "layout",
+      "sorting"
+    ],
+    "structures": [
+      "array",
+      "string"
+    ],
+    "techniques": [
+      "sorting",
+      "greedy"
+    ]
+  }
 }

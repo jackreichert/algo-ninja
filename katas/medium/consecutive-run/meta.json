@@ -5,5 +5,17 @@
   "pattern": "hash map",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11790
+  "order": 11790,
+  "skills": {
+    "concepts": [
+      "hash-aggregation",
+      "hash-map"
+    ],
+    "structures": [
+      "hash-map"
+    ],
+    "techniques": [
+      "lookup"
+    ]
+  }
 }

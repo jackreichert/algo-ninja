@@ -5,5 +5,17 @@
   "pattern": "binary tree",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 11030
+  "order": 11030,
+  "skills": {
+    "concepts": [
+      "tree-order",
+      "binary-tree"
+    ],
+    "structures": [
+      "binary-tree"
+    ],
+    "techniques": [
+      "traversal"
+    ]
+  }
 }

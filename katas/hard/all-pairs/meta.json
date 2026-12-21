@@ -5,5 +5,17 @@
   "pattern": "graph",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 11280
+  "order": 11280,
+  "skills": {
+    "concepts": [
+      "routing",
+      "graph"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "relaxation"
+    ]
+  }
 }

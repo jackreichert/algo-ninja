@@ -5,5 +5,17 @@
   "pattern": "linked list",
   "difficulty": "hard",
   "minutes": 40,
-  "order": 11300
+  "order": 11300,
+  "skills": {
+    "concepts": [
+      "linked-mutation",
+      "linked-list"
+    ],
+    "structures": [
+      "linked-list"
+    ],
+    "techniques": [
+      "pointer-rewiring"
+    ]
+  }
 }

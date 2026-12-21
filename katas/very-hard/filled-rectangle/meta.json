@@ -5,5 +5,17 @@
   "pattern": "dynamic programming",
   "difficulty": "very-hard",
   "minutes": 50,
-  "order": 11530
+  "order": 11530,
+  "skills": {
+    "concepts": [
+      "ordered-stacks",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "monotonic-stack"
+    ]
+  }
 }

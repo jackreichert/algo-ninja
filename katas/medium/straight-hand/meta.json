@@ -5,5 +5,17 @@
   "pattern": "greedy",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11710
+  "order": 11710,
+  "skills": {
+    "concepts": [
+      "scheduling",
+      "greedy"
+    ],
+    "structures": [
+      "heap"
+    ],
+    "techniques": [
+      "greedy"
+    ]
+  }
 }

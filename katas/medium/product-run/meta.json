@@ -5,5 +5,17 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11810
+  "order": 11810,
+  "skills": {
+    "concepts": [
+      "sequence-optimization",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "dynamic-programming"
+    ]
+  }
 }

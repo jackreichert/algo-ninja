@@ -5,5 +5,17 @@
   "pattern": "dynamic programming",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11410
+  "order": 11410,
+  "skills": {
+    "concepts": [
+      "palindromic-substrings",
+      "dynamic-programming"
+    ],
+    "structures": [
+      "string"
+    ],
+    "techniques": [
+      "substring-expansion"
+    ]
+  }
 }

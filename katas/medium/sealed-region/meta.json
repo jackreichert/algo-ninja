@@ -5,5 +5,17 @@
   "pattern": "grid graph",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 11070
+  "order": 11070,
+  "skills": {
+    "concepts": [
+      "connectivity",
+      "grid-graph"
+    ],
+    "structures": [
+      "graph"
+    ],
+    "techniques": [
+      "component-tracking"
+    ]
+  }
 }

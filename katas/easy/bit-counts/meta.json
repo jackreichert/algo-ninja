@@ -5,5 +5,17 @@
   "pattern": "bits",
   "difficulty": "easy",
   "minutes": 20,
-  "order": 11880
+  "order": 11880,
+  "skills": {
+    "concepts": [
+      "bit-recurrences",
+      "bits"
+    ],
+    "structures": [
+      "array"
+    ],
+    "techniques": [
+      "bit-manipulation"
+    ]
+  }
 }

@@ -5,5 +5,17 @@
   "pattern": "monotonic stack",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 10950
+  "order": 10950,
+  "skills": {
+    "concepts": [
+      "ordered-stacks",
+      "monotonic-stack"
+    ],
+    "structures": [
+      "stack"
+    ],
+    "techniques": [
+      "monotonic-stack"
+    ]
+  }
 }

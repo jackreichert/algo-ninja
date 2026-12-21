@@ -5,5 +5,17 @@
   "pattern": "state machine",
   "difficulty": "medium",
   "minutes": 30,
-  "order": 880
+  "order": 880,
+  "skills": {
+    "concepts": [
+      "state-machines",
+      "state-machine"
+    ],
+    "structures": [
+      "state"
+    ],
+    "techniques": [
+      "transitions"
+    ]
+  }
 }
