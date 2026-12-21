@@ -5,10 +5,10 @@ export type ExampleSpec = {
   id: string
   entries: {js: string, py: string}
   arity: number
-  params: readonly 'string'[]
+  params: readonly string[]
 }
 
-// Kata 01 is the only plain call wired up. Other signatures stay on Run tests.
+// Fallback for the original standalone demo catalog.
 const PHRASE: ExampleSpec = {
   id: '01',
   entries: {js: 'phrasePalindrome', py: 'phrase_palindrome'},
@@ -35,8 +35,8 @@ function contractSource(prompt: string): string {
   return section ?? ''
 }
 
-export function exampleBlock(kata: {id: string, prompt: string}): ExampleBlock {
-  const spec = exampleSpec(kata.id)
+export function exampleBlock(kata: {id: string, prompt: string, example?: ExampleSpec}): ExampleBlock {
+  const spec = kata.example ?? exampleSpec(kata.id)
   if (spec) return {enabled: true, spec}
   if (/^\s*(?:export\s+)?class\s+/m.test(contractSource(kata.prompt))) {
     return {
@@ -86,29 +86,38 @@ export function parseCall(input: string, names: readonly string[]): unknown[] | 
   if (open <= 0 || text[text.length - 1] !== ')') return null
   const name = text.slice(0, open).trim()
   if (!names.includes(name) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) return null
-  let index = open + 1
-  const args: unknown[] = []
-  const skip = () => {
-    while (index < text.length && /\s/.test(text[index])) index++
-  }
-  skip()
-  if (text[index] === ')') return index === text.length - 1 ? args : null
-  while (index < text.length) {
-    const parsed = parseString(text, index)
-    if (!parsed) return null
-    args.push(parsed.value)
-    index = parsed.next
-    skip()
-    if (text[index] === ',') {
-      index++
-      skip()
-      if (text[index] === ')') return null
+  // Normalize the literal syntax in published examples, never execute prompt text.
+  if (text.length > MAX_ARGUMENT_TEXT) return null
+  let json = '['
+  const stack: string[] = []
+  for (let i = open + 1; i < text.length - 1;) {
+    const ch = text[i]
+    if (ch === '"' || ch === "'") {
+      const parsed = parseString(text, i)
+      if (!parsed) return null
+      json += JSON.stringify(parsed.value)
+      i = parsed.next
       continue
     }
-    if (text[index] === ')' && index === text.length - 1) return args
-    return null
+    if (ch === '(' || ch === '[') {
+      if (stack.length >= 32) return null
+      stack.push(ch === '(' ? ')' : ']')
+      json += '['
+    } else if (ch === ')' || ch === ']') {
+      if (stack.pop() !== ch) return null
+      json += ']'
+    } else if (/[a-zA-Z]/.test(ch)) {
+      const word = /^(None|null|True|true|False|false)\b/.exec(text.slice(i))?.[0]
+      if (!word) return null
+      json += word === 'None' ? 'null' : word.toLowerCase()
+      i += word.length
+      continue
+    } else if (/[\s,0-9.-]/.test(ch)) json += ch
+    else return null
+    i++
   }
-  return null
+  if (stack.length) return null
+  try { return JSON.parse(json + ']') } catch { return null }
 }
 
 export function argumentsJson(input: string, names: readonly string[]): string | null {
@@ -160,10 +169,15 @@ export function parseExampleArgs(text: string, spec: ExampleSpec): ParsedArgs {
   }
   for (let index = 0; index < value.length; index++) {
     const arg = value[index]
-    if (spec.params[index] !== 'string' || typeof arg !== 'string') {
-      return {ok: false, message: `Argument ${index + 1} must be a string.`}
+    const kind = spec.params[index]
+    if (kind === 'string') {
+      if (typeof arg !== 'string') return {ok: false, message: `Argument ${index + 1} must be a string.`}
+      if (arg.length > MAX_STRING_ARGUMENT) return {ok: false, message: 'Arguments are too large.'}
+    } else if (kind === 'integer') {
+      if (!Number.isSafeInteger(arg)) return {ok: false, message: `Argument ${index + 1} must be an integer.`}
+    } else if (!(arg === null && kind === 'nullable-array') && !Array.isArray(arg)) {
+      return {ok: false, message: `Argument ${index + 1} must be an array.`}
     }
-    if (arg.length > MAX_STRING_ARGUMENT) return {ok: false, message: 'Arguments are too large.'}
   }
   return {ok: true, args: value}
 }

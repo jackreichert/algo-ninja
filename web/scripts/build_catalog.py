@@ -1,4 +1,5 @@
 """Build the public browser catalog from allowlisted course inputs only."""
+import ast
 import json
 import re
 import shutil
@@ -38,6 +39,34 @@ def _prompt(path: Path) -> str:
     return re.sub(r"\[([^\]]+)\]\(\.\./[^)]+\)", r"\1", prompt)
 
 
+def example_spec(item):
+    """Expose only simple, matching public entry points from both starters."""
+    body = ast.parse(item["py"]["stub"]).body
+    functions = [node for node in body if isinstance(node, ast.FunctionDef)]
+    js = re.findall(r"^export function (\w+)\(([^)]*)\)", item["js"]["stub"], re.M)
+    if len(js) != 1 or len(functions) != 1 or any(isinstance(n, ast.ClassDef) for n in body):
+        return None
+    fn = functions[0]
+    args = fn.args
+    if args.vararg or args.kwarg or args.kwonlyargs or args.posonlyargs:
+        return None
+    names = [name.strip() for name in js[0][1].split(",") if name.strip()]
+    if not 1 <= len(names) == len(args.args) <= 8:
+        return None
+    params = []
+    for arg in args.args:
+        annotation = ast.unparse(arg.annotation) if arg.annotation else ""
+        kind = {"int": "integer", "str": "string", "list | None": "nullable-array"}.get(annotation)
+        if not kind and re.match(r"^(list|tuple)(\[|$)", annotation) and set(
+            re.findall(r"\w+", annotation)
+        ) <= {"list", "tuple", "int", "str", "None"}:
+            kind = "array"
+        if not kind:
+            return None
+        params.append(kind)
+    return dict(id=item["id"], entries=dict(js=js[0][0], py=fn.name), arity=len(names), params=params)
+
+
 def assemble(katas):
     """Return the runner JSON and the versioned display index.
 
@@ -68,6 +97,9 @@ def assemble(katas):
                 item[lang] = dict(stub=stub, tests=tests, ids=ids)
             except Exception as error:
                 raise ValueError(f"{kata.key} ({lang}): {error}") from error
+        spec = example_spec(item)
+        if spec:
+            item["example"] = spec
         catalog.append(item)
     display = export_catalog(katas)
     payload = json.dumps(catalog)

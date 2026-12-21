@@ -295,7 +295,7 @@ test('kata 01 runs one python example and can stop and retry', async ({page}) =>
   await expectSame(page, before)
 })
 
-test('a class or unwired kata leaves Run example off and Run tests on', async ({page}) => {
+test('classes retain full tests and list functions support examples', async ({page}) => {
   await page.goto('./#plain-stack')
   await expect(page.getByRole('heading', {level: 1, name: 'Plain stack'})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Run example'})).toBeDisabled()
@@ -313,8 +313,11 @@ test('a class or unwired kata leaves Run example off and Run tests on', async ({
 
   await page.goto('./#bubble-sort')
   await expect(page.getByRole('heading', {level: 1, name: 'Bubble sort'})).toBeVisible()
-  await expect(page.getByRole('button', {name: 'Run example'})).toBeDisabled()
-  await expect(page.locator('.example-note')).toContainText('not available')
+  await expect(page.getByRole('button', {name: 'Run example'})).toBeEnabled()
+  await page.getByLabel('Example arguments').fill('[[3,1,2]]')
+  await page.getByLabel('Code editor').fill('export function bubbleSort(values) { return values.length }')
+  await page.getByRole('button', {name: 'Run example'}).click()
+  await expect(page.getByRole('status')).not.toHaveText('Running')
   await expect(page.locator('.run')).toBeEnabled()
   await expect(page.locator('.run')).toHaveText(/Run tests/)
 })

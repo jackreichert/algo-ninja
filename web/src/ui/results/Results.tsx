@@ -90,8 +90,8 @@ function Cases({cases, names, argsText, exampleEnabled, onArgs}: {
   onArgs: (value: string) => void
 }) {
   const [index, setIndex] = useState(0)
-  if (!cases.length) return <p>This prompt has no published examples.</p>
-  const selected = cases[Math.min(index, cases.length - 1)]
+  if (!cases.length && !exampleEnabled) return <p>This prompt has no published examples.</p>
+  const selected = cases[Math.min(index, cases.length - 1)] ?? {prose: true, input: undefined, expected: undefined}
   const published = selected.input ? argumentsJson(selected.input, names) : null
   const unchanged = published !== null && sameJson(parsedJson(argsText), parsedJson(published))
   const showExpected = !exampleEnabled || unchanged
@@ -108,7 +108,7 @@ function Cases({cases, names, argsText, exampleEnabled, onArgs}: {
           if (json !== null) onArgs(json)
         }}>Case {number + 1}</button>)}
     </div>
-    {selected.prose ? <p className="note">This example stays in the prompt. It is not a hidden test.</p> : <dl className="comparison">
+    {!cases.length ? <p>Enter arguments as a JSON array.</p> : selected.prose ? <p className="note">This example stays in the prompt. It is not a hidden test.</p> : <dl className="comparison">
       <dt>Input</dt><dd>{selected.input}</dd>
       {showExpected && selected.expected !== undefined && <><dt>Expected</dt><dd>{selected.expected}</dd></>}
     </dl>}
