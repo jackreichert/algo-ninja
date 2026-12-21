@@ -48,3 +48,35 @@ def options(kata_id: str, ladders: dict[str, tuple[str, ...]], solved: Iterable[
             advance = next((item for item in ids[index + 1:] if item not in done), None)
             steps.append(Step(name, review, advance))
     return steps
+
+
+def check_course(root: Path = ROOT) -> int:
+    """Validate declared metadata and report optional gaps without blocking new katas."""
+    import sys
+
+    from dojo.catalog import Skills, validate
+
+    path = root / "lessons" / "idea-ladders.json"
+    try:
+        katas = validate(root / "katas")
+        ladders = load_ladders(katas, path)
+    except json.JSONDecodeError as error:
+        print(f"{path}: {error}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError) as error:
+        print(error, file=sys.stderr)
+        return 1
+
+    assigned = {item for ids in ladders.values() for item in ids}
+    for kata in katas:
+        meta = (kata.path / "meta.json").relative_to(root)
+        if kata.skills == Skills():
+            print(f"Optional: {meta} ({kata.id}) has no skills tags")
+        if kata.id not in assigned:
+            print(f"Optional: {meta} ({kata.id}) has no step in {path.relative_to(root)}")
+    print(f"Checked skills and {len(ladders)} idea ladders for {len(katas)} katas.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(check_course())

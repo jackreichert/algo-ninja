@@ -239,4 +239,7 @@ stacks = [k.id for k in katas if k.skills.covers("data-structure", "stack")]
 choices = options("33", load_ladders(katas), solved={"09", "14", "32"})
 ```
 
-Run `uv run --frozen pytest -q tests/test_ladders.py` to check the metadata and paths.
+Run `uv run --frozen python -m dojo.ladders` to preview the contribution report.
+Missing tags or ladder membership are optional follow-ups for new katas.
+Malformed tags, unknown IDs and repeated steps fail the check. Run
+`uv run --frozen pytest -q tests/test_ladders.py` for regression coverage.

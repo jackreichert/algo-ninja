@@ -48,3 +48,36 @@ def test_bad_skills(tmp_path, bad):
                                     difficulty="easy", minutes=5, pattern="example", skills=bad)))
     with pytest.raises(ValueError, match="skills"):
         validate(tmp_path)
+
+
+def test_course_check_distinguishes_optional_gaps_from_invalid_metadata(tmp_path, capsys):
+    from dojo.ladders import check_course
+
+    for slug in ("first", "second", "third"):
+        meta = tmp_path / "katas" / "easy" / slug / "meta.json"
+        meta.parent.mkdir(parents=True)
+        data = dict(id=slug, slug=slug, title=slug.title(), difficulty="easy",
+                    minutes=5, pattern="example")
+        if slug != "third":
+            data["skills"] = {"structures": ["stack"]}
+        meta.write_text(json.dumps(data))
+
+    path = tmp_path / "lessons" / "idea-ladders.json"
+    path.parent.mkdir()
+    for step, reason in [("first", "repeated kata"), ("orphan", "unknown kata ID")]:
+        path.write_text(json.dumps({"stacks": ["first", step]}))
+        assert check_course(tmp_path) == 1
+        error = capsys.readouterr().err
+        assert str(path) in error and reason in error and "stacks" in error
+
+    path.write_text(json.dumps({"stacks": ["first", "second"]}))
+    assert check_course(tmp_path) == 0
+    report = capsys.readouterr().out
+    assert "katas/easy/third/meta.json (third) has no skills tags" in report
+    assert "(third) has no step in lessons/idea-ladders.json" in report
+    assert "first" not in report and "second" not in report
+
+    meta.write_text(json.dumps({**data, "skills": {"structures": ["stack", "stack"]}}))
+    assert check_course(tmp_path) == 1
+    error = capsys.readouterr().err
+    assert str(meta) in error and "duplicate skills.structures" in error

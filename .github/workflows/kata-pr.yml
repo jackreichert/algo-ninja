@@ -11,6 +11,9 @@ on:
     paths:
       - "katas/**"
       - "templates/kata/**"
+      - "lessons/idea-ladders.json"
+      - "dojo/ladders.py"
+      - "tests/test_ladders.py"
       - "dojo/catalog.py"
       - "dojo/contributions.py"
       - "dojo/practice.py"
@@ -50,6 +53,11 @@ jobs:
 
       - name: Install the native toolchain
         run: uv sync --frozen
+
+      - name: Validate skill tags and idea ladders
+        run: |
+          uv run --frozen python -m dojo.ladders
+          uv run --frozen pytest -q tests/test_ladders.py
 
       - name: Install the browser package
         run: npm --prefix web ci
