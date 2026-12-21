@@ -1,3 +1,4 @@
+import type {ConsoleLine} from './ui/console/model'
 import worker from './worker.js?raw'
 import js from './javascript-worker.js?raw'
 import py from './python-worker.js?raw'
@@ -20,15 +21,15 @@ type Job =
   | {kind:'suite', tests:string, ids:string[]}
   | {kind:'example', entry:string, args:unknown[]}
 
-export function run(suite:{tests:string, ids:string[]}, lang:Language, source:string, update:(s:Update)=>void, log:(line:string)=>void) {
+export function run(suite:{tests:string, ids:string[]}, lang:Language, source:string, update:(s:Update)=>void, log:(line:ConsoleLine)=>void) {
   return launch(lang, source, {kind:'suite', tests:suite.tests, ids:suite.ids}, update, log)
 }
 
-export function runExample(example:{entry:string, args:unknown[]}, lang:Language, source:string, update:(s:Update)=>void, log:(line:string)=>void) {
+export function runExample(example:{entry:string, args:unknown[]}, lang:Language, source:string, update:(s:Update)=>void, log:(line:ConsoleLine)=>void) {
   return launch(lang, source, {kind:'example', entry:example.entry, args:example.args}, update, log)
 }
 
-function launch(lang:Language, source:string, job:Job, update:(s:Update)=>void, log:(line:string)=>void) {
+function launch(lang:Language, source:string, job:Job, update:(s:Update)=>void, log:(line:ConsoleLine)=>void) {
   const start=performance.now(), id=crypto.randomUUID()
   const frame=document.createElement('iframe')
   frame.hidden=true
@@ -36,7 +37,7 @@ function launch(lang:Language, source:string, job:Job, update:(s:Update)=>void, 
   frame.src=import.meta.env.BASE_URL+lang+'.html'
   const {port1,port2}=new MessageChannel()
   const abort=new AbortController()
-  let running=0, seq=0, sent=false, partial=false
+  let running=0, seq=0, sent=false
   let deadline=window.setTimeout(()=>end('Startup timed out'),30000)
   const ids = job.kind==='suite' ? job.ids : []
   function end(phase:string, error?:string, rows?:Result[], value?:string) {
@@ -86,9 +87,13 @@ function launch(lang:Language, source:string, job:Job, update:(s:Update)=>void, 
           (data.testId!=null && !ids.includes(data.testId))) return
         seq++
         const stream=data.channel==='stdout'||data.channel==='stderr'
-        const label=(data.testId??(job.kind==='example'?'example':'setup'))+' · '+data.channel+'  '
-        log((partial && stream?'':label)+data.text+(stream?'':'\n'))
-        partial=stream && !data.text.endsWith('\n')
+        log({
+          group: data.testId ?? (job.kind === 'example' ? 'example' : 'setup'),
+          channel: data.channel,
+          text: data.text + (stream ? '' : '\n'),
+          caseIndex: data.testId && Number.isSafeInteger(data.caseIndex) && data.caseIndex >= 0
+            ? data.caseIndex : undefined,
+        })
         break
       case 'truncated':
         log(job.kind==='example' ? 'Output limit reached.' : 'Output limit reached. Tests continue.')

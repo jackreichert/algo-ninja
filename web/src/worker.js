@@ -48,9 +48,9 @@ self.onmessage = async ({data, ports}) => {
   self.onmessage = null
   const post = ports[0].postMessage.bind(ports[0])
   let seq = 0, bytes = 0, truncated = false
-  function emit(channel, text, testId) {
+  function emit(channel, text, testId, caseIndex) {
     if (truncated) return
-    const payload = {type:'output', channel, text:String(text), testId, seq}
+    const payload = {type:'output', channel, text:String(text), testId, caseIndex, seq}
     bytes += new TextEncoder().encode(JSON.stringify(payload)).byteLength
     if (seq >= 500 || bytes > 65536) {
       truncated = true

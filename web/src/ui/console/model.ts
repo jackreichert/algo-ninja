@@ -7,7 +7,10 @@ const limitNotice = /^Output limit reached\.(?: Tests continue\.)?$/
 
 export type Level = 'Warning' | 'Error' | 'Traceback'
 
+export type ConsoleLine = string | Entry
+
 export type Entry = {
+  caseIndex?: number
   group: string
   channel: string
   text: string
@@ -15,6 +18,7 @@ export type Entry = {
 }
 
 export type Group = {
+  caseIndex?: number
   id: string
   title: string
   entries: Entry[]
@@ -42,29 +46,32 @@ function titleFor(id: string) {
   return `Test ${id}`
 }
 
-function labeled(line: string) {
+function labeled(line: string): Entry | null {
   const match = /^(.*?) · ([A-Za-z]+)  ([\s\S]*)$/.exec(line)
   if (!match || !channels.has(match[2])) return null
   return {group: match[1], channel: match[2], text: match[3]}
 }
 
 // The limit notice is its own log entry, even when the previous stream chunk had no newline.
-export function consoleModel(lines: string[]): {groups: Group[], truncated: string | null} {
+export function consoleModel(lines: ConsoleLine[]): {groups: Group[], truncated: string | null} {
   const entries: Entry[] = []
   let truncated: string | null = null
   for (const line of lines) {
-    if (limitNotice.test(line)) {
+    if (typeof line === 'string' && limitNotice.test(line)) {
       truncated = line
       continue
     }
     const last = entries.at(-1)
-    if (last && streams.has(last.channel) && !last.text.endsWith('\n')) {
-      last.text += line
+    // Partial stream writes can only continue within the same test, case and channel.
+    const parsed = typeof line === 'string' ? labeled(line) : line
+    if (last && streams.has(last.channel) && !last.text.endsWith('\n') &&
+        (!parsed || (parsed.channel === last.channel && parsed.group === last.group &&
+          parsed.caseIndex === last.caseIndex))) {
+      last.text += parsed?.text ?? line
       last.level = levelFor(last.channel, last.text)
       continue
     }
-    const parsed = labeled(line)
-    const entry = parsed ?? (line ? {group: 'setup', channel: 'log', text: line} : null)
+    const entry = parsed ?? (typeof line === 'string' && line ? {group: 'setup', channel: 'log', text: line} : null)
     if (!entry) continue
     entries.push({...entry, level: levelFor(entry.channel, entry.text)})
   }
@@ -72,8 +79,8 @@ export function consoleModel(lines: string[]): {groups: Group[], truncated: stri
   for (const entry of entries) {
     const id = entry.group || 'setup'
     const current = groups.at(-1)
-    if (current && current.id === id) current.entries.push(entry)
-    else groups.push({id, title: titleFor(id), entries: [entry]})
+    if (current && current.id === id && current.caseIndex === entry.caseIndex) current.entries.push(entry)
+    else groups.push({id, caseIndex: entry.caseIndex, title: titleFor(id), entries: [entry]})
   }
   return {groups, truncated}
 }

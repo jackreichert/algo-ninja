@@ -65,3 +65,17 @@ test('snapshot text is the preview already received', () => {
   expect(pieces('log', '[1]')).toEqual([{type: 'array', text: '[1]'}])
   expect(pieces('log', '{n: 1}')).toEqual([{type: 'object', text: '{n: 1}'}])
 })
+
+test('unterminated streams stay within their case and channel', () => {
+  const {groups} = consoleModel([
+    {group: 'test_group', caseIndex: 0, channel: 'stdout', text: 'a'},
+    {group: 'test_group', caseIndex: 0, channel: 'stdout', text: 'b'},
+    {group: 'test_group', caseIndex: 1, channel: 'stdout', text: 'c'},
+    {group: 'test_group', caseIndex: 1, channel: 'stderr', text: 'AssertionError'},
+    {group: 'test_next', channel: 'stdout', text: 'd'},
+  ])
+  expect(groups.map(group => group.caseIndex)).toEqual([0, 1, undefined])
+  expect(groups.map(group => group.entries.map(entry => entry.text))).toEqual([
+    ['ab'], ['c', 'AssertionError'], ['d'],
+  ])
+})

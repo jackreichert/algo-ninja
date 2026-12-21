@@ -3,6 +3,7 @@ import {argumentsJson, sameJson} from '../../practice/examples/call'
 import type {CaseCheck, Result} from '../../protocol'
 import type {Language, Update} from '../../session'
 import {Tray} from './Tray'
+import type {ConsoleLine} from '../console/model'
 import {Console} from '../console/Console'
 import {failureParts, publishedCases, type PublishedCase} from './readout'
 
@@ -152,7 +153,7 @@ export function Results({
   lang: Language
   testCount: number
   status: Update
-  logs: string[]
+  logs: ConsoleLine[]
   onClear: () => void
   argsText: string
   onArgs: (value: string) => void
@@ -165,7 +166,14 @@ export function Results({
   const [cleared, setCleared] = useState(false)
   const [watch, setWatch] = useState({key: resetKey, starting: false})
   const tabRefs = useRef<Partial<Record<Panel, HTMLButtonElement | null>>>({})
-  const cases = publishedCases(prompt, lang, literals)
+  const cases = publishedCases(prompt, lang, literals).map(item => {
+    if (lang !== 'js' || !item.input || !entryNames.length) return item
+    const args = argumentsJson(item.input, entryNames)
+    if (!args) return item
+    const expected = item.expected === 'True' || item.expected === 'False'
+      ? item.expected.toLowerCase() : item.expected === 'None' ? 'null' : item.expected
+    return {...item, input: `${entryNames[0]}(${args.slice(1, -1)})`, expected}
+  })
   const [index, setIndex] = useState(0)
   const checks = new Map<number, CaseCheck>()
   for (const row of status.rows ?? []) {
@@ -267,7 +275,7 @@ export function Results({
           onArgs={onArgs} />
       </div>
       <div className="panel" hidden={tab !== 'Results'}>{resultBody}</div>
-      <Console logs={logs} cleared={cleared} active={tab === 'Console'} hidden={tab !== 'Console'} />
+      <Console cases={cases} checks={checks} openCase={openCase} logs={logs} cleared={cleared} active={tab === 'Console'} hidden={tab !== 'Console'} />
     </div>
   </Tray>
 }

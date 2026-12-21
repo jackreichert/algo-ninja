@@ -1,5 +1,7 @@
 import {useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
-import {consoleModel, pieces, type Piece} from './model'
+import type {CaseCheck} from '../../protocol'
+import type {PublishedCase} from '../results/readout'
+import {consoleModel, pieces, type Piece, type ConsoleLine} from './model'
 
 const kindLabel: Record<Exclude<Piece['type'], 'text'>, string> = {
   array: 'Array',
@@ -40,9 +42,12 @@ function Body({channel, text}: {channel: string, text: string}) {
 }
 
 export function Console({
-  logs, cleared, active, hidden,
+  logs, cleared, active, hidden, cases, checks, openCase,
 }: {
-  logs: string[]
+  logs: ConsoleLine[]
+  cases: PublishedCase[]
+  checks: Map<number, CaseCheck>
+  openCase: (index: number) => void
   cleared: boolean
   active: boolean
   hidden: boolean
@@ -76,15 +81,30 @@ export function Console({
     aria-label="Console output"
     aria-live="off">
     {empty && <p className="console-state">{cleared ? 'Console cleared.' : 'No output yet.'}</p>}
-    {groups.map((group, index) => <section className="console-group" data-group={group.id} key={`${group.id}:${index}`}>
-      <p className="console-label">{group.title}</p>
-      {group.entries.map((entry, entryIndex) => <div className="console-line" data-channel={entry.channel} key={entryIndex}>
-        <span className="console-meta">{entry.group} · {entry.channel}</span>
-        {entry.level && <span className="console-level" data-level={entry.level}> {entry.level}</span>}
-        {' '}
-        <Body channel={entry.channel} text={entry.text} />
-      </div>)}
-    </section>)}
+    {groups.map((group, index) => {
+      const number = group.caseIndex
+      const item = number === undefined ? undefined : cases[number]
+      const check = number === undefined ? undefined : checks.get(number)
+      return <section className="console-group" data-group={group.id} key={`${group.id}:${index}`}>
+        <p className="console-label">
+          {item && number !== undefined && <button type="button" className="console-case"
+            data-passed={check?.passed} onClick={() => openCase(number)}>
+            Case {number + 1}{check ? check.passed ? ' · Pass' : ' · Fail' : ''}
+          </button>}
+          {group.title}
+        </p>
+        {item && check && !check.passed && <div className="console-comparison">
+          <div>{item.input}</div>
+          <div>Expected {item.expected} · Actual {check.actual === '' ? '""' : check.actual ?? 'No value returned'}</div>
+        </div>}
+        {group.entries.map((entry, entryIndex) => <div className="console-line" data-channel={entry.channel} key={entryIndex}>
+          {entry.channel !== 'error' && <span className="console-meta">{entry.group} · {entry.channel} </span>}
+          {entry.level && !entry.text.startsWith(entry.level + ':') &&
+            <span className="console-level" data-level={entry.level}>{entry.level} </span>}
+          <Body channel={entry.channel} text={entry.text} />
+        </div>)}
+      </section>
+    })}
     {truncated && <p className="console-state">Truncated. {truncated}</p>}
   </div>
 }

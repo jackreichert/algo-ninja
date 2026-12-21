@@ -98,7 +98,7 @@ export function harnessText({ exports, body }) {
   }`;
 }
 
-export async function runSuite(suite, register, sheet, source, setId) {
+export async function runSuite(suite, register, sheet, source, setId, setCase = () => {}, report = () => {}) {
   for (const name of suite.exports) {
     if (typeof sheet[name] !== "function") throw new Error("Missing function export " + name);
   }
@@ -116,8 +116,13 @@ export async function runSuite(suite, register, sheet, source, setId) {
     published(index, check) {
       current = {index, passed: false};
       checks.push(current);
-      check();
-      current.passed = true;
+      setCase(index);
+      try {
+        check();
+        current.passed = true;
+      } finally {
+        setCase(undefined);
+      }
     },
     capture(value) {
       current.actual = preview([value]).slice(0, 512);
@@ -136,7 +141,9 @@ export async function runSuite(suite, register, sheet, source, setId) {
       await run();
       results.push({ id, passed: true });
     } catch (error) {
-      results.push({ id, passed: false, error: String(error).slice(0, 1024) });
+      const message = String(error).slice(0, 1024);
+      results.push({ id, passed: false, error: message });
+      report(message, id, checks.find(check => !check.passed)?.index);
     } finally {
       if (checks.length) results[results.length - 1].checks = checks;
       setId(undefined);
@@ -148,13 +155,15 @@ export async function runSuite(suite, register, sheet, source, setId) {
 async function execute(source, tests, assets, emit, ready) {
   const suite = JSON.parse(tests);
   const harness = await loadModule(harnessText(suite));
-  let testId;
+  let testId, caseIndex;
   for (const channel of ["log", "info", "warn", "error", "table"]) {
-    console[channel] = (...args) => emit(channel, preview(args), testId);
+    console[channel] = (...args) => emit(channel, preview(args), testId, caseIndex);
   }
   ready();
   const sheet = await loadModule(source);
-  return runSuite(suite, harness.register, sheet, source, id => { testId = id; });
+  return runSuite(suite, harness.register, sheet, source,
+    id => { testId = id; }, index => { caseIndex = index; },
+    (message, id, index) => emit("error", message, id, index));
 }
 
 // Arguments are the array the page posted. They are not spliced into source.

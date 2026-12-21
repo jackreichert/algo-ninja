@@ -1,3 +1,4 @@
+import type {ConsoleLine} from './ui/console/model'
 import {LanguagePicker, preferredLanguage} from './ui/shell/LanguagePicker'
 import {useEffect, useRef, useState, type ChangeEvent} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -94,7 +95,7 @@ function App() {
   const [lang, setLang] = useState<Language>(preferredLanguage)
   const [demos, setDemos] = useState(intro)
   const [status, setStatus] = useState<Update>(idle)
-  const [logs, setLogs] = useState<string[]>([])
+  const [logs, setLogs] = useState<ConsoleLine[]>([])
   const [argsText, setArgsText] = useState(() => argumentText(kata, lang))
   const stop = useRef<(() => void) | undefined>(undefined)
   const runId = useRef(0)

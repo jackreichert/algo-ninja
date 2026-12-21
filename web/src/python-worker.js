@@ -72,13 +72,14 @@ import sys
 sys.path.insert(0, "/kata")
 `)
 
-  let testId
+  let testId, caseIndex
+  py.globals.set('_case_index', index => { caseIndex = index < 0 ? undefined : index })
   function stream(channel) {
     const decoder = new TextDecoder()
     return {
       write(bytes) {
         const text = decoder.decode(bytes, { stream: true })
-        if (text) emit(channel, text, testId)
+        if (text) emit(channel, text, testId, caseIndex)
         return bytes.length
       },
     }
@@ -104,8 +105,12 @@ def _dojo_case(index):
         except Exception:
             row["actual"] = "[Unprintable]"
         return value
-    yield capture
-    row["passed"] = True
+    _case_index(index)
+    try:
+        yield capture
+        row["passed"] = True
+    finally:
+        _case_index(-1)
 
 test_kata._dojo_case = _dojo_case
 cases = {name: fn for name, fn in vars(test_kata).items()
@@ -141,7 +146,8 @@ list(cases)
       result = { id, passed: true }
     } catch (error) {
       const kind = error.type === 'AssertionError' ? 'Assertion failed' : 'Runtime error'
-      emit('stderr', error.message, id)
+      const failed = py.runPython('next((c["index"] for c in _checks if not c["passed"]), None)')
+      emit('stderr', error.message, id, failed ?? undefined)
       result = { id, passed: false, error: kind + ': ' + error.message.slice(-1000) }
     }
     const checks = JSON.parse(py.runPython('json.dumps(_checks)'))

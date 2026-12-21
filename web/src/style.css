@@ -1020,3 +1020,8 @@ main.studio {
 .desk .cases button[data-outcome="failed"] { color: #ffb19c; background: #502e2c; }
 .desk .cases button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
 .desk .result .case-link { color: #ffb19c; padding: 4px 8px; text-decoration: underline; }
+
+.desk .console .console-case { margin-right: 8px; }
+.desk .console .console-case[data-passed="true"] { color: #9fe3bf; }
+.desk .console .console-case[data-passed="false"] { color: #ffb19c; }
+.console-comparison { color: var(--editor-text); margin-bottom: 4px; }
