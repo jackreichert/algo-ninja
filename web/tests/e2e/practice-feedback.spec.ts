@@ -19,7 +19,7 @@ test('the header remembers the chosen language across navigation and reloads', a
 })
 
 for (const language of ['JavaScript', 'Python']) {
-  test(language + ' links the failing assertion and leaves skipped examples unchecked', async ({page}) => {
+  test(language + ' checks each palindrome case independently', async ({page}) => {
     await page.goto('./#phrase-palindrome')
     await page.getByRole('button', {name: language}).click()
     const editor = page.getByLabel('Code editor')
@@ -33,15 +33,17 @@ for (const language of ['JavaScript', 'Python']) {
     await expect(buttons.nth(0)).toHaveAttribute('data-outcome', 'passed')
     await expect(buttons.nth(1)).toHaveAttribute('data-outcome', 'failed')
     await expect(buttons.nth(1)).toHaveAttribute('aria-pressed', 'true')
-    await expect(buttons.nth(2)).toHaveAttribute('data-outcome', 'unchecked')
+    await expect(buttons.nth(2)).toHaveAttribute('data-outcome', 'passed')
     await expect(page.getByLabel('Example arguments')).toHaveValue('["race a car"]')
     await expect(page.locator('.panel:visible .comparison')).toContainText(/Actualtrue/i)
+    await expect(page.getByRole('status')).toHaveText('Failed · 6/10')
+    await expect(buttons.nth(9)).toHaveAttribute('data-outcome', 'failed')
     await buttons.first().click()
     await page.getByRole('button', {name: 'Results'}).click()
     await page.getByRole('button', {name: /View Case 2/}).click()
     await expect(buttons.nth(1)).toHaveAttribute('aria-pressed', 'true')
     await editor.fill(draft + '\n')
-    await expect(page.locator('.cases [data-outcome="unchecked"]')).toHaveCount(4)
+    await expect(page.locator('.cases [data-outcome="unchecked"]')).toHaveCount(10)
   })
 }
 

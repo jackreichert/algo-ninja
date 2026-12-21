@@ -64,7 +64,7 @@ test('kata 01 runs one javascript example without grading or saving progress', a
   await editor.focus()
   await page.keyboard.press('Control+A')
   await expect(page.locator('iframe')).toHaveCount(0)
-  await page.getByRole('button', {name: 'Case 1'}).click()
+  await page.getByRole('button', {name: /^Case 1,/}).click()
   await expect(args).toHaveValue('["A man, a plan, a canal: Panama"]')
   await expect(status).toHaveText('Ready')
 

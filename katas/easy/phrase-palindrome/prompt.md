@@ -31,6 +31,12 @@ phrase_palindrome("A man, a plan, a canal: Panama") is True
 phrase_palindrome("race a car") is False
 phrase_palindrome("") is True
 phrase_palindrome("0P") is False
+phrase_palindrome("a") is True
+phrase_palindrome("Aa") is True
+phrase_palindrome("ab") is False
+phrase_palindrome(".,") is True
+phrase_palindrome("A b1b a") is True
+phrase_palindrome("1-a-2") is False
 ```
 
 `"A man, a plan, a canal: Panama"` keeps the letters `amanaplanacanalpanama`. The comma, the colon, and the spaces are skipped. The capitals match the same letters in lowercase. That string reads the same backward. The result is true.

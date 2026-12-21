@@ -9,10 +9,12 @@ const tests = readFileSync(
 
 test("registers native IDs and keeps every assertion intact", () => {
   const { names, body } = adaptJavaScript(tests);
-  expect(names).toEqual(["test_examples", "test_edges", "digits matter across punctuation"]);
+  expect(names).toHaveLength(10);
+  expect(names[0]).toBe("test_panama");
+  expect(names.at(-1)).toBe("test_digits_across_punctuation");
   expect(body).toBe(tests.slice(tests.indexOf('test("')).replaceAll("\r\n", "\n"));
   expect(() => adaptJavaScript(tests.replace("node:fs", "node:os"))).toThrow(/loader/);
-  expect(() => adaptJavaScript(tests.replace("test_edges", "test_examples"))).toThrow(/duplicate/);
+  expect(() => adaptJavaScript(tests.replace("test_panama", "test_race_a_car"))).toThrow(/duplicate/);
   expect(() => adaptJavaScript(tests.slice(0, tests.indexOf('test("')))).toThrow(/Missing/);
 });
 

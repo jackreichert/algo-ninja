@@ -21,7 +21,9 @@ for (const lang of ['js','py']) {
     for(const [name,code] of [['pass',pass],['fail',fail]]){
       await editor.fill(code)
       await run.click()
-      await expect(status).toHaveText(name==='pass'?'Passed · 3/3':'Failed · 1/3')
+      const rows = native[lang][name]
+      const passed = rows.filter((row: {passed:boolean}) => row.passed).length
+      await expect(status).toHaveText(`${name === 'pass' ? 'Passed' : 'Failed'} · ${passed}/${rows.length}`)
       console.log(browserName,lang,name,await page.locator('.summary').innerText())
       const actual=await page.locator('.result').evaluateAll(rows=>rows.map(row=>({
         id:row.getAttribute('data-id'),passed:row.getAttribute('data-passed')==='true'
@@ -50,7 +52,7 @@ for (const lang of ['js','py']) {
       'import js\nprint(js.origin,hasattr(js,"localStorage"))\nfor i in range(600): print("line")\n'
     await editor.fill(probe+pass)
     await run.click()
-    await expect(status).toHaveText('Passed · 3/3')
+    await expect(status).toHaveText('Passed · 10/10')
     await expect(output).toContainText('Output limit reached')
     await expect(output).toContainText('null')
     await expect(output).toContainText(js?'undefined':'False')
@@ -77,7 +79,7 @@ test('corrupt Python asset prevents evaluation and retry works',async({page})=>{
   await expect(page.getByRole('status')).toHaveText('Startup error')
   await expect(page.locator('.tray')).toContainText('integrity check failed')
   await page.locator('.run').click()
-  await expect(page.getByRole('status')).toHaveText('Failed · 0/3')
+  await expect(page.getByRole('status')).toHaveText('Failed · 0/10')
 })
 
 test('load errors, blocked Python download and console diagnostics',async({page})=>{

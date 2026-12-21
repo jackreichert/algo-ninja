@@ -120,7 +120,7 @@ test('both language solves, timed grade and archive survive a clean-profile rest
     await page.getByRole('button', {name: lang === 'js' ? 'JavaScript' : 'Python'}).click()
     await page.getByLabel('Code editor').fill(readFileSync('fixtures/pass.' + lang + '.txt', 'utf8'))
     await page.locator('.run').click()
-    await expect(page.locator('.summary [role=status]')).toHaveText('Passed · 3/3')
+    await expect(page.locator('.summary [role=status]')).toHaveText('Passed · 10/10')
   }
   await page.getByRole('link', {name: 'Drills', exact: true}).click()
   await page.getByRole('group', {name: 'Drill language'}).getByRole('button', {name: 'Python'}).click()

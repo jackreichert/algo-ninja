@@ -12,7 +12,7 @@ test('language switch keeps each draft, the caret, and does not run', async ({pa
   const status = page.getByRole('status')
   await expect(editor).toHaveValue(/throw new Error\("Not implemented"\)/)
   await expect(status).toHaveText('Ready')
-  const long = Array.from({length: 80}, (_, index) => `line ${index} stays`).join('\n')
+  const long = Array.from({length: 180}, (_, index) => `line ${index} stays`).join('\n')
   await editor.fill(long)
   await editor.evaluate(node => {
     const area = node as HTMLTextAreaElement
@@ -120,7 +120,7 @@ test('phone width reserves console beside the cases and can leave the expanded e
   await expect(page.getByRole('button', {name: 'Redo', exact: true})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Reset', exact: true})).toHaveCount(0)
   await page.getByRole('button', {name: 'Test cases'}).click()
-  await expect(page.locator('.desk').getByRole('button', {name: 'Case 1'})).toBeVisible()
+  await expect(page.locator('.desk').getByRole('button', {name: /^Case 1,/})).toBeVisible()
   await expect(page.locator('.desk')).toContainText('A man, a plan, a canal: Panama')
   await expect(page.locator('.desk')).toContainText('They are not the full test list.')
   const desk = await page.locator('.desk').boundingBox()
