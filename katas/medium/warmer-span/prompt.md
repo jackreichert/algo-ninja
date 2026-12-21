@@ -52,6 +52,7 @@ In `[8, 6, 8, 8, 9]`, the first `8` ignores both later `8`s. The first greater d
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(temps) <= 100_000`
 - Temperatures are integers and may be negative.
 - Aim for O(n) time.

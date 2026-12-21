@@ -2,7 +2,7 @@
 
 `values` holds positive integers. Return the length of the shortest contiguous slice whose sum is at least `target`.
 
-Covering window, kata 28, is the same window on letters. Here the result is a length, not the slice. Return `0` when no slice is large enough. A subsequence that skips values does not count.
+The target is positive. Here the result is a length, not the slice. Return `0` when no slice is large enough. A subsequence that skips values does not count.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def short_cover(values: list[int], target: int) -> int:
 ```javascript
 export function shortCover(values, target) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -28,13 +26,14 @@ short_cover([1, 4, 4], 4) == 1
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Values are positive integers.
 - The slice must be contiguous.
-- Aim for one pass that grows the right end and shrinks the left end.
+- Aim for linear time.
 
 ## In the interview
 
-Covering window grows until every required letter is inside. What numeric test replaces that letter check here?
+Which of your assumptions would fail if the list could contain negative numbers?
 
 Edit `solution.py` or `solution.js`.
 

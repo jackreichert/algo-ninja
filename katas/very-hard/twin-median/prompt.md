@@ -14,8 +14,6 @@ def twin_median(left: list[int], right: list[int]) -> int | float:
 export function twinMedian(left, right) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ twin_median([], [1]) == 1
 
 ## In the interview
 
-You binary-search how many values to take from the shorter list. What must be true of the two values just left of the cut and the two values just right of it?
+How would you test the case where one list contains every value smaller than the other list?
 
 Edit `solution.py` or `solution.js`.
 

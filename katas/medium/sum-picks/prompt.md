@@ -14,8 +14,6 @@ def sum_picks(coins: list[int], target: int) -> list[list[int]]:
 export function sumPicks(coins, target) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ sum_picks([2], 0) == [[]]
 
 ## In the interview
 
-Permutations of the same coins would explode the list. What rule on the search index keeps `[2, 3, 2]` from appearing beside `[2, 2, 3]`?
+How would limiting each coin to one use change the results?
 
 Edit `solution.py` or `solution.js`.
 

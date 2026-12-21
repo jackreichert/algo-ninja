@@ -14,8 +14,6 @@ def lower_bound(values: list[int], target: int) -> int:
 export function lowerBound(values, target) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -29,13 +27,14 @@ Target 2 occurs at index 1 and index 2. The lower bound is the first of those, i
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `values` is sorted ascending and may hold duplicates.
 - An empty list returns 0.
 - Aim for a logarithmic number of comparisons, not a walk from the left.
 
 ## In the interview
 
-Plain search stops on an equal value and returns `-1` when the target is missing. What do you return when the target is missing but a larger value still exists?
+How would the answer change if the caller wanted the first value strictly greater than the target?
 
 Edit `solution.py` or `solution.js`.
 

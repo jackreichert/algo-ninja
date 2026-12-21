@@ -14,8 +14,6 @@ def nested_calc(expr: str) -> int:
 export function nestedCalc(expr) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ Inside `1-(2-3)`, the group `2-3` is `-1`. The minus in front of the group flips
 
 ## In the interview
 
-Desk calc has no parentheses and does have multiply. Here a group is itself a number. When do you apply the sign that was waiting in front of the opening parenthesis?
+How would you test the difference between negating a group and negating only its first term?
 
 Edit `solution.py` or `solution.js`.
 

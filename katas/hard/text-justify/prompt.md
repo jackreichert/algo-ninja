@@ -14,8 +14,6 @@ def text_justify(words: list[str], width: int) -> list[str]:
 export function textJustify(words, width) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python

@@ -13,7 +13,7 @@ def link_copy(nodes: list[list[int | None]]) -> list[list[int | None]]:
 export function linkCopy(nodes) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -32,13 +32,14 @@ The random field is an index, not a nested node. The copy keeps those indexes. W
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Up to a few thousand nodes.
 - `random_index` is `None` or an index of this list, including the node's own index.
 - Do not reuse an inner list from the input.
 
 ## In the interview
 
-The random field is already an index. Why is a new list of new pairs enough, and what would be wrong with appending the input's inner lists?
+What changes to a returned node would expose accidental sharing with the input?
 
 Edit `solution.py` or `solution.js`.
 

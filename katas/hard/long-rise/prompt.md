@@ -1,6 +1,6 @@
 # Long rise
 
-Return the length of the longest strictly increasing subsequence of `values`. The values do not have to sit next to each other. Rising run, kata 77, is this same length. The bound here is `n log n`. The slow row is the square scan.
+Return the length of the longest strictly increasing subsequence of `values`. The values do not have to sit next to each other. Rising run, kata 77, is this same length. The bound here is `n log n`.
 Equal values do not extend the subsequence. An empty list has length 0. One value, or a run of copies, has length 1. Return the length, not the values themselves.
 
 ## Contract
@@ -12,8 +12,6 @@ def long_rise(values: list[int]) -> int:
 ```javascript
 export function longRise(values) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -33,7 +31,7 @@ long_rise([7, 7, 7]) == 1
 
 ## In the interview
 
-Rising run can afford a square scan on a short list. Which array do you binary-search so the same length stays inside `n log n`?
+How would you extend the result to include the original indices of one longest subsequence?
 
 Edit `solution.py` or `solution.js`.
 

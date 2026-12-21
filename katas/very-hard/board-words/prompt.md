@@ -13,8 +13,6 @@ def board_words(board: list[list[str]], words: list[str]) -> list[str]:
 export function boardWords(board, words) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -37,7 +35,7 @@ board_words(board, ["oath", "pea", "eat", "rain"]) == ["eat", "oath"]
 
 ## In the interview
 
-Letter path can stop at the first hit. What do you share across words so a common prefix is not searched from scratch every time?
+How would you distinguish a repeated word in the input from a word that can be found along several paths?
 
 Edit `solution.py` or `solution.js`.
 

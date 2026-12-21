@@ -14,8 +14,6 @@ def queen_board(n: int) -> int:
 export function queenBoard(n) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -36,7 +34,7 @@ Four queens have two solutions. One queen has one solution, the single cell. Two
 
 ## In the interview
 
-Once each row holds one queen, which three sets tell you that a column is illegal before you place her?
+If mirror images counted as the same arrangement, which results would change?
 
 Edit `solution.py` or `solution.js`.
 

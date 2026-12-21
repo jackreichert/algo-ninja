@@ -14,8 +14,6 @@ def digit_words(digits: str) -> list[str]:
 export function digitWords(digits) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ digit_words("7") == ["p", "q", "r", "s"]
 
 ## In the interview
 
-Each digit is a small menu of letters. What do you append when the digit string is exhausted?
+Which digit strings of a given length have the most possible words?
 
 Edit `solution.py` or `solution.js`.
 

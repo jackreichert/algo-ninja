@@ -14,8 +14,6 @@ def range_sums(values: list[int], ops: list) -> list[int]:
 export function rangeSums(values, ops) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ The first sum is `1 + 3 + 5`, which is `9`. The set writes `2` over the old `3`,
 
 ## In the interview
 
-A binary indexed tree stores prefixes. `set` is not an add. What delta do you send into the tree?
+Give a sequence of updates that distinguishes replacement from addition.
 
 Edit `solution.py` or `solution.js`.
 

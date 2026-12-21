@@ -14,8 +14,6 @@ def product_run(values: list[int]) -> int:
 export function productRun(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ product_run([-2]) == -2
 
 ## In the interview
 
-A negative value can flip the best product so far into the worst. Which second running product do you keep so the next negative can flip it back?
+Give an example where the best product comes from a single value despite the presence of other nonzero values.
 
 Edit `solution.py` or `solution.js`.
 

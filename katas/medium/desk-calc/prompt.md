@@ -14,8 +14,6 @@ def desk_calc(expr: str) -> int:
 export function deskCalc(expr) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ Spaces do not change the value. `5 / 2` truncates to 2, and `3 + 2` is 5. In `1-
 
 ## In the interview
 
-A single left-to-right total cannot apply `*` later than `+`. What do you push so a later `*` can still see the previous term?
+Give an expression that distinguishes division toward zero from rounding down.
 
 Edit `solution.py` or `solution.js`.
 

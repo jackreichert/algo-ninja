@@ -14,8 +14,6 @@ def choice_set(values: list[int]) -> list[list[int]]:
 export function choiceSet(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -27,13 +25,14 @@ choice_set([]) == [[]]
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Sort each subset. Sort the subsets lexicographically.
 - Use a value only as often as it appears.
 - An empty input returns `[[]]`.
 
 ## In the interview
 
-Power set can take or skip each distinct value. What do you skip when the next value equals the one you just refused?
+How does repeating one value change the number of distinct subsets?
 
 Edit `solution.py` or `solution.js`.
 

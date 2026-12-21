@@ -21,7 +21,7 @@ export class StaleCache {
 }
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`. In JavaScript, throw `Error` when Python raises `ValueError`.
+In JavaScript, use `null` for `None`. In JavaScript, throw `Error` when Python raises `ValueError`.
 
 ## Examples
 
@@ -49,7 +49,7 @@ After `get("a")`, `a` has been used twice and `b` once, so `put("c", 3)` evicts 
 
 ## In the interview
 
-Recent cache asks only when a key was last used. What second fact do you store when a rare key should leave before an old frequent one?
+Give a sequence of operations where the oldest key survives an eviction. Which access makes the difference?
 
 Edit `solution.py` or `solution.js`.
 

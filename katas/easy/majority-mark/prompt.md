@@ -14,8 +14,6 @@ def majority_mark(values: list[int]) -> int:
 export function majorityMark(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ majority_mark([2, 2, 1, 1, 1, 2, 2]) == 2
 
 ## In the interview
 
-A second pass can confirm a candidate. What fact in the prompt lets you skip that confirmation?
+How would your contract change if the caller could no longer promise a majority?
 
 Edit `solution.py` or `solution.js`.
 

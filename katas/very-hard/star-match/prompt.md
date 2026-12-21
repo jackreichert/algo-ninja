@@ -14,8 +14,6 @@ def star_match(text: str, pattern: str) -> bool:
 export function starMatch(text, pattern) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ star_match("abc", "") is False
 
 ## In the interview
 
-Pattern match, kata 146, ties `*` to the previous unit. What changes in the recurrence when a star may match a run by itself?
+How would you demonstrate the difference between one question mark and one star?
 
 Edit `solution.py` or `solution.js`.
 

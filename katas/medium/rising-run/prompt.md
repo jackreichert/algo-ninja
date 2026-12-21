@@ -50,6 +50,7 @@ rising_run([1, 1, 1]) == 1
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(values) <= 100_000`
 - Aim for O(n log n) time.
 

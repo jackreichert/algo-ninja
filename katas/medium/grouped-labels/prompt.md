@@ -55,6 +55,7 @@ In `["", "aba", "ab", "", "baa"]`, the second `""` joins the first group. `"baa"
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(words) <= 10_000`
 - Each label contains at most 100 characters.
 - For a fixed alphabet, aim for linear time in the number of labels plus their total length. If your cost depends on alphabet size, explain how.

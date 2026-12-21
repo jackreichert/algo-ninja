@@ -13,8 +13,6 @@ def ring_stretch(values: list[int]) -> int:
 export function ringStretch(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ ring_stretch([1]) == 1
 
 ## In the interview
 
-Best stretch refuses to wrap. When is the ring answer the total minus a middle slice, and when is that subtraction illegal?
+Give a ring where allowing an empty stretch changes the answer. What requirement excludes it?
 
 Edit `solution.py` or `solution.js`.
 

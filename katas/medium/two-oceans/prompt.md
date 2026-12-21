@@ -14,8 +14,6 @@ def two_oceans(heights: list[list[int]]) -> list[list[int]]:
 export function twoOceans(heights) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -39,7 +37,7 @@ The top-right cell touches the Pacific on the top edge and the Atlantic on the r
 
 ## In the interview
 
-Searching downhill from every cell repeats the same slopes. Which direction do you walk if you start from the oceans instead?
+Which corners always reach both oceans, regardless of height?
 
 Edit `solution.py` or `solution.js`.
 

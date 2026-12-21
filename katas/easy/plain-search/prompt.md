@@ -42,6 +42,7 @@ In the first list, `7` is the fourth value, so its index is 3. `1` is index 0. `
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(values) <= 100_000`
 - Aim for O(log n) time and O(1) extra memory.
 

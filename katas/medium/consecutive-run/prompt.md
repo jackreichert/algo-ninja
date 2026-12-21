@@ -14,8 +14,6 @@ def consecutive_run(values: list[int]) -> int:
 export function consecutiveRun(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ consecutive_run([]) == 0
 
 ## In the interview
 
-A value starts a run only when `value - 1` is absent. Why does that visit each run once?
+What changes if a repeated value is inserted into the middle of an existing run?
 
 Edit `solution.py` or `solution.js`.
 

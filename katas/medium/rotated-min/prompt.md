@@ -14,8 +14,6 @@ def rotated_min(values: list[int]) -> int:
 export function rotatedMin(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -29,13 +27,14 @@ rotated_min([1, 2, 3]) == 1
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Values are unique and were sorted ascending before the rotation.
 - The list has at least one value.
 - Aim for a logarithmic search, not a full scan.
 
 ## In the interview
 
-Rotated search compares a half against the target. What comparison remains when you only want the smallest value?
+Could you keep the same worst-case time bound if the list allowed duplicates?
 
 Edit `solution.py` or `solution.js`.
 

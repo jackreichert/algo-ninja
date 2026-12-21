@@ -10,7 +10,7 @@ The characters you keep stay in the order they appear. Skipping does not sort th
 
 Case does not matter for a letter. `A` and `a` are the same. A digit has no case. `0` matches `0` and does not match any letter.
 
-The phrase is a palindrome when the kept characters read the same from the front and from the back. The first kept character matches the last. The second matches the second from the end. Continue until the two sides meet. One kept character matches itself. No kept characters also match. There is nothing left that could differ.
+The phrase is a palindrome when the kept characters read the same from the front and from the back. One kept character matches itself. No kept characters also match. There is nothing left that could differ.
 
 ## Contract
 

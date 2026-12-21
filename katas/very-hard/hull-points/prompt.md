@@ -14,8 +14,6 @@ def hull_points(points: list[list[int]]) -> list[list[int]]:
 export function hullPoints(points) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ hull_points([[0, 0], [1, 1], [2, 2]]) == [[0, 0], [2, 2]]
 
 ## In the interview
 
-A turn from `a` to `b` to `c` is a right turn or a straight step when the cross product is not positive. Why do you pop `b` in both of those cases?
+How would the answer change if every point along a straight boundary had to appear?
 
 Edit `solution.py` or `solution.js`.
 

@@ -14,8 +14,6 @@ def fleet_time(target: int, position: list[int], speed: list[int]) -> int:
 export function fleetTime(target, position, speed) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ The car at 10 needs 1 hour. The car at 8 also needs 1 hour, so it joins that fle
 
 ## In the interview
 
-Sorting the cars from the one nearest the target backward turns the road into a stack of fleets. When does the next car fail to pop the fleet ahead?
+What changes if two cars meet exactly at the destination instead of just after it?
 
 Edit `solution.py` or `solution.js`.
 

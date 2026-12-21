@@ -14,8 +14,6 @@ def merge_lanes(lanes: list[list[int]]) -> list[int]:
 export function mergeLanes(lanes) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -28,13 +26,14 @@ The two 1s come from different lanes and both appear. An empty lane adds nothing
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Every lane is sorted ascending. Lanes may be empty.
 - Equal heads may be taken from any lane.
-- Aim to look at one head per lane, not to scan every head on each step.
+- Aim for O(k + n log(k + 1)) time across k lanes containing n values in total.
 
 ## In the interview
 
-Merge relays keeps two pointers. What do you keep when the number of lanes is not two?
+How would you handle lanes that supply one value at a time and cannot be rewound?
 
 Edit `solution.py` or `solution.js`.
 

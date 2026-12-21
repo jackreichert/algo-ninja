@@ -2,7 +2,7 @@
 
 Split `weights` into `parts` contiguous pieces. Return the smallest limit such that every piece sums to at most that limit.
 
-Ferry load, kata 31, is the same search on a different story. The answer is the minimized largest piece sum, not the pieces themselves. `1 <= parts <= len(weights)`. Weights are positive.
+Each piece must contain at least one weight. The answer is the minimized largest piece sum, not the pieces themselves. `1 <= parts <= len(weights)`. Weights are positive.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def split_load(weights: list[int], parts: int) -> int:
 ```javascript
 export function splitLoad(weights, parts) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -28,13 +26,14 @@ Two pieces of `[1, 2, 3, 4]` can be `1+2+3` and `4`. The largest piece is 6. The
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Weights are positive. `parts` is between 1 and the length, inclusive.
 - Pieces are contiguous and cover the list in order.
-- Aim for a search on the limit, not a search over every cut.
+- Aim for O(n log S) time, where S is the total weight.
 
 ## In the interview
 
-Ferry load asks whether one limit works. How do you turn that yes-or-no check into the smallest limit?
+What changes if you can use at most the requested number of pieces? Explain how positivity affects your answer.
 
 Edit `solution.py` or `solution.js`.
 

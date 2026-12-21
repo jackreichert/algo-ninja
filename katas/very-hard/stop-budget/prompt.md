@@ -13,7 +13,7 @@ def stop_budget(cities: int, flights: list[list[int]], start: int, end: int, sto
 export function stopBudget(cities, flights, start, end, stops) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -33,7 +33,7 @@ With one stop, `0 → 1 → 3` costs 700. The cheaper `0 → 1 → 2 → 3` cost
 
 ## In the interview
 
-Cheapest route can relax edges until nothing improves. Why must each round of a stop limit read the previous round's prices, not the prices you just wrote?
+Give a network where increasing the stop limit by one decreases the cheapest fare.
 
 Edit `solution.py` or `solution.js`.
 

@@ -14,8 +14,6 @@ def same_span(text: str) -> list[int]:
 export function sameSpan(text) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ Index 0 is 0 by contract. In `aabaab`, index 3 starts `aab`, which matches the p
 
 ## In the interview
 
-The border table in needle scan stores a fallback for one pattern. What does this list store at every index of the text itself?
+What should the output look like for a string made of one repeated letter? Explain the first entry.
 
 Edit `solution.py` or `solution.js`.
 

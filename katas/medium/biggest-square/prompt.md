@@ -14,8 +14,6 @@ def biggest_square(grid: list[list[str]]) -> int:
 export function biggestSquare(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -39,7 +37,7 @@ The ones in the lower right form a 2 by 2 square, so the area is 4. The left col
 
 ## In the interview
 
-The cell at the bottom right of a square is a one only if three neighboring squares can shrink to a common size. Which three cells are those?
+Give a grid where the largest square and the largest rectangle have different areas.
 
 Edit `solution.py` or `solution.js`.
 

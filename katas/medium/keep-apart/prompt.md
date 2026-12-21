@@ -2,7 +2,7 @@
 
 Split `text` into as many contiguous parts as possible so that each letter appears in only one part. Return the lengths of those parts, from left to right.
 
-A letter that shows up again later glues the part shut until that later index. You may not reorder the characters, and you may not drop any. The parts cover the string exactly. An empty string has no parts.
+A valid boundary cannot separate two occurrences of the same letter. You may not reorder the characters, and you may not drop any. The parts cover the string exactly. An empty string has no parts.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def keep_apart(text: str) -> list[int]:
 ```javascript
 export function keepApart(text) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -35,7 +33,7 @@ In the long string, `a` still appears inside the first nine characters, so the f
 
 ## In the interview
 
-The last index of each letter is enough. Why does extending the current end to that index, and cutting when the scan catches up, maximize the number of parts?
+How does appending one letter affect the maximum number of parts? Can it decrease?
 
 Edit `solution.py` or `solution.js`.
 

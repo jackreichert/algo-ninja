@@ -13,7 +13,7 @@ def jump_reach(jumps: list[int]) -> bool:
 export function jumpReach(jumps) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `true` and `false`.
+In JavaScript, use `true` and `false`.
 
 ## Examples
 
@@ -34,7 +34,7 @@ jump_reach([]) is False
 
 ## In the interview
 
-A zero in the middle is not always fatal. What number do you carry forward, and when does an index prove the end is unreachable?
+Give two lists with a zero in the same position and opposite answers.
 
 Edit `solution.py` or `solution.js`.
 

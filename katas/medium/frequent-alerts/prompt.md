@@ -71,6 +71,7 @@ frequent_alerts(["😀", "Ａ"], 1) == ["Ａ"]
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(alerts) <= 100_000`
 - `k` fits in a normal integer.
 - A full sort of the distinct names is acceptable.

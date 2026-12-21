@@ -2,7 +2,7 @@
 
 `values` is a sequence of integers. Return the next permutation in lexicographic order as a new list.
 
-If `values` is already the last permutation, the next order is the ascending list. Equal neighbors stay in the order the swap and reverse produce. Do not rearrange the caller's list.
+If `values` is already the last permutation, the next order is the ascending list. Equal copies are indistinguishable. Do not rearrange the caller's list.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def next_order(values: list[int]) -> list[int]:
 ```javascript
 export function nextOrder(values) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -34,7 +32,7 @@ next_order([1, 1, 5]) == [1, 5, 1]
 
 ## In the interview
 
-The suffix after the pivot is descending. Why is reversing that suffix, after one swap, enough to make it the smallest possible tail?
+What should happen after repeatedly requesting the next order from a list with duplicates?
 
 Edit `solution.py` or `solution.js`.
 

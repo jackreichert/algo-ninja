@@ -14,8 +14,6 @@ def band_sum(values: list[int], target: int) -> int:
 export function bandSum(values, target) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ band_sum([], 0) == 0
 
 ## In the interview
 
-Two prefixes that differ by `target` name a slice between them. Why does the prefix `0` before the first value matter?
+Which inputs of length n give the maximum number of matching slices for a target of zero?
 
 Edit `solution.py` or `solution.js`.
 

@@ -14,8 +14,6 @@ def dungeon_path(grid: list[list[int]]) -> int:
 export function dungeonPath(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ The single cell `0` does not hurt you, but health after the cell must still be a
 
 ## In the interview
 
-Why does walking backward from the exit make the required health easier than walking forward from the entrance?
+Can a path with a higher final health require more starting health? Give an example.
 
 Edit `solution.py` or `solution.js`.
 

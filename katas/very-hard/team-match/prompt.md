@@ -13,8 +13,6 @@ def team_match(left: int, right: int, edges: list[list[int]]) -> int:
 export function teamMatch(left, right, edges) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -27,13 +25,14 @@ People 0 and 1 can both do task 0, and nobody can do task 1. Only one of them is
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Up to 100 people and 100 tasks.
 - Edges are pairs of indexes in range. Duplicate edges do not raise the matching.
 - Return the count, not the pairs.
 
 ## In the interview
 
-A person who grabs the first free task can block someone else. What search gives that task back when a later person needs it?
+Can assigning the first available task to each person leave work undone? Give a small example.
 
 Edit `solution.py` or `solution.js`.
 

@@ -14,8 +14,6 @@ def min_arrows(balloons: list[list[int]]) -> int:
 export function minArrows(balloons) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ min_arrows([]) == 0
 
 ## In the interview
 
-If you sort by end and shoot at that end, which next balloon is the first that needs a new arrow?
+Can one arrow burst three balloons if each pair overlaps? Explain using the endpoints.
 
 Edit `solution.py` or `solution.js`.
 

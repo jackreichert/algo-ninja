@@ -72,6 +72,7 @@ Above index 1, the tallest bar on the left is 2 and the tallest on the right is 
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(heights) <= 100_000`
 - Aim for one pass and O(1) extra memory.
 

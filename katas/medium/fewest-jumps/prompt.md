@@ -13,8 +13,6 @@ def fewest_jumps(jumps: list[int]) -> int:
 export function fewestJumps(jumps) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ fewest_jumps([0]) == 0
 
 ## In the interview
 
-Jump reach only asks whether. How do you count a leap only when the current leap's window is exhausted?
+How would you demonstrate that no shorter sequence of leaps reaches the end?
 
 Edit `solution.py` or `solution.js`.
 

@@ -14,7 +14,7 @@ def tree_width(root: list | None) -> int:
 export function treeWidth(root) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -34,7 +34,7 @@ The path `4-2-1-3` has three edges. Counting nodes would say 4. A single node ha
 
 ## In the interview
 
-Bent path adds values along a bend. What do you add instead when every edge counts the same?
+Could the longest path avoid the root? Draw the smallest example you can find.
 
 Edit `solution.py` or `solution.js`.
 

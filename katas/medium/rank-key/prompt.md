@@ -13,7 +13,7 @@ def rank_key(tree: list | None, k: int) -> int:
 export function rankKey(tree, k) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -33,7 +33,7 @@ The sorted order of that tree is 1, 2, 3, 4. Rank 1 is the leftmost 1, not the r
 
 ## In the interview
 
-Closest value walks toward one key. Which walk visits the keys from small to large, and when do you stop for rank `k`?
+How would repeated keys affect the definition of rank?
 
 Edit `solution.py` or `solution.js`.
 

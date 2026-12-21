@@ -16,8 +16,6 @@ def grid_fill(board: list[list[int]]) -> list[list[int]]:
 export function gridFill(board) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -56,7 +54,7 @@ The `5` in the top left is a clue, so it is still `5`. The zero beside it become
 
 ## In the interview
 
-A digit can be absent from its row and still be illegal. Which second group, the column or the box, rejects it first in this puzzle?
+How would you check a completed board against the original clues?
 
 Edit `solution.py` or `solution.js`.
 

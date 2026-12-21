@@ -13,7 +13,7 @@ def pattern_match(text: str, pattern: str) -> bool:
 export function patternMatch(text, pattern) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `true` and `false`.
+In JavaScript, use `true` and `false`.
 
 ## Examples
 

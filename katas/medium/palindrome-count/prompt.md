@@ -13,8 +13,6 @@ def palindrome_count(text: str) -> int:
 export function palindromeCount(text) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python

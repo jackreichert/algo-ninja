@@ -14,7 +14,7 @@ def block_reverse(values: list[int], k: int) -> list[int]:
 export function blockReverse(values, k) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, throw `Error` when Python raises `ValueError`.
+In JavaScript, throw `Error` when Python raises `ValueError`.
 
 ## Examples
 
@@ -34,7 +34,7 @@ With `k` 3, the first block `1, 2, 3` flips and the tail `4, 5` is shorter than 
 
 ## In the interview
 
-Reverse relay flips one whole chain. Where do you stop that flip when only `k` values belong to the current block?
+If the input arrives in chunks, what must you remember between chunks?
 
 Edit `solution.py` or `solution.js`.
 

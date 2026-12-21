@@ -60,6 +60,7 @@ best_stretch([5, -1, 2]) == 6
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `1 <= len(values) <= 100_000`
 - Aim for one pass and O(1) extra memory.
 

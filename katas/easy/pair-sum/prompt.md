@@ -57,6 +57,7 @@ In `[1, 4, 2, 3]` with target `5`, both `[0, 1]` and `[2, 3]` add up. The later 
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(values) <= 100_000`
 - Values may be negative or zero.
 - Use each index at most once.

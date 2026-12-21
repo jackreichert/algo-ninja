@@ -14,8 +14,6 @@ def bridge_roads(towns: int, roads: list[list[int]]) -> list[list[int]]:
 export function bridgeRoads(towns, roads) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -27,13 +25,14 @@ The triangle `0-1-2` has a way around every edge, so none of those roads is a br
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Roads are undirected. Store each bridge once, with the smaller town first.
 - Sort the pairs by the first town, then the second.
 - A town with no road is not a bridge. Isolated towns add nothing.
 
 ## In the interview
 
-Extra road looks for an edge that joins a town to its own group. What time stamp tells you an edge is the only way back to an ancestor?
+Give an example where adding a parallel road changes the answer. Which other roads keep their status?
 
 Edit `solution.py` or `solution.js`.
 

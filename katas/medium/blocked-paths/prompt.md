@@ -14,8 +14,6 @@ def blocked_paths(grid: list[list[int]]) -> int:
 export function blockedPaths(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ The center 1 removes the paths that would step on it. Two paths remain: along th
 
 ## In the interview
 
-Path count adds the cell above to the cell on the left. What do you write instead when the cell you are filling is blocked?
+On a three-by-three grid, which single interior blockage rules out the most routes? How would you check?
 
 Edit `solution.py` or `solution.js`.
 

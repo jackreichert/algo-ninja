@@ -14,8 +14,6 @@ def spiral_read(grid: list[list[int]]) -> list[int]:
 export function spiralRead(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -28,13 +26,14 @@ After the top row `1, 2, 3`, the next value is `6`, down the right side, not `4`
 
 ## Constraints
 
+- Leave the input data unchanged.
 - The grid is rectangular, or empty.
-- Read clockwise: right, down, left, up. Shrink the ring after each side.
+- Read clockwise: right, down, left, up.
 - Do not return a rotated matrix.
 
 ## In the interview
 
-Quarter turn moves every value to a new cell. What boundaries do you shrink when you only need to read the ring?
+How would you test for cells returned twice on a grid with one row or one column?
 
 Edit `solution.py` or `solution.js`.
 

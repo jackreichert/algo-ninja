@@ -14,8 +14,6 @@ def bit_counts(n: int) -> list[int]:
 export function bitCounts(n) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -32,7 +30,7 @@ bit_counts(5) == [0, 1, 1, 2, 1, 2]
 
 ## In the interview
 
-`i >> 1` is `i` with the last bit dropped. What does `i & 1` add to the count you already stored for `i >> 1`?
+Which changes between consecutive integers cause the largest drop in the count of one bits?
 
 Edit `solution.py` or `solution.js`.
 

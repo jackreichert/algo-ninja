@@ -14,8 +14,6 @@ def path_count(rows: int, cols: int) -> int:
 export function pathCount(rows, cols) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ A 3 by 2 grid needs two moves down and one move right. The right move can sit in
 
 ## In the interview
 
-Every path on a 3 by 2 grid is a sequence of two downs and one right. Why is the count a binomial coefficient, and why is a one-row grid still 1?
+What effect does swapping the number of rows and columns have on the answer? Explain why.
 
 Edit `solution.py` or `solution.js`.
 

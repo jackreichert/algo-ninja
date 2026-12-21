@@ -14,7 +14,7 @@ def shape_rebuild(preorder: list[int], inorder: list[int]) -> list | None:
 export function shapeRebuild(preorder, inorder) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -27,13 +27,14 @@ shape_rebuild([], []) is None
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Values are unique. Both walks describe the same tree.
 - Preorder visits a node before its children. Inorder visits the left subtree, the node, then the right subtree.
 - Empty walks return `None`.
 
 ## In the interview
 
-Flat tree can replay one walk only with markers for missing children. Why is the second walk enough to drop those markers?
+Can two different trees give the same two walks if values may repeat? Give an example.
 
 Edit `solution.py` or `solution.js`.
 

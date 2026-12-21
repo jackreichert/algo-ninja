@@ -13,7 +13,7 @@ def one_edit(left: str, right: str) -> bool:
 export function oneEdit(left, right) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `true` and `false`.
+In JavaScript, use `true` and `false`.
 
 ## Examples
 
@@ -36,7 +36,7 @@ one_edit("a", "") is True
 
 ## In the interview
 
-Edit span fills a distance table for any number of edits. What do you stop doing once the contract says a second edit is already a no?
+How would your tests change if the caller required exactly one edit?
 
 Edit `solution.py` or `solution.js`.
 

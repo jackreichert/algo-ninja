@@ -18,8 +18,6 @@ def cherry_run(grid: list[list[int]]) -> int:
 export function cherryRun(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -44,7 +42,7 @@ On `[[1, 1], [1, 1]]` the collectors share no cell. Each row contributes both on
 
 ## In the interview
 
-Both collectors choose a column on the next row. Why does the state only need the pair of columns, not the path that got them there?
+Show a grid where counting a shared cell twice changes the best total.
 
 Edit `solution.py` or `solution.js`.
 

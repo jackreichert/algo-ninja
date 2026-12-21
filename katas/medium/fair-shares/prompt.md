@@ -14,8 +14,6 @@ def fair_shares(ratings: list[int]) -> int:
 export function fairShares(ratings) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ fair_shares([]) == 0
 
 ## In the interview
 
-One left-to-right pass fixes the rising slopes and misses the falling ones. Why does a second pass, right to left, only ever raise a share?
+How would requiring equal ratings to receive equal shares change the minimum?
 
 Edit `solution.py` or `solution.js`.
 

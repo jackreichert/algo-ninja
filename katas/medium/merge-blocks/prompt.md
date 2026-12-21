@@ -92,6 +92,7 @@ time: 1  2  3  4  5  6     8  9  10          15 16 17 18
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(blocks) <= 10_000`
 - Starts and ends are integers and may be negative.
 - Aim for O(n log n) time.

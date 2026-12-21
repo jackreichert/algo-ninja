@@ -14,8 +14,6 @@ def life_step(board: list[list[int]]) -> list[list[int]]:
 export function lifeStep(board) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python

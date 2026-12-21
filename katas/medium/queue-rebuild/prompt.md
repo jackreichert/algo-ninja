@@ -14,8 +14,6 @@ def queue_rebuild(people: list[list[int]]) -> list[list[int]]:
 export function queueRebuild(people) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -32,7 +30,7 @@ The front person is `[5, 0]`: nobody taller is in front. The other height `5` ha
 
 ## In the interview
 
-If you place taller people first, every person already in the queue counts toward `in_front`. Why is the insert index then exactly `in_front`?
+How would you verify a proposed queue when several people have the same height?
 
 Edit `solution.py` or `solution.js`.
 

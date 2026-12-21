@@ -2,7 +2,7 @@
 
 `grid` is a matrix of integers. Return a new matrix. Wherever `grid[r][c]` is `0`, row `r` and column `c` of the result are entirely `0`.
 
-Every other cell keeps its value. A zero you write does not create a new row or column to clear. Read the zeros from the input, then write the result. An empty grid stays empty.
+Every other cell keeps its value. A zero you write does not create a new row or column to clear. An empty grid stays empty.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def zero_rows(grid: list[list[int]]) -> list[list[int]]:
 ```javascript
 export function zeroRows(grid) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -33,7 +31,7 @@ zero_rows([[0, 1]]) == [[0, 0]]
 
 ## In the interview
 
-If you clear rows while you are still scanning, which later zeros can you miss?
+Show a grid where applying the rule twice gives a different result from applying it once.
 
 Edit `solution.py` or `solution.js`.
 

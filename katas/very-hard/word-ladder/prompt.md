@@ -14,8 +14,6 @@ def word_ladder(begin: str, end: str, words: list[str]) -> int:
 export function wordLadder(begin, end, words) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ word_ladder("a", "c", ["c"]) == 2
 
 ## In the interview
 
-A depth-first search can find a chain and still miss the shortest one. Why does a breadth-first search stop at the first time it writes `end`?
+Can adding a single word to the dictionary shorten an existing chain? Give an example.
 
 Edit `solution.py` or `solution.js`.
 

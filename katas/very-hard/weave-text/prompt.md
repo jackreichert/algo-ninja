@@ -13,7 +13,7 @@ def weave_text(left: str, right: str, text: str) -> bool:
 export function weaveText(left, right, text) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `true` and `false`.
+In JavaScript, use `true` and `false`.
 
 ## Examples
 
@@ -33,7 +33,7 @@ weave_text("", "", "") is True
 
 ## In the interview
 
-Both strings must be used up, in their own order. Why does a length mismatch answer false before any table, and what does the empty triple return?
+Can the same text have more than one valid interleaving? Give an example.
 
 Edit `solution.py` or `solution.js`.
 

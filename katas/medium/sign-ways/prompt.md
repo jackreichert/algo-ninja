@@ -1,7 +1,7 @@
 # Sign ways
 
 Put `+` or `-` on every value in `values`. Count the assignments whose signed sum equals `target`. Every value is used once. You do not drop a value.
-Different positions are different assignments even when the numbers match. If `target` is farther than the total, or `total + target` is odd, return 0. The values are positive integers.
+Different positions are different assignments even when the numbers match. Return 0 if no assignment works. The values are positive integers.
 
 ## Contract
 
@@ -12,8 +12,6 @@ def sign_ways(values: list[int], target: int) -> int:
 ```javascript
 export function signWays(values, target) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -33,7 +31,7 @@ Five 1s reach 3 when four are positive and one is negative. There are five choic
 
 ## In the interview
 
-The plus group and the minus group differ by `target` and add to the total. What do you count, and what does an odd `total + target` tell you?
+How does replacing the target with its negative affect the count? Explain why.
 
 Edit `solution.py` or `solution.js`.
 

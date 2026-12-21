@@ -14,8 +14,6 @@ def straight_hand(hand: list[int], width: int) -> bool:
 export function straightHand(hand, width) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -29,13 +27,14 @@ The true hand splits into `1 2 3`, `2 3 4`, and `6 7 8`. Five cards cannot fill 
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Card values are integers. `width` is at least 1.
 - Every card is used once. Groups are consecutive values, not consecutive positions.
 - The hand may be unsorted, and duplicates are real extra cards.
 
 ## In the interview
 
-Why is it safe to start each group at the smallest value that still has cards left, instead of trying every possible start?
+Can a hand have the right number of cards and still fail? Explain using two hands of equal size.
 
 Edit `solution.py` or `solution.js`.
 

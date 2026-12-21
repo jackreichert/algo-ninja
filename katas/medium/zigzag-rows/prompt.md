@@ -14,7 +14,7 @@ def zigzag_rows(root: list | None) -> list[list[int]]:
 export function zigzagRows(root) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -28,13 +28,14 @@ The second row is `20` then `9`, right child before left child. The third row go
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Read rows by link distance, starting at the root.
 - Reverse rows 2, 4, 6, and so on. Row 1 stays left to right.
 - Do not sort a row by value.
 
 ## In the interview
 
-Row bands already groups nodes by link distance. What do you change before you append a row?
+How does a missing child affect the direction of the next row?
 
 Edit `solution.py` or `solution.js`.
 

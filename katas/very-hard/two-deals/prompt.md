@@ -14,8 +14,6 @@ def two_deals(prices: list[int]) -> int:
 export function twoDeals(prices) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ two_deals([7, 6, 4, 3, 1]) == 0
 
 ## In the interview
 
-The second buy is paid for with profit from the first sale. What changes if a third deal were allowed?
+Can a single longer trade beat two shorter profitable trades? Give a price history.
 
 Edit `solution.py` or `solution.js`.
 

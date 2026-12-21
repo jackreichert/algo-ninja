@@ -13,7 +13,7 @@ def word_break(text: str, words: list[str]) -> bool:
 export function wordBreak(text, words) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `true` and `false`.
+In JavaScript, use `true` and `false`.
 
 ## Examples
 
@@ -33,7 +33,7 @@ word_break("", ["a"]) is True
 
 ## In the interview
 
-A greedy longest word can stick. What boolean row lets a shorter earlier word keep a later split alive?
+Can two different word sequences explain the same text? How would you return one consistently?
 
 Edit `solution.py` or `solution.js`.
 

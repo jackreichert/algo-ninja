@@ -59,6 +59,7 @@ unmakeable_change([]) == 1
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(coins) <= 10_000`
 - Aim for O(n log n) time.
 

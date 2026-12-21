@@ -14,8 +14,6 @@ def four_sum(values: list[int], target: int) -> list[list[int]]:
 export function fourSum(values, target) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -30,11 +28,11 @@ Five 2s can form 8 in more than one choice of indexes. The values are the same q
 
 - Up to a few hundred numbers. Values may be negative or repeated.
 - Return values, not indexes. Do not emit the same quadruplet twice.
-- Aim for one sort, then a pair scan inside two fixed ends.
+- Aim for O(n³) time.
 
 ## In the interview
 
-Three sum fixes one value, then searches a pair. What do you fix before that pair search when the caller wants four values?
+How would the output size change if the caller wanted every matching group of four indices?
 
 Edit `solution.py` or `solution.js`.
 

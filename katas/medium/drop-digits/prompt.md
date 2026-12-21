@@ -14,8 +14,6 @@ def drop_digits(digits: str, k: int) -> str:
 export function dropDigits(digits, k) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ From `"1432219"`, dropping the `4`, the `3`, and the `2` that sits after them le
 
 ## In the interview
 
-A digit that is larger than the digit after it is the one you want gone, while removals remain. Why does a stack make that neighbor check cheap?
+Give a case where the result contains fewer digits than the original length minus the number removed.
 
 Edit `solution.py` or `solution.js`.
 

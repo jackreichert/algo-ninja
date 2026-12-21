@@ -14,8 +14,6 @@ def largest_number(values: list[int]) -> str:
 export function largestNumber(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ largest_number([0, 0]) == "0"
 
 ## In the interview
 
-Compare the strings `a + b` and `b + a`, not the integers `a` and `b`. Why does that put `34` ahead of `3`?
+Can two different orders of distinct numbers give the same largest string?
 
 Edit `solution.py` or `solution.js`.
 

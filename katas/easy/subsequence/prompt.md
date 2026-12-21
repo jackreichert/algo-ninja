@@ -55,6 +55,7 @@ contains_subsequence([], [1]) is False
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(values), len(sequence) <= 100_000`
 - Aim for one pass and O(1) extra memory.
 

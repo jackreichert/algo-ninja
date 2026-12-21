@@ -2,7 +2,7 @@
 
 `values` is a permutation of `0 .. n-1`. Split it into as many chunks as possible so that sorting each chunk sorts the whole list. Return how many chunks.
 
-A chunk may be one value when that value is already in its final seat. The whole list is one chunk when an early value belongs at the end. This is not the number of values that are already sorted.
+Chunks are nonempty contiguous pieces covering the input in order. The pieces must stay in that order after each is sorted.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def max_chunks(values: list[int]) -> int:
 ```javascript
 export function maxChunks(values) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -33,7 +31,7 @@ max_chunks([4, 3, 2, 1, 0]) == 1
 
 ## In the interview
 
-A cut after index `i` is safe when the largest value so far is `i`. Why does that mean the values so far are exactly `0 .. i`?
+Give a permutation where a value already at its final index cannot form a chunk by itself.
 
 Edit `solution.py` or `solution.js`.
 

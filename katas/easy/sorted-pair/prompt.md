@@ -2,7 +2,7 @@
 
 `values` is sorted in ascending order. Find two different indices whose values add up to `target`.
 
-Return `[left, right]` with `left < right`. When several pairs work, choose the smallest `left`. For that `left`, choose the largest `right`. Return `None` when no pair works. This is not pair sum: the list is already sorted, and a map of values to indices is the slow version here.
+Return `[left, right]` with `left < right`. When several pairs work, choose the smallest `left`. For that `left`, choose the largest `right`. Return `None` when no pair works.
 
 Leave `values` unchanged.
 
@@ -16,7 +16,7 @@ def sorted_pair(values: list[int], target: int) -> list[int] | None:
 export function sortedPair(values, target) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -34,11 +34,11 @@ sorted_pair([], 0) is None
 
 - `values` is sorted ascending and may hold duplicates.
 - Up to `100_000` numbers.
-- Aim for one pass from the two ends and a constant amount of extra memory.
+- Aim for linear time and a constant amount of extra memory.
 
 ## In the interview
 
-Pair sum, kata 25, can see the numbers in any order. What work do you drop once the caller promises the list is sorted?
+Which pair should win when the same value appears at both ends of several valid pairs? Give a test that checks both tie rules.
 
 Edit `solution.py` or `solution.js`.
 

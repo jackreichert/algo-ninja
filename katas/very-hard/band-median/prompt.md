@@ -14,8 +14,6 @@ def band_median(values: list[int], k: int) -> list[int]:
 export function bandMedian(values, k) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -27,13 +25,14 @@ The first window `1, 3, -1` sorts to `-1, 1, 3`, so the median is 1, not the new
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `k` is odd and at least 1. It is at most the length.
 - Return one median per window, in order.
 - A window of 1 returns each value itself.
 
 ## In the interview
 
-Window peaks only tracks a maximum. What do you track so the middle value of a leaving window is still cheap to read?
+What would change in the return type and the tests if even window lengths were allowed?
 
 Edit `solution.py` or `solution.js`.
 

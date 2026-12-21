@@ -14,8 +14,6 @@ def toll_maze(grid: list[list[int]]) -> int:
 export function tollMaze(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -28,13 +26,14 @@ The path along the top of the third grid stands only on zeros, so the cost is 0.
 
 ## Constraints
 
+- Leave the input data unchanged.
 - The grid is nonempty and rectangular. Cells are 0 or 1.
 - Include the start cell in the cost. Include the end cell too.
 - Moves are four directions, and you may revisit only if that somehow helped, which a 0-1 cost never needs.
 
 ## In the interview
 
-Grid distance treats every step as one. Which cells can you leave for free here, and how does that change the queue?
+Give a grid where a route with more steps costs less. How do you know your route is optimal?
 
 Edit `solution.py` or `solution.js`.
 

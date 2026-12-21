@@ -70,6 +70,7 @@ thin_schedule([(1, 2), (3, 4)]) == 0
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(blocks) <= 10_000`
 - Aim for O(n log n) time and O(1) extra memory beyond any space used for sorting.
 

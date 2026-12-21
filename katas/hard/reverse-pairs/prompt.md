@@ -2,7 +2,7 @@
 
 Count pairs `i < j` with `values[i] > 2 * values[j]`. Use that integer comparison.
 
-The pair is strict: equal to twice the later value does not count. A merge that counts pairs is the move, not a square scan of every `i` and `j`. An empty list has `0` pairs. Leave `values` unchanged.
+The pair is strict: equal to twice the later value does not count. An empty list has `0` pairs. Leave `values` unchanged.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def reverse_pairs(values: list[int]) -> int:
 ```javascript
 export function reversePairs(values) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -30,12 +28,12 @@ reverse_pairs([]) == 0
 
 - Values are integers and may be negative.
 - Up to `50_000` integers.
-- Count with a merge, not a square scan.
+- Aim for O(n log n) time.
 - Leave `values` unchanged.
 
 ## In the interview
 
-Both halves of a merge are sorted before they are joined. Why can one pointer on the right half count every partner for the next left value?
+Can an equal pair of negative values qualify? How does that compare with equal positive values?
 
 Edit `solution.py` or `solution.js`.
 

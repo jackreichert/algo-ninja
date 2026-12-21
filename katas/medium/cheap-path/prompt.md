@@ -14,8 +14,6 @@ def cheap_path(grid: list[list[int]]) -> int:
 export function cheapPath(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ One cheapest route is `1, 3, 1` across the top and then `1, 1` down the right si
 
 ## In the interview
 
-Path count adds two neighbors. What do you do with the same two neighbors when the cell stores a toll instead of a way to arrive?
+Give two paths with equal cost and different cell values. How would you choose one consistently?
 
 Edit `solution.py` or `solution.js`.
 

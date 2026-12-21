@@ -1,7 +1,7 @@
 # Long palindrome
 
 Return the longest palindromic slice of `text`. A slice is contiguous. A single letter is a palindrome.
-Ties take the earliest start. Expand every center and keep the first slice that sets a new maximum length. A later slice of the same length does not replace it. The empty string returns `""`.
+Ties take the earliest start. A later slice of the same length does not replace it. The empty string returns `""`.
 
 ## Contract
 
@@ -12,8 +12,6 @@ def long_palindrome(text: str) -> str:
 ```javascript
 export function longPalindrome(text) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -33,7 +31,7 @@ long_palindrome("") == ""
 
 ## In the interview
 
-Two palindromes can share the maximum length. Why does keeping the first strictly longer slice return `bab` rather than `aba` for `babad`?
+Give an input where returning the last maximum would change the result.
 
 Edit `solution.py` or `solution.js`.
 

@@ -2,7 +2,7 @@
 
 Return a rearrangement of `values` where `a0 < a1 > a2 < a3 > ...`. When the length is odd, the list ends on a valley.
 
-The weave is fixed. Sort a copy. Split after `(n + 1) // 2`. Reverse each half. Write the reversed small half on the even indexes and the reversed large half on the odd indexes. Another arrangement that only wiggles is not this result. Leave `values` unchanged.
+Inputs permit a strict wiggle. For a unique answer, every valley must be at most every peak. The valleys must be in nonincreasing order from left to right, and so must the peaks. Leave `values` unchanged.
 
 ## Contract
 
@@ -14,8 +14,6 @@ def wiggle_sort(values: list[int]) -> list[int]:
 export function wiggleSort(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -24,7 +22,7 @@ wiggle_sort([1, 3, 2, 2, 3, 1]) == [2, 3, 1, 3, 1, 2]
 wiggle_sort([1]) == [1]
 ```
 
-`[1, 5, 1, 1, 6, 4]` sorts to `[1, 1, 1, 4, 5, 6]`. The split after 3 keeps `[1, 1, 1]` and `[4, 5, 6]`. Reversed, those halves are unchanged and `[6, 5, 4]`. Writing them onto even and odd seats gives `[1, 6, 1, 5, 1, 4]`. The duplicates in the second list only wiggle after the small half is reversed.
+The first answer has three valleys of height 1 and peaks of 6, 5 and 4. In the second answer, a 2 appears as both a valley and a peak, but the equal values are never neighbors.
 
 ## Constraints
 
@@ -35,7 +33,7 @@ wiggle_sort([1]) == [1]
 
 ## In the interview
 
-Why does reversing the small half, instead of writing it in sorted order, keep equals off the neighboring peak?
+Can two different wiggles be valid inequalities but only one match the requested ordering?
 
 Edit `solution.py` or `solution.js`.
 

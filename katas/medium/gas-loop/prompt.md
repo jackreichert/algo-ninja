@@ -14,8 +14,6 @@ def gas_loop(gas: list[int], cost: list[int]) -> int:
 export function gasLoop(gas, cost) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ Starting at 0 on the first circuit, the tank goes negative before you have gone 
 
 ## In the interview
 
-If the tank dies between stations `a` and `b`, no start inside that stretch can finish the loop. Why is the next candidate the station where the tank first went negative?
+How much fuel remains after a complete circuit? Does the answer depend on the starting station?
 
 Edit `solution.py` or `solution.js`.
 

@@ -2,7 +2,7 @@
 
 There are `people` people, numbered from 0. `bonds` are undirected pairs. Return how many connected groups there are.
 
-Union find, kata 58, is the structure. Extra road uses it on one extra edge. Here you count groups, including people with no bond. This is not the size of the largest group.
+People connected through others belong to the same group. Include people with no bond. This is not the size of the largest group.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def friend_groups(people: int, bonds: list[list[int]]) -> int:
 ```javascript
 export function friendGroups(people, bonds) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -28,13 +26,14 @@ Five people and the bonds `0-1` and `1-2` plus `3-4` make two groups, not three.
 
 ## Constraints
 
+- Leave the input data unchanged.
 - People are `0` through `people - 1`. Bonds refer to those numbers.
 - A bond is undirected. Repeated bonds do not create a new group.
 - Count a person with no bond as a group of one.
 
 ## In the interview
 
-Union find can join two people. What do you count after every bond has been joined?
+How many bonds could you remove without changing any group membership?
 
 Edit `solution.py` or `solution.js`.
 

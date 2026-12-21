@@ -14,8 +14,6 @@ def ticket_loop(tickets: list[list[str]]) -> list[str]:
 export function ticketLoop(tickets) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ From `JFK` the second pile offers `ATL` and `SFO`. Both `JFK, ATL, JFK, SFO, ATL
 
 ## In the interview
 
-Taking the alphabetically first unused ticket can dead-end before the tickets are gone. Where do you record an airport so the dead-end becomes the end of the route instead of a failure?
+Give a set of tickets where a valid first flight leaves no way to use every ticket. What makes another first flight work?
 
 Edit `solution.py` or `solution.js`.
 

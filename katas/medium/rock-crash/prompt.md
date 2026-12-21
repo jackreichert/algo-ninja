@@ -14,8 +14,6 @@ def rock_crash(rocks: list[int]) -> list[int]:
 export function rockCrash(rocks) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -35,7 +33,7 @@ In `[5, 10, -5]`, `-5` meets `10` and loses. It never reaches `5`. In `[8, -8]` 
 
 ## In the interview
 
-Why can a left-moving rock ignore every survivor that is also moving left, and only compare itself with right-movers still on the stack?
+Can one rock cause several collisions? Describe a case where the last collision destroys both rocks.
 
 Edit `solution.py` or `solution.js`.
 

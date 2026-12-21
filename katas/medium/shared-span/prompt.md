@@ -13,8 +13,6 @@ def shared_span(left: str, right: str) -> int:
 export function sharedSpan(left, right) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ Both strings contain `abcdez`, six characters in a row. A subsequence could keep
 
 ## In the interview
 
-Common thread adds a match onto the best skip behind it. What does a match add onto here, and what do you store when the characters differ?
+Give two strings whose longest common slice is shorter than their longest common subsequence.
 
 Edit `solution.py` or `solution.js`.
 

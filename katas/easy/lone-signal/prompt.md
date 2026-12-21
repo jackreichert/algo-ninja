@@ -46,6 +46,7 @@ lone_signal([0, 0, 8]) == 8
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `1 <= len(signals) <= 100_000`
 - Aim for one pass and O(1) extra memory.
 

@@ -18,8 +18,6 @@ def ring_greater(values: list[int]) -> list[int | None]:
 export function ringGreater(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python

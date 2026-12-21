@@ -13,8 +13,6 @@ def digit_ways(digits: str) -> int:
 export function digitWays(digits) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python

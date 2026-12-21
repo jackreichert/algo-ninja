@@ -13,8 +13,6 @@ def counted_thread(text: str, word: str) -> int:
 export function countedThread(text, word) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -27,14 +25,14 @@ counted_thread("", "a") == 0
 
 ## Constraints
 
-- `text` is at most a few thousand characters. `word` is shorter.
+- `text` is at most a few thousand characters. The word may be longer than the text.
 - Count subsequences, not slices. Skips are allowed.
 - The empty word returns 1.
 - The count is exact. It may pass 2^53. In JavaScript, return a number while it fits in a safe integer, and a bigint after that.
 
 ## In the interview
 
-Common thread would report the length of `rabbit`, which is 6. What does the extra count along the run of `b`s in `rabbbit` represent?
+How much can one repeated letter change the number of ways to form a word?
 
 Edit `solution.py` or `solution.js`.
 

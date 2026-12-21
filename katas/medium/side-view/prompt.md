@@ -13,7 +13,7 @@ def side_view(tree: list | None) -> list[int]:
 export function sideView(tree) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -33,7 +33,7 @@ The second row is 2 then 3, so the side view keeps 3 and drops 2. The third row 
 
 ## In the interview
 
-Row bands keeps every node in the row. Which node of that row is the side view, and why is it not always the right child of the root?
+Can the right side of a tree include a left child? Draw an example.
 
 Edit `solution.py` or `solution.js`.
 

@@ -13,7 +13,7 @@ def all_pairs(grid: list[list[int | None]]) -> list[list[int | None]]:
 export function allPairs(grid) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -35,7 +35,7 @@ There is no direct edge from 0 to 2. The path `0 → 1 → 2` costs 4, so that c
 
 ## In the interview
 
-One source leaves the other rows blank. What extra index lets every pair fall out of the same relaxation?
+What would a negative cycle mean for the answers to pairs of cities that can reach it and return?
 
 Edit `solution.py` or `solution.js`.
 

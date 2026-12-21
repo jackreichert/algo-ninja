@@ -14,8 +14,6 @@ def egg_trials(eggs: int, floors: int) -> int:
 export function eggTrials(eggs, floors) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ Two eggs and six floors are not solved by binary search. A broken egg leaves you
 
 ## In the interview
 
-Binary search minimizes the height of the search only while every drop leaves you as many eggs as you started with. What replaces the midpoint once a broken egg must be paid for?
+What must a strategy guarantee if the first drop breaks an egg?
 
 Edit `solution.py` or `solution.js`.
 

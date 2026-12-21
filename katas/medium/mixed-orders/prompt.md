@@ -13,8 +13,6 @@ def mixed_orders(values: list[int]) -> list[list[int]]:
 export function mixedOrders(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ The two 1s in `[1, 1, 2]` are the same value, so swapping them does not create a
 
 ## In the interview
 
-Orderings refuses a repeated value. What do you skip so a repeated value contributes one copy of each distinct arrangement?
+How many distinct results can eight values produce? How does one repeated value change that number?
 
 Edit `solution.py` or `solution.js`.
 

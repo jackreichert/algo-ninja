@@ -2,7 +2,7 @@
 
 `expr` is a string of digits and the operators `+`, `-`, and `*`. Return every value you can get by fully parenthesizing it, as a sorted list of unique ints.
 
-Different parenthesizations are different values when the operators do not associate. A string that is only a number returns that number. Do not evaluate left to right and stop.
+Keep the numbers and operators in their original order. If several groupings give the same value, include it once. A single number returns a one-element list.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def expression_ways(expr: str) -> list[int]:
 ```javascript
 export function expressionWays(expr) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 

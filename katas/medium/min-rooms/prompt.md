@@ -4,7 +4,7 @@ Return the fewest rooms that can host every meeting. A room holds one meeting at
 
 ## What a meeting occupies
 
-Meetings may be listed in any order. The list order is not the order they happen. Sort them out by time. A meeting listed later can start earlier.
+Meetings may be listed in any order. The list order is not the order they happen. A meeting listed later can start earlier.
 
 Each meeting is a half-open interval `[start, end)`. It occupies a room from `start` up to but not including `end`. A room freed at time `t` is free for a meeting that starts at `t`. Two meetings that only touch at an endpoint do not overlap. `[(1, 2), (2, 3)]` needs one room.
 
@@ -81,6 +81,7 @@ Three meetings start at 1, and each has positive length. All three cover time 1.
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(meetings) <= 10_000`
 - Starts and ends are integers and may be negative.
 - Aim for O(n log n) time.

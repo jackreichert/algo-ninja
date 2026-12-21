@@ -14,8 +14,6 @@ def fit_block(envelopes: list[list[int]]) -> int:
 export function fitBlock(envelopes) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ fit_block([[4, 5], [4, 6], [6, 7]]) == 2
 
 ## In the interview
 
-After you sort by width, equal widths must not form an increasing chain of heights. Why does sorting those equal widths by height descending make a strict height run do the rest?
+Give an example where allowing rotation changes the longest chain.
 
 Edit `solution.py` or `solution.js`.
 

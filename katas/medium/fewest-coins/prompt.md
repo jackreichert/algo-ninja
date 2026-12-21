@@ -59,6 +59,7 @@ For `7`, one `3` and one `4` use two coins. For `8` with `[5, 4, 4, 1]`, two `4`
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= amount <= 10_000`
 - `0 <= len(coins) <= 100`
 - Aim for O(amount * denominations) time.

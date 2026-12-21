@@ -14,8 +14,6 @@ def meeting_free(intervals: list[list[int]]) -> bool:
 export function meetingFree(intervals) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ meeting_free([]) is True
 
 ## In the interview
 
-Once the intervals are sorted by start, which single comparison with the previous end detects a conflict?
+How would a meeting of zero duration affect the answer under closed and half-open intervals?
 
 Edit `solution.py` or `solution.js`.
 

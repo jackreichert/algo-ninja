@@ -13,8 +13,6 @@ def square_sums(n: int) -> int:
 export function squareSums(n) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ square_sums(0) == 0
 
 ## In the interview
 
-Taking the largest square first is not always the fewest. What does the cell for `n` remember so a smaller square can win?
+How would you check a proposed answer if the caller also wanted the squares themselves?
 
 Edit `solution.py` or `solution.js`.
 

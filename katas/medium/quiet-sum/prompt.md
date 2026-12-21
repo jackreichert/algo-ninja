@@ -66,6 +66,7 @@ Those picks sum to `17`. Picking `10` and `5` sums only to `15`. Skipping the la
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(values) <= 100_000`
 - Aim for O(n) time and O(1) extra memory.
 

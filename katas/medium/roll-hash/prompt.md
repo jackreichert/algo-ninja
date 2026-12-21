@@ -2,7 +2,7 @@
 
 Return every start index of `needle` inside `haystack`, including overlaps. Compare the slice when a rolling hash matches, so a hash collision is not a hit.
 
-Needle scan, kata 71, walks a border table. This rolls a hash and checks the slice. An empty needle returns `[]`, not a list of every index. A needle longer than the haystack returns `[]`.
+An empty needle returns `[]`, not a list of every index. A needle longer than the haystack returns `[]`.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def roll_hash(haystack: str, needle: str) -> list[int]:
 ```javascript
 export function rollHash(haystack, needle) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -35,7 +33,7 @@ roll_hash("abc", "abcd") == []
 
 ## In the interview
 
-Needle scan never rechecks a window it already aligned. Why does a rolling hash still compare the characters?
+What error would a collision cause if your implementation treated matching hashes as proof of equality?
 
 Edit `solution.py` or `solution.js`.
 

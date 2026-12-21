@@ -14,8 +14,6 @@ def sealed_region(grid: list[list[str]]) -> list[list[str]]:
 export function sealedRegion(grid) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ The center `O` cannot reach the border, so it becomes `X`. A one-cell `O` is alr
 
 ## In the interview
 
-Open wings counts every region. Which regions do you refuse to rewrite, and how do you find them without scanning the center first?
+Give a board where allowing diagonal moves changes the result.
 
 Edit `solution.py` or `solution.js`.
 

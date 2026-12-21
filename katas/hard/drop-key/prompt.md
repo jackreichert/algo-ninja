@@ -14,7 +14,7 @@ def drop_key(root: list | None, key: int) -> list | None:
 export function dropKey(root, key) {}
 ```
 
-Write `solution.py` and `solution.js`. In JavaScript, use `null` for `None`.
+In JavaScript, use `null` for `None`.
 
 ## Examples
 
@@ -34,7 +34,7 @@ Deleting 3, which has children 2 and 4, puts 4 in that place and leaves 2 under 
 
 ## In the interview
 
-Search tree only adds a leaf. Which node do you copy when the deleted key has two children?
+What should a caller see through a reference to the original root after deletion?
 
 Edit `solution.py` or `solution.js`.
 

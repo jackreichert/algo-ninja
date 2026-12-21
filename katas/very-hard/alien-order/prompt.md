@@ -2,7 +2,7 @@
 
 `words` are sorted in an alien alphabet. Return the smallest ordinary-alphabet string of the distinct letters that respects every precedence.
 
-Rollout order, kata 56, reads explicit edges. Here the edges are hidden in neighboring words. When several unused letters could be next, take the one earliest in the ordinary alphabet. A cycle, or a longer word placed before its own prefix, returns `""`.
+The order must include even letters that occur only once. Among valid orders, return the lexicographically smallest under ordinary alphabetical order. A cycle, or a longer word placed before its own prefix, returns `""`.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def alien_order(words: list[str]) -> str:
 ```javascript
 export function alienOrder(words) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -28,13 +26,14 @@ alien_order(["z", "x", "z"]) == ""
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Compare neighboring words at the first character that differs. That pair is one precedence.
 - A longer word before its own prefix is invalid.
 - Among valid orders, return the one that is smallest in the ordinary alphabet.
 
 ## In the interview
 
-Rollout order is handed the edges. Where do you read an edge when all you have is a sorted word list?
+Can two distinct alphabets explain the same words? How would you test the tie rule?
 
 Edit `solution.py` or `solution.js`.
 

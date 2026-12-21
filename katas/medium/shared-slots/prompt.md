@@ -14,8 +14,6 @@ def shared_slots(left: list[list[int]], right: list[list[int]]) -> list[list[int
 export function sharedSlots(left, right) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ shared_slots([[1, 3], [5, 9]], [[2, 6], [8, 10]]) == [[2, 3], [5, 6], [8, 9]]
 
 ## In the interview
 
-Both lists are sorted. When the current intervals end at different times, which pointer advances, and why is the other one still useful?
+Give two schedules that overlap at exactly one instant. How would open endpoints change the result?
 
 Edit `solution.py` or `solution.js`.
 

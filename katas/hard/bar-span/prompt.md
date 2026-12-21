@@ -54,6 +54,7 @@ bar_span([4]) == 4
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(heights) <= 100_000`
 - Aim for one pass and O(n) extra memory.
 

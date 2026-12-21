@@ -13,8 +13,6 @@ def palindrome_cuts(text: str) -> int:
 export function palindromeCuts(text) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ palindrome_cuts("abab") == 1
 
 ## In the interview
 
-A palindrome needs no cut. What does a cut at the start of a palindromic suffix cost when the prefix before it is already solved?
+How would you choose consistently between two equally good sets of cut positions?
 
 Edit `solution.py` or `solution.js`.
 

@@ -14,8 +14,6 @@ def chain_cost(dims: list[int]) -> int:
 export function chainCost(dims) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ chain_cost([10, 20, 30]) == 6000
 
 ## In the interview
 
-Two parenthesizations of the same chain can multiply the same matrices and still pay different costs. Which dimension is the one that changes?
+Can two legal groupings have different costs even though the final matrix has the same dimensions?
 
 Edit `solution.py` or `solution.js`.
 

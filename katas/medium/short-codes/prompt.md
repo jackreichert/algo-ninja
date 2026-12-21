@@ -59,6 +59,7 @@ These raise: `[]`, `[("a", 0)]`, and `[("a", 1), ("a", 2)]`.
 
 ## Constraints
 
+- Leave the input data unchanged.
 - Up to a few thousand symbols.
 - Aim for O(n log n) time. Library data structures are allowed.
 

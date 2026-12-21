@@ -54,6 +54,7 @@ For `[2, 2, 2]`, the total is `6`, so each group would need `3`. Every item weig
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(weights) <= 200`
 - Each weight is at most `100`.
 - Aim for time proportional to the count times the total sum.

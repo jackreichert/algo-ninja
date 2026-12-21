@@ -14,8 +14,6 @@ def skyline(buildings: list[list[int]]) -> list[list[int]]:
 export function skyline(buildings) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -32,7 +30,7 @@ Height becomes `10` at `x = 2` and `15` at `x = 3`. At `x = 7` the tall building
 
 ## In the interview
 
-A building starts and another ends at the same `x`. Why must you apply every event at that `x` before you record the height?
+What should the outline look like when two buildings of equal height touch at one edge?
 
 Edit `solution.py` or `solution.js`.
 

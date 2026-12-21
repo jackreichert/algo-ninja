@@ -14,8 +14,6 @@ def fee_stretch(prices: list[int], fee: int) -> int:
 export function feeStretch(prices, fee) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python

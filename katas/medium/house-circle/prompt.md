@@ -13,8 +13,6 @@ def house_circle(values: list[int]) -> int:
 export function houseCircle(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -29,12 +27,12 @@ On a line, `[2, 3, 2]` could take both 2s and total 4. On the circle those two 2
 ## Constraints
 
 - Up to `100_000` houses. Values are nonnegative.
-- One pass over two lines is the aim.
+- Aim for linear time.
 - Return the sum. Do not change `values`.
 
 ## In the interview
 
-Quiet sum allows both ends on a line. Why do you solve two lines here, and which house is missing from each?
+Give a row of values where joining the ends changes the best total.
 
 Edit `solution.py` or `solution.js`.
 

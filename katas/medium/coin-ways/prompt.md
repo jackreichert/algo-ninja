@@ -1,6 +1,6 @@
 # Coin ways
 
-`coins` are distinct positive integers. Return how many combinations make `amount`. Order does not matter. Fewest coins, kata 78, counts the coins in one pile. This counts the piles.
+`coins` are distinct positive integers. Return how many combinations make `amount`. Order does not matter. You can use each denomination any number of times.
 Amount 0 is 1, the empty combination, even when the coin list is empty. An amount you cannot make is 0. `1 + 2` and `2 + 1` are the same combination.
 
 ## Contract
@@ -12,8 +12,6 @@ def coin_ways(coins: list[int], amount: int) -> int:
 ```javascript
 export function coinWays(coins, amount) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -33,7 +31,7 @@ The four ways to make 5 are five 1s, three 1s and one 2, one 1 and two 2s, and o
 
 ## In the interview
 
-Fewest coins walks an amount and tries every coin inside. Why does the outer loop have to be the coin when you want combinations instead of permutations?
+How would the answer change if different orders of the same coins counted separately?
 
 Edit `solution.py` or `solution.js`.
 

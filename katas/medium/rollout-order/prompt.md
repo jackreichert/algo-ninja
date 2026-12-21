@@ -85,6 +85,7 @@ The last call has a cycle between `a` and `b`, and `b` also has to come before `
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(features) <= 10_000`
 - `0 <= len(deps) <= 50_000`
 - Aim for O((n + e) log n) time. Here `n` counts features and `e` counts dependency pairs.

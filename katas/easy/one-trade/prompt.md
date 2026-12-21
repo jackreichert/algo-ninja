@@ -13,8 +13,6 @@ def one_trade(prices: list[int]) -> int:
 export function oneTrade(prices) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python

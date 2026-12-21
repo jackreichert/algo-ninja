@@ -14,8 +14,6 @@ def calendar_book(slots: list[list[int]]) -> list[bool]:
 export function calendarBook(slots) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -33,7 +31,7 @@ calendar_book([[1, 2], [3, 4]]) == [True, True]
 
 ## In the interview
 
-A rejected slot must not block a later one. Which collection do you test a new request against?
+How can reordering the same requests change how many bookings succeed?
 
 Edit `solution.py` or `solution.js`.
 

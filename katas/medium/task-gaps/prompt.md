@@ -14,8 +14,6 @@ def task_gaps(tasks: list[str], gap: int) -> int:
 export function taskGaps(tasks, gap) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ With gap `2`, `A` and `B` alternate, and one idle is still required in each fram
 
 ## In the interview
 
-The busiest letter appears `hot` times, and `ties` letters are that busy. Why is `(hot - 1) * (gap + 1) + ties` a lower bound?
+When can adding another task leave the total schedule length unchanged?
 
 Edit `solution.py` or `solution.js`.
 

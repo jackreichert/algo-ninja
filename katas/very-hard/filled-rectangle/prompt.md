@@ -2,7 +2,7 @@
 
 `grid` is a rectangle of the characters `"0"` and `"1"`. Return the area of the largest solid rectangle of ones. The rectangle may be wider than it is tall. If there is no one, return 0.
 
-This is not biggest square, which would discard a rectangle that is not a square. Bar span, kata 34, solves one row of heights. Treat each row here as the base of a histogram: the height of a column is how many ones sit in a vertical run ending on this row. Leave `grid` unchanged.
+The rectangle must use consecutive rows and columns. Its sides follow the grid lines. Leave `grid` unchanged.
 
 ## Contract
 
@@ -13,8 +13,6 @@ def filled_rectangle(grid: list[list[str]]) -> int:
 ```javascript
 export function filledRectangle(grid) {}
 ```
-
-Write `solution.py` and `solution.js`.
 
 ## Examples
 
@@ -34,12 +32,12 @@ The same grid whose largest square has area 4 contains a 2 by 3 block of ones. T
 ## Constraints
 
 - Every cell is the character `"0"` or `"1"`.
-- The rectangle must be solid ones. Zeros break a column's height.
+- The rectangle must be solid ones.
 - An empty grid has area 0.
 
 ## In the interview
 
-Bar span already finds the largest rectangle under one histogram. What does each successive row of this grid add to that histogram?
+What would you return if two different rectangles shared the maximum area and the caller wanted coordinates?
 
 Edit `solution.py` or `solution.js`.
 

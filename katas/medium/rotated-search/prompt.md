@@ -68,6 +68,7 @@ In the first list, the drop is between `7` and `0`. The target `0` is at index 4
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `0 <= len(versions) <= 10_000`
 - Aim for O(log n) time and O(1) extra memory.
 

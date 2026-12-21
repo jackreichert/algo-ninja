@@ -13,8 +13,6 @@ def cool_down(prices: list[int]) -> int:
 export function coolDown(prices) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -32,7 +30,7 @@ Buy at 1 and sell at 2, profit 1. The next day is 3, which you must skip. Then b
 
 ## In the interview
 
-Without a cool-down you could sell and buy on consecutive days. Which state records that the next day is not allowed to buy?
+What is the shortest price history where removing the waiting day improves the result?
 
 Edit `solution.py` or `solution.js`.
 

@@ -14,8 +14,6 @@ def balloon_burst(nums: list[int]) -> int:
 export function balloonBurst(nums) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -34,7 +32,7 @@ On `[1, 5]`, bursting 1 first scores `1 * 1 * 5 = 5`, then 5 scores `1 * 5 * 1 =
 
 ## In the interview
 
-Why is it easier to decide the last balloon burst inside an open span than the first one?
+Give a short row where two bursting orders have different scores. What accounts for the difference?
 
 Edit `solution.py` or `solution.js`.
 

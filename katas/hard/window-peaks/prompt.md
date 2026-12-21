@@ -49,6 +49,7 @@ window_peaks([9, 1, 2, 8], 3) == [9, 8]
 
 ## Constraints
 
+- Leave the input data unchanged.
 - `1 <= k <= len(values) <= 100_000`
 - Aim for O(n) time.
 

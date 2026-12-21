@@ -14,8 +14,6 @@ def missing_positive(values: list[int]) -> int:
 export function missingPositive(values) {}
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -36,7 +34,7 @@ missing_positive([]) == 1
 
 ## In the interview
 
-Only the positives `1` through `len(values)` can change the answer. Why can a larger positive be ignored?
+What is the largest possible answer for a list of length n? Justify your bound.
 
 Edit `solution.py` or `solution.js`.
 

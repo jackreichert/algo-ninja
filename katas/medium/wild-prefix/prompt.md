@@ -19,8 +19,6 @@ export class WildPrefix {
 }
 ```
 
-Write `solution.py` and `solution.js`.
-
 ## Examples
 
 ```python
@@ -44,7 +42,7 @@ words.search("...") is True
 
 ## In the interview
 
-Prefix tree asks whether a prefix was stored. What extra branch do you try when the pattern contains a dot?
+How would you test whether a single dot can accidentally match two characters?
 
 Edit `solution.py` or `solution.js`.
 
