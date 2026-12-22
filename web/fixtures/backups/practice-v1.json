@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "katas": {
+    "01": {
+      "drafts": {
+        "py": "# synthetic draft",
+        "js": "// synthetic draft"
+      },
+      "progress": {
+        "py": {
+          "passed": false,
+          "solves": 1,
+          "solvedAt": "2025-03-17T10:15:00Z"
+        },
+        "js": {
+          "passed": true,
+          "solves": 0,
+          "solvedAt": "2025-03-17T10:15:00Z"
+        }
+      }
+    }
+  },
+  "hints": {
+    "01": 2
+  },
+  "archives": [
+    {
+      "kata": "01",
+      "lang": "py",
+      "at": "2025-03-17T10:15:00Z",
+      "passed": true,
+      "hints": 1,
+      "minutes": 4,
+      "source": "# synthetic archived attempt"
+    }
+  ],
+  "drill": {
+    "session": null,
+    "rounds": [
+      {
+        "kata_ids": [
+          "01"
+        ],
+        "started_at": "2025-03-17T10:11:00Z",
+        "elapsed_minutes": 4,
+        "budget_minutes": 15,
+        "timed": true,
+        "lang": "py",
+        "results": [
+          {
+            "kata_id": "01",
+            "outcome": "passed"
+          }
+        ]
+      }
+    ]
+  }
+}
