@@ -21,6 +21,22 @@ class Step:
 def load_ladders(katas: Iterable[Kata] | None = None, path: Path = LADDERS) -> dict[str, tuple[str, ...]]:
     """Resolve stable IDs, without consulting course order, aliases or user progress."""
     known = {k.id for k in (discover() if katas is None else katas)}
+    return _load_paths(path, known, "kata")
+
+
+def load_design_ladders(root: Path = ROOT) -> dict[str, tuple[str, ...]]:
+    """Use exercise IDs, never folder numbers, display names or coding progress."""
+    known: set[str] = set()
+    for path in sorted((root / "system-designs").glob("*/exercise.json")):
+        exercise = json.loads(path.read_text(encoding="utf-8"))
+        key = exercise.get("id") if isinstance(exercise, dict) else None
+        if not isinstance(key, str) or not key.strip() or key in known:
+            raise ValueError(f"{path}: missing or duplicate exercise ID {key!r}")
+        known.add(key)
+    return _load_paths(root / "lessons" / "design-ladders.json", known, "exercise")
+
+
+def _load_paths(path: Path, known: set[str], kind: str) -> dict[str, tuple[str, ...]]:
     raw = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict) or not raw:
         raise ValueError(f"{path}: expected named idea ladders")
@@ -30,9 +46,9 @@ def load_ladders(katas: Iterable[Kata] | None = None, path: Path = LADDERS) -> d
             raise ValueError(f"{path}: {name} needs at least two steps")
         for item in ids:
             if not isinstance(item, str) or item not in known:
-                raise ValueError(f"{path}: {name} has unknown kata ID {item!r}")
+                raise ValueError(f"{path}: {name} has unknown {kind} ID {item!r}")
         if len(set(ids)) != len(ids):
-            raise ValueError(f"{path}: repeated kata in {name}")
+            raise ValueError(f"{path}: repeated {kind} in {name}")
         result[name] = tuple(ids)
     return result
 

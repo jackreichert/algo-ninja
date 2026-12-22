@@ -1,0 +1,12 @@
+{
+  "caching-and-freshness": ["reddit-api", "typeahead", "news-feed", "authorization"],
+  "durable-history-and-replay": ["slack", "google-drive", "click-aggregation", "tenant-migration"],
+  "queues-and-retries": ["algoexpert", "code-deployment", "notifications", "click-aggregation"],
+  "fan-out": ["news-feed", "slack", "twitch", "notifications"],
+  "media-delivery": ["google-drive", "netflix", "twitch"],
+  "indexes-and-matching": ["typeahead", "tinder", "uber"],
+  "consistency-and-reservations": ["tinder", "uber", "airbnb", "amazon", "stockbroker"],
+  "external-side-effects": ["notifications", "airbnb", "amazon", "stockbroker"],
+  "shared-limits-and-failover": ["rate-limiter", "notifications", "regional-recovery"],
+  "safe-cutovers": ["code-deployment", "tenant-migration", "regional-recovery"]
+}
