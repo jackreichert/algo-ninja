@@ -1,54 +1,101 @@
 // Use an isolated profile, never a learner's local storage or drafts.
-import {readFileSync} from 'node:fs'
+import {waitForRevision, assetStage} from './pages-monitor.mjs'
+import {appendFileSync, readFileSync} from 'node:fs'
 import {chromium, expect} from '@playwright/test'
 
 const site = new URL(process.argv[2])
 if (!site.pathname.endsWith('/')) throw new Error('The site base must end in /')
-const browser = await chromium.launch()
-try {
-  const page = await browser.newPage()
-  const button = name => page.getByRole('button', {name, exact: true})
-  const errors = []
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('response', response => {
-    if (response.status() >= 400) errors.push(response.status() + ' ' + response.url())
-  })
-  await page.goto(new URL('#phrase-palindrome', site).href)
-  await page.reload()
-  await expect(page.getByLabel('Code editor')).toBeVisible({timeout: 20000})
-  for (const [label, ext] of [['JavaScript', 'js'], ['Python', 'py']]) {
-    await button(label).click()
-    const fixture = new URL('../fixtures/pass.' + ext + '.txt', import.meta.url)
-    await page.getByLabel('Code editor').fill(readFileSync(fixture, 'utf8'))
-    await page.locator('.run').click()
-    await expect(page.getByRole('status')).toHaveText('Passed · 10/10', {timeout: 35000})
-    console.log(label, 'passed 10/10')
-  }
-  await page.goto(new URL('#/system-design/03-typeahead', site).href)
-  await page.reload()
-  const local = ['localhost', '127.0.0.1', '[::1]'].includes(site.hostname)
-  const expectDesign = process.env.DOJO_FEATURE_systemDesign === 'true' ||
-    (local && process.env.DOJO_PROFILE !== 'production' && process.env.DOJO_FEATURE_systemDesign !== 'false')
-  if (!expectDesign) {
-    await expect(page).toHaveURL(/#phrase-palindrome$/)
-    await expect(page.getByLabel('Code editor')).toBeVisible()
-    await expect(page.locator('a[href^="#/system-design"]')).toHaveCount(0)
-    await expect(button('Menu')).toHaveCount(0)
-    for (const route of ['#/system-design', '#/system-design/library', '#/system-design/page/intro']) {
-      await page.goto(new URL(route, site).href)
-      await expect(page).toHaveURL(/#phrase-palindrome$/)
+const revision = process.argv[3]
+if (site.protocol !== 'https:' && !(site.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(site.hostname))) {
+  throw Error('Published probes require HTTPS')
+}
+if (site.username || site.password || site.search || site.hash) throw Error('Use a clean deployment URL')
+function report(line) {
+  console.log(line)
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + '\n\n')
+}
+report('Checking ' + site.href + ' at ' + (revision ?? 'unversioned preview'))
+let stage = 'Deployment revision'
+let start = Date.now()
+let failedAsset
+function advance(next) {
+  report(stage + ' passed in ' + (Date.now() - start) + ' ms')
+  stage = next
+  start = Date.now()
+}
+async function probe() {
+  let browser
+  try {
+    if (revision) await waitForRevision(site, revision)
+    else stage = 'Preview setup'
+    advance('Browser reload')
+    browser = await chromium.launch()
+    const page = await browser.newPage()
+    page.on('requestfailed', request => {
+      if (!request.failure()?.errorText.includes('ERR_ABORTED')) failedAsset ??= assetStage(request.url())
+    })
+    const button = name => page.getByRole('button', {name, exact: true})
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('response', response => {
+      if (response.status() >= 400) {
+        failedAsset ??= assetStage(response.url())
+        errors.push(response.status() + ' ' + new URL(response.url()).pathname)
+      }
+    })
+    await page.goto(new URL('#phrase-palindrome', site).href)
+    await page.reload()
+    if (revision) {
+      expect(page.url()).toBe(new URL('#phrase-palindrome', site).href)
+      expect(await page.locator('meta[name="algo-ninja-revision"]').getAttribute('content', {timeout: 3000})).toBe(revision)
     }
-    console.log('System design hidden and deep links redirected')
-  } else {
-    await button('Build design').click()
-    await button('Add API').click()
-    await expect(page.locator('.studio-node')).toHaveCount(1)
-    await button('Check structure').click()
-    await expect(page.locator('.studio-review')).toHaveAttribute('data-review', 'current')
-    await expect(page.locator('[data-finding]').first()).toBeVisible()
-    console.log('Studio deep link, editing and review passed')
+    advance('Editor startup')
+    await expect(page.getByLabel('Code editor')).toBeVisible({timeout: 20000})
+    for (const [label, ext] of [['JavaScript', 'js'], ['Python', 'py']]) {
+      advance(label)
+      await button(label).click()
+      const fixture = new URL('../fixtures/pass.' + ext + '.txt', import.meta.url)
+      await page.getByLabel('Code editor').fill(readFileSync(fixture, 'utf8'))
+      await page.locator('.run').click()
+      await expect(page.getByRole('status')).toHaveText('Passed · 10/10', {timeout: 35000})
+      console.log(label, 'passed 10/10')
+    }
+    advance('Studio availability')
+    await page.goto(new URL('#/system-design/03-typeahead', site).href)
+    await page.reload()
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(site.hostname)
+    const expectDesign = process.env.DOJO_FEATURE_systemDesign === 'true' ||
+      (local && process.env.DOJO_PROFILE !== 'production' && process.env.DOJO_FEATURE_systemDesign !== 'false')
+    if (!expectDesign) {
+      await expect(page).toHaveURL(/#phrase-palindrome$/)
+      await expect(page.getByLabel('Code editor')).toBeVisible()
+      await expect(page.locator('a[href^="#/system-design"]')).toHaveCount(0)
+      await expect(button('Menu')).toHaveCount(0)
+      for (const route of ['#/system-design', '#/system-design/library', '#/system-design/page/intro']) {
+        await page.goto(new URL(route, site).href)
+        await expect(page).toHaveURL(/#phrase-palindrome$/)
+      }
+      console.log('System design hidden and deep links redirected')
+    } else {
+      await button('Build design').click()
+      await button('Add API').click()
+      await expect(page.locator('.studio-node')).toHaveCount(1)
+      await button('Check structure').click()
+      await expect(page.locator('.studio-review')).toHaveAttribute('data-review', 'current')
+      await expect(page.locator('[data-finding]').first()).toBeVisible()
+      console.log('Studio deep link, editing and review passed')
+    }
+    expect(errors).toEqual([])
+  } finally {
+    await browser?.close()
   }
-  expect(errors).toEqual([])
-} finally {
-  await browser.close()
+}
+
+try {
+  await probe()
+  if (failedAsset) throw Error(failedAsset + ' request failed')
+  advance('Done')
+} catch (error) {
+  report((failedAsset ?? stage) + ' failed during ' + stage + ' after ' + (Date.now() - start) + ' ms')
+  throw error
 }
