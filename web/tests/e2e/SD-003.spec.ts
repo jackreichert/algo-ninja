@@ -254,12 +254,20 @@ test('one drag and one delete are single undo steps', async ({page}) => {
 
   const source = page.locator('.react-flow__node[data-id="n1"] .react-flow__handle-right')
   const target = page.locator('.react-flow__node[data-id="n2"] .react-flow__handle-left')
-  await source.dragTo(target)
+  async function dragConnection() {
+    await source.hover()
+    await page.mouse.down()
+    await target.hover()
+    await expect(target).toHaveClass(/connectingto/)
+    await page.mouse.up()
+  }
+  await dragConnection()
   const dialog = page.getByRole('dialog', {name: 'Choose operation'})
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', {name: 'Cancel', exact: true}).click()
+  await expect(dialog).toBeHidden()
   expect(await bytes(page)).toBe(intact)
-  await source.dragTo(target)
+  await dragConnection()
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', {name: 'enqueue', exact: true}).click()
   await expect.poll(async () => (JSON.parse(await bytes(page)) as DraftFile).edges.length).toBe(4)
