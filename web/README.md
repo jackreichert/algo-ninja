@@ -62,6 +62,12 @@ The trusted page only passes the selected sheet, tests and verified assets into 
 
 Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. The controller terminates the worker and the page discards the frame. The parent checks test IDs, result types and output ordering. Displayed logs are bounded to 500 messages or 64 KiB, including event metadata. Hard termination can lose buffered output. The sandbox reduces access, but cannot prevent all resource exhaustion or tampered results. This is local practice, unsuitable for trusted grading.
 
+## Progress
+
+Open **Progress** from the local header or visit [your practice list](http://127.0.0.1:4196/algo-dojo/#/progress). A kata counts once if either language is solved. Both means the same kata has a solve in each language. A failed run clears the current pass, while passes archived by Redo still count. Language filters leave the editor preference alone. Back returns to the filtered list during the same session.
+
+The list uses browser practice marks on the current origin. Restore an exported practice backup to transfer your progress between sites. Progress is local by default. Set `DOJO_FEATURE_progress=false` for a local build without it.
+
 ## Feature flags
 
 [The registry](features.ts) defines the description and defaults for every flag. The local profile enables System Design on localhost, 127.0.0.1 and [::1]. Pages explicitly builds with the production profile, which omits the studio, its course assets and its links. Old bookmarks return to Practice. Local drawings stay in their original browser storage.

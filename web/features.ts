@@ -1,5 +1,10 @@
 // Keep the keys stable. Vite replaces individual feature reads at build time.
 export const registry = {
+  progress: {
+    description: 'Browser practice progress and searchable accomplishments',
+    local: true,
+    production: false,
+  },
   systemDesign: {
     description: 'System design library, reader and interactive studio',
     local: true,
