@@ -7,6 +7,7 @@
       "requirement": "An upload can write to durable file storage.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["object-store"]]]},
+      "hints": ["If the upload process stops, which copy of the file remains?", "Follow a chunk from the device to the write that stores its bytes."],
       "onMissing": "Where do uploaded bytes survive a process restart?"
     },
     {
@@ -19,6 +20,7 @@
           [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
         ]
       },
+      "hints": ["A rename changes no bytes. What still needs saving?", "Find the metadata write or durable change event that preserves the new name."],
       "onMissing": "Where does a rename become durable?"
     },
     {
@@ -26,6 +28,7 @@
       "requirement": "A reconnecting device has a path to read version records.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["read"], ["database", "replica"]]]},
+      "hints": ["A device missed three edits while offline. What can it ask for?", "Trace sync to a read of stored versions or changes. Live updates alone miss the gap."],
       "onMissing": "What can a device query when it comes back online?"
     },
     {
@@ -33,6 +36,7 @@
       "requirement": "A download can read stored file objects.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["object-store"]]]},
+      "hints": ["A second device knows a file’s name but has no local copy.", "Check which operation reads the actual file object after the version is known."],
       "onMissing": "Trace a download from a second device to the stored bytes."
     },
     {

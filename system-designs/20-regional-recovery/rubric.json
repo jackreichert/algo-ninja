@@ -7,6 +7,7 @@
       "requirement": "Checkout can record an order durably.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "hints": ["The primary region fails right after the customer sees confirmation.", "Find the checkout write that creates a recoverable order record."],
       "onMissing": "Where is a purchase recorded before the customer receives a confirmation?"
     },
     {
@@ -42,6 +43,7 @@
           ]
         ]
       },
+      "hints": ["An order was saved moments before its region disappeared.", "Follow the recorded change toward another store. A read path alone cannot deliver the new order."],
       "onMissing": "Trace the path from a checkout write to the copy that must survive regional loss."
     },
     {
@@ -51,6 +53,7 @@
       "params": {
         "routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["cache", "replica", "object-store", "search-index"]]]
       },
+      "hints": ["The checkout writer is unavailable but shoppers still want to browse.", "Trace a product lookup without using the primary writer. Which component can answer it?"],
       "onMissing": "How can a buyer retrieve a product while checkout is recovering?"
     },
     {
@@ -61,6 +64,7 @@
         "minDestinations": 2,
         "routes": [[["api", "service", "worker"], ["write"], ["database"]], [["database"], ["replicate"], ["replica"]]]
       },
+      "hints": ["What remains if one storage endpoint disappears completely?", "Check whether two distinct stores actually receive writes or replication. Two labels on one store do not add a copy."],
       "onMissing": "Does the second path actually reach a different store?"
     },
     {

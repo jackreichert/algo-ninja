@@ -12,6 +12,7 @@
         "from": { "type": "client" },
         "to": { "type": "external-provider" }
       },
+      "hints": ["A password reset arrives while a campaign is running.", "Trace only edges that allow urgent traffic, from the client through delivery to the provider."],
       "onMissing": "Which path carries urgent work to the provider?"
     },
     {
@@ -24,6 +25,7 @@
         "from": { "type": "client" },
         "to": { "type": "external-provider" }
       },
+      "hints": ["A campaign starts with no urgent requests in flight.", "Follow the bulk lane all the way to a provider. Check for an edge that only carries urgent work."],
       "onMissing": "Which path carries bulk work to the provider?"
     },
     {
@@ -56,6 +58,7 @@
           }
         ]
       },
+      "hints": ["Suppose bulk work consumes every available slot.", "Where is the 500 requests per second minimum enforced? Check the lane budget or a reservation on the delivery path."],
       "onMissing": "What enforces the urgent share of provider capacity?"
     },
     {
@@ -66,6 +69,7 @@
         "traffic": "urgent",
         "destinationRole": "dead-letter"
       },
+      "hints": ["An urgent send keeps failing. At what point should attempts stop?", "Inspect every urgent dispatcher for a positive attempt limit and an outgoing failure route."],
       "onMissing": "After the last retry, where does the failed urgent send go?"
     },
     {
@@ -76,6 +80,7 @@
         "traffic": "bulk",
         "destinationRole": "dead-letter"
       },
+      "hints": ["One campaign message fails permanently while the rest succeed.", "Check each bulk dispatcher separately for a retry bound and a destination for exhausted attempts."],
       "onMissing": "After the last retry, where does the failed bulk send go?"
     },
     {
@@ -88,6 +93,7 @@
         "to": { "type": "external-provider" },
         "through": { "type": "service" }
       },
+      "hints": ["A user opts out while a message is waiting.", "Walk every route to a provider. Can any branch bypass the preference and expiry check?"],
       "onMissing": "Which provider route skips the preference and expiry check?"
     },
     {
@@ -100,6 +106,7 @@
         "to": { "type": "external-provider" },
         "through": { "type": "worker" }
       },
+      "hints": ["Trace a shortcut that might skip the usual sender.", "Work backward from every provider connection. Does every path pass through a dispatcher?"],
       "onMissing": "Which provider route never reaches a dispatcher?"
     },
     {

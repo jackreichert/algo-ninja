@@ -7,6 +7,7 @@
       "requirement": "The deck has a path to a spatial lookup or prepared candidate list.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["geo-index", "search-index", "cache", "replica"]]]},
+      "hints": ["Two people with identical interests live in different cities.", "Find the lookup that narrows the deck by location or reads a prepared set of candidates."],
       "onMissing": "Where does a radius query look up candidates before checking previous swipes?"
     },
     {
@@ -20,6 +21,7 @@
           [["scheduler"], ["**"], ["worker", "service"], ["write"], ["cache", "search-index", "geo-index"]]
         ]
       },
+      "hints": ["A user moves across town. When should the deck change?", "Trace an update toward the location lookup or prepared deck. Can new coordinates reach it?"],
       "onMissing": "How can a changed location reach the candidate read path?"
     },
     {
@@ -32,6 +34,7 @@
           [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
         ]
       },
+      "hints": ["A phone loses its connection after a swipe. What must survive?", "Look for the write that records the decision for this pair independently of the phone."],
       "onMissing": "Where does a swipe survive a lost response?"
     },
     {
@@ -39,6 +42,7 @@
       "requirement": "A match decision can consult prior relationship state.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["read"], ["database", "replica"]]]},
+      "hints": ["Suppose the other person blocked this user yesterday.", "Find a read of prior pair state on the decision path. A location lookup cannot settle this."],
       "onMissing": "Where can the decision check for an earlier swipe or block?"
     },
     {

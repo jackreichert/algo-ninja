@@ -27,7 +27,7 @@ import {
 const EXERCISE_KEY_SET = new Set(EXERCISE_KEYS);
 const REQUIREMENT_KEY_SET = new Set(REQUIREMENT_KEYS);
 const RUBRIC_KEY_SET = new Set(RUBRIC_KEYS);
-const RULE_KEY_SET = new Set(RULE_KEYS);
+const RULE_KEY_SET = new Set([...RULE_KEYS, "hints"]);
 const SCENARIO_KEY_SET = new Set(SCENARIO_KEYS);
 const PREDICATE_NAME = /^[a-z][A-Za-z0-9]{0,63}$/;
 const PARAM_NAME = /^[A-Za-z][A-Za-z0-9]{0,63}$/;
@@ -203,6 +203,14 @@ export function parseRubric(input) {
       } else {
         checkParams(rule.params, `${path}.params`, errors, 0);
       }
+      if (Object.hasOwn(rule, "hints")) {
+        const hints = rule.hints;
+        if (!Array.isArray(hints) || hints.length !== 2 ||
+            hints.some(text => typeof text !== "string" || !text.trim() || text.length > 240) ||
+            hints[0].trim() === hints[1].trim()) {
+          errors.push(issue("malformed", `${path}.hints`, "Provide two distinct hints of at most 240 characters each."));
+        }
+      }
       nonEmptyString(rule.onMissing, `${path}.onMissing`, errors, "Rule onMissing must be a non-empty string.");
       if (errors.length) continue;
       rules.push({
@@ -211,6 +219,7 @@ export function parseRubric(input) {
         predicate: rule.predicate,
         params: copyParams(rule.params),
         onMissing: rule.onMissing,
+        ...(rule.hints ? {hints: [...rule.hints]} : {}),
       });
     }
   }

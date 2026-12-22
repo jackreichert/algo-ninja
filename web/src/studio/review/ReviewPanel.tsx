@@ -1,4 +1,5 @@
-import {useEffect, useState, type FormEvent} from 'react'
+import {parseRubric} from '../../../studio-core/model/exercise.mjs'
+import {useEffect, useId, useMemo, useState, type FormEvent} from 'react'
 import type {StudioDraft} from '../../../studio-core/model/draft.mjs'
 import {
   capacityReady,
@@ -98,6 +99,22 @@ function CapacityColumn({
   </div>
 }
 
+function FindingHints({hints, requirement}: {hints: readonly string[], requirement: string}) {
+  const [depth, setDepth] = useState(0)
+  const id = useId()
+  const label = depth === hints.length ? 'Hide hints' : `Show hint ${depth + 1} of ${hints.length}`
+  return <div className="studio-hints">
+    <button type="button" aria-label={`${label} for ${requirement}`} aria-controls={id}
+      onClick={() => setDepth(depth === hints.length ? 0 : depth + 1)}>
+      {label}
+    </button>
+    <div id={id} aria-live="polite" aria-relevant="additions">
+      {hints.slice(0, depth).map((hint, index) =>
+        <p key={hint}><strong>Hint {index + 1}</strong> {hint}</p>)}
+    </div>
+  </div>
+}
+
 export function ReviewPanel({
   draft,
   scenarioOpen,
@@ -114,6 +131,10 @@ export function ReviewPanel({
   onHighlight: (mark: EvidenceMark | null) => void
 }) {
   const review = useReview(draft, rubric, rubricVersion)
+  const hints = useMemo(() => {
+    const parsed = parseRubric(rubric)
+    return new Map(parsed.ok ? parsed.rubric.rules.map(rule => [rule.id, rule.hints]) : [])
+  }, [rubric])
   const phase = reviewPhase(review.model, draft, rubricVersion)
   const report = review.model.report
   const [selected, setSelected] = useState<string | null>(null)
@@ -172,22 +193,30 @@ export function ReviewPanel({
           {STATUS_ORDER.map(status => <li key={status} data-count={status}>{status} {report.counts[status]}</li>)}
         </ul>
         <ol className="studio-findings">
-          {report.findings.map(finding => <li key={finding.ruleId}>
-            <button
-              type="button"
-              data-finding={finding.ruleId}
-              data-finding-status={finding.status}
-              data-path={finding.path.join(' ')}
-              data-evidence-edges={finding.evidenceIds.edges.join(' ')}
-              aria-pressed={selected === finding.ruleId}
-              onClick={event => choose(finding, event.currentTarget)}
-            >
-              {finding.status}. {finding.requirement || finding.explanation}
-            </button>
-            <p>{finding.explanation}</p>
-            {finding.followUp ? <p>Follow-up: {finding.followUp}</p> : null}
-            <p>{evidenceText(draft, finding)}</p>
-          </li>)}
+          {report.findings.map(finding => {
+            const prompts = phase === 'current' && review.model.pendingId === null &&
+              (finding.status === 'Gap' || finding.status === 'Needs detail') && hints.get(finding.ruleId)
+            return <li key={finding.ruleId}>
+              <button
+                type="button"
+                data-finding={finding.ruleId}
+                data-finding-status={finding.status}
+                data-path={finding.path.join(' ')}
+                data-evidence-edges={finding.evidenceIds.edges.join(' ')}
+                aria-pressed={selected === finding.ruleId}
+                onClick={event => choose(finding, event.currentTarget)}
+              >
+                {finding.status}. {finding.requirement || finding.explanation}
+              </button>
+              <p>{finding.explanation}</p>
+              {finding.followUp ? <p>Follow-up: {finding.followUp}</p> : null}
+              <p>{evidenceText(draft, finding)}</p>
+              {prompts && <FindingHints
+                key={`${draft.exerciseId}-${review.model.nextId}`}
+                requirement={finding.requirement}
+                hints={prompts} />}
+            </li>
+          })}
         </ol>
       </> : null}
     </section>

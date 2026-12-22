@@ -18,6 +18,7 @@
           [["client"], ["call"], ["cdn"], ["read"], ["object-store", "cache"]]
         ]
       },
+      "hints": ["A sale sends thousands of shoppers to the same product page.", "Follow the product lookup to a store that can serve browsing traffic."],
       "onMissing": "Where can a shopper retrieve a product under heavy browsing load?"
     },
     {
@@ -25,6 +26,7 @@
       "requirement": "A shopping request can reach a durable write.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "hints": ["Two shoppers want the last item. Which action changes its availability?", "Check for a durable write on the checkout path. Displaying a stock count changes nothing."],
       "onMissing": "Where does checkout find current stock and record a hold?"
     },
     {
@@ -32,6 +34,7 @@
       "requirement": "A checkout request can reach the payment processor.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "hints": ["An order exists locally but the bank has received nothing.", "Find the outbound operation that asks the payment processor to act on the order."],
       "onMissing": "How does the purchase reach the organization collecting payment?"
     },
     {
@@ -45,6 +48,7 @@
           [["scheduler"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]
         ]
       },
+      "hints": ["A customer closes the tab while payment is pending.", "Trace a callback or scheduled check to a write that can settle the order or release the hold."],
       "onMissing": "If the buyer leaves, what can update the order or release an expired hold?"
     },
     {

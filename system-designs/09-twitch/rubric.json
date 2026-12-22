@@ -15,6 +15,7 @@
           [["client"], ["**"], ["api", "service"], ["call"], ["worker"], ["write"], ["cache"]]
         ]
       },
+      "hints": ["The broadcaster just sent a new segment. What can hold it until a player asks?", "Trace publishing to a write that makes recent media available, even for a short time."],
       "onMissing": "Where do newly encoded segments become available?"
     },
     {
@@ -28,6 +29,7 @@
           [["client"], ["**"], ["api", "service"], ["read"], ["object-store"]]
         ]
       },
+      "hints": ["A viewer joins after the broadcast has already started.", "Follow the player’s read toward recently published segments. Check that the direction differs from ingest."],
       "onMissing": "Trace a player request to the latest playable media."
     },
     {
@@ -41,6 +43,7 @@
           [["client"], ["**"], ["api", "service"], ["call"], ["service", "worker"], ["write"], ["database"]]
         ]
       },
+      "hints": ["Two viewers in different rooms connect to different chat servers.", "Trace one message past the receiving connection to a downstream consumer."],
       "onMissing": "How does a chat message travel beyond the connection that accepted it?"
     },
     {
@@ -48,6 +51,7 @@
       "requirement": "Late arrivals can request recent chat history.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["cache", "database", "replica"]]]},
+      "hints": ["A late arrival wants context before posting a reply.", "Find the operation that reads the last few messages for a viewer without an existing connection."],
       "onMissing": "Where would a new viewer fetch the last few messages?"
     },
     {
@@ -69,6 +73,7 @@
           [["client"], ["**"], ["api", "service"], ["call"], ["service", "worker"], ["write"], ["database"]]
         ]
       },
+      "hints": ["Chat looks fine live but disappears on reconnect.", "Follow a message consumer to the write that builds the history late arrivals read."],
       "onMissing": "Where do incoming messages get recorded for a reconnecting viewer?"
     },
     {

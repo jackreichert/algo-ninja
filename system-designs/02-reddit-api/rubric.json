@@ -12,6 +12,7 @@
           [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
         ]
       },
+      "hints": ["What happens first when someone taps an upvote?", "Follow the submission to the first write or durable event that records it."],
       "onMissing": "Which endpoint can accept a post, comment or vote?"
     },
     {
@@ -21,6 +22,7 @@
       "params": {
         "routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["cache", "replica", "search-index", "object-store"]]]
       },
+      "hints": ["A popular community gets a thousand identical page requests.", "Which read can use a prepared listing while the primary records are busy?"],
       "onMissing": "Where can a burst of listing reads go if the main records are busy?"
     },
     {
@@ -28,6 +30,7 @@
       "requirement": "A reader can query stored records.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["database", "replica"]]]},
+      "hints": ["What should the same reader see after signing in elsewhere?", "Follow the thread lookup to stored user or post state. Check which direction the read points."],
       "onMissing": "How does reopening a thread recover the reader’s vote?"
     },
     {
@@ -41,6 +44,7 @@
           [["scheduler"], ["**"], ["worker", "service"], ["write"], ["cache", "search-index", "object-store"]]
         ]
       },
+      "hints": ["The listing works until a moderator removes a post.", "Find the operation that refreshes or replicates the data a listing reads."],
       "onMissing": "How does a new post become available on the listing read path?"
     },
     {

@@ -823,6 +823,15 @@ main.studio {
 .studio-review-summary, .studio-counts { margin: 8px 0; }
 .studio-counts, .studio-findings { padding-left: 0; list-style: none; }
 .studio-findings li { padding: 8px 0; border-top: 1px solid var(--divider); }
+.studio-hints button { color: var(--gate-active); font-weight: 600; }
+.studio-hints p {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--gate);
+  background: var(--paper-page);
+  overflow-wrap: anywhere;
+}
+.studio-hints strong { margin-right: 5px; }
 .studio-capacity-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .studio-capacity-compare h3 { margin: 0 0 8px; }
 .studio-capacity ul { list-style: none; margin: 0; padding: 0; }

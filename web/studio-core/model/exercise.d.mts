@@ -8,7 +8,7 @@ export function parseRubric(input: unknown):
       rubric: {
         rubricVersion: number
         exerciseId: string
-        rules: {id: string, requirement: string}[]
+        rules: {id: string, requirement: string, hints?: readonly string[]}[]
       }
     }
   | {ok: false, errors: {message: string}[]}

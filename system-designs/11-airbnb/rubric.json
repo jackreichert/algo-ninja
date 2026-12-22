@@ -17,6 +17,7 @@
           ]
         ]
       },
+      "hints": ["A guest drags the map to a different neighborhood.", "Follow a search request to the lookup that supplies candidate properties for that area."],
       "onMissing": "Where does a map search find properties in the requested area?"
     },
     {
@@ -24,6 +25,7 @@
       "requirement": "A booking request has a durable path to reserve nights.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "hints": ["Two guests choose the same final night. What must both attempts agree on?", "Find a durable write for the date claim. A search result alone cannot reserve a night."],
       "onMissing": "Where does the request record a claim on the requested dates?"
     },
     {
@@ -31,6 +33,7 @@
       "requirement": "A guest reservation can initiate a payment.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "hints": ["The reservation is held. Who can actually charge the card?", "Follow the booking request to the call that crosses into payment processing."],
       "onMissing": "Where does the charge cross the payment boundary?"
     },
     {
@@ -44,6 +47,7 @@
           [["scheduler"], ["**"], ["worker", "service", "api"], ["send"], ["external-provider"]]
         ]
       },
+      "hints": ["A charge succeeds after the guest closes the page.", "Trace a callback or follow-up check back to a write for the original reservation."],
       "onMissing": "How can you reconcile a delayed payment with the original reservation?"
     },
     {
