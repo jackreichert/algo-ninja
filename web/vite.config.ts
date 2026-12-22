@@ -28,6 +28,10 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
+        // Keep the course reusable when a UI-only release changes the entry hash.
+        manualChunks(id) {
+          if (id.endsWith('/src/generated.json')) return 'course'
+        },
         chunkFileNames(chunk) {
           const facade = chunk.facadeModuleId?.replaceAll('\\', '/') ?? ''
           if (facade.includes('/src/studio/canvas/Canvas.tsx')) return 'assets/studio-canvas-[hash].js'

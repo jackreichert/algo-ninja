@@ -6,7 +6,8 @@
     "build": "python3 scripts/build_catalog.py && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:startup": "node scripts/startup.mjs"
   },
   "devDependencies": {
     "@astral-sh/ruff-wasm-web": "0.17.8",
