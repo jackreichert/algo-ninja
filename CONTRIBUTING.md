@@ -243,3 +243,15 @@ Run `uv run --frozen python -m dojo.ladders` to preview the contribution report.
 Missing tags or ladder membership are optional follow-ups for new katas.
 Malformed tags, unknown IDs and repeated steps fail the check. Run
 `uv run --frozen pytest -q tests/test_ladders.py` for regression coverage.
+
+### Internal design paths
+
+Add each interactive exercise to at least one concept in `lessons/design-ladders.json`.
+Use the stable `id` from `exercise.json`. A case can belong to several paths, once per path.
+Order the steps by the idea being practiced. For example, fan-out moves from a feed to
+chat, live audiences and delivery under a reserved capacity budget.
+
+Use `options("slack", load_design_ladders(), solved={"twitch"})` from `dojo.ladders`
+to inspect review steps and next unfinished designs. Supply only completed design IDs.
+The helper reads no practice history and does not unlock or reorder any exercises.
+Run `uv run --frozen pytest tests/test_design_ladders.py tests/test_ladders.py`.
