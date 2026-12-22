@@ -73,7 +73,7 @@ function readHints(value: unknown, knownIds: ReadonlySet<string>):
   if (!isRecord(value)) return fail('structure')
   const hints: Record<string, number> = {}
   for (const id of Object.keys(value)) {
-    if (!/^\d{2}$/.test(id) || !knownIds.has(id)) return fail('id')
+    if (!knownIds.has(id)) return fail('id')
     const depth = value[id]
     if (typeof depth !== 'number' || !Number.isInteger(depth) || depth < 1 || depth > 3) return fail('count')
     hints[id] = depth
@@ -99,7 +99,7 @@ function readArchive(value: unknown, knownIds: ReadonlySet<string>):
   {ok: true, archive: Archive} | {ok: false, reason: RejectReason} {
   if (!isRecord(value)) return fail('structure')
   if (Object.keys(value).some(key => !ARCHIVE_KEYS.has(key))) return fail('structure')
-  if (typeof value.kata !== 'string' || !/^\d{2}$/.test(value.kata) || !knownIds.has(value.kata)) return fail('id')
+  if (typeof value.kata !== 'string' || !knownIds.has(value.kata)) return fail('id')
   if (value.lang !== 'py' && value.lang !== 'js') return fail('language')
   if (typeof value.at !== 'string' || !validUtc(value.at)) return fail('date')
   if (typeof value.passed !== 'boolean') return fail('type')
@@ -144,7 +144,7 @@ function readKataIds(value: unknown, knownIds: ReadonlySet<string>):
   if (!Array.isArray(value) || value.length < 1 || value.length > 2) return fail('structure')
   const ids: string[] = []
   for (const item of value) {
-    if (typeof item !== 'string' || !/^\d{2}$/.test(item) || !knownIds.has(item)) return fail('id')
+    if (typeof item !== 'string' || !knownIds.has(item)) return fail('id')
     ids.push(item)
   }
   if (new Set(ids).size !== ids.length) return fail('id')
@@ -312,7 +312,7 @@ export function parseBackup(raw: string, knownIds: ReadonlySet<string>):
   if (!archives.ok) return archives
   const katas: PracticeState['katas'] = {}
   for (const id of Object.keys(value.katas)) {
-    if (!/^\d{2}$/.test(id) || !knownIds.has(id)) return fail('id')
+    if (!knownIds.has(id)) return fail('id')
     const kata = readKata(value.katas[id])
     if (!kata.ok) return kata
     if (Object.keys(kata.kata.drafts).length > 0 || Object.keys(kata.kata.progress).length > 0) katas[id] = kata.kata
