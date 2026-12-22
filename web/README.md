@@ -33,6 +33,8 @@ Use the preview server for this build. The sandbox pages are generated during th
 
 ## Verify
 
+After building, run `npm --prefix web run test:startup` to [check startup and cache budgets](../docs/startup.md) with Chromium on port 4233.
+
 ```sh
 uv sync --frozen
 npm --prefix web run test:unit
