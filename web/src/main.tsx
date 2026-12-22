@@ -1,3 +1,4 @@
+import {systemDesign} from './features'
 import type {ConsoleLine} from './ui/console/model'
 import {LanguagePicker, preferredLanguage} from './ui/shell/LanguagePicker'
 import {useEffect, useRef, useState, type ChangeEvent} from 'react'
@@ -121,12 +122,15 @@ function App() {
   invalidateRef.current = invalidate
 
   useEffect(() => {
-    function redirectDrills() {
-      if (location.hash === '#/drills') history.replaceState(history.state, '', '#' + catalog[0].slug)
+    function redirectUnavailable() {
+      const route = location.hash.split(/[/?]/)[1]
+      if (location.hash.startsWith('#/') && (route === 'drills' || (route === 'system-design' && !systemDesign))) {
+        history.replaceState(history.state, '', '#' + catalog[0].slug)
+      }
     }
-    redirectDrills()
+    redirectUnavailable()
     function change() {
-      redirectDrills()
+      redirectUnavailable()
       invalidateRef.current()
       setRedoNote('')
       setSection(sectionFromHash())

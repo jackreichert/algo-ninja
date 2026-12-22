@@ -269,6 +269,11 @@ test('published readers keep study order and leave fixtures and reference materi
     expect(built).not.toContain(marker)
     expect(built).not.toContain(fixtureEdge)
     expect(existsSync(join(dist, 'CONTRIBUTING.md'))).toBe(false)
+    if (!__FLAGS__.systemDesign) {
+      expect(existsSync(join(dist, 'system-designs'))).toBe(false)
+      expect(textFiles(dist).some(path => path.includes('studio-canvas-'))).toBe(false)
+      return
+    }
     const builtOpening = readFileSync(join(dist, 'system-designs/questions/16-notifications.json'), 'utf8')
     expect(builtOpening).not.toContain('budgetPerSecond')
     expect(builtOpening).not.toContain(fixtureEdge)

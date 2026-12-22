@@ -60,9 +60,27 @@ The trusted page only passes the selected sheet, tests and verified assets into 
 
 Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. The controller terminates the worker and the page discards the frame. The parent checks test IDs, result types and output ordering. Displayed logs are bounded to 500 messages or 64 KiB, including event metadata. Hard termination can lose buffered output. The sandbox reduces access, but cannot prevent all resource exhaustion or tampered results. This is local practice, unsuitable for trusted grading.
 
+## Feature flags
+
+[The registry](features.ts) defines the description and defaults for every flag. The local profile enables System Design on localhost, 127.0.0.1 and [::1]. Pages explicitly builds with the production profile, which omits the studio, its course assets and its links. Old bookmarks return to Practice. Local drawings stay in their original browser storage.
+
+To try the public configuration on your machine, use the same profile for the build, unit tests and smoke test.
+
+```sh
+DOJO_PROFILE=production npm --prefix web run build -- --base=/
+DOJO_PROFILE=production npm --prefix web run test:unit
+npm --prefix web run preview -- --base=/ --port 4216 --strictPort
+# In another terminal
+DOJO_PROFILE=production node web/scripts/pages-smoke.mjs http://127.0.0.1:4216/
+```
+
+For a single build, pass `DOJO_FEATURE_systemDesign=false` or `true` before the build command. Explicit values override the profile. Unknown keys, profiles and invalid booleans stop the build. Run the normal local build again to restore defaults. Changing a flag requires a rebuild. A URL or browser preference cannot enable an omitted feature. Flags control releases and cannot protect secrets.
+
+For a new feature, add its key and both defaults to the registry, expose a guarded value in [src/features.ts](src/features.ts), and use it for navigation, routes and content links. Guard lazy imports with the literal `__FLAGS__.key` and skip any matching asset output in Vite. Test both profiles and update the Pages smoke check when promoting a feature. Remove the flag and its guards when rollout is complete.
+
 ## GitHub Pages
 
-[Open Algo Ninja](https://jackreichert.github.io/algo-ninja/). The Pages workflow builds from `main`, scans `web/dist` and tests both runners and a studio exercise in Chromium before publishing. A pull request that changes the deployment workflow, smoke test or Vite configuration runs the build checks without deploying.
+[Open Algo Ninja](https://algo.ninja/). The Pages workflow builds from `main`, scans `web/dist` and tests both runners and the production feature settings in Chromium before publishing. A pull request that changes the deployment workflow, smoke test or Vite configuration runs the build checks without deploying.
 
 The default deployment path follows the repository name. Local preview keeps `/algo-dojo/`. To verify the project path locally, use the same base for both commands.
 
@@ -73,6 +91,6 @@ npm --prefix web run preview -- --base=/algo-ninja/ --port 4216 --strictPort
 
 From another terminal run `node web/scripts/pages-smoke.mjs http://127.0.0.1:4216/algo-ninja/`. To verify the hosted Python downloads, repeat with the live HTTPS URL. The smoke test needs Playwright Chromium and uses a fresh browser profile.
 
-Keep the Pages publishing source set to GitHub Actions. For a future root custom domain, set the repository variable `PAGES_BASE_PATH` to `/` and rerun the workflow from `main` when switching domains. Export practice and studio backups before changing origins.
+Keep the Pages publishing source set to GitHub Actions. The custom domain uses `PAGES_BASE_PATH=/`. Export practice and studio backups before changing origins.
 
 To recover a prior release, revert the faulty change through a pull request and verify the automatic deployment. If the issue is a temporary build failure, rerun the workflow on `main`. A failed preflight leaves the previous site in place.

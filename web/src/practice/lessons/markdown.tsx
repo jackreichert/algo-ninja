@@ -1,3 +1,4 @@
+import {systemDesign} from '../../features'
 import type {ReactNode} from 'react'
 
 // Course markdown is untrusted text. Tags stay text. Only http(s), in-app
@@ -22,6 +23,7 @@ function linkHref(url: string): string | null {
     }
   }
   if (/^#\/lessons\/[a-z0-9-]+$/.test(url)) return url
+  if (!systemDesign && url.startsWith('#/system-design')) return null
   if (url === '#/system-design' || /^#\/system-design\/page\/[a-z0-9-]+$/.test(url)) return url
   if (/^#\/system-design\/[a-z0-9-]+$/.test(url)) return url
   if (/^#answer(?:\/[a-z0-9-]+)?$/.test(url)) return url

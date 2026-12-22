@@ -1,15 +1,20 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react'
-import {Reader} from '../../reader/Reader'
+import {systemDesign} from '../../features'
+import {lazy, Suspense, useEffect, useRef, useState, type ReactNode} from 'react'
 import {publicAsset} from '../public-assets'
+
+const Reader = __FLAGS__.systemDesign
+  ? lazy(() => import('../../reader/Reader').then(module => ({default: module.Reader})))
+  : null
 
 export type Section = 'practice' | 'system-design'
 
 const sectionLinks: {id: Section, label: string, hash?: string}[] = [
   {id: 'practice', label: 'Practice'},
-  {id: 'system-design', label: 'System design', hash: '#/system-design'},
+  ...(systemDesign ? [{id: 'system-design' as const, label: 'System design', hash: '#/system-design'}] : []),
 ]
 
 export function sectionFromHash(): Section {
+  if (!systemDesign) return 'practice'
   const hash = location.hash
   if (hash === '#/system-design' || hash.startsWith('#/system-design/')) return 'system-design'
   return 'practice'
@@ -55,19 +60,22 @@ export function Shell({section, practiceHref, children, languagePicker}: {
         Algo Ninja
       </a>
       {section === 'practice' && languagePicker}
-      <div className="header-tools">
-        <button ref={menu} type="button" className="menu-toggle" tabIndex={0} aria-expanded={open} aria-controls="sections"
-          onClick={() => setOpen(value => !value)}>Menu</button>
-      </div>
-      <nav id="sections" className="sections" aria-label="Sections" data-open={open ? 'true' : 'false'}>
-        {sectionLinks.map(link => {
-          // WebKit leaves links out of tab order unless tabindex is set.
-          return <a key={link.id} href={link.id === 'practice' ? practiceHref : link.hash}
-            ref={link.id === 'practice' ? firstLink : undefined} tabIndex={0}
-            aria-current={section === link.id ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</a>
-        })}
-      </nav>
+      {sectionLinks.length > 1 && <>
+        <div className="header-tools">
+          <button ref={menu} type="button" className="menu-toggle" tabIndex={0} aria-expanded={open} aria-controls="sections"
+            onClick={() => setOpen(value => !value)}>Menu</button>
+        </div>
+        <nav id="sections" className="sections" aria-label="Sections" data-open={open ? 'true' : 'false'}>
+          {sectionLinks.map(link => {
+            // WebKit leaves links out of tab order unless tabindex is set.
+            return <a key={link.id} href={link.id === 'practice' ? practiceHref : link.hash}
+              ref={link.id === 'practice' ? firstLink : undefined} tabIndex={0}
+              aria-current={section === link.id ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</a>
+          })}
+        </nav>
+      </>}
     </header>
-    {section === 'practice' ? children : <Reader />}
+    {Reader && systemDesign && section === 'system-design'
+      ? <Suspense fallback={<main role="status">Loading design…</main>}><Reader /></Suspense> : children}
   </div>
 }

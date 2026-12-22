@@ -1,6 +1,6 @@
 # Algo Ninja
 
-[Practice in your browser](https://jackreichert.github.io/algo-ninja/) · [Browser setup and backups](web/README.md)
+[Practice in your browser](https://algo.ninja/) · [Browser setup and backups](web/README.md)
 
 Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, an idea lecture, and a walkthrough you open when you want the code. The worksheet is `solution.py` or `solution.js`.
 
