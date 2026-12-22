@@ -362,7 +362,9 @@ test('python startup and a stopped run use different words', async ({page}) => {
     await route.abort().catch(() => {})
   })
   try {
+    await page.getByRole('button', {name: 'Menu', exact: true}).click()
     await page.getByRole('button', {name: 'Python'}).click()
+    await page.keyboard.press('Escape')
     const editor = page.getByLabel('Code editor')
     const before = await editor.inputValue()
     await page.getByRole('button', {name: /Run tests/}).click()

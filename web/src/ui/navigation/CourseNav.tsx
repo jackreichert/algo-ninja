@@ -1,13 +1,13 @@
-import {useRef, useState, type KeyboardEvent} from 'react'
+import {useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 import catalog from '../../generated.json'
 
 type Kata = typeof catalog[number]
 
-export function CourseNav({kata, onPick, languageMark}: {
+export function useCourseNav({kata, onPick, languageMark}: {
   kata: Kata
   onPick: (slug: string) => void
   languageMark: (id: string, lang: 'js' | 'py') => 'open' | 'solved'
-}) {
+}): {browse: ReactNode, catalog: ReactNode, trail: ReactNode} {
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
   const search = useRef<HTMLInputElement>(null)
@@ -59,16 +59,10 @@ export function CourseNav({kata, onPick, languageMark}: {
     next.focus()
   }
 
-  return <nav className="course" aria-label="Kata navigation">
-    <button ref={opener} type="button" className="browse" tabIndex={0} onClick={open}>Browse {catalog.length} katas ▾</button>
-    <p className="position">{position}</p>
-    <div className="pager">
-      {previous && <a href={'#' + previous.slug}>← Previous</a>}
-      {next
-        ? <a href={'#' + next.slug}>Next kata → {next.title}</a>
-        : <p className="end">End of the course</p>}
-    </div>
-    <dialog ref={dialog} aria-label="Kata catalog" onClose={onClose} onKeyDown={onDialogKey}>
+  const browse = <button ref={opener} type="button" className="browse" tabIndex={0} onClick={open}>
+    Browse <span className="browse-count">{catalog.length} katas</span> ▾
+  </button>
+  const catalogDialog = <dialog ref={dialog} aria-label="Kata catalog" onClose={onClose} onKeyDown={onDialogKey}>
       <div className="filters">
         <input ref={search} type="search" placeholder="Find a kata by title or ID" aria-label="Search katas"
           value={query} onChange={event => setQuery(event.target.value)} />
@@ -97,5 +91,14 @@ export function CourseNav({kata, onPick, languageMark}: {
       </ul>
       {!matches.length && <p>No matches. Try another title or difficulty.</p>}
     </dialog>
+  const trail = <nav className="course" aria-label="Kata navigation">
+    <p className="position">{position}</p>
+    <div className="pager">
+      {previous && <a href={'#' + previous.slug}>← Previous</a>}
+      {next
+        ? <a href={'#' + next.slug}>Next kata → {next.title}</a>
+        : <p className="end">End of the course</p>}
+    </div>
   </nav>
+  return {browse, catalog: catalogDialog, trail}
 }
