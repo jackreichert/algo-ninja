@@ -47,6 +47,8 @@ test('desktop shell uses the paper palette and a 42/58 split', async ({page}) =>
   expect(course!.y).toBeGreaterThan(editor!.y)
   await expect(page.getByRole('button', {name: /Browse/})).toBeVisible()
   await expect(page.getByRole('link', {name: 'Next kata →'})).toBeVisible()
+  await expect(page.getByRole('contentinfo').filter({hasText: '©'})).toBeVisible()
+  await expect(page.getByRole('link', {name: 'Jack Reichert'})).toHaveAttribute('href', 'https://jackreichert.com')
   await noHorizontalScroll(page)
 })
 
@@ -131,6 +133,7 @@ test('missing artwork leaves the wordmark, prompt and navigation usable', async 
   await expect(page.getByRole('heading', {level: 1, name: 'Phrase palindrome'})).toBeVisible()
   await page.getByRole('link', {name: 'System design', exact: true}).click()
   await expect(page.getByRole('heading', {level: 1, name: 'System design'})).toBeVisible()
+  await expect(page.getByRole('link', {name: 'Jack Reichert'})).toHaveAttribute('href', 'https://jackreichert.com')
   await expect(page.getByRole('link', {name: /Design AlgoExpert/})).toBeVisible()
   await expect(page.getByText('is not available yet')).toHaveCount(0)
   await expect(page.getByLabel('Code editor')).toHaveCount(0)

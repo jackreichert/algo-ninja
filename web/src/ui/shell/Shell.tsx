@@ -77,5 +77,8 @@ export function Shell({section, practiceHref, children, languagePicker}: {
     </header>
     {Reader && systemDesign && section === 'system-design'
       ? <Suspense fallback={<main role="status">Loading design…</main>}><Reader /></Suspense> : children}
+    <footer className="site-footer">
+      <p>© {new Date().getFullYear()} <a href="https://jackreichert.com" target="_blank" rel="noreferrer noopener">Jack Reichert</a></p>
+    </footer>
   </div>
 }

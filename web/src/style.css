@@ -365,6 +365,24 @@ footer .backup {
   text-decoration: underline;
 }
 footer .backup-note { flex-basis: 100%; }
+.site-footer {
+  justify-content: center;
+  gap: 0;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.site-footer p { margin: 0; }
+.site-footer a {
+  color: var(--gate-active);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--ink); }
+.site-footer a:focus-visible {
+  outline: 2px solid var(--gate);
+  outline-offset: 3px;
+}
 .course { padding: 0 14px 8px; flex-wrap: wrap; }
 article section { overflow-wrap: anywhere; }
 article ul { padding-left: 20px; }
