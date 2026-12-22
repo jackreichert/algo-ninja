@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/pages.yml"
       - "web/vite.config.ts"
+      - "web/features.ts"
       - "web/scripts/pages-smoke.mjs"
   workflow_dispatch:
 
@@ -22,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
+      DOJO_PROFILE: production
       SITE_BASE: ${{ vars.PAGES_BASE_PATH || format('/{0}/', github.event.repository.name) }}
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +42,7 @@ jobs:
       - name: Install Chromium
         working-directory: web
         run: npx playwright install --with-deps chromium
-      - name: Exercise both runners and the design studio
+      - name: Exercise both runners and verify feature visibility
         run: |
           npm --prefix web run preview -- --base="$SITE_BASE" --port 4216 --strictPort &
           server=$!

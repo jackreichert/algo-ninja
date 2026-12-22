@@ -16,7 +16,7 @@ async function studioNames(page: Page): Promise<string[] | null> {
   })
 }
 
-test('empty storage, hint, untimed drill, redo, closed question, refused backup', async ({page}) => {
+test('empty storage, hint, redo, closed question, refused backup', async ({page}) => {
   test.setTimeout(90_000)
   const answers: string[] = []
   page.on('request', request => {
@@ -52,22 +52,6 @@ test('empty storage, hint, untimed drill, redo, closed question, refused backup'
   await expect(editor).toHaveValue(draft)
   expect(await page.evaluate(() => localStorage.getItem('algo-dojo:v1') ?? '')).not.toContain('"passed": true')
 
-  await page.getByRole('link', {name: 'Drills', exact: true}).click()
-  await expect(page.getByRole('heading', {level: 1, name: 'Drills'})).toBeVisible()
-  await page.getByRole('group', {name: 'Drill language'}).getByRole('button', {name: 'JavaScript'}).click()
-  await page.getByRole('checkbox', {name: 'Timed'}).uncheck()
-  await page.locator('main.drill-session select').first().selectOption('01')
-  await page.getByRole('button', {name: 'Start drill'}).click()
-  const timer = page.getByRole('timer', {name: 'Drill timer'})
-  await expect(timer).toHaveAttribute('data-state', 'untimed')
-  const open = page.getByRole('region', {name: 'Open drill'})
-  await expect(open).toContainText('untimed')
-  await expect(open).toContainText('01')
-  await expect(page.getByRole('button', {name: 'Grade drill'})).toBeVisible()
-
-  await page.getByRole('link', {name: 'Practice', exact: true}).click()
-  await expect(editor).toHaveValue(draft)
-  await expect(timer).toHaveAttribute('data-state', 'untimed')
   await confirmRedo(page)
   await expect(editor).toHaveValue(stub)
   await expect(page.locator('[data-hint]')).toHaveCount(0)
@@ -114,7 +98,7 @@ test('empty storage, hint, untimed drill, redo, closed question, refused backup'
   if (after !== null) expect(after).toEqual([])
 })
 
-test('both language solves, timed grade and archive survive a clean-profile restore', async ({page, browser}) => {
+test('both language solves and archive survive a clean-profile restore', async ({page, browser}) => {
   await page.goto('./#phrase-palindrome')
   for (const lang of ['js', 'py']) {
     await page.getByRole('button', {name: lang === 'js' ? 'JavaScript' : 'Python'}).click()
@@ -122,20 +106,11 @@ test('both language solves, timed grade and archive survive a clean-profile rest
     await page.locator('.run').click()
     await expect(page.locator('.summary [role=status]')).toHaveText('Passed · 10/10')
   }
-  await page.getByRole('link', {name: 'Drills', exact: true}).click()
-  await page.getByRole('group', {name: 'Drill language'}).getByRole('button', {name: 'Python'}).click()
-  await page.getByRole('checkbox', {name: 'Timed'}).check()
-  await page.locator('main.drill-session select').first().selectOption('01')
-  await page.getByRole('button', {name: 'Start drill'}).click()
-  await page.getByRole('button', {name: 'Grade drill'}).click()
-  await expect(page.getByRole('region', {name: 'Drill rounds'})).toContainText('01 passed')
-  await page.getByRole('link', {name: 'Practice', exact: true}).click()
-  await page.getByRole('button', {name: 'Python'}).click()
   await confirmRedo(page)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('algo-dojo:v1')!))
   expect(saved.katas['01'].progress.js.passed).toBe(true)
   expect(saved.katas['01'].progress.py.solves).toBe(1)
-  expect(saved.archives[0].minutes).toBeGreaterThanOrEqual(0)
+  expect(saved.archives[0].minutes).toBeUndefined()
   const download = page.waitForEvent('download')
   await page.getByRole('button', {name: 'Download backup'}).click()
   const file = await (await download).path()

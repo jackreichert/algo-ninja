@@ -67,7 +67,7 @@ async function openSections(page: Page) {
     await reachable(page, menu)
     await menu.click()
   }
-  const links = ['Practice', 'Drills', 'System design'].map(name => page.getByRole('link', {name, exact: true}))
+  const links = ['Practice', 'System design'].map(name => page.getByRole('link', {name, exact: true}))
   for (const link of links) {
     await expect(link).toBeVisible()
     await reachable(page, link)
@@ -162,7 +162,7 @@ for (const width of widths) {
     await notSolved(page)
   })
 
-  test(`catalog, drills, and reader stay on screen at ${width}px`, async ({page}) => {
+  test(`catalog and reader stay on screen at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 900})
     await page.goto('./')
     await page.getByRole('button', {name: /Browse/}).click()
@@ -178,15 +178,6 @@ for (const width of widths) {
     await pageFits(page)
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
-
-    await openSections(page)
-    await page.getByRole('link', {name: 'Drills', exact: true}).click()
-    await expect(page.getByRole('heading', {level: 1, name: 'Drills'})).toBeVisible()
-    await reachable(page, page.getByRole('button', {name: 'Start drill'}))
-    await expect(page.getByRole('button', {name: /Run tests|Stop/})).toHaveCount(0)
-    await withinViewport(page, page.locator('main.drill-session'))
-    await withinViewport(page, page.locator('main.drill-session select').first())
-    await pageFits(page)
 
     const seen: string[] = []
     page.on('request', request => { seen.push(request.url()) })
@@ -284,7 +275,7 @@ test('a phone keyboard reaches the same controls', async ({page}) => {
   await expect(practice).toBeFocused()
   await expectFocusRing(practice)
   await page.keyboard.press('Tab')
-  await expectFocusRing(page.getByRole('link', {name: 'Drills', exact: true}))
+  await expectFocusRing(page.getByRole('link', {name: 'System design', exact: true}))
   await page.keyboard.press('Escape')
   await expect(menu).toBeFocused()
 

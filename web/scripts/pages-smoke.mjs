@@ -26,14 +26,29 @@ try {
   }
   await page.goto(new URL('#/system-design/03-typeahead', site).href)
   await page.reload()
-  await button('Build design').click()
-  await button('Add API').click()
-  await expect(page.locator('.studio-node')).toHaveCount(1)
-  await button('Check structure').click()
-  await expect(page.locator('.studio-review')).toHaveAttribute('data-review', 'current')
-  await expect(page.locator('[data-finding]').first()).toBeVisible()
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(site.hostname)
+  const expectDesign = process.env.DOJO_FEATURE_systemDesign === 'true' ||
+    (local && process.env.DOJO_PROFILE !== 'production' && process.env.DOJO_FEATURE_systemDesign !== 'false')
+  if (!expectDesign) {
+    await expect(page).toHaveURL(/#phrase-palindrome$/)
+    await expect(page.getByLabel('Code editor')).toBeVisible()
+    await expect(page.locator('a[href^="#/system-design"]')).toHaveCount(0)
+    await expect(button('Menu')).toHaveCount(0)
+    for (const route of ['#/system-design', '#/system-design/library', '#/system-design/page/intro']) {
+      await page.goto(new URL(route, site).href)
+      await expect(page).toHaveURL(/#phrase-palindrome$/)
+    }
+    console.log('System design hidden and deep links redirected')
+  } else {
+    await button('Build design').click()
+    await button('Add API').click()
+    await expect(page.locator('.studio-node')).toHaveCount(1)
+    await button('Check structure').click()
+    await expect(page.locator('.studio-review')).toHaveAttribute('data-review', 'current')
+    await expect(page.locator('[data-finding]').first()).toBeVisible()
+    console.log('Studio deep link, editing and review passed')
+  }
   expect(errors).toEqual([])
-  console.log('Studio deep link, editing and review passed')
 } finally {
   await browser.close()
 }

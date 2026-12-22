@@ -1,25 +1,26 @@
 import {expect, test} from '@playwright/test'
 
-test('an untimed one-kata drill shows the timer and leaves the sheet', async ({page}) => {
-  await page.goto('./')
-  const editor = page.getByLabel('Code editor')
-  await editor.fill('leave this sheet')
-  await page.getByRole('link', {name: 'Drills', exact: true}).click()
-  await expect(page.getByRole('heading', {level: 1, name: 'Drills'})).toBeVisible()
-  await expect(page).toHaveTitle('Drills · Algo Ninja')
-  await expect(page.getByRole('button', {name: 'Python'})).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('checkbox', {name: 'Timed'}).uncheck()
-  await page.getByRole('button', {name: 'Start drill'}).click()
-  const timer = page.getByRole('timer', {name: 'Drill timer'})
-  await expect(timer).toBeVisible()
-  await expect(timer).toHaveAttribute('data-state', 'untimed')
-  await expect(timer).toContainText('min')
-  await expect(page.getByRole('button', {name: 'Grade drill'})).toBeVisible()
-  await page.getByRole('link', {name: 'Practice', exact: true}).click()
-  await expect(timer).toBeVisible()
-  await expect(editor).toHaveValue('leave this sheet')
-  await expect(page.getByRole('button', {name: 'Run example'})).toBeEnabled()
+test('old drill bookmarks return to practice and preserve historical sessions', async ({page}) => {
+  await page.goto('./#/drills')
+  await expect(page).toHaveURL(/#phrase-palindrome$/)
+  await expect(page.getByRole('link', {name: 'Drills', includeHidden: true})).toHaveCount(0)
+  const drill = {
+    session: {kata_ids: ['01'], started_at: '2026-01-01T00:00:00Z', budget_minutes: 15, timed: true, lang: 'js'},
+    rounds: [],
+  }
+  await page.evaluate(drill => localStorage.setItem('algo-dojo:v1',
+    JSON.stringify({version: 1, katas: {}, drill})), drill)
   await page.reload()
-  await expect(page.getByRole('timer', {name: 'Drill timer'})).toBeVisible()
-  await expect(page.getByLabel('Code editor')).toHaveValue('leave this sheet')
+  await expect(page.getByRole('timer', {includeHidden: true})).toHaveCount(0)
+  await page.getByLabel('Code editor').fill('// saved draft')
+  await expect(page.locator('[data-save=saved]')).toBeVisible()
+  await page.goto('./#/drills')
+  await expect(page).toHaveURL(/#phrase-palindrome$/)
+  await expect(page.getByLabel('Code editor')).toHaveValue('// saved draft')
+  await page.getByRole('button', {name: 'Redo', exact: true}).click()
+  await page.getByRole('button', {name: 'Archive and restore'}).click()
+  await expect(page.getByRole('region', {name: 'Archived attempts'})).toBeVisible()
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('algo-dojo:v1')!))
+  expect(saved.drill).toEqual(drill)
+  expect(saved.archives[0].minutes).toBeUndefined()
 })

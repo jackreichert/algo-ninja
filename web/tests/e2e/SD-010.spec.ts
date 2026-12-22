@@ -168,7 +168,6 @@ test('reader-only pages do not request the canvas bundle', async ({page}) => {
   const {traffic} = watch(page)
   const routes = [
     {url: './', ready: page.getByRole('link', {name: 'System design', exact: true})},
-    {url: './#/drills', ready: page.getByRole('heading', {name: 'Drills', exact: true})},
     {url: './#/lessons/the-drill', ready: page.locator('h1').first()},
     {url: './#/system-design', ready: page.getByRole('heading', {name: 'System design', exact: true})},
     {url: './#/system-design/page/principles', ready: page.getByRole('heading', {name: 'Principles', exact: true})},

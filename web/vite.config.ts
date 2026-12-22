@@ -1,3 +1,4 @@
+import {resolveFeatures} from './features'
 import {defineConfig} from 'vitest/config'
 import {createHash} from 'node:crypto'
 import {readFileSync, createReadStream, readdirSync, existsSync} from 'node:fs'
@@ -14,7 +15,13 @@ function listPublic(dir: string, prefix = ''): string[] {
 const controller = readFileSync('src/controller.js','utf8').replaceAll('\r\n','\n')
 const hash = createHash('sha256').update(controller).digest('base64')
 
+const {profile, flags} = resolveFeatures(process.env)
+
 export default defineConfig({
+  define: {
+    __LOCAL_PROFILE__: JSON.stringify(profile === 'local'),
+    ...Object.fromEntries(Object.entries(flags).map(([key, value]) => ['__FLAGS__.' + key, JSON.stringify(value)])),
+  },
   base: '/algo-dojo/',
   worker: {format: 'es'},
   // The exercise file lives beside the course, outside this package root.
@@ -51,6 +58,7 @@ export default defineConfig({
     },
     generateBundle() {
       for (const folder of ['guide', 'media', 'system-designs']) {
+        if (folder === 'system-designs' && !flags.systemDesign) continue
         const dir = join('.generated', folder)
         if (!existsSync(dir)) throw new Error(`Missing extracted course ${folder}. Run the catalog build first.`)
         for (const rel of listPublic(dir)) {
