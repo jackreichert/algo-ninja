@@ -17,6 +17,7 @@
           ]
         ]
       },
+      "hints": ["A user types one more character. What part of the system sees that prefix?", "Trace the lookup to a source that can return candidates. A write alone cannot answer a query."],
       "onMissing": "Where can a prefix request retrieve candidate titles?"
     },
     {
@@ -29,6 +30,7 @@
           [["scheduler"], ["**"], ["worker", "service"], ["write"], ["database", "object-store"]]
         ]
       },
+      "hints": ["Suppose a newly published video is still missing after a restart.", "Follow publication to the place that records the title even before suggestions refresh."],
       "onMissing": "Where does a new title become part of the catalog?"
     },
     {
@@ -42,6 +44,7 @@
           [["client"], ["**"], ["database"], ["replicate"], ["replica"]]
         ]
       },
+      "hints": ["When does a new title become eligible to appear in a search?", "Check for an update or replication step that reaches the data used by prefix lookups."],
       "onMissing": "Which operation makes a new title available to a future lookup?"
     },
     {

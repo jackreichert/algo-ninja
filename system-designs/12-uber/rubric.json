@@ -13,6 +13,7 @@
           [["client"], ["**"], ["service"], ["call"], ["service"], ["write"], ["database"]]
         ]
       },
+      "hints": ["A driver crosses a street while a pickup request is pending.", "Find the update that makes the new coordinates available to dispatch."],
       "onMissing": "Where does a newly reported position become searchable?"
     },
     {
@@ -26,6 +27,7 @@
           [["client"], ["**"], ["service"], ["call"], ["service"], ["read"], ["database", "replica"]]
         ]
       },
+      "hints": ["A rider requests a car in a crowded area.", "Follow the pickup request to a lookup of nearby drivers. A location update points the other way."],
       "onMissing": "What does dispatch query when a rider requests a pickup?"
     },
     {
@@ -33,6 +35,7 @@
       "requirement": "An accepted trip can reach a durable record.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "hints": ["A driver accepts just before the dispatcher fails.", "Check which write preserves the driver and trip assignment for a replacement dispatcher."],
       "onMissing": "Where will a restarted dispatcher find the accepted trip?"
     },
     {
@@ -40,6 +43,7 @@
       "requirement": "A trip request has a path to a payment provider.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "hints": ["The trip ends while the rider’s phone is offline.", "Trace completion to a call outside the trip service that can collect payment."],
       "onMissing": "Trace the request from trip completion to the payment boundary."
     },
     {

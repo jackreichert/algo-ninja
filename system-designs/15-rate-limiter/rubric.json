@@ -13,6 +13,7 @@
         "relation": "sumAtMost",
         "whenMissing": "gap"
       },
+      "hints": ["Imagine every gateway replenishing a bucket at once.", "Sum the per-second allocations across reachable gateways. Check each can reach the same tenant budget."],
       "onMissing": "Which gateways add more refill than the shared tenant budget?"
     },
     {
@@ -26,6 +27,7 @@
         "relation": "sumAtMost",
         "whenMissing": "gap"
       },
+      "hints": ["Imagine all regional buckets are full at the same instant.", "Compare the sum of their immediate allowances with the shared burst. Keep refill rates out of this total."],
       "onMissing": "Which gateways add more burst than the shared tenant budget?"
     },
     {
@@ -39,6 +41,7 @@
         "relation": "notEachFull",
         "whenMissing": "gap"
       },
+      "hints": ["A limit copied into every region may look safe in a single-region test.", "Compare each gateway’s refill with the tenant-wide rate. Which gateway could spend the entire allowance alone?"],
       "onMissing": "Which gateways each keep the full tenant refill?"
     },
     {
@@ -52,6 +55,7 @@
         "relation": "notEachFull",
         "whenMissing": "gap"
       },
+      "hints": ["Could two gateways both consume the maximum batch at once?", "Inspect each burst setting against the full tenant burst, then compare their simultaneous spending."],
       "onMissing": "Which gateways each keep the full tenant burst?"
     },
     {
@@ -63,6 +67,7 @@
         "property": "measuredMilliseconds",
         "maximum": 5
       },
+      "hints": ["Where would you start and stop the clock for one admission?", "Compare the recorded delay on the request path with the 5 ms target. Which remote calls add time?"],
       "onMissing": "What measurement shows whether admission stays within 5 ms?"
     },
     {
@@ -73,6 +78,7 @@
         "node": { "type": "service", "config": { "record": "partition" } },
         "property": "record"
       },
+      "hints": ["A region loses contact with its peers. What can it still authorize?", "Check the admission policy when the budget is unreachable. Which risk does the chosen fallback accept?"],
       "onMissing": "What happens to admission when a region is partitioned?"
     },
     {
@@ -83,6 +89,7 @@
         "node": { "type": "service" },
         "property": "billingCap"
       },
+      "hints": ["An advisory limit may be crossed during a retry.", "Identify the boundary that can refuse a charge and the evidence that the cap was enforced."],
       "onMissing": "What stops a tenant from passing a hard billing cap?"
     }
   ]

@@ -12,6 +12,7 @@
           [["client"], ["**"], ["api", "service", "worker"], ["publish"], ["stream"]]
         ]
       },
+      "hints": ["An advertiser disputes a click after an ingestion process restarts.", "Follow a single click to a durable record before relying on any aggregate."],
       "onMissing": "Which record can survive an acknowledgement followed by a crash?"
     },
     {
@@ -25,6 +26,7 @@
           [["client"], ["**"], ["queue"], ["dequeue"], ["worker"], ["write"], ["database"]]
         ]
       },
+      "hints": ["The counter updates in memory. What can a different process observe?", "Look for a write from the consumer that makes the campaign total available outside that process."],
       "onMissing": "Where do computed campaign totals go?"
     },
     {
@@ -42,6 +44,7 @@
           ]
         ]
       },
+      "hints": ["A dashboard needs a number before the next reconciliation.", "Trace a report request to its read of provisional campaign totals."],
       "onMissing": "How can a reporting request find campaign totals?"
     },
     {
@@ -54,6 +57,7 @@
           [["client"], ["**"], ["worker"], ["read"], ["database", "object-store", "replica"]]
         ]
       },
+      "hints": ["A daily total appears wrong. Which data could you replay?", "Check for a read of stored events by a reconciliation process, separate from the dashboard lookup."],
       "onMissing": "Where can billing retrieve events to reproduce a disputed total?"
     },
     {

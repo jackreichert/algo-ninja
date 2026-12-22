@@ -13,6 +13,7 @@
           [["client"], ["call"], ["cdn"], ["call"], ["api", "service"]]
         ]
       },
+      "hints": ["A product needs a decision before opening a document.", "Follow the caller’s request toward the permission endpoint, including any gateway in between."],
       "onMissing": "How does a product reach its point of authorization?"
     },
     {
@@ -20,6 +21,7 @@
       "requirement": "A caller can reach a policy read outside the decision cache.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["read"], ["database", "replica"]]]},
+      "hints": ["A decision expires just as a user opens a document.", "Look for a policy read that can answer a cache miss. Where is the underlying permission recorded?"],
       "onMissing": "What can answer a check when there is no prior decision to reuse?"
     },
     {
@@ -27,6 +29,7 @@
       "requirement": "A caller can reach a durable policy write.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "hints": ["An administrator removes a member while an old decision is cached.", "Trace the change to a durable policy write that future decisions can consult."],
       "onMissing": "How does removing a member change what future checks can observe?"
     },
     {

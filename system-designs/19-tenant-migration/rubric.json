@@ -7,6 +7,7 @@
       "requirement": "An application write reaches a durable tenant store.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "hints": ["One tenant is moving while another stays put.", "Trace a write from the application to the current durable destination for that tenant."],
       "onMissing": "How does a tenant request reach its current write destination?"
     },
     {
@@ -20,6 +21,7 @@
           [["database"], ["replicate"], ["replica"]]
         ]
       },
+      "hints": ["A tenant has not written anything in a year. What moves its existing rows?", "Find the read or replication step that starts copying historical data."],
       "onMissing": "What initiates a read of existing rows for the initial copy?"
     },
     {
@@ -34,6 +36,7 @@
           [["scheduler"], ["**"], ["worker", "service"], ["write"], ["database"]]
         ]
       },
+      "hints": ["A row was read from the old store. Where does its journey end?", "Follow the copy process to a write at the destination, or track a replication edge to its receiver."],
       "onMissing": "How can a record from the old system reach its new home?"
     },
     {
@@ -48,6 +51,7 @@
           [["scheduler"], ["**"], ["worker", "service"], ["read"], ["database"]]
         ]
       },
+      "hints": ["A row changes just after its original value was copied.", "Look for a change consumer or a recurring read that catches writes made during the copy."],
       "onMissing": "What picks up changes made while the bulk copy is running?"
     },
     {
@@ -58,6 +62,7 @@
         "minDestinations": 2,
         "routes": [[["api", "service", "worker"], ["write"], ["database"]], [["database"], ["replicate"], ["replica"]]]
       },
+      "hints": ["Two different routes may end at exactly the same place.", "Compare the actual IDs of the durable endpoints reached by writes or replication."],
       "onMissing": "Does the second path actually reach a different store?"
     },
     {

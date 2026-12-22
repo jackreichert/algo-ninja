@@ -7,6 +7,7 @@
       "requirement": "The customer can submit an order that reaches a durable record.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database"]]]},
+      "hints": ["The app loses its connection immediately after submitting an order.", "Find the broker’s durable record of acceptance before relying on a venue response."],
       "onMissing": "Where could the broker recover a locally accepted order after a crash?"
     },
     {
@@ -14,6 +15,7 @@
       "requirement": "The order flow crosses the broker boundary to the venue.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "hints": ["An order appears on the account but never reaches the market.", "Trace the outbound submission from the broker to an external execution venue."],
       "onMissing": "Where does the trade leave the broker for execution?"
     },
     {
@@ -27,6 +29,7 @@
           [["scheduler"], ["**"], ["api", "worker", "service"], ["write"], ["database"]]
         ]
       },
+      "hints": ["A partial fill arrives after the customer signs out.", "Follow a venue report or reconciliation check to a persistent change in order history."],
       "onMissing": "How does a later fill or reconciliation result become part of the order history?"
     },
     {
@@ -34,6 +37,7 @@
       "requirement": "There is a scheduled path to contact a venue.",
       "predicate": "operationPath",
       "params": {"routes": [[["scheduler"], ["**"], ["api", "service", "worker"], ["send"], ["external-provider"]]]},
+      "hints": ["The venue accepted an order but no report arrives.", "Look for an independent scheduled check that can contact the venue even in silence."],
       "onMissing": "What initiates a status check when a report never arrives?"
     },
     {

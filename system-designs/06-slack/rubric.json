@@ -12,6 +12,7 @@
           [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
         ]
       },
+      "hints": ["A sender gets a receipt just before their connection drops.", "Trace the message to durable history. Would it still exist if nobody else was online?"],
       "onMissing": "What survives if the accepting gateway immediately restarts?"
     },
     {
@@ -24,6 +25,7 @@
           [["client"], ["**"], ["stream"], ["deliver"], ["service"]]
         ]
       },
+      "hints": ["A member reconnects with only the ID of the last message they saw.", "Look for a history read that can start from that position without waiting for new traffic."],
       "onMissing": "How can a returning member read messages from before the disconnect?"
     },
     {
@@ -38,6 +40,7 @@
           [["client"], ["**"], ["queue"], ["dequeue"], ["worker"]]
         ]
       },
+      "hints": ["Two online members use different servers. Who knows about both?", "Follow the message beyond the sender’s gateway to a handler that can deliver it elsewhere."],
       "onMissing": "Trace a message beyond the accepting gateway toward an online member."
     },
     {

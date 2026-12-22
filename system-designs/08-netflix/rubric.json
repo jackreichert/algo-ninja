@@ -7,6 +7,7 @@
       "requirement": "A browse or resume request has a lookup path.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service"], ["read"], ["database", "replica", "cache", "search-index"]]]},
+      "hints": ["Two profiles choose the same title but start at different times.", "Follow a browse or resume lookup to the source that can answer for that profile."],
       "onMissing": "Where do you look up available titles and the last stop position for a profile?"
     },
     {
@@ -14,6 +15,7 @@
       "requirement": "A player request reaches stored media.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["cdn", "service", "api"], ["read"], ["object-store"]]]},
+      "hints": ["The title screen loads but playback stalls at the next segment.", "Find the player’s media read. A lookup of title metadata returns no playable bytes."],
       "onMissing": "Where do the bytes for the next few seconds of playback come from?"
     },
     {
@@ -21,6 +23,7 @@
       "requirement": "A playback request can persist progress.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "worker"], ["write"], ["database", "object-store"]]]},
+      "hints": ["A viewer pauses on one device and resumes on another.", "Trace a progress update from playback to a write that survives closing the player."],
       "onMissing": "How does the stop position survive the end of a session?"
     },
     {

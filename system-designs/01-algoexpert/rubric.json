@@ -7,6 +7,7 @@
       "requirement": "A request from the editor can reach a content read.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service", "cdn"], ["read"], ["database", "object-store", "cache"]]]},
+      "hints": ["A learner opens a problem on a new laptop. What does the browser lack?", "Follow the request arrows until something reads the problem text. Which edge names that read?"],
       "onMissing": "Where does a learner opening a question get its text?"
     },
     {
@@ -14,6 +15,7 @@
       "requirement": "A request from the editor reaches durable storage for saves.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["api", "service"], ["write"], ["database", "object-store"]]]},
+      "hints": ["Imagine losing the editor tab right after Save.", "Trace a write from the application to a place that still holds the draft tomorrow."],
       "onMissing": "Where does a save survive a restart?"
     },
     {
@@ -26,6 +28,7 @@
           [["client"], ["**"], ["api", "service"], ["call"], ["service"]]
         ]
       },
+      "hints": ["Which part of the system can afford to spend time running unfamiliar code?", "Check that Run can hand work to an execution process, even when a job waits first."],
       "onMissing": "Trace one Run click to the process that executes it."
     },
     {
@@ -41,6 +44,7 @@
           [["client"], ["**"], ["worker"], ["call"], ["api", "service"]]
         ]
       },
+      "hints": ["Suppose the user switches tabs while a job finishes.", "Start at execution and look for a result write, a return call or a completion event."],
       "onMissing": "How does a finished run report its outcome?"
     },
     {

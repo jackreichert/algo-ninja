@@ -14,6 +14,7 @@
           [["client"], ["call"], ["service"], ["write"], ["object-store"]]
         ]
       },
+      "hints": ["A merge is complete but no build has started.", "Follow the trigger to the component that actually begins building that revision."],
       "onMissing": "Which step transfers the merged revision to the builder?"
     },
     {
@@ -21,6 +22,7 @@
       "requirement": "The build has a destination for its output.",
       "predicate": "operationPath",
       "params": {"routes": [[["client"], ["**"], ["worker", "service", "api"], ["write"], ["object-store"]]]},
+      "hints": ["The builder is discarded immediately after a successful run.", "Find a write that preserves the exact build output independently of the builder."],
       "onMissing": "Where can a completed binary survive the loss of the machine that built it?"
     },
     {
@@ -28,6 +30,7 @@
       "requirement": "A reachable component can read from an artifact store.",
       "predicate": "operationPath",
       "params": {"routes": [[["worker", "service", "api", "cdn"], ["read"], ["object-store"]]]},
+      "hints": ["A new region joins after the original rollout.", "Trace a read of the requested artifact from a component that can start deployment."],
       "onMissing": "How does an individual host or region fetch the requested version?"
     },
     {
@@ -40,6 +43,7 @@
           [["scheduler"], ["**"], ["worker", "service"], ["read"], ["database", "replica"]]
         ]
       },
+      "hints": ["A controller restarts halfway through a rollout.", "Look for a read of stored release state that identifies the desired version."],
       "onMissing": "Which component can look up the desired version after a restart?"
     },
     {
@@ -47,6 +51,7 @@
       "requirement": "A host or controller has a persistent progress write.",
       "predicate": "operationPath",
       "params": {"routes": [[["worker", "service", "api"], ["write"], ["database"]]]},
+      "hints": ["One host finishes while a second is still updating.", "Find the write that records progress separately from the binary itself."],
       "onMissing": "Where is progress recorded when one region finishes ahead of the others?"
     },
     {

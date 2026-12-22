@@ -28,6 +28,8 @@ See `03-typeahead/` for a short example or `16-notifications/` for a capacity co
 
 `rubricVersion` is `1`. `exerciseId` matches the exercise. Each rule has `id`, `requirement`, `predicate`, `params`, and `onMissing`. `predicate` is a name. `params` is data for that name.
 
+For each bank rule except discussion-only rules, supply a `hints` array of two distinct plain-text prompts (240 characters each at most). First describe a concrete situation that exposes the gap. Then ask the learner to inspect a particular operation or constraint without prescribing a topology. Keep `onMissing` as the visible follow-up. Show one prompt per request. Hints do not affect grading or saved work. The parser still supports earlier rubrics without hints.
+
 Reviewed names are `aggregateLimit`, `anyOf`, `boundedFailureRoute`, `discuss`, `operationPath`, `pathCoverage`, `recordedEvidence`, and `requiresConfig`.
 
 ### Checking paths

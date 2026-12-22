@@ -12,6 +12,7 @@
           [["client"], ["**"], ["api", "service"], ["publish"], ["stream"]]
         ]
       },
+      "hints": ["A post disappears when the publishing server restarts. What was lost?", "Trace the published post to a durable write before any work to distribute it."],
       "onMissing": "Where can a post be recovered after its author gets confirmation?"
     },
     {
@@ -29,6 +30,7 @@
           ]
         ]
       },
+      "hints": ["Someone scrolls to a second page after a long pause.", "Find the read that can supply more items to this viewer. Check the direction of the lookup."],
       "onMissing": "How does a returning viewer retrieve the next page?"
     },
     {
@@ -51,6 +53,7 @@
           [["client"], ["**"], ["api", "service"], ["read"], ["replica"]]
         ]
       },
+      "hints": ["Which work happens when the author posts, and which waits for the viewer?", "Look for a step that prepares feed entries or fetches source posts to combine at read time."],
       "onMissing": "What operation prepares a timeline or reads posts for an on-demand merge?"
     },
     {

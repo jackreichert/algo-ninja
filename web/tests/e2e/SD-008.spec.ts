@@ -150,6 +150,7 @@ test('valid designs report counts without a score and selection follows the path
     const review = await checkStructure(page)
     await expectOrdered(review)
     await expect(review.locator('[data-count="Gap"]')).toHaveText('Gap 0')
+    await expect(review.locator('.studio-hints')).toHaveCount(0)
     await expect(review.locator('[data-count="Needs detail"]')).toHaveText('Needs detail 0')
     await expect(review.getByText('Follow-up:').first()).toBeVisible()
     await expect(page.getByRole('region', {name: 'Capacity'})).toContainText('Capacity is pending until the scenario inputs are supplied.')
