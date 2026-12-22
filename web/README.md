@@ -19,11 +19,11 @@ Open [Practice](http://127.0.0.1:4196/algo-dojo/) and choose a kata with **Brows
 
 Choose **Format** or Alt+Shift+F to format the entire draft. The dedicated same-origin worker loads Prettier for JS or Ruff WebAssembly for Python on demand. A first Python format downloads roughly 11 MB of uncompressed WASM. Syntax or worker errors keep the original draft. Changing drafts or editing cancels pending formatting. Formatting does not run tests or send source to a remote service. The browser needs to serve Vite worker modules and WASM under the configured base path.
 
-Visit [Drills](http://127.0.0.1:4196/algo-dojo/#/drills) for timed or untimed practice. A drill grade leaves practice solves alone. In [System design](http://127.0.0.1:4196/algo-dojo/#/system-design), open any question and choose **Build design**. Connect components, check structure, run a hypothetical stress test and export Mermaid. Open a reference diagram only when you want to compare approaches. A structural match cannot verify consistency, isolation or recovery guarantees.
+In [System design](http://127.0.0.1:4196/algo-dojo/#/system-design), open any question and choose **Build design**. Connect components, check structure, run a hypothetical stress test and export Mermaid. Open a reference diagram only when you want to compare approaches. A structural match cannot verify consistency, isolation or recovery guarantees.
 
 ## Keep your work
 
-Practice drafts, progress per language, attempts, hint depth and drills survive refresh in this browser profile if storage succeeds. A full passing run marks that language passed. A later failing run clears that flag. Archived passes still count as solves. Redo archives changed work, records minutes only during a matching timed drill and restores the blank sheet.
+Practice drafts, progress per language, attempts and hint depth survive refresh in this browser profile if storage succeeds. A full passing run marks that language passed. A later failing run clears that flag. Archived passes still count as solves. Redo archives changed work and restores the blank sheet. Older browser drill records remain in backups. The CLI still supports timed and untimed drills.
 
 Use **Download backup** before changing devices, clearing browser data or switching origins. **Restore backup** validates the file and asks before replacing stored work. A storage warning means you should download your work before leaving. Studio drafts live separately in IndexedDB. Export each design from its workspace. Practice backups do not contain drawings.
 

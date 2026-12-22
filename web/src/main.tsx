@@ -4,9 +4,6 @@ import {useEffect, useRef, useState, type ChangeEvent} from 'react'
 import {createRoot} from 'react-dom/client'
 import catalog from './generated.json'
 import {MAX_BACKUP_CHARS} from './practice/backup'
-import {Drills} from './practice/drills/Panel'
-import {drillOf, openDrillMinutes} from './practice/drills/session'
-import {useDrillClock} from './practice/drills/useDrillClock'
 import {exampleBlock, entryNames, firstArgumentText, parseExampleArgs, publishedExpected} from './practice/examples/call'
 import {hasPractice, sheetStatus, utcStamp} from './practice/progress'
 import {lessonFromHash} from './practice/lessons/course'
@@ -78,9 +75,7 @@ function App() {
   const [section, setSection] = useState(sectionFromHash)
   const [lessonRoute, setLessonRoute] = useState(() => lessonFromHash(location.hash))
   const [, refreshProgress] = useState(0)
-  const timer = useDrillClock(store)
   useEffect(() => {
-    if (section === 'drills') document.title = 'Drills · Algo Ninja'
     if (section === 'practice') document.title = kata.title + ' · Algo Ninja'
   }, [kata, section])
   const hasDemo = kata.slug === 'phrase-palindrome'
@@ -126,7 +121,12 @@ function App() {
   invalidateRef.current = invalidate
 
   useEffect(() => {
+    function redirectDrills() {
+      if (location.hash === '#/drills') history.replaceState(history.state, '', '#' + catalog[0].slug)
+    }
+    redirectDrills()
     function change() {
+      redirectDrills()
       invalidateRef.current()
       setRedoNote('')
       setSection(sectionFromHash())
@@ -256,7 +256,7 @@ function App() {
     const prior = phaseOf(store)
     setSavePhase('saving')
     file.text().then(text => {
-      const result = store.importText(text, () => window.confirm('Replace the drafts, progress, archived attempts, and drill stored in this browser?'))
+      const result = store.importText(text, () => window.confirm('Replace the drafts, progress and history stored in this browser?'))
       if (result.outcome === 'replaced') setDrafts(savedDrafts(store))
       setBackupNote(result.outcome === 'rejected' ? 'That backup was not used.' : '')
       setFailure(store.failure)
@@ -283,11 +283,6 @@ function App() {
       setLang(next)
     }} />}
     practiceHref={'#' + kata.slug}
-    timer={timer}
-    drills={<Drills catalog={catalog} store={store} onChange={() => {
-      noteSave()
-      refreshProgress(value => value + 1)
-    }} />}
   >
     <main>
       <article key={kata.slug}>
@@ -333,14 +328,12 @@ function App() {
           invalidate()
           const now = new Date()
           const stub = kata[lang].stub
-          const minutes = openDrillMinutes(drillOf(store.state), kata.id, lang, now)
           const result = store.redo({
             kataId: kata.id,
             lang,
             text,
             stub,
             at: utcStamp(now),
-            ...(minutes === undefined ? {} : {minutes}),
           })
           noteSave()
           if (!result.ok) {

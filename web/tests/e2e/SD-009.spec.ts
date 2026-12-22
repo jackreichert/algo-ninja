@@ -78,7 +78,7 @@ test('a new attempt starts blank and restore leaves the answer closed', async ({
   const practice = page.getByRole('region', {name: 'Practice'})
   await expect(page.getByRole('timer', {name: 'Practice clock'})).toHaveText('Untimed')
   await expect(page.getByRole('timer', {name: 'Practice clock'})).toHaveAttribute('data-clock', 'untimed')
-  await expect(page.getByRole('timer', {name: 'Drill timer', includeHidden: true})).toHaveAttribute('data-active', 'false')
+  await expect(page.getByRole('timer', {name: 'Drill timer', includeHidden: true})).toHaveCount(0)
   await expect(page.getByRole('region', {name: 'Decision dimensions', exact: true})).toBeVisible()
   await expect(page.getByRole('region', {name: 'Review'})).not.toContainText('Leadership')
   await expect(page.getByRole('region', {name: 'Capacity'})).toHaveAttribute('data-scenario', 'pending')
@@ -141,7 +141,7 @@ test('pause and restore keep the notes, and the reference leaves the graph uncha
   await practice.getByRole('button', {name: 'Pause clock', exact: true}).click()
   await expect(page.getByRole('timer', {name: 'Practice clock'})).toHaveAttribute('data-clock', 'paused')
   expect(await bytes(page)).toBe(beforeClock)
-  await expect(page.getByRole('timer', {name: 'Drill timer', includeHidden: true})).toHaveAttribute('data-active', 'false')
+  await expect(page.getByRole('timer', {name: 'Drill timer', includeHidden: true})).toHaveCount(0)
   expect(await page.evaluate(() => localStorage.getItem('algo-dojo:v1'))).toBe('{"sentinel":1}')
 
   await page.reload()
