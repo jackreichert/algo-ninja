@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {lessonTitle, loadGuide, loadKataLesson, loadLesson, loadWalkthrough, type GuideText} from './course'
 import {Markdown} from './markdown'
+import {followKata, kataPath, showKata} from '../../route'
 
 export function Guide({
   slug,
@@ -73,7 +74,7 @@ export function Guide({
 
   function onLesson(study: boolean) {
     const current = ++request.current
-    if (lessonRoute) location.hash = `#${slug}`
+    if (lessonRoute) showKata(slug)
     setLessonError('')
     setWalkthrough(null)
     const load = study ? loadKataLesson : loadWalkthrough
@@ -105,7 +106,7 @@ export function Guide({
       <Markdown source={walkthrough} />
     </section>}
     {lessonRoute && shared && <article aria-label={lessonTitle(shared)} data-lesson={lessonRoute}>
-      <p><a className="guide-back" href={`#${slug}`}>Back to the kata</a></p>
+      <p><a className="guide-back" href={kataPath(slug)} onClick={event => followKata(event, slug)}>Back to the kata</a></p>
       <Markdown source={shared} />
     </article>}
     <div className="prompt-foot">

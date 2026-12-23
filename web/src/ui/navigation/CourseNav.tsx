@@ -1,5 +1,6 @@
 import {useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 import catalog from '../../generated.json'
+import {followKata, kataPath, showKata} from '../../route'
 
 type Kata = typeof catalog[number]
 
@@ -41,7 +42,7 @@ export function useCourseNav({kata, onPick, languageMark}: {
     picking.current = true
     dialog.current?.close()
     onPick(slug)
-    if (location.hash.slice(1) !== slug) location.hash = slug
+    showKata(slug)
   }
 
   function onDialogKey(event: KeyboardEvent<HTMLDialogElement>) {
@@ -74,7 +75,7 @@ export function useCourseNav({kata, onPick, languageMark}: {
       </div>
       <ul className="choices">
         {matches.map(item => <li key={item.slug}>
-          <a href={'#' + item.slug} tabIndex={0} aria-current={item.slug === kata.slug ? 'page' : undefined}
+          <a href={kataPath(item.slug)} tabIndex={0} aria-current={item.slug === kata.slug ? 'page' : undefined}
             onClick={event => {
               event.preventDefault()
               choose(item.slug)
@@ -94,9 +95,9 @@ export function useCourseNav({kata, onPick, languageMark}: {
   const trail = <nav className="course" aria-label="Kata navigation">
     <p className="position">{position}</p>
     <div className="pager">
-      {previous && <a href={'#' + previous.slug}>← Previous</a>}
+      {previous && <a href={kataPath(previous.slug)} onClick={event => followKata(event, previous.slug)}>← Previous</a>}
       {next
-        ? <a href={'#' + next.slug}>Next kata → {next.title}</a>
+        ? <a href={kataPath(next.slug)} onClick={event => followKata(event, next.slug)}>Next kata → {next.title}</a>
         : <p className="end">End of the course</p>}
     </div>
   </nav>

@@ -26,7 +26,7 @@ function corrupt(name: string, body: string) {
 }
 
 test('pre-rename practice and studio backups survive rejected imports and reload', async ({page}) => {
-  await page.goto('./#phrase-palindrome')
+  await page.goto('./kata/phrase-palindrome')
   const editor = page.getByLabel('Code editor')
   const practiceInput = page.locator('input[type=file]')
   const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('algo-dojo:v1')!))
@@ -49,7 +49,7 @@ test('pre-rename practice and studio backups survive rejected imports and reload
   await expect(page.getByRole('alert')).toContainText('That backup was not used.')
   expect(await drawing()).toEqual(studio)
 
-  await page.goto('./#phrase-palindrome')
+  await page.goto('./kata/phrase-palindrome')
   await practiceInput.setInputFiles(corrupt('broken.json', '{"version":'))
   await expect(page.getByText('That backup was not used.')).toBeVisible()
   expect(await stored()).toEqual(practice)
@@ -77,7 +77,7 @@ test('pre-rename practice and studio backups survive rejected imports and reload
     })
     for (const brand of ['Algo Dojo', 'Algo Ninja']) {
       if (brand === 'Algo Ninja') await page.unroute(pattern)
-      await page.goto('./#phrase-palindrome')
+      await page.goto('./kata/phrase-palindrome')
       await page.reload()
       await expect(page).toHaveTitle('Phrase palindrome · ' + brand)
       expect(await download(page, 'Download backup')).toEqual(practice)
@@ -90,7 +90,7 @@ test('pre-rename practice and studio backups survive rejected imports and reload
 
 test('three-digit katas keep local drafts and hint depth after reload', async ({page}) => {
   for (const slug of ['tree-width', 'text-justify']) {
-    await page.goto('./#' + slug)
+    await page.goto('./kata/' + slug)
     const editor = page.getByLabel('Code editor')
     await editor.fill('// synthetic draft for ' + slug)
     await page.getByRole('button', {name: 'Next hint'}).click()

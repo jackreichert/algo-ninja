@@ -52,6 +52,7 @@ const browser = await chromium.launch()
 const rows = []
 async function visit(label, page, site) {
   const begin = performance.now()
+  // The hash stays on this request. The app rewrites it to /kata/:slug without a second fetch.
   await page.goto(site + '#phrase-palindrome')
   const editor = page.getByLabel('Code editor')
   await expect(editor).toBeEditable({timeout:15000})

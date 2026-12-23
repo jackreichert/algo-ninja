@@ -38,15 +38,18 @@ async function probe() {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     page.on('response', response => {
-      if (response.status() >= 400) {
-        failedAsset ??= assetStage(response.url())
-        errors.push(response.status() + ' ' + new URL(response.url()).pathname)
-      }
+      if (response.status() < 400) return
+      const path = new URL(response.url()).pathname
+      // Pages serves 404.html for /kata/:slug and keeps the 404 status. The shell still runs.
+      if (response.status() === 404 && response.request().resourceType() === 'document' && /\/kata\/[^/]+$/.test(path)) return
+      failedAsset ??= assetStage(response.url())
+      errors.push(response.status() + ' ' + path)
     })
-    await page.goto(new URL('#phrase-palindrome', site).href)
+    const kata = new URL('kata/phrase-palindrome', site)
+    await page.goto(kata.href)
     await page.reload()
     if (revision) {
-      expect(page.url()).toBe(new URL('#phrase-palindrome', site).href)
+      expect(page.url()).toBe(kata.href)
       expect(await page.locator('meta[name="algo-ninja-revision"]').getAttribute('content', {timeout: 3000})).toBe(revision)
     }
     advance('Editor startup')
@@ -67,13 +70,13 @@ async function probe() {
     const expectDesign = process.env.DOJO_FEATURE_systemDesign === 'true' ||
       (local && process.env.DOJO_PROFILE !== 'production' && process.env.DOJO_FEATURE_systemDesign !== 'false')
     if (!expectDesign) {
-      await expect(page).toHaveURL(/#phrase-palindrome$/)
+      await expect(page).toHaveURL(/\/kata\/phrase-palindrome$/)
       await expect(page.getByLabel('Code editor')).toBeVisible()
       await expect(page.locator('a[href^="#/system-design"]')).toHaveCount(0)
       await expect(button('Menu')).toHaveCount(0)
       for (const route of ['#/system-design', '#/system-design/library', '#/system-design/page/intro']) {
         await page.goto(new URL(route, site).href)
-        await expect(page).toHaveURL(/#phrase-palindrome$/)
+        await expect(page).toHaveURL(/\/kata\/phrase-palindrome$/)
       }
       console.log('System design hidden and deep links redirected')
     } else {

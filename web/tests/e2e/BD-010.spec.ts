@@ -43,7 +43,7 @@ test('a pass shows follow-ups and leaves the walkthrough closed', async ({page})
 })
 
 test('a sort lesson opens its local animation under the site prefix', async ({page}) => {
-  await page.goto('./#bubble-sort')
+  await page.goto('./kata/bubble-sort')
   for (const count of [1, 2, 3]) {
     await page.getByRole('button', {name: 'Next hint', exact: true}).click()
     await expect(page.locator('[data-hint]')).toHaveCount(count)
@@ -54,7 +54,7 @@ test('a sort lesson opens its local animation under the site prefix', async ({pa
   await expect(image).toHaveAttribute('src', /\/algo-dojo\/media\/bubble-sort\/sort\.gif$/)
   await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await page.locator('[data-walkthrough] a[href="#/lessons/the-drill"]').click()
-  await expect(page).toHaveURL(/\/algo-dojo\/#\/lessons\/the-drill$/)
+  await expect(page).toHaveURL(/\/algo-dojo\/kata\/bubble-sort#\/lessons\/the-drill$/)
   await expect(page.getByRole('article', {name: 'The drill'})).toBeVisible()
   await expect(page.locator('[data-walkthrough]')).toHaveCount(0)
 })

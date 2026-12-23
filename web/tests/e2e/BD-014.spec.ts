@@ -99,7 +99,7 @@ test('empty storage, hint, redo, closed question, refused backup', async ({page}
 })
 
 test('both language solves and archive survive a clean-profile restore', async ({page, browser}) => {
-  await page.goto('./#phrase-palindrome')
+  await page.goto('./kata/phrase-palindrome')
   for (const lang of ['js', 'py']) {
     await page.getByRole('button', {name: lang === 'js' ? 'JavaScript' : 'Python'}).click()
     await page.getByLabel('Code editor').fill(readFileSync('fixtures/pass.' + lang + '.txt', 'utf8'))

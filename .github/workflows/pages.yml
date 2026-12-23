@@ -39,7 +39,7 @@ jobs:
       - name: Build and scan the public site
         run: |
           npm --prefix web run build -- --base="$SITE_BASE"
-          sed -i "s|</head>|<meta name=\"algo-ninja-revision\" content=\"$GITHUB_SHA\"></head>|" web/dist/index.html
+          sed -i "s|</head>|<meta name=\"algo-ninja-revision\" content=\"$GITHUB_SHA\"></head>|" web/dist/index.html web/dist/404.html
           node --test web/scripts/pages-monitor.test.mjs
           python3 web/scripts/coverage.py --artifact web/dist
       - name: Install Chromium

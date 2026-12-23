@@ -19,6 +19,7 @@ import {publicAsset} from './ui/public-assets'
 import {publishedCases} from './ui/results/readout'
 import {Results} from './ui/results/Results'
 import {Art, Shell, sectionFromHash} from './ui/shell/Shell'
+import {kataPath, kataSlugFromPath} from './route'
 import './style.css'
 
 const intro = {
@@ -59,9 +60,35 @@ const retryable = new Set([
   'Startup error', 'Run error', 'Timed out', 'Stopped', 'Startup timed out', 'Invalid test results',
 ])
 
-function kataFromHash() {
-  if (location.hash.startsWith('#/')) return catalog[0]
-  return catalog.find(item => item.slug === location.hash.slice(1)) ?? catalog[0]
+function bareSlug() {
+  const hash = location.hash
+  if (!hash.startsWith('#') || hash.startsWith('#/')) return ''
+  try { return decodeURIComponent(hash.slice(1)) } catch { return '' }
+}
+
+function currentKata() {
+  const pathSlug = kataSlugFromPath(location.pathname)
+  if (pathSlug) return catalog.find(item => item.slug === pathSlug) ?? catalog[0]
+  const hashSlug = bareSlug()
+  return catalog.find(item => item.slug === hashSlug) ?? catalog[0]
+}
+
+function settleAddress() {
+  const known = new Set(catalog.map(item => item.slug))
+  const pathSlug = kataSlugFromPath(location.pathname)
+  const hash = location.hash
+  const section = hash.startsWith('#/')
+  if (pathSlug && known.has(pathSlug)) {
+    const path = location.pathname.length > 1 && location.pathname.endsWith('/')
+      ? location.pathname.slice(0, -1) : location.pathname
+    if (path !== location.pathname) history.replaceState(null, '', path + hash)
+    return
+  }
+  if (section && !pathSlug) return
+  const hashSlug = bareSlug()
+  const slug = pathSlug ? catalog[0].slug : (known.has(hashSlug) ? hashSlug : hashSlug ? '' : catalog[0].slug)
+  if (!slug) return
+  history.replaceState(null, '', kataPath(slug) + (section ? hash : ''))
 }
 
 function argumentText(item: typeof catalog[number], language: Language) {
@@ -72,7 +99,7 @@ function argumentText(item: typeof catalog[number], language: Language) {
 
 function App() {
   const [store] = useState(() => PracticeStore.open(browserStorage(), knownIds))
-  const [kata, select] = useState(kataFromHash)
+  const [kata, select] = useState(currentKata)
   const [section, setSection] = useState(sectionFromHash)
   const [lessonRoute, setLessonRoute] = useState(() => lessonFromHash(location.hash))
   const [, refreshProgress] = useState(0)
@@ -125,7 +152,7 @@ function App() {
     function redirectUnavailable() {
       const route = location.hash.split(/[/?]/)[1]
       if (location.hash.startsWith('#/') && (route === 'drills' || (route === 'system-design' && !systemDesign))) {
-        history.replaceState(history.state, '', '#' + catalog[0].slug)
+        history.replaceState(history.state, '', kataPath(catalog[0].slug))
       }
     }
     redirectUnavailable()
@@ -135,11 +162,15 @@ function App() {
       setRedoNote('')
       setSection(sectionFromHash())
       setLessonRoute(lessonFromHash(location.hash))
-      if (!location.hash.startsWith('#/')) select(kataFromHash())
+      if (!location.hash.startsWith('#/')) select(currentKata())
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', change)
-    return () => window.removeEventListener('hashchange', change)
+    window.addEventListener('popstate', change)
+    return () => {
+      window.removeEventListener('hashchange', change)
+      window.removeEventListener('popstate', change)
+    }
   }, [])
 
   useEffect(() => {
@@ -294,7 +325,7 @@ function App() {
       setRedoNote('')
       setLang(next)
     }} />}
-    practiceHref={'#' + kata.slug}
+    practiceHref={kataPath(kata.slug)}
   >
     <main>
       <article key={kata.slug}>
@@ -391,4 +422,5 @@ function App() {
   </Shell>
 }
 
+settleAddress()
 createRoot(document.getElementById('root')!).render(<App />)

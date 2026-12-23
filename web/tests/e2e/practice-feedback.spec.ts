@@ -2,19 +2,19 @@ import {expect, test} from '@playwright/test'
 
 test('the header remembers the chosen language across navigation and reloads', async ({page}) => {
   await page.setViewportSize({width: 390, height: 820})
-  await page.goto('./#phrase-palindrome')
+  await page.goto('./kata/phrase-palindrome')
   await page.getByRole('button', {name: 'Menu', exact: true}).click()
   const python = page.locator('header').getByRole('button', {name: 'Python'})
   await python.click()
   await page.keyboard.press('Escape')
   await page.getByLabel('Code editor').fill('# my draft')
-  await page.goto('./#bubble-sort')
+  await page.goto('./kata/bubble-sort')
   await expect(page.getByLabel('Code editor')).toHaveValue(/def bubble_sort/)
   await page.reload()
   await page.getByRole('button', {name: 'Menu', exact: true}).click()
   await expect(python).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByLabel('Code editor')).toHaveValue(/def bubble_sort/)
-  await page.goto('./#phrase-palindrome')
+  await page.goto('./kata/phrase-palindrome')
   await expect(page.getByLabel('Code editor')).toHaveValue('# my draft')
   await page.getByRole('button', {name: 'Menu', exact: true}).click()
   await page.getByRole('button', {name: 'JavaScript'}).click()
@@ -24,7 +24,7 @@ test('the header remembers the chosen language across navigation and reloads', a
 
 for (const language of ['JavaScript', 'Python']) {
   test(language + ' checks each palindrome case independently', async ({page}) => {
-    await page.goto('./#phrase-palindrome')
+    await page.goto('./kata/phrase-palindrome')
     await page.getByRole('button', {name: language}).click()
     const editor = page.getByLabel('Code editor')
     const draft = language === 'JavaScript'
@@ -66,15 +66,15 @@ test('storage denial still allows in-session language changes', async ({page}) =
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {get() { throw new Error('disabled') }})
   })
-  await page.goto('./#phrase-palindrome')
+  await page.goto('./kata/phrase-palindrome')
   await page.getByRole('button', {name: 'Python'}).click()
-  await page.goto('./#bubble-sort')
+  await page.goto('./kata/bubble-sort')
   await expect(page.getByLabel('Code editor')).toHaveValue(/def bubble_sort/)
 })
 
 for (const language of ['JavaScript', 'Python']) {
   test(language + ' runs every independent example after an earlier failure', async ({page}) => {
-    await page.goto('./#subsequence')
+    await page.goto('./kata/subsequence')
     await page.getByRole('button', {name: language}).click()
     const draft = language === 'JavaScript'
       ? 'export function containsSubsequence() { console.log("marker"); return true }'
@@ -101,7 +101,7 @@ for (const language of ['JavaScript', 'Python']) {
 for (const language of ['JavaScript', 'Python']) {
   test(language + ' links a stateful check to its console error and results row', async ({page}) => {
     await page.setViewportSize({width: 390, height: 844})
-    await page.goto('./#plain-stack')
+    await page.goto('./kata/plain-stack')
     await page.getByRole('button', {name: language}).click()
     await page.locator('.run').click()
     await expect(page.getByRole('status')).toHaveText(/^Failed/)
