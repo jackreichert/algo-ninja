@@ -1,4 +1,4 @@
-import {systemDesign} from '../../features'
+import {progress, systemDesign} from '../../features'
 import {lazy, Suspense, useEffect, useRef, useState, type ReactNode} from 'react'
 import {publicAsset} from '../public-assets'
 
@@ -6,14 +6,16 @@ const Reader = __FLAGS__.systemDesign
   ? lazy(() => import('../../reader/Reader').then(module => ({default: module.Reader})))
   : null
 
-export type Section = 'practice' | 'system-design'
+export type Section = 'progress' | 'practice' | 'system-design'
 
 const sectionLinks: {id: Section, label: string, hash?: string}[] = [
   {id: 'practice', label: 'Practice'},
   ...(systemDesign ? [{id: 'system-design' as const, label: 'System design', hash: '#/system-design'}] : []),
+  ...(progress ? [{id: 'progress' as const, label: 'Progress', hash: '#/progress'}] : []),
 ]
 
 export function sectionFromHash(): Section {
+  if (progress && location.hash === '#/progress') return 'progress'
   if (!systemDesign) return 'practice'
   const hash = location.hash
   if (hash === '#/system-design' || hash.startsWith('#/system-design/')) return 'system-design'
