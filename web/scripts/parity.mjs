@@ -128,7 +128,7 @@ async function work(browser, tasks) {
     page.setDefaultTimeout(6000)
     let label = kata.slug
     try {
-      await page.goto(base.href + '#' + encodeURIComponent(kata.slug))
+      await page.goto(base.href + 'kata/' + encodeURIComponent(kata.slug))
       if (new URL(page.url()).origin !== base.origin) throw new Error()
       for (const lang of ['js','py']) {
         label = kata.slug + '.' + lang

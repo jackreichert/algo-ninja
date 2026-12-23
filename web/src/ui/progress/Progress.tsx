@@ -3,6 +3,7 @@ import {accomplishments} from '../../practice/accomplishments'
 import type {Language, LanguageMark} from '../../practice/progress'
 import catalog from '../../generated.json'
 import {publicAsset} from '../public-assets'
+import {followKata, kataPath} from '../../route'
 import './progress.css'
 
 export type Filters = {
@@ -48,7 +49,7 @@ export default function Progress({filters, onFilter, mark, unsaved, onPick}: {
     {unsaved && <p role="alert">Changes are unsaved. Download a backup from the bottom of this page.</p>}
     {!totals.either && first && !needle && status === 'all' &&
       <p className="progress-start">Pass all tests on a worksheet to record a solve.{' '}
-        <a href={'#' + first.slug} onClick={() => onPick(first.slug)}>Try {first.title} →</a></p>}
+        <a href={kataPath(first.slug)} onClick={event => { onPick(first.slug); followKata(event, first.slug) }}>Try {first.title} →</a></p>}
     <div className="progress-tools">
       <input aria-label="Search progress" type="search" placeholder="Find a kata by title or ID" value={query}
         onChange={event => onFilter({...filters, query: event.target.value})} />
@@ -67,7 +68,7 @@ export default function Progress({filters, onFilter, mark, unsaved, onPick}: {
     <p role="status">{visible.length} {visible.length === 1 ? 'kata' : 'katas'} shown</p>
     {visible.length ? <ul className="progress-list">
       {visible.map(row => <li key={row.id}>
-        <a href={'#' + row.slug} onClick={() => onPick(row.slug)}>
+        <a href={kataPath(row.slug)} onClick={event => { onPick(row.slug); followKata(event, row.slug) }}>
           <span className="progress-id">{row.id}</span>
           <span className="progress-name">{row.title}<small>{row.difficulty.replace('-', ' ')} · {row.minutes} min</small></span>
           {(['js', 'py'] as const).map(lang => <span key={lang} data-mark={row[lang]}>

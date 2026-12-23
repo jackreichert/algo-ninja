@@ -1,7 +1,7 @@
 import {resolveFeatures} from './features'
 import {defineConfig} from 'vitest/config'
 import {createHash} from 'node:crypto'
-import {readFileSync, createReadStream, readdirSync, existsSync} from 'node:fs'
+import {readFileSync, createReadStream, readdirSync, existsSync, copyFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {publicAssets} from './src/ui/public-assets'
 
@@ -16,6 +16,7 @@ const controller = readFileSync('src/controller.js','utf8').replaceAll('\r\n','\
 const hash = createHash('sha256').update(controller).digest('base64')
 
 const {profile, flags} = resolveFeatures(process.env)
+let outDir = 'dist'
 
 export default defineConfig({
   define: {
@@ -50,6 +51,9 @@ export default defineConfig({
   test: {include:['tests/unit/**/*.test.*']},
   plugins: [{
     name: 'dojo-isolation',
+    configResolved(config) {
+      outDir = config.build.outDir
+    },
     buildStart() {
       const found = listPublic('public').sort()
       const expected = [...publicAssets].sort()
@@ -81,6 +85,11 @@ export default defineConfig({
         this.emitFile({type:'asset',fileName:lang+'.html',
           source:'<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'"><script>'+controller+'</script>'})
       }
+    },
+    closeBundle() {
+      // GitHub Pages has no SPA fallback. A copy of the shell keeps /kata/:slug on refresh.
+      const index = join(outDir, 'index.html')
+      if (existsSync(index)) copyFileSync(index, join(outDir, '404.html'))
     },
     configurePreviewServer(server) {
       const runtime = server.config.base + 'runtime/'

@@ -150,7 +150,7 @@ test('missing artwork leaves the wordmark, prompt and navigation usable', async 
 
 test('switching to System design and back preserves the practice draft', async ({page}) => {
   await page.setViewportSize({width: 1024, height: 1600})
-  await page.goto('./#ring-queue')
+  await page.goto('./kata/ring-queue')
   const editor = page.getByLabel('Code editor')
   await editor.fill('keep this draft')
   await page.getByRole('link', {name: 'System design', exact: true}).click()

@@ -9,7 +9,7 @@ test('catalog, draft isolation, direct links and cancellation', async ({page}) =
   await page.getByLabel('Difficulty').selectOption('easy')
   await page.getByLabel('Search katas').fill('ring queue')
   await page.locator('dialog a').click()
-  await expect(page).toHaveURL(/#ring-queue$/)
+  await expect(page).toHaveURL(/\/kata\/ring-queue$/)
   const editor=page.getByLabel('Code editor')
   await expect(editor).toHaveValue(/class RingQueue/)
   await expect(page.locator('article')).toContainText('isEmpty()')

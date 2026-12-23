@@ -1,5 +1,6 @@
 import {progress, systemDesign} from '../../features'
-import {lazy, Suspense, useEffect, useRef, useState, type ReactNode} from 'react'
+import {lazy, Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode} from 'react'
+import {followKata, kataSlugFromPath} from '../../route'
 import {publicAsset} from '../public-assets'
 
 const Reader = __FLAGS__.systemDesign
@@ -71,8 +72,17 @@ export function Shell({section, practiceHref, children, languagePicker, browse, 
   useEffect(() => {
     const close = () => setOpen(false)
     window.addEventListener('hashchange', close)
-    return () => window.removeEventListener('hashchange', close)
+    window.addEventListener('popstate', close)
+    return () => {
+      window.removeEventListener('hashchange', close)
+      window.removeEventListener('popstate', close)
+    }
   }, [])
+  function openPractice(event: MouseEvent<HTMLAnchorElement>) {
+    const slug = kataSlugFromPath(event.currentTarget.pathname)
+    if (slug) followKata(event, slug)
+    setOpen(false)
+  }
   const folded = crowded && (browse || section === 'practice') ? <div className="menu-fold">
     {browse && <div onClick={() => setOpen(false)}>{browse}</div>}
     {section === 'practice' && languagePicker}
@@ -80,7 +90,7 @@ export function Shell({section, practiceHref, children, languagePicker, browse, 
   return <div className="workspace" ref={workspace}>
     <header>
       <div className="identity">
-        <a className="brand" href={practiceHref} onClick={() => setOpen(false)}>
+        <a className="brand" href={practiceHref} onClick={openPractice}>
           <Art className="mark" src={publicAsset('art/torii.svg')} />
           Algo Ninja
         </a>
@@ -101,7 +111,8 @@ export function Shell({section, practiceHref, children, languagePicker, browse, 
             // WebKit leaves links out of tab order unless tabindex is set.
             return <a key={link.id} href={link.id === 'practice' ? practiceHref : link.hash}
               tabIndex={0}
-              aria-current={section === link.id ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</a>
+              aria-current={section === link.id ? 'page' : undefined}
+              onClick={link.id === 'practice' ? openPractice : () => setOpen(false)}>{link.label}</a>
           })}
         </nav>}
     </header>

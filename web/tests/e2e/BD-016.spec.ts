@@ -296,7 +296,7 @@ test('kata 01 runs one python example and can stop and retry', async ({page}) =>
 })
 
 test('classes retain full tests and list functions support examples', async ({page}) => {
-  await page.goto('./#plain-stack')
+  await page.goto('./kata/plain-stack')
   await expect(page.getByRole('heading', {level: 1, name: 'Plain stack'})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Run example'})).toBeDisabled()
   await expect(page.locator('.example-note')).toContainText('class or custom value')
@@ -311,7 +311,7 @@ test('classes retain full tests and list functions support examples', async ({pa
   await expect(page.getByRole('status')).toHaveText('Stopped')
   await expectSame(page, before)
 
-  await page.goto('./#bubble-sort')
+  await page.goto('./kata/bubble-sort')
   await expect(page.getByRole('heading', {level: 1, name: 'Bubble sort'})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Run example'})).toBeEnabled()
   await page.getByLabel('Example arguments').fill('[[3,1,2]]')
