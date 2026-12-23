@@ -23,3 +23,10 @@ export function assetStage(url) {
   if (/\/system-designs\/|studio-canvas/.test(path)) return 'Studio assets'
   return 'Site assets'
 }
+
+// A cancelled navigation is normal. Cloudflare injects its analytics beacon, and the page policy blocks that other site.
+export function ignoredRequestFailure(reason, url, siteOrigin) {
+  if (reason.includes('ERR_ABORTED')) return true
+  const blocked = reason === 'csp' || reason.includes('BLOCKED_BY_CSP')
+  return blocked && new URL(url).origin !== siteOrigin
+}

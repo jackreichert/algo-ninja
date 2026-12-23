@@ -1,5 +1,5 @@
 // Use an isolated profile, never a learner's local storage or drafts.
-import {waitForRevision, assetStage} from './pages-monitor.mjs'
+import {waitForRevision, assetStage, ignoredRequestFailure} from './pages-monitor.mjs'
 import {appendFileSync, readFileSync} from 'node:fs'
 import {chromium, expect} from '@playwright/test'
 
@@ -18,6 +18,7 @@ report('Checking ' + site.href + ' at ' + (revision ?? 'unversioned preview'))
 let stage = 'Deployment revision'
 let start = Date.now()
 let failedAsset
+let failedDetail = ''
 function advance(next) {
   report(stage + ' passed in ' + (Date.now() - start) + ' ms')
   stage = next
@@ -32,7 +33,11 @@ async function probe() {
     browser = await chromium.launch()
     const page = await browser.newPage()
     page.on('requestfailed', request => {
-      if (!request.failure()?.errorText.includes('ERR_ABORTED')) failedAsset ??= assetStage(request.url())
+      const reason = request.failure()?.errorText ?? ''
+      if (ignoredRequestFailure(reason, request.url(), site.origin)) return
+      if (failedAsset) return
+      failedAsset = assetStage(request.url())
+      failedDetail = reason + ' ' + request.url()
     })
     const button = name => page.getByRole('button', {name, exact: true})
     const errors = []
@@ -106,7 +111,7 @@ async function probe() {
 
 try {
   await probe()
-  if (failedAsset) throw Error(failedAsset + ' request failed')
+  if (failedAsset) throw Error(failedAsset + ' request failed: ' + failedDetail)
   advance('Done')
 } catch (error) {
   report((failedAsset ?? stage) + ' failed during ' + stage + ' after ' + (Date.now() - start) + ' ms')
