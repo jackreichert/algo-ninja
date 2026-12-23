@@ -1,3 +1,4 @@
+import {History} from './AttemptHistory'
 import {parseRubric} from '../../../studio-core/model/exercise.mjs'
 import {useEffect, useId, useMemo, useState, type FormEvent} from 'react'
 import type {StudioDraft} from '../../../studio-core/model/draft.mjs'
@@ -220,6 +221,8 @@ export function ReviewPanel({
         </ol>
       </> : null}
     </section>
+    <History key={draft.exerciseId} exerciseId={draft.exerciseId} rubricVersion={rubricVersion}
+      report={phase === 'current' && review.model.pendingId === null && draft.nodes.length > 0 ? report : null} />
     {showCapacity ? <section className="studio-capacity" aria-label="Capacity" data-scenario={scenarioOpen ? 'ready' : 'pending'}>
       <h2>Capacity</h2>
       {capacity.phase === 'pending' ? <p>Capacity is pending until the scenario inputs are supplied.</p> : null}
