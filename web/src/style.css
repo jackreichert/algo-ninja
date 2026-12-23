@@ -866,9 +866,14 @@ main.studio {
   white-space: nowrap;
   clip-path: inset(50%);
 }
-.studio-review, .studio-capacity { padding: 8px 12px 16px; background: var(--paper); }
-.studio-review h2, .studio-capacity h2 { margin: 4px 0 8px; }
-.studio-review button, .studio-capacity button {
+.studio-history input { max-width: 100%; min-width: 0; }
+.studio-history summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.studio-history button:disabled { opacity: .65; cursor: default; }
+.studio-history li { padding-top: 8px; border-top: 1px solid var(--divider); }
+.studio-history p { margin: 6px 0; }
+.studio-history, .studio-review, .studio-capacity { padding: 8px 12px 16px; background: var(--paper); }
+.studio-history h2, .studio-review h2, .studio-capacity h2 { margin: 4px 0 8px; }
+.studio-history button, .studio-review button, .studio-capacity button {
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--divider);
@@ -878,7 +883,7 @@ main.studio {
   font: 600 14px/1.2 var(--sans);
   cursor: pointer;
 }
-.studio-review button:focus-visible, .studio-capacity button:focus-visible,
+.studio-history :focus-visible, .studio-review button:focus-visible, .studio-capacity button:focus-visible,
 .studio-capacity input:focus-visible {
   outline: 2px solid var(--gate);
   outline-offset: 2px;

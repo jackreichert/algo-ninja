@@ -1,7 +1,8 @@
-import {systemDesign} from './features'
+import type {Filters} from './ui/progress/Progress'
+import {progress, systemDesign} from './features'
 import type {ConsoleLine} from './ui/console/model'
 import {LanguagePicker, preferredLanguage} from './ui/shell/LanguagePicker'
-import {useEffect, useRef, useState, type ChangeEvent} from 'react'
+import {lazy, Suspense, useEffect, useRef, useState, type ChangeEvent} from 'react'
 import {createRoot} from 'react-dom/client'
 import catalog from './generated.json'
 import {MAX_BACKUP_CHARS} from './practice/backup'
@@ -21,6 +22,8 @@ import {Results} from './ui/results/Results'
 import {Art, Shell, sectionFromHash} from './ui/shell/Shell'
 import {kataPath, kataSlugFromPath} from './route'
 import './style.css'
+
+const Progress = __FLAGS__.progress ? lazy(() => import('./ui/progress/Progress')) : null
 
 const intro = {
   js: 'export function phrasePalindrome(text) {\n  console.log("Checking:", text);\n  return false;\n}',
@@ -100,10 +103,12 @@ function argumentText(item: typeof catalog[number], language: Language) {
 function App() {
   const [store] = useState(() => PracticeStore.open(browserStorage(), knownIds))
   const [kata, select] = useState(currentKata)
+  const [filters, setFilters] = useState<Filters>({query: '', language: 'either', status: 'all'})
   const [section, setSection] = useState(sectionFromHash)
   const [lessonRoute, setLessonRoute] = useState(() => lessonFromHash(location.hash))
   const [, refreshProgress] = useState(0)
   useEffect(() => {
+    if (section === 'progress') document.title = 'Progress · Algo Ninja'
     if (section === 'practice') document.title = kata.title + ' · Algo Ninja'
   }, [kata, section])
   const hasDemo = kata.slug === 'phrase-palindrome'
@@ -151,7 +156,9 @@ function App() {
   useEffect(() => {
     function redirectUnavailable() {
       const route = location.hash.split(/[/?]/)[1]
-      if (location.hash.startsWith('#/') && (route === 'drills' || (route === 'system-design' && !systemDesign))) {
+      const unavailable = route === 'drills' || (route === 'progress' && !progress) ||
+        (route === 'system-design' && !systemDesign)
+      if (location.hash.startsWith('#/') && unavailable) {
         history.replaceState(history.state, '', kataPath(catalog[0].slug))
       }
     }
@@ -179,10 +186,11 @@ function App() {
     const node = titleRef.current
     const timer = window.setTimeout(() => node?.focus(), 0)
     return () => window.clearTimeout(timer)
-  }, [kata])
+  }, [kata, section])
 
   function onPick(slug: string) {
-    if (slug === kata.slug) {
+    if (section === 'progress') setDemo(false)
+    if (section === 'practice' && slug === kata.slug) {
       window.setTimeout(() => titleRef.current?.focus(), 0)
       return
     }
@@ -327,6 +335,11 @@ function App() {
     }} />}
     practiceHref={kataPath(kata.slug)}
   >
+    {Progress && section === 'progress' ?
+      <Suspense fallback={<main role="status">Loading progress…</main>}>
+        <Progress filters={filters} onFilter={setFilters} mark={(id, language) => store.mark(id, language)}
+          unsaved={savePhase === 'unsaved'} onPick={onPick} />
+      </Suspense> : <>
     <main>
       <article key={kata.slug}>
         <Art className="scene" src={publicAsset('art/mountains.svg')} />
@@ -408,6 +421,7 @@ function App() {
       </Editor>
     </main>
     {course.trail}
+    </>}
     <footer>
       <p className="save-state" data-save={savePhase}>{saveText(savePhase)}</p>
       {savePhase === 'unsaved' && <small className="backup-note">Download a backup to keep this sheet.</small>}
@@ -417,7 +431,7 @@ function App() {
       <button type="button" className="backup" onClick={() => backupFile.current?.click()}>Restore backup</button>
       <input ref={backupFile} type="file" accept="application/json,.json" hidden onChange={onBackupFile} />
       {backupNote ? <small className="backup-note">{backupNote}</small> : null}
-      <span>Ctrl / ⌘ + Enter to run</span>
+      {section === 'practice' && <span>Ctrl / ⌘ + Enter to run</span>}
     </footer>
   </Shell>
 }

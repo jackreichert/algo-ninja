@@ -27,6 +27,8 @@ Practice drafts, progress per language, attempts and hint depth survive refresh 
 
 Use **Download backup** before changing devices, clearing browser data or switching origins. **Restore backup** validates the file and asks before replacing stored work. A storage warning means you should download your work before leaving. Studio drafts live separately in IndexedDB. Export each design from its workspace. Practice backups do not contain drawings.
 
+After checking a nonempty design, use **Finish attempt** to record the review counts, timestamp and rubric version locally. Each check can be recorded once, even with gaps. Completion records an attempt and makes no claim of mastery or identity. **Local attempts** shows earlier rubric versions and offers a separate JSON download and restore for this exercise. Restoring history merges matching records once. **Clear history** removes all attempts for that exercise in this browser, leaving drawings and practice untouched. Before switching browsers, export both the draft and its history. The history limit is 5,000 attempts per exercise. Export and clear to start a new collection.
+
 Keep using the same host and port. For example, localhost and 127.0.0.1 use separate storage, as do different ports. Local practice state is independent of CLI history. Avoid sharing backups containing personal code.
 
 Use the preview server for this build. The sandbox pages are generated during the build. Local preview serves the five pinned Python runtime files from the installed npm package. The published site fetches them from jsDelivr. To update Pyodide, review the version, regenerate the hashes with `node web/scripts/pin-runtime.mjs`, and verify both delivery paths.
@@ -61,6 +63,12 @@ The JS build validates the course loader and assertions with Vite's parser. Deep
 The trusted page only passes the selected sheet, tests and verified assets into a new opaque sandbox. A hashed controller starts a classic blob worker. JavaScript modules load from worker-local blob URLs. Python boots from verified bytes via a temporary two-URL in-memory fetch adapter, restores fetch and writes the worksheet into its virtual filesystem. The worker checks opaque origin and a blocked connection before evaluation. Its CSP intentionally rejects a data URL probe, which can produce a developer-console warning.
 
 Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. The controller terminates the worker and the page discards the frame. The parent checks test IDs, result types and output ordering. Displayed logs are bounded to 500 messages or 64 KiB, including event metadata. Hard termination can lose buffered output. The sandbox reduces access, but cannot prevent all resource exhaustion or tampered results. This is local practice, unsuitable for trusted grading.
+
+## Progress
+
+Open **Progress** from the local header or visit [your practice list](http://127.0.0.1:4196/algo-dojo/#/progress). A kata counts once if either language is solved. Both means the same kata has a solve in each language. A failed run clears the current pass, while passes archived by Redo still count. Language filters leave the editor preference alone. Back returns to the filtered list during the same session.
+
+The list uses browser practice marks on the current origin. Restore an exported practice backup to transfer your progress between sites. Progress is local by default. Set `DOJO_FEATURE_progress=false` for a local build without it.
 
 ## Feature flags
 

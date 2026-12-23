@@ -63,17 +63,27 @@ async function probe() {
       await expect(page.getByRole('status')).toHaveText('Passed · 10/10', {timeout: 35000})
       console.log(label, 'passed 10/10')
     }
+    advance('Progress availability')
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(site.hostname)
+    const expectProgress = process.env.DOJO_FEATURE_progress === 'true' ||
+      (local && process.env.DOJO_PROFILE !== 'production' && process.env.DOJO_FEATURE_progress !== 'false')
+    await page.goto(new URL('#/progress', site).href)
+    if (expectProgress) {
+      await expect(page.locator('.progress-stats dd').first()).toContainText('1 /')
+    } else {
+      await expect(page).toHaveURL(/\/kata\/phrase-palindrome$/)
+      await expect(page.locator('a[href="#/progress"]')).toHaveCount(0)
+    }
     advance('Studio availability')
     await page.goto(new URL('#/system-design/03-typeahead', site).href)
     await page.reload()
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(site.hostname)
     const expectDesign = process.env.DOJO_FEATURE_systemDesign === 'true' ||
       (local && process.env.DOJO_PROFILE !== 'production' && process.env.DOJO_FEATURE_systemDesign !== 'false')
     if (!expectDesign) {
       await expect(page).toHaveURL(/\/kata\/phrase-palindrome$/)
       await expect(page.getByLabel('Code editor')).toBeVisible()
       await expect(page.locator('a[href^="#/system-design"]')).toHaveCount(0)
-      await expect(button('Menu')).toHaveCount(0)
+      if (!expectProgress) await expect(button('Menu')).toHaveCount(0)
       for (const route of ['#/system-design', '#/system-design/library', '#/system-design/page/intro']) {
         await page.goto(new URL(route, site).href)
         await expect(page).toHaveURL(/\/kata\/phrase-palindrome$/)
