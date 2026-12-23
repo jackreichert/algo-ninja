@@ -8,7 +8,7 @@ for (const lang of ['js','py']) {
   const js=lang==='js'
   const pass=readFileSync('fixtures/pass.'+lang+'.txt','utf8')
   const fail=readFileSync('fixtures/fail.'+lang+'.txt','utf8')
-  test(lang+' · parity, output, stop, timeout and clean retry',async({page,browserName})=>{
+  test(lang+' · parity, output, stop, timeout and clean retry',async({page,browserName,baseURL})=>{
     const requests:string[]=[]
     page.on('request', r=>requests.push(r.url()))
     await page.goto('./')
@@ -57,7 +57,8 @@ for (const lang of ['js','py']) {
     await expect(output).toContainText('null')
     await expect(output).toContainText(js?'undefined':'False')
     await expect(page.locator('iframe')).toHaveCount(0)
-    expect(requests.filter(r=>r.startsWith('http')&&!r.startsWith('http://127.0.0.1:4194/'))).toEqual([])
+    const previewOrigin = new URL(baseURL!).origin
+    expect(requests.filter(r=>r.startsWith('http') && new URL(r).origin !== previewOrigin)).toEqual([])
   })
 }
 test('switching tabs cancels the old run and preserves separate drafts',async({page})=>{

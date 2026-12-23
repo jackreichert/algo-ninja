@@ -14,7 +14,7 @@ import {browserStorage, PracticeStore, type Failure} from './practice/storage'
 import {run, runExample, type Language, type Update} from './session'
 import {Archives} from './ui/editor/Archives'
 import {Editor} from './ui/editor/Editor'
-import {CourseNav} from './ui/navigation/CourseNav'
+import {useCourseNav} from './ui/navigation/CourseNav'
 import {Prompt} from './ui/prompt/Prompt'
 import {publicAsset} from './ui/public-assets'
 import {publishedCases} from './ui/results/readout'
@@ -287,8 +287,16 @@ function App() {
     noteSave()
   }
 
+  const course = useCourseNav({
+    kata,
+    onPick,
+    languageMark: (id, lang) => sheetStatus(store.mark(id, lang)),
+  })
+
   return <Shell
     section={section}
+    browse={section === 'practice' ? course.browse : undefined}
+    catalog={section === 'practice' ? course.catalog : undefined}
     languagePicker={<LanguagePicker lang={lang} onLanguage={next => {
       invalidate()
       setRedoNote('')
@@ -381,7 +389,7 @@ function App() {
           resetKey={kata.id + '/' + lang} />
       </Editor>
     </main>
-    <CourseNav kata={kata} onPick={onPick} languageMark={(id, lang) => sheetStatus(store.mark(id, lang))} />
+    {course.trail}
     </>}
     <footer>
       <p className="save-state" data-save={savePhase}>{saveText(savePhase)}</p>

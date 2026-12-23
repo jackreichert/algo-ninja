@@ -28,17 +28,35 @@ export function Art({src, className}: {src: string, className: string}) {
   return <img className={className} src={src} alt="" onError={() => setFailed(true)} />
 }
 
-export function Shell({section, practiceHref, children, languagePicker}: {
+// Below this workspace width the header would wrap, so browse and language join the menu.
+const crowdedAt = 520
+
+export function Shell({section, practiceHref, children, languagePicker, browse, catalog}: {
   section: Section
   practiceHref: string
   children: ReactNode
   languagePicker?: ReactNode
+  browse?: ReactNode
+  catalog?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
+  const [crowded, setCrowded] = useState(() => window.innerWidth * 0.8 <= crowdedAt)
   const menu = useRef<HTMLButtonElement>(null)
-  const firstLink = useRef<HTMLAnchorElement>(null)
+  const panel = useRef<HTMLElement>(null)
+  const workspace = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (open) firstLink.current?.focus()
+    const node = workspace.current
+    if (!node) return
+    const observer = new ResizeObserver(entries => {
+      const box = entries[0].contentBoxSize?.[0]?.inlineSize ?? entries[0].contentRect.width
+      setCrowded(box <= crowdedAt)
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!open) return
+    panel.current?.querySelector<HTMLElement>('button, a[href]')?.focus()
   }, [open])
   useEffect(() => {
     if (!open) return
@@ -55,29 +73,43 @@ export function Shell({section, practiceHref, children, languagePicker}: {
     window.addEventListener('hashchange', close)
     return () => window.removeEventListener('hashchange', close)
   }, [])
-  return <div className="workspace">
+  const folded = crowded && (browse || section === 'practice') ? <div className="menu-fold">
+    {browse && <div onClick={() => setOpen(false)}>{browse}</div>}
+    {section === 'practice' && languagePicker}
+  </div> : null
+  return <div className="workspace" ref={workspace}>
     <header>
-      <a className="brand" href={practiceHref} onClick={() => setOpen(false)}>
-        <Art className="mark" src={publicAsset('art/torii.svg')} />
-        Algo Ninja
-      </a>
-      {section === 'practice' && languagePicker}
-      {sectionLinks.length > 1 && <>
-        <div className="header-tools">
-          <button ref={menu} type="button" className="menu-toggle" tabIndex={0} aria-expanded={open} aria-controls="sections"
-            onClick={() => setOpen(value => !value)}>Menu</button>
-        </div>
-        <nav id="sections" className="sections" aria-label="Sections" data-open={open ? 'true' : 'false'}>
+      <div className="identity">
+        <a className="brand" href={practiceHref} onClick={() => setOpen(false)}>
+          <Art className="mark" src={publicAsset('art/torii.svg')} />
+          Algo Ninja
+        </a>
+        {!crowded && browse}
+      </div>
+      <div className="header-end">
+        {!crowded && section === 'practice' && languagePicker}
+        {sectionLinks.length > 1 &&
+          <div className="header-tools">
+            <button ref={menu} type="button" className="menu-toggle" tabIndex={0} aria-expanded={open} aria-controls="sections"
+              onClick={() => setOpen(value => !value)}>Menu</button>
+          </div>}
+      </div>
+      {sectionLinks.length > 1 &&
+        <nav ref={panel} id="sections" className="sections" aria-label={crowded ? 'Menu' : 'Sections'} data-open={open ? 'true' : 'false'}>
+          {folded}
           {sectionLinks.map(link => {
             // WebKit leaves links out of tab order unless tabindex is set.
             return <a key={link.id} href={link.id === 'practice' ? practiceHref : link.hash}
-              ref={link.id === 'practice' ? firstLink : undefined} tabIndex={0}
+              tabIndex={0}
               aria-current={section === link.id ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</a>
           })}
-        </nav>
-      </>}
+        </nav>}
     </header>
+    {catalog}
     {Reader && systemDesign && section === 'system-design'
       ? <Suspense fallback={<main role="status">Loading design…</main>}><Reader /></Suspense> : children}
+    <footer className="site-footer">
+      <p>© {new Date().getFullYear()} <a href="https://jackreichert.com" target="_blank" rel="noreferrer noopener">Jack Reichert</a></p>
+    </footer>
   </div>
 }

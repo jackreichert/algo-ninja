@@ -23,8 +23,33 @@ header {
   gap: 22px;
   border-bottom: 1px solid var(--divider);
 }
-.brand {
+.identity {
   order: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  min-width: 0;
+}
+.identity .browse { flex: none; white-space: nowrap; }
+.menu-fold {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 6px 10px;
+  border-bottom: 1px solid var(--divider);
+}
+.menu-fold .language-picker { margin-left: 0; }
+.menu-fold .language-picker span { display: inline; }
+.menu-fold .browse-count {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+.brand {
   flex: none;
   gap: 9px;
   color: inherit;
@@ -36,6 +61,15 @@ header {
 .brand .mark { width: 33px; height: 33px; display: block; flex: none; }
 .brand .art-fallback { background: var(--gate); border-radius: 2px; }
 .sections { order: 1; gap: 18px; }
+.header-end {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.header-end .language-picker, .header-end .header-tools { order: 0; margin-left: 0; }
 .header-tools { order: 2; margin-left: auto; gap: 8px; flex: none; }
 .sections a {
   color: var(--muted);
@@ -365,6 +399,24 @@ footer .backup {
   text-decoration: underline;
 }
 footer .backup-note { flex-basis: 100%; }
+.site-footer {
+  justify-content: center;
+  gap: 0;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.site-footer p { margin: 0; }
+.site-footer a {
+  color: var(--gate-active);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--ink); }
+.site-footer a:focus-visible {
+  outline: 2px solid var(--gate);
+  outline-offset: 3px;
+}
 .course { padding: 0 14px 8px; flex-wrap: wrap; }
 article section { overflow-wrap: anywhere; }
 article ul { padding-left: 20px; }
@@ -462,6 +514,17 @@ article details { border-top: 1px solid var(--divider); margin-top: 20px; paddin
   font: 600 14px var(--sans);
 }
 .browse:hover, .browse:focus-visible { background: var(--paper); }
+@container workspace (max-width: 380px) {
+  .browse-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .identity .browse { position: relative; }
+}
 dialog {
   width: min(480px, 94vw);
   padding: 14px;
@@ -653,7 +716,7 @@ main.reader {
     border-radius: 12px;
     box-shadow: 0 8px 24px #20272822;
   }
-  .sections[data-open="true"] { display: flex; }
+  .sections[data-open="true"] { display: flex; max-height: calc(100vh - 72px); overflow: auto; }
   .sections a { padding: 12px 10px; }
   .sections a[aria-current="page"] { box-shadow: inset 3px 0 var(--gate); }
   section { padding: 17px; }
