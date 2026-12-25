@@ -322,6 +322,7 @@ function App() {
     kata,
     onPick,
     languageMark: (id, lang) => sheetStatus(store.mark(id, lang)),
+    solvedAt: (id, lang) => store.mark(id, lang)?.solvedAt,
   })
 
   return <Shell

@@ -1,14 +1,15 @@
 import {useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 import catalog from '../../generated.json'
 import {followKata, kataPath, showKata} from '../../route'
-import {sheetMark} from '../sheet-mark'
+import {sheetMark, solvedWhen} from '../sheet-mark'
 
 type Kata = typeof catalog[number]
 
-export function useCourseNav({kata, onPick, languageMark}: {
+export function useCourseNav({kata, onPick, languageMark, solvedAt}: {
   kata: Kata
   onPick: (slug: string) => void
   languageMark: (id: string, lang: 'js' | 'py') => 'open' | 'solved'
+  solvedAt: (id: string, lang: 'js' | 'py') => string | undefined
 }): {browse: ReactNode, catalog: ReactNode, trail: ReactNode} {
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
@@ -86,7 +87,11 @@ export function useCourseNav({kata, onPick, languageMark}: {
             <span className="sheet-marks">
               {(['js', 'py'] as const).map(lang => {
                 const status = languageMark(item.id, lang)
-                return <small key={lang} data-sheet={lang} data-status={status}>{sheetMark(lang, status)}</small>
+                const when = status === 'solved' ? solvedWhen(solvedAt(item.id, lang)) : undefined
+                return <small key={lang} data-sheet={lang} data-status={status}>
+                  {sheetMark(lang, status)}
+                  {when && <span className="solved-when">{when}</span>}
+                </small>
               })}
             </span>
             <small>{item.difficulty}</small>

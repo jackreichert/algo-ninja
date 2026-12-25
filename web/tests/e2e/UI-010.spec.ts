@@ -58,6 +58,7 @@ test('phone filters preserve course totals, preferred editor, draft and Back sta
   await expect(rows).toHaveCount(1)
   await expect(rows).toContainText('JS ✓ Solved')
   await expect(rows).toContainText('PY Open')
+  await expect(rows.locator('[data-mark="solved"] .solved-when')).toHaveText('Solved 1 Jan 2026, 00:00 UTC')
   await expect(page.locator('.progress-stats dd')).toHaveText(['3 / 200', '2', '2', '1'])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await rows.focus()
