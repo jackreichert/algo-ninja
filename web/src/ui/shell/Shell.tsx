@@ -2,6 +2,7 @@ import {progress, systemDesign} from '../../features'
 import {lazy, Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode} from 'react'
 import {followKata, kataSlugFromPath} from '../../route'
 import {publicAsset} from '../public-assets'
+import {showHeaderMenu} from './menu'
 
 const Reader = __FLAGS__.systemDesign
   ? lazy(() => import('../../reader/Reader').then(module => ({default: module.Reader})))
@@ -83,7 +84,9 @@ export function Shell({section, practiceHref, children, languagePicker, browse, 
     if (slug) followKata(event, slug)
     setOpen(false)
   }
-  const folded = crowded && (browse || section === 'practice') ? <div className="menu-fold">
+  const fold = crowded && (!!browse || section === 'practice')
+  const menuShown = showHeaderMenu(sectionLinks.length, fold)
+  const folded = fold ? <div className="menu-fold">
     {browse && <div onClick={() => setOpen(false)}>{browse}</div>}
     {section === 'practice' && languagePicker}
   </div> : null
@@ -98,13 +101,13 @@ export function Shell({section, practiceHref, children, languagePicker, browse, 
       </div>
       <div className="header-end">
         {!crowded && section === 'practice' && languagePicker}
-        {sectionLinks.length > 1 &&
+        {menuShown &&
           <div className="header-tools">
             <button ref={menu} type="button" className="menu-toggle" tabIndex={0} aria-expanded={open} aria-controls="sections"
               onClick={() => setOpen(value => !value)}>Menu</button>
           </div>}
       </div>
-      {sectionLinks.length > 1 &&
+      {menuShown &&
         <nav ref={panel} id="sections" className="sections" aria-label={crowded ? 'Menu' : 'Sections'} data-open={open ? 'true' : 'false'}>
           {folded}
           {sectionLinks.map(link => {
