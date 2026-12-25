@@ -114,10 +114,10 @@ def _excerpt(markdown: str, label: str) -> str:
 def _href(relative: Path, fragment: str, source_dir: str, slugs: set[str], pages: set[str]) -> str | None:
     parts = relative.parts
     if len(parts) == 2 and parts[1] == "question.md" and parts[0] in slugs:
-        return f"#/system-design/{parts[0]}"
+        return f"/system-design/{parts[0]}"
     if len(parts) == 2 and parts[1] == "answers.md" and parts[0] in slugs:
         if source_dir != parts[0]:
-            return f"#/system-design/{parts[0]}"
+            return f"/system-design/{parts[0]}"
         if not fragment:
             return "#answer"
         anchor = fragment.lower()
@@ -127,7 +127,7 @@ def _href(relative: Path, fragment: str, source_dir: str, slugs: set[str], pages
     if len(parts) == 1 and parts[0].endswith(".md"):
         slug = parts[0][:-3].lower()
         if slug in pages:
-            return f"#/system-design/page/{slug}"
+            return f"/system-design/page/{slug}"
     return None
 
 

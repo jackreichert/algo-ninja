@@ -46,7 +46,7 @@ async function clearStudio(page: Page) {
 }
 
 async function openDesign(page: Page) {
-  await page.goto('./#/system-design/16-notifications')
+  await page.goto('./system-design/16-notifications')
   await page.reload()
   await clearStudio(page)
   await page.getByRole('button', {name: 'Build design', exact: true}).click()

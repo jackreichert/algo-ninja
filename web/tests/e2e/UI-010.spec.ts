@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {expect, test} from '@playwright/test'
 
 test('empty profile, full pass, redo and confirmed backup replacement', async ({page}) => {
-  await page.goto('./#/progress')
+  await page.goto('./progress')
   await expect(page.getByText('Try Phrase palindrome', {exact: false})).toBeVisible()
   const counts = page.locator('.progress-stats dd')
   await expect(counts).toHaveText(['0 / 200', '0', '0', '0'])
@@ -75,7 +75,7 @@ test('phone filters preserve course totals, preferred editor, draft and Back sta
 
 test('storage warnings remain visible on Progress', async ({page}) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', {get() {throw Error('disabled')}}) })
-  await page.goto('./#/progress')
+  await page.goto('./progress')
   await expect(page.getByRole('alert')).toContainText('unsaved')
   await expect(page.getByRole('button', {name: 'Download backup'})).toBeVisible()
 })

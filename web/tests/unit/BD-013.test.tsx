@@ -9,6 +9,7 @@ import {expect, test} from 'vitest'
 import {Markdown} from '../../src/practice/lessons/markdown'
 import {readIndex} from '../../src/reader/load'
 import {answerAnchor, designRoute} from '../../src/reader/route'
+import {systemDesignPath} from '../../src/route'
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const script = join(web, 'scripts/system-designs/publish.py')
@@ -48,8 +49,8 @@ test('reader hashes stay links and a script fixture stays text', () => {
   ].join('\n')} />)
   expect(html).toContain('<h3 id="decision-review">')
   expect(html).toContain('href="#answer/decision-review"')
-  expect(html.includes('href="#/system-design/page/principles"')).toBe(__FLAGS__.systemDesign)
-  expect(html.includes('href="#/system-design/01-algoexpert"')).toBe(__FLAGS__.systemDesign)
+  expect(html.includes(`href="${systemDesignPath('page/principles')}"`)).toBe(__FLAGS__.systemDesign)
+  expect(html.includes(`href="${systemDesignPath('01-algoexpert')}"`)).toBe(__FLAGS__.systemDesign)
   expect(html).not.toContain('<script')
   expect(html).not.toContain('<img')
   expect(html).not.toContain('javascript:')
@@ -57,13 +58,13 @@ test('reader hashes stay links and a script fixture stays text', () => {
 })
 
 test('routes keep the question and the answer anchor apart', () => {
-  expect(designRoute('#/system-design')).toEqual({kind: 'index'})
-  expect(designRoute('#/system-design/01-algoexpert')).toEqual({kind: 'question', slug: '01-algoexpert'})
-  expect(designRoute('#/system-design/page/principles')).toEqual({kind: 'page', slug: 'principles'})
-  expect(designRoute('#/system-design/')).toEqual({kind: 'missing'})
+  expect(designRoute('/algo-dojo/system-design')).toEqual({kind: 'index'})
+  expect(designRoute('/algo-dojo/system-design/01-algoexpert')).toEqual({kind: 'question', slug: '01-algoexpert'})
+  expect(designRoute('/algo-dojo/system-design/page/principles')).toEqual({kind: 'page', slug: 'principles'})
+  expect(designRoute('/algo-dojo/system-design/page/readme/extra')).toEqual({kind: 'missing'})
   expect(answerAnchor('#answer/decision-review')).toBe('decision-review')
   expect(answerAnchor('#answer')).toBeNull()
-  expect(answerAnchor('#/system-design/01-algoexpert')).toBeUndefined()
+  expect(answerAnchor('/algo-dojo/system-design/01-algoexpert')).toBeUndefined()
   expect(readIndex({
     questions: [{slug: '01-sample', title: 'Sample', excerpt: 'Ask.', markdown: 'hidden'}],
     pages: [{slug: 'principles', title: 'Principles'}],
@@ -132,7 +133,7 @@ test('an incomplete pair fails and json siblings are not reader content', () => 
     const published = JSON.parse(readFileSync(join(dest, 'questions/01-sample.json'), 'utf8')) as {markdown: string}
     const answers = readFileSync(join(sample, 'answers.md'), 'utf8')
     expect(published.markdown.includes(answers)).toBe(false)
-    expect(published.markdown).toContain('[guide](#/system-design/page/readme)')
+    expect(published.markdown).toContain('[guide](/system-design/page/readme)')
     expect(published.markdown).toContain('[review](#answer/decision-review)')
     expect(published.markdown).toContain('[keep](answers.md#decision-review)')
     expect(published.markdown).toContain('![x](../README.md)')
@@ -180,10 +181,16 @@ test('published questions match the source pairs', () => {
     }
     expect(walk(dest).some(path => path.endsWith('exercise.json') || path.endsWith('rubric.json'))).toBe(false)
     const first = JSON.parse(readFileSync(join(dest, 'questions/01-algoexpert.json'), 'utf8')) as {markdown: string}
-    expect(first.markdown).toContain('#/system-design/page/principles')
+    expect(first.markdown).toContain('/system-design/page/principles')
     expect(first.markdown).toContain('#answer/decision-review')
     expect(first.markdown).not.toContain('](answers.md')
     expect(first.markdown).not.toContain('](../principles.md)')
+    const readme = JSON.parse(readFileSync(join(dest, 'pages/readme.json'), 'utf8')) as {markdown: string}
+    expect(readme.markdown).toContain('https://www.algoexpert.io/systems/questions')
+    expect(readme.markdown).toContain('https://www.hellointerview.com/practice/system-design')
+    expect(readme.markdown).toContain('https://bytebytego.com/courses/system-design-interview')
+    expect(readme.markdown).toContain('The wording and the planning numbers in this course are original.')
+    expect(readme.markdown).toContain('[principles guide](/system-design/page/principles)')
   } finally {
     rmSync(dest, {recursive: true, force: true})
   }

@@ -16,7 +16,7 @@ async function download(page: Page, name: string) {
 }
 
 async function openStudio(page: Page) {
-  await page.goto('./#/system-design/16-notifications')
+  await page.goto('./system-design/16-notifications')
   await page.getByRole('button', {name: 'Build design', exact: true}).click()
   await expect(page.locator('.studio-bytes')).toBeAttached()
 }

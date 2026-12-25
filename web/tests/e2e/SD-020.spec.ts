@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 test('a completed check can be saved once, restored by rubric and deleted independently', async ({page}) => {
   const button = (name: string) => page.getByRole('button', {name, exact: true})
   const history = page.locator('.studio-history')
-  await page.goto('./#/system-design/03-typeahead')
+  await page.goto('./system-design/03-typeahead')
   await button('Build design').click()
   await button('Add API').click()
   await expect(button('Finish attempt')).toBeDisabled()
@@ -43,7 +43,7 @@ test('a completed check can be saved once, restored by rubric and deleted indepe
 
 test('aborted write does not report completion or lose previous attempts', async ({page}) => {
   const button = (name: string) => page.getByRole('button', {name, exact: true})
-  await page.goto('./#/system-design/03-typeahead')
+  await page.goto('./system-design/03-typeahead')
   await button('Build design').click()
   await button('Add API').click()
   await button('Check structure').click()

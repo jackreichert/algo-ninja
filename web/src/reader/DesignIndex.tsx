@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react'
+import {systemDesignPath} from '../route'
 import {offersDesign} from './pilot'
 import type {DesignQuestion} from './load'
 import './design-index.css'
@@ -41,14 +42,14 @@ export function DesignIndex({questions}: {questions: readonly DesignQuestion[]})
       <div><h1>System design</h1>
         <p>Sketch a system, explain your choices and check how your design holds up.</p>
       </div>
-      <a href="#/system-design/library" className="library-link">
+      <a href={systemDesignPath('library')} className="library-link">
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/>
         </svg>Component library
       </a>
     </div>
     {labs.length > 0 && <section className="design-labs" aria-label="Interactive exercises">
-      {labs.map((item,index) => <a className="design-lab" key={item.slug} href={'#/system-design/'+item.slug}>
+      {labs.map((item,index) => <a className="design-lab" key={item.slug} href={systemDesignPath(item.slug)}>
         <SignalArt variant={index%2}/>
         <div className="design-label">Featured studio</div>
         <h2>{item.title}</h2>
@@ -63,7 +64,7 @@ export function DesignIndex({questions}: {questions: readonly DesignQuestion[]})
     </div>
     <ul className="design-list">
       {matches.map(question => <li key={question.slug}>
-        <a href={'#/system-design/'+question.slug}>
+        <a href={systemDesignPath(question.slug)}>
           <span className="case-no">{question.slug.split('-')[0]}</span>
           <span className="design-title">{question.title}</span>
           <small>{offersDesign(question.slug) ? 'Studio' : 'Sketch'}</small>

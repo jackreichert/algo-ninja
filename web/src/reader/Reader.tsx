@@ -2,6 +2,7 @@ import {Component, lazy, Suspense, useEffect, useRef, useState, type MouseEvent,
 import {Markdown} from '../practice/lessons/markdown'
 import {loadAnswer, loadIndex, loadPage, loadQuestion, type DesignIndex} from './load'
 import {DesignIndex as Index} from './DesignIndex'
+import {systemDesignPath} from '../route'
 import {answerAnchor, designRoute, withoutOpeningTitle} from './route'
 
 const Library = lazy(() => import('../studio/library/Library').then(module => ({default: module.Library})))
@@ -27,7 +28,7 @@ function Missing({message}: {message: string}) {
   return <main className="reader">
     <h1>System design</h1>
     <p>{message}</p>
-    <a className="design-back" href="#/system-design">All questions</a>
+    <a className="design-back" href={systemDesignPath()}>All questions</a>
   </main>
 }
 
@@ -95,7 +96,7 @@ function Question({slug, title}: {slug: string, title: string}) {
   }
 
   return <main className="reader case-brief" onClick={onClick}>
-    <a className="design-back" aria-label="All questions" href="#/system-design">← All questions</a>
+    <a className="design-back" aria-label="All questions" href={systemDesignPath()}>← All questions</a>
     <div className="case-heading">
       <h1>{title}</h1>
       {body && <button ref={buildButton} className="studio-open" type="button" onClick={() => {
@@ -132,20 +133,24 @@ function Page({slug, title}: {slug: string, title: string}) {
     return () => { live = false }
   }, [slug])
   return <main className="reader">
-    <p><a className="design-back" href="#/system-design">All questions</a></p>
+    <p><a className="design-back" href={systemDesignPath()}>All questions</a></p>
     <h1>{title}</h1>
     {error ? <p role="alert">{error}</p> : body ? <Markdown source={withoutOpeningTitle(body)} /> : <p>Loading.</p>}
   </main>
 }
 
 export function Reader() {
-  const [hash, setHash] = useState(location.hash)
+  const [pathname, setPathname] = useState(location.pathname)
   const [index, setIndex] = useState<DesignIndex | null>(null)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
-    const sync = () => setHash(location.hash)
+    const sync = () => setPathname(location.pathname)
     window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    window.addEventListener('popstate', sync)
+    return () => {
+      window.removeEventListener('hashchange', sync)
+      window.removeEventListener('popstate', sync)
+    }
   }, [])
   useEffect(() => {
     let live = true
@@ -158,7 +163,7 @@ export function Reader() {
   }, [])
   if (failed) return <Missing message="The questions could not be loaded." />
   if (!index) return <main className="reader"><h1>System design</h1><p>Loading.</p></main>
-  const route = designRoute(hash)
+  const route = designRoute(pathname)
   if (route.kind === 'library') {
     return <Suspense fallback={<main className="reader"><h1>Component library</h1><p>Loading.</p></main>}>
       <Library />

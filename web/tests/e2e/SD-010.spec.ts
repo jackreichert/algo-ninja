@@ -169,14 +169,14 @@ test('reader-only pages do not request the canvas bundle', async ({page}) => {
   const routes = [
     {url: './', ready: page.getByRole('link', {name: 'System design', exact: true})},
     {url: './#/lessons/the-drill', ready: page.locator('h1').first()},
-    {url: './#/system-design', ready: page.getByRole('heading', {name: 'System design', exact: true})},
-    {url: './#/system-design/page/principles', ready: page.getByRole('heading', {name: 'Principles', exact: true})},
-    {url: './#/system-design/page/readme', ready: page.getByRole('heading', {name: 'System design practice', exact: true})},
-    {url: './#/system-design/page/review', ready: page.getByRole('heading', {name: 'Review a decision', exact: true})},
-    {url: './#/system-design/01-algoexpert', ready: page.getByRole('heading', {level: 1})},
-    {url: './#/system-design/15-rate-limiter', ready: page.getByRole('heading', {level: 1})},
-    {url: './#/system-design/library', ready: page.getByRole('heading', {name: 'Component library', exact: true})},
-    {url: './#/system-design/16-notifications', ready: page.getByRole('button', {name: 'Build design', exact: true})},
+    {url: './system-design', ready: page.getByRole('heading', {name: 'System design', exact: true})},
+    {url: './system-design/page/principles', ready: page.getByRole('heading', {name: 'Principles', exact: true})},
+    {url: './system-design/page/readme', ready: page.getByRole('heading', {name: 'System design practice', exact: true})},
+    {url: './system-design/page/review', ready: page.getByRole('heading', {name: 'Review a decision', exact: true})},
+    {url: './system-design/01-algoexpert', ready: page.getByRole('heading', {level: 1})},
+    {url: './system-design/15-rate-limiter', ready: page.getByRole('heading', {level: 1})},
+    {url: './system-design/library', ready: page.getByRole('heading', {name: 'Component library', exact: true})},
+    {url: './system-design/16-notifications', ready: page.getByRole('button', {name: 'Build design', exact: true})},
   ]
   for (const route of routes) {
     await page.goto(route.url)
@@ -193,7 +193,7 @@ test('reader-only pages do not request the canvas bundle', async ({page}) => {
   await expect(page.locator('main details')).toHaveCount(1)
 
   await page.setViewportSize({width: 390, height: 844})
-  await page.goto('./#/system-design/page/review')
+  await page.goto('./system-design/page/review')
   await expect(page.getByRole('heading', {name: 'Review a decision', exact: true})).toBeVisible()
   await page.waitForLoadState('networkidle')
   expect(requestedCanvas(traffic)).toBe(false)
@@ -214,7 +214,7 @@ test('a narrow keyboard session keeps the marker local and recovers the backup',
     }
     localStorage.setItem('algo-dojo:v1', '{"sentinel":1}')
   })
-  await page.goto('./#/system-design/16-notifications')
+  await page.goto('./system-design/16-notifications')
   await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
   await page.waitForLoadState('networkidle')
   expect(requestedCanvas(traffic)).toBe(false)
@@ -350,7 +350,7 @@ test('a narrow keyboard session keeps the marker local and recovers the backup',
     await clean.addInitScript(() => localStorage.setItem('algo-dojo:v1', '{"sentinel":1}'))
     const fresh = await clean.newPage()
     const recovered = watch(fresh)
-    await fresh.goto('./#/system-design/16-notifications')
+    await fresh.goto('./system-design/16-notifications')
     await expect(fresh.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
     await clearStudio(fresh)
     await keyActivate(fresh, fresh.getByRole('button', {name: 'Build design', exact: true}))
