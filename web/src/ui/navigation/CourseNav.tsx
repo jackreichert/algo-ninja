@@ -1,6 +1,7 @@
 import {useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 import catalog from '../../generated.json'
 import {followKata, kataPath, showKata} from '../../route'
+import {sheetMark} from '../sheet-mark'
 
 type Kata = typeof catalog[number]
 
@@ -81,10 +82,12 @@ export function useCourseNav({kata, onPick, languageMark}: {
               choose(item.slug)
             }}>
             <b>{item.id}</b>
-            <span>{item.title}</span>
+            <span className="choice-title">{item.title}</span>
             <span className="sheet-marks">
-              <small data-sheet="js">JS {languageMark(item.id, 'js')}</small>
-              <small data-sheet="py">PY {languageMark(item.id, 'py')}</small>
+              {(['js', 'py'] as const).map(lang => {
+                const status = languageMark(item.id, lang)
+                return <small key={lang} data-sheet={lang} data-status={status}>{sheetMark(lang, status)}</small>
+              })}
             </span>
             <small>{item.difficulty}</small>
           </a>

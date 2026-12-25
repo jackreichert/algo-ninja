@@ -227,8 +227,8 @@ test('a solved javascript sheet stays solved after an example', async ({page}) =
   await expect(page.getByText('Hint 2 of 3')).toBeVisible()
   await page.getByRole('button', {name: /Browse/}).click()
   const row = page.getByRole('dialog', {name: 'Kata catalog'}).getByRole('link', {name: /Phrase palindrome/})
-  await expect(row).toContainText('JS solved')
-  await expect(row).toContainText('PY open')
+  await expect(row).toContainText('JS ✓ Solved')
+  await expect(row).toContainText('PY Open')
   await expectSame(page, before)
 })
 

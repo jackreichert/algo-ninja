@@ -582,6 +582,7 @@ dialog.confirm button:focus-visible {
 }
 .choices b { font: 13px var(--mono); color: var(--gate-active); }
 .choices small { margin-left: auto; color: var(--muted); }
+.choices .choice-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .choices .sheet-marks {
   margin-left: auto;
   display: inline-flex;
@@ -589,6 +590,7 @@ dialog.confirm button:focus-visible {
   flex: none;
 }
 .choices .sheet-marks small { margin-left: 0; text-transform: none; font-size: 12px; }
+.choices .sheet-marks small[data-status="solved"] { color: #24634c; font-weight: 700; }
 .choices .sheet-marks + small { margin-left: 8px; }
 .choices a:hover, .choices a[aria-current] { background: #f5e6d8; }
 main.reader {
