@@ -24,6 +24,8 @@ test('a practice pass is saved locally and solved in that language only', async 
   await expect(row).toContainText('PY Open')
   await expect(row.locator('[data-sheet="js"]')).toHaveAttribute('data-status', 'solved')
   await expect(row.locator('[data-sheet="py"]')).toHaveAttribute('data-status', 'open')
+  await expect(row.locator('[data-sheet="js"] .solved-when')).toHaveText(/^Solved \d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2} UTC$/)
+  await expect(row.locator('[data-sheet="py"] .solved-when')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await page.getByRole('button', {name: 'Python'}).click()
   await expect(page.locator('[data-hint]')).toHaveCount(1)

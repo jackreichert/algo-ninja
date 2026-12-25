@@ -229,6 +229,13 @@ test('a solved javascript sheet stays solved after an example', async ({page}) =
   const row = page.getByRole('dialog', {name: 'Kata catalog'}).getByRole('link', {name: /Phrase palindrome/})
   await expect(row).toContainText('JS ✓ Solved')
   await expect(row).toContainText('PY Open')
+  const js = row.locator('[data-sheet="js"]')
+  const when = js.locator('.solved-when')
+  await expect(when).toHaveText('Solved 19 Dec 2026, 00:00 UTC')
+  expect((await when.boundingBox())!.width).toBeLessThan(5)
+  await js.hover()
+  expect((await when.boundingBox())!.width).toBeGreaterThan(80)
+  await expect(row.locator('[data-sheet="py"] .solved-when')).toHaveCount(0)
   await expectSame(page, before)
 })
 
