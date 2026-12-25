@@ -4,6 +4,7 @@ import type {Language, LanguageMark} from '../../practice/progress'
 import catalog from '../../generated.json'
 import {publicAsset} from '../public-assets'
 import {followKata, kataPath} from '../../route'
+import {sheetMark} from '../sheet-mark'
 import './progress.css'
 
 export type Filters = {
@@ -72,7 +73,7 @@ export default function Progress({filters, onFilter, mark, unsaved, onPick}: {
           <span className="progress-id">{row.id}</span>
           <span className="progress-name">{row.title}<small>{row.difficulty.replace('-', ' ')} · {row.minutes} min</small></span>
           {(['js', 'py'] as const).map(lang => <span key={lang} data-mark={row[lang]}>
-            {lang === 'js' ? 'JS' : 'PY'} {row[lang] === 'solved' ? '✓ Solved' : 'Open'}
+            {sheetMark(lang, row[lang])}
           </span>)}
           <span aria-hidden="true">→</span>
         </a>
