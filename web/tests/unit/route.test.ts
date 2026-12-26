@@ -46,6 +46,8 @@ describe('section addresses', () => {
     expect(designRoute('/system-design/library')).toEqual({kind: 'library'})
     expect(designRoute('/algo-dojo/system-design/01-algoexpert')).toEqual({kind: 'question', slug: '01-algoexpert'})
     expect(designRoute('/algo-dojo/system-design/page/principles')).toEqual({kind: 'page', slug: 'principles'})
+    expect(designRoute('/algo-dojo/system-design/page/principles/queue')).toEqual({kind: 'page', slug: 'principles/queue'})
+    expect(designRoute('/algo-dojo/system-design/page/principles/queue/extra')).toEqual({kind: 'missing'})
     expect(designRoute('/algo-dojo/system-design/')).toEqual({kind: 'index'})
     expect(designRoute('/algo-dojo/kata/phrase-palindrome')).toEqual({kind: 'missing'})
     expect(designRoute('/algo-dojo/system-design/page/readme/extra')).toEqual({kind: 'missing'})

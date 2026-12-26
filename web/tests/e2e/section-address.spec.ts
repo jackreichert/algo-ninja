@@ -12,7 +12,7 @@ test('system design and progress leave the kata path', async ({page}, info) => {
   expect(new URL(page.url()).hash).toBe('')
   await expect(page.getByRole('heading', {name: 'System design practice', exact: true})).toBeVisible()
   await expect(page.getByRole('link', {name: "Alex Xu's System Design Interview course"}).first()).toBeVisible()
-  await page.getByRole('link', {name: 'principles guide', exact: true}).click()
+  await page.getByRole('link', {name: 'principles', exact: true}).click()
   await expect(page).toHaveURL(/\/algo-dojo\/system-design\/page\/principles$/)
   expect(new URL(page.url()).hash).toBe('')
 

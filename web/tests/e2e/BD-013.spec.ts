@@ -68,6 +68,32 @@ test('a question opens directly and the answer stays closed', async ({page}) => 
   await expect(page.locator('main details')).toHaveJSProperty('open', false)
 })
 
+test('lessons can be read in order before a question', async ({page}) => {
+  const response = await page.request.get('./system-designs/index.json')
+  expect(response.ok()).toBe(true)
+  const index = await response.json() as {
+    lessons: {slug: string, title: string}[]
+    questions: {slug: string, title: string}[]
+  }
+  const first = index.lessons[0]
+  const second = index.lessons[1]
+  const last = index.lessons[index.lessons.length - 1]
+  const question = index.questions[0]
+  expect(first.slug).toBe('principles/queue')
+  await page.goto('./system-design')
+  await page.getByRole('link', {name: `Start with ${first.title}`, exact: true}).click()
+  await expect(page).toHaveURL(new RegExp(`/system-design/page/${first.slug}$`))
+  await expect(page.getByRole('heading', {level: 1, name: first.title})).toBeVisible()
+  await expect(page.getByText(`1 of ${index.lessons.length}`)).toBeVisible()
+  await page.getByRole('link', {name: `${second.title} →`, exact: true}).click()
+  await expect(page).toHaveURL(new RegExp(`/system-design/page/${second.slug}$`))
+  await expect(page.getByRole('heading', {level: 1, name: second.title})).toBeVisible()
+  await page.goto(`./system-design/page/${last.slug}`)
+  await page.getByRole('link', {name: `Try ${question.title} →`, exact: true}).click()
+  await expect(page).toHaveURL(new RegExp(`/system-design/${question.slug}$`))
+  await expect(page.getByRole('heading', {level: 1, name: question.title})).toBeVisible()
+})
+
 test('a markup fixture cannot execute a script', async ({page}) => {
   let dialog = false
   page.on('dialog', dialogBox => {

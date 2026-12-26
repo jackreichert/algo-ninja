@@ -35,7 +35,7 @@ function designHref(url: string): string | null {
   const bare = url.startsWith('#') ? url.slice(1) : url
   if (!bare.startsWith('/system-design') || !systemDesign) return null
   if (bare === '/system-design') return systemDesignPath()
-  const page = /^\/system-design\/page\/([a-z0-9-]+)$/.exec(bare)
+  const page = /^\/system-design\/page\/(principles\/[a-z0-9-]+|[a-z0-9-]+)$/.exec(bare)
   if (page) return systemDesignPath(`page/${page[1]}`)
   const question = /^\/system-design\/([a-z0-9-]+)$/.exec(bare)
   if (question) return systemDesignPath(question[1])

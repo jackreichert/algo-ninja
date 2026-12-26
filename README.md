@@ -378,7 +378,7 @@ System design is a second catalog. It is not part of `dojo next` or `dojo test`.
 
 The map is [system-designs/README.md](system-designs/README.md). Twenty cases, in study order. Each folder adds one difficulty. The last three are decisions about a system that is already running. The prompts and the answers are original. A product sheet opens with one vague line. An operational sheet asks you to sketch first. You ask the clarifying questions, then you design.
 
-Each folder has `question.md` and `answers.md`. The answers file locks the clarifying questions, then gives a basic design, an advanced one, and the principles that design uses. The lessons for those names are [system-designs/principles.md](system-designs/principles.md). They come from [Mithril](https://github.com/jackreichert/mithril): queues, locks, load spreading, and the failure patterns around them.
+Each folder has `question.md` and `answers.md`. The answers file locks the clarifying questions, then gives a basic design, an advanced one, and the principles that design uses. The lessons for those names are one page each, under [system-designs/principles/](system-designs/principles/), listed from [system-designs/principles.md](system-designs/principles.md). They come from [Mithril](https://github.com/jackreichert/mithril): queues, locks, load spreading, and the failure patterns around them. The tool names are the services a cloud sells for that mechanism.
 
 ## Commands
 

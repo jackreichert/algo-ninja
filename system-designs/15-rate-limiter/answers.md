@@ -28,4 +28,4 @@ Charge estimated work units instead of one token per request. A ten-unit export 
 
 ## Principles
 
-Explain where **partitioning and hot keys** affects this decision using the [principles guide](../principles.md). Which guarantee fails first if you remove that mechanism?
+Explain where **partitioning and hot keys** affects this decision using the [partitioning lesson](../principles/partitioning.md). Which guarantee fails first if you remove that mechanism?

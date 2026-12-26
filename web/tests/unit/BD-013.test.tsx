@@ -7,6 +7,8 @@ import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {expect, test} from 'vitest'
 import {Markdown} from '../../src/practice/lessons/markdown'
+import {DesignIndex} from '../../src/reader/DesignIndex'
+import {LessonChrome, lessonBar} from '../../src/reader/lessons'
 import {readIndex} from '../../src/reader/load'
 import {answerAnchor, designRoute} from '../../src/reader/route'
 import {systemDesignPath} from '../../src/route'
@@ -43,6 +45,8 @@ test('reader hashes stay links and a script fixture stays text', () => {
     '',
     '[principles](#/system-design/page/principles)',
     '',
+    '[queue](/system-design/page/principles/queue)',
+    '',
     '[case](#/system-design/01-algoexpert)',
     '',
     '[go](javascript:alert(1))',
@@ -50,18 +54,25 @@ test('reader hashes stay links and a script fixture stays text', () => {
   expect(html).toContain('<h3 id="decision-review">')
   expect(html).toContain('href="#answer/decision-review"')
   expect(html.includes(`href="${systemDesignPath('page/principles')}"`)).toBe(__FLAGS__.systemDesign)
+  expect(html.includes(`href="${systemDesignPath('page/principles/queue')}"`)).toBe(__FLAGS__.systemDesign)
   expect(html.includes(`href="${systemDesignPath('01-algoexpert')}"`)).toBe(__FLAGS__.systemDesign)
   expect(html).not.toContain('<script')
   expect(html).not.toContain('<img')
   expect(html).not.toContain('javascript:')
   expect(html).toContain('&lt;script&gt;')
+  expect(renderToStaticMarkup(<Markdown source="A **producer** appends a message." />)).toContain('<strong>producer</strong>')
 })
 
 test('routes keep the question and the answer anchor apart', () => {
   expect(designRoute('/algo-dojo/system-design')).toEqual({kind: 'index'})
   expect(designRoute('/algo-dojo/system-design/01-algoexpert')).toEqual({kind: 'question', slug: '01-algoexpert'})
   expect(designRoute('/algo-dojo/system-design/page/principles')).toEqual({kind: 'page', slug: 'principles'})
+  expect(designRoute('/algo-dojo/system-design/page/principles/queue')).toEqual({kind: 'page', slug: 'principles/queue'})
   expect(designRoute('/algo-dojo/system-design/page/readme/extra')).toEqual({kind: 'missing'})
+  expect(readIndex({
+    questions: [{slug: '01-sample', title: 'Sample', excerpt: 'Ask.'}],
+    pages: [{slug: 'principles/queue', title: 'Queue'}],
+  }).pages).toEqual([{slug: 'principles/queue', title: 'Queue'}])
   expect(answerAnchor('#answer/decision-review')).toBe('decision-review')
   expect(answerAnchor('#answer')).toBeNull()
   expect(answerAnchor('/algo-dojo/system-design/01-algoexpert')).toBeUndefined()
@@ -69,6 +80,48 @@ test('routes keep the question and the answer anchor apart', () => {
     questions: [{slug: '01-sample', title: 'Sample', excerpt: 'Ask.', markdown: 'hidden'}],
     pages: [{slug: 'principles', title: 'Principles'}],
   }).questions).toEqual([{slug: '01-sample', title: 'Sample', excerpt: 'Ask.'}])
+  expect(readIndex({
+    questions: [{slug: '01-sample', title: 'Sample', excerpt: 'Ask.'}],
+    pages: [{slug: 'principles', title: 'Principles'}],
+  }).lessons).toEqual([])
+  expect(readIndex({
+    questions: [{slug: '01-sample', title: 'Sample', excerpt: 'Ask.'}],
+    pages: [{slug: 'principles', title: 'Principles'}],
+    lessons: [{slug: 'principles/queue', title: 'Queue'}],
+  }).lessons).toEqual([{slug: 'principles/queue', title: 'Queue'}])
+  expect(() => readIndex({
+    questions: [{slug: '01-sample', title: 'Sample', excerpt: 'Ask.'}],
+    pages: [],
+    lessons: [{slug: 'Queue', title: 'Queue'}],
+  })).toThrow('design index is incomplete')
+})
+
+test('lesson chrome walks the published order and then the first question', () => {
+  const lessons = [
+    {slug: 'principles/queue', title: 'Queue'},
+    {slug: 'principles/point-to-point', title: 'Point-to-point channel'},
+    {slug: 'principles/backlog-recovery', title: 'Backlog recovery'},
+  ]
+  const first = {slug: '01-algoexpert', title: 'Design AlgoExpert', excerpt: 'Ask.'}
+  expect(lessonBar('readme', lessons)).toEqual({kind: 'page'})
+  expect(lessonBar('principles', lessons).kind).toBe('index')
+  expect(lessonBar('principles/queue', lessons)).toMatchObject({place: 1, previous: null, next: lessons[1]})
+  expect(lessonBar('principles/backlog-recovery', lessons)).toMatchObject({place: 3, next: null})
+  const home = renderToStaticMarkup(<DesignIndex questions={[first]} lessons={lessons} />)
+  expect(home).toContain('Start with Queue')
+  expect(home).toContain('All 3 lessons')
+  expect(home).toContain(`href="${systemDesignPath('page/principles/queue')}"`)
+  expect(home).toContain(`href="${systemDesignPath('page/principles')}"`)
+  const start = renderToStaticMarkup(<LessonChrome slug="principles/queue" lessons={lessons} firstQuestion={first} />)
+  expect(start).toContain('← All principles')
+  expect(start).toContain('1 of 3')
+  expect(start).toContain('Point-to-point channel →')
+  const end = renderToStaticMarkup(<LessonChrome slug="principles/backlog-recovery" lessons={lessons} firstQuestion={first} />)
+  expect(end).toContain('Try Design AlgoExpert →')
+  expect(end).toContain(`href="${systemDesignPath('01-algoexpert')}"`)
+  const index = renderToStaticMarkup(<LessonChrome slug="principles" lessons={lessons} firstQuestion={first} />)
+  expect(index).toContain('All questions')
+  expect(index).toContain('Start with Queue')
 })
 
 test('an incomplete pair fails and json siblings are not reader content', () => {
@@ -165,6 +218,7 @@ test('published questions match the source pairs', () => {
     expect(incomplete).toEqual([])
     const index = JSON.parse(readFileSync(join(dest, 'index.json'), 'utf8')) as {
       questions: {slug: string, title: string, excerpt: string, markdown?: string}[]
+      lessons: {slug: string, title: string}[]
     }
     expect(output).toContain(`system-design pairs: ${names.length}`)
     expect(index.questions.map(question => question.slug)).toEqual(names.sort())
@@ -190,7 +244,48 @@ test('published questions match the source pairs', () => {
     expect(readme.markdown).toContain('https://www.hellointerview.com/practice/system-design')
     expect(readme.markdown).toContain('https://bytebytego.com/courses/system-design-interview')
     expect(readme.markdown).toContain('The wording and the planning numbers in this course are original.')
-    expect(readme.markdown).toContain('[principles guide](/system-design/page/principles)')
+    expect(readme.markdown).toContain('[principles](/system-design/page/principles)')
+    const queue = JSON.parse(readFileSync(join(dest, 'pages/principles/queue.json'), 'utf8')) as {markdown: string}
+    expect(queue.markdown).toContain('Amazon SQS')
+    expect(queue.markdown).toContain('**producer**')
+    expect(queue.markdown).toContain('Building a small preview')
+    expect(queue.markdown).toContain('must be handled in order')
+    expect(queue.markdown).not.toContain('AlgoExpert')
+    expect(queue.markdown).toContain('/system-design/page/principles/point-to-point')
+    const principles = JSON.parse(readFileSync(join(dest, 'pages/principles.json'), 'utf8')) as {markdown: string}
+    expect(principles.markdown).toContain('## Terms')
+    expect(principles.markdown).toContain('**producer**')
+    expect(principles.markdown).toContain('Each tool section ends with a case.')
+    expect(principles.markdown).toContain('a photo pipeline and a print shop')
+    for (const path of walk(join(dest, 'pages/principles'))) {
+      if (!path.endsWith('.json')) continue
+      const page = JSON.parse(readFileSync(path, 'utf8')) as {markdown: string}
+      const name = path.split('/').pop()
+      if (name === 'backlog-recovery.json') {
+        expect(page.markdown).toContain('Design AlgoExpert')
+        continue
+      }
+      expect(page.markdown, name).not.toContain('AlgoExpert')
+    }
+    const seen: string[] = []
+    const found = new Set<string>()
+    let fenced = false
+    for (const line of readFileSync(join(course, 'principles.md'), 'utf8').split('\n')) {
+      if (line.startsWith('```')) {
+        fenced = !fenced
+        continue
+      }
+      if (fenced) continue
+      for (const match of line.matchAll(/\(principles\/([a-z0-9-]+)\.md\)/g)) {
+        const slug = `principles/${match[1]}`
+        if (found.has(slug)) continue
+        found.add(slug)
+        seen.push(slug)
+      }
+    }
+    expect(index.lessons.map(lesson => lesson.slug)).toEqual(seen)
+    expect(index.lessons[0]).toEqual({slug: 'principles/queue', title: 'Queue'})
+    expect(index.lessons.at(-1)?.slug).toBe('principles/backlog-recovery')
   } finally {
     rmSync(dest, {recursive: true, force: true})
   }

@@ -30,4 +30,4 @@ Cross-tenant operations that require one atomic transaction can make independent
 
 ## Principles
 
-Explain where **logical order** affects this decision using the [principles guide](../principles.md). Which guarantee fails first if you remove that mechanism?
+Explain where **logical order** affects this decision using the [logical order lesson](../principles/logical-order.md). Which guarantee fails first if you remove that mechanism?
