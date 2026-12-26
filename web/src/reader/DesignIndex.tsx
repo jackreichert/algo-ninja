@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react'
 import {systemDesignPath} from '../route'
 import {offersDesign} from './pilot'
-import type {DesignQuestion} from './load'
+import type {DesignPage, DesignQuestion} from './load'
 import './design-index.css'
 
 // Decorative paths are independent of the exercise rubric and reference design.
@@ -31,7 +31,10 @@ function SignalArt({variant}: {variant: number}) {
   </svg>
 }
 
-export function DesignIndex({questions}: {questions: readonly DesignQuestion[]}) {
+export function DesignIndex({questions, lessons = []}: {
+  questions: readonly DesignQuestion[]
+  lessons?: readonly DesignPage[]
+}) {
   const [query, setQuery] = useState('')
   useEffect(() => { document.title = 'System design · Algo Ninja' }, [])
   const labs = questions.filter(item => ['15-rate-limiter', '16-notifications'].includes(item.slug))
@@ -41,6 +44,12 @@ export function DesignIndex({questions}: {questions: readonly DesignQuestion[]})
     <div className="design-intro">
       <div><h1>System design</h1>
         <p>Sketch a system, explain your choices and check how your design holds up.</p>
+        {lessons.length > 0 ? <p className="design-lessons">
+          Read the lessons in order, then try a question.{' '}
+          <a href={systemDesignPath(`page/${lessons[0].slug}`)}>Start with {lessons[0].title}</a>
+          {' · '}
+          <a href={systemDesignPath('page/principles')}>All {lessons.length} lessons</a>
+        </p> : <p>Read the <a href={systemDesignPath('page/principles')}>principles</a> first. Then open a question and try it.</p>}
       </div>
       <a href={systemDesignPath('library')} className="library-link">
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">

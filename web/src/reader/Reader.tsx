@@ -1,7 +1,8 @@
 import {Component, lazy, Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode} from 'react'
 import {Markdown} from '../practice/lessons/markdown'
-import {loadAnswer, loadIndex, loadPage, loadQuestion, type DesignIndex} from './load'
+import {loadAnswer, loadIndex, loadPage, loadQuestion, type DesignIndex, type DesignPage, type DesignQuestion} from './load'
 import {DesignIndex as Index} from './DesignIndex'
+import {LessonChrome} from './lessons'
 import {systemDesignPath} from '../route'
 import {answerAnchor, designRoute, withoutOpeningTitle} from './route'
 
@@ -119,7 +120,12 @@ function Question({slug, title}: {slug: string, title: string}) {
   </main>
 }
 
-function Page({slug, title}: {slug: string, title: string}) {
+function Page({slug, title, lessons, firstQuestion}: {
+  slug: string
+  title: string
+  lessons: readonly DesignPage[]
+  firstQuestion?: DesignQuestion
+}) {
   const [body, setBody] = useState<string | null>(null)
   const [error, setError] = useState('')
   useEffect(() => { document.title = title + ' · Algo Ninja' }, [title])
@@ -133,7 +139,7 @@ function Page({slug, title}: {slug: string, title: string}) {
     return () => { live = false }
   }, [slug])
   return <main className="reader">
-    <p><a className="design-back" href={systemDesignPath()}>All questions</a></p>
+    <LessonChrome slug={slug} lessons={lessons} firstQuestion={firstQuestion} />
     <h1>{title}</h1>
     {error ? <p role="alert">{error}</p> : body ? <Markdown source={withoutOpeningTitle(body)} /> : <p>Loading.</p>}
   </main>
@@ -169,11 +175,17 @@ export function Reader() {
       <Library />
     </Suspense>
   }
-  if (route.kind === 'index') return <Index questions={index.questions} />
+  if (route.kind === 'index') return <Index questions={index.questions} lessons={index.lessons} />
   if (route.kind === 'page') {
     const page = index.pages.find(item => item.slug === route.slug)
     if (!page) return <Missing message="That page is not in this course." />
-    return <Page key={page.slug} slug={page.slug} title={page.title} />
+    return <Page
+      key={page.slug}
+      slug={page.slug}
+      title={page.title}
+      lessons={index.lessons}
+      firstQuestion={index.questions[0]}
+    />
   }
   if (route.kind === 'question') {
     const question = index.questions.find(item => item.slug === route.slug)

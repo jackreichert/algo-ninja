@@ -28,4 +28,4 @@ Buy basic transport when one vendor meets delivery and consent requirements. Kee
 
 ## Principles
 
-Explain where **timeout means ambiguity** affects this decision using the [principles guide](../principles.md). Which guarantee fails first if you remove that mechanism?
+Explain where **timeout means ambiguity** affects this decision using the [timeout lesson](../principles/timeout.md). Which guarantee fails first if you remove that mechanism?

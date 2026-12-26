@@ -28,4 +28,4 @@ Measure the end-to-end budget at the calling product. The identity team owns dec
 
 ## Principles
 
-Explain where **replication lag** affects this decision using the [principles guide](../principles.md). Which guarantee fails first if you remove that mechanism?
+Explain where **replication lag** affects this decision using the [replication lag lesson](../principles/replication-lag.md). Which guarantee fails first if you remove that mechanism?

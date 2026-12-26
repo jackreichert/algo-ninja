@@ -28,4 +28,4 @@ Treat a repeated id with a different payload as a conflict. Preserve both versio
 
 ## Principles
 
-Explain where **derived data** affects this decision using the [principles guide](../principles.md). Which guarantee fails first if you remove that mechanism?
+Explain where **derived data** affects this decision using the [derived data lesson](../principles/derived-data.md). Which guarantee fails first if you remove that mechanism?

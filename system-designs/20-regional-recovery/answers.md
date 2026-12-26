@@ -28,4 +28,4 @@ Replication can copy an accidental deletion to every healthy replica. Restore a 
 
 ## Principles
 
-Explain where **replication lag** affects this decision using the [principles guide](../principles.md). Which guarantee fails first if you remove that mechanism?
+Explain where **replication lag** affects this decision using the [replication lag lesson](../principles/replication-lag.md). Which guarantee fails first if you remove that mechanism?

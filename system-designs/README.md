@@ -78,7 +78,7 @@ Product sheets plan on about 45 minutes. Operational sheets use the same five mo
 4. Reveal the decision round. Make a call before looking at the worked review. Name a cost, a losing constituency and a condition that would reverse the call.
 5. Deliver a two-minute recommendation. Compare the answer, [score your reasoning](review.md) and repeat the weakest part with a changed assumption.
 
-A different architecture can earn full credit. The test is whether the evidence supports the promises. The [principles guide](principles.md) explains the mechanisms.
+Read the [principles](principles.md) before the first case. Each lesson is one mechanism: when it helps, what it costs, and the service each major cloud sells for it. A different architecture can earn full credit. The test is whether the evidence supports the promises.
 
 ## Questions
 

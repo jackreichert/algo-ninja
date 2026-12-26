@@ -53,6 +53,8 @@ export function designRoute(pathname: string): DesignRoute {
   if (rest === undefined) return {kind: 'missing'}
   if (rest === '') return {kind: 'index'}
   if (rest === 'library') return {kind: 'library'}
+  const lesson = /^page\/(principles\/[a-z0-9-]+)$/.exec(rest)
+  if (lesson) return {kind: 'page', slug: lesson[1]}
   const page = /^page\/([a-z0-9-]+)$/.exec(rest)
   if (page) return {kind: 'page', slug: page[1]}
   const question = /^([a-z0-9-]+)$/.exec(rest)

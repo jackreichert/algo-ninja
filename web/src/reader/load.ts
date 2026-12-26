@@ -1,9 +1,10 @@
 const SLUG = /^[a-z0-9-]+$/
-const FILE = /^system-designs\/(?:index\.json|(?:questions|answers|pages)\/[a-z0-9-]+\.json)$/
+const PAGE = /^(?:principles\/)?[a-z0-9-]+$/
+const FILE = /^system-designs\/(?:index\.json|(?:questions|answers)\/[a-z0-9-]+\.json|pages\/(?:principles\/[a-z0-9-]+|[a-z0-9-]+)\.json)$/
 
 export type DesignQuestion = {slug: string, title: string, excerpt: string}
 export type DesignPage = {slug: string, title: string}
-export type DesignIndex = {questions: DesignQuestion[], pages: DesignPage[]}
+export type DesignIndex = {questions: DesignQuestion[], pages: DesignPage[], lessons: DesignPage[]}
 
 function sitePath(file: string): string {
   if (!FILE.test(file)) throw new Error('unsafe design path')
@@ -31,11 +32,17 @@ function readQuestion(value: unknown): DesignQuestion {
 }
 
 function readPage(value: unknown): DesignPage {
-  if (!isRecord(value) || typeof value.slug !== 'string' || !SLUG.test(value.slug)) {
+  if (!isRecord(value) || typeof value.slug !== 'string' || !PAGE.test(value.slug)) {
     throw new Error('design index is incomplete')
   }
   if (typeof value.title !== 'string' || value.title.trim() === '') throw new Error('design index is incomplete')
   return {slug: value.slug, title: value.title}
+}
+
+function readLessons(value: unknown): DesignPage[] {
+  if (value === undefined) return []
+  if (!Array.isArray(value)) throw new Error('design index is incomplete')
+  return value.map(readPage)
 }
 
 export function readIndex(value: unknown): DesignIndex {
@@ -45,6 +52,7 @@ export function readIndex(value: unknown): DesignIndex {
   return {
     questions: value.questions.map(readQuestion),
     pages: value.pages.map(readPage),
+    lessons: readLessons(value.lessons),
   }
 }
 
@@ -86,6 +94,6 @@ export function loadAnswer(slug: string): Promise<string> {
 }
 
 export function loadPage(slug: string): Promise<string> {
-  if (!SLUG.test(slug)) return Promise.reject(new Error('unsafe slug'))
+  if (!PAGE.test(slug)) return Promise.reject(new Error('unsafe slug'))
   return loadText(`system-designs/pages/${slug}.json`)
 }

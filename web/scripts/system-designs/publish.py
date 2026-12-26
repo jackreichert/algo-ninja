@@ -15,6 +15,7 @@ from pathlib import Path
 
 SLUG = re.compile(r"^[a-z0-9-]+$")
 LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")
+LESSON_LINK = re.compile(r"\(principles/([a-z0-9-]+)\.md\)")
 
 
 class DesignBuildError(ValueError):
@@ -64,15 +65,25 @@ def _pairs(root: Path) -> list[Pair]:
     return found
 
 
+def _add_page(pages: dict[str, Path], slug: str, path: Path) -> None:
+    leaf = slug.rsplit("/", 1)[-1]
+    nested = slug.startswith("principles/") and slug.count("/") == 1
+    if slug in pages or not SLUG.fullmatch(leaf) or (slug != leaf and not nested):
+        raise DesignBuildError(f"unsafe design page: {path.name}")
+    pages[slug] = path
+
+
 def _pages(root: Path) -> dict[str, Path]:
     pages = {}
     for path in sorted(root.glob("*.md")):
         if not path.is_file():
             continue
-        slug = path.stem.lower()
-        if not SLUG.fullmatch(slug):
-            raise DesignBuildError(f"unsafe design page: {path.name}")
-        pages[slug] = path
+        _add_page(pages, path.stem.lower(), path)
+    lessons = root / "principles"
+    if lessons.is_dir():
+        for path in sorted(lessons.glob("*.md")):
+            if path.is_file():
+                _add_page(pages, f"principles/{path.stem.lower()}", path)
     return pages
 
 
@@ -124,6 +135,10 @@ def _href(relative: Path, fragment: str, source_dir: str, slugs: set[str], pages
         if not SLUG.fullmatch(anchor):
             return "#answer"
         return f"#answer/{anchor}"
+    if len(parts) == 2 and parts[0] == "principles" and parts[1].endswith(".md"):
+        slug = parts[1][:-3].lower()
+        if f"principles/{slug}" in pages:
+            return f"/system-design/page/principles/{slug}"
     if len(parts) == 1 and parts[0].endswith(".md"):
         slug = parts[0][:-3].lower()
         if slug in pages:
@@ -172,6 +187,35 @@ def rewrite_markdown(markdown: str, source: Path, root: Path, slugs: set[str], p
     return "\n".join(rewritten) + ending
 
 
+def _lessons(root: Path, titles: dict[str, str]) -> list[dict[str, str]]:
+    """Reading order is the first time each lesson is linked from principles.md."""
+    index = root / "principles.md"
+    if not index.is_file():
+        return []
+    ordered = []
+    seen: set[str] = set()
+    fenced = False
+    for line in _read(index).replace("\r\n", "\n").split("\n"):
+        if line.startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        for stem in LESSON_LINK.findall(line):
+            slug = f"principles/{stem}"
+            if slug in seen:
+                continue
+            title = titles.get(slug)
+            if title is None:
+                raise DesignBuildError(f"principles.md links a missing lesson: {stem}")
+            seen.add(slug)
+            ordered.append({"slug": slug, "title": title})
+    missing = sorted(slug for slug in titles if slug.startswith("principles/") and slug not in seen)
+    if missing:
+        raise DesignBuildError(f"lesson is not in the principles reading order: {missing[0].split('/', 1)[1]}")
+    return ordered
+
+
 def _write_text(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -212,7 +256,12 @@ def publish_designs(root: Path, dest: Path) -> int:
         body = rewrite_markdown(raw, pages[slug], root, slugs, page_slugs)
         index_pages.append({"slug": slug, "title": _title(raw, slug)})
         page_bodies.append((slug, body))
-    index = {"questions": index_questions, "pages": index_pages}
+    titles = {item["slug"]: item["title"] for item in index_pages}
+    index = {
+        "questions": index_questions,
+        "pages": index_pages,
+        "lessons": _lessons(root, titles),
+    }
     index_blob = json.dumps(index, ensure_ascii=False)
     for slug, _answer, raw in answers:
         if raw.strip() and raw in index_blob:
