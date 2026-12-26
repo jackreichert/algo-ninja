@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
+import {systemDesignPath} from '../../route'
 import {librarySections, type LibraryType} from '../../../studio-core/components/registry.mjs'
 import {blankDraft, parseDraft, serializeDraft, type StudioDraft} from '../../../studio-core/model/draft.mjs'
 import {Panel} from './Panel'
@@ -62,7 +63,7 @@ export function Library() {
   })
 
   return <main className="reader library">
-    <p><a className="design-back" href="#/system-design">All questions</a></p>
+    <p><a className="design-back" href={systemDesignPath()}>All questions</a></p>
     <h1>Component library</h1>
     <p>AWS, Google Cloud, and Azure names are notes beside a type. Opening one does not add a component or change the design.</p>
     <form role="search" onSubmit={event => event.preventDefault()}>

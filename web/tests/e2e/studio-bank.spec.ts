@@ -12,7 +12,7 @@ for (const slug of readdirSync(root).filter(name => existsSync(join(root, name, 
     const stress = read('stress')
     const requested: string[] = []
     page.on('request', request => requested.push(request.url()))
-    await page.goto('./#/system-design/' + slug)
+    await page.goto('./system-design/' + slug)
     const button = (name: string) => page.getByRole('button', {name, exact: true})
     await button('Build design').click()
     await expect(page.locator('main.studio')).toHaveAttribute('data-exercise', exercise.id)

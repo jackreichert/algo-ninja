@@ -19,7 +19,7 @@ Open [Practice](http://127.0.0.1:4196/algo-dojo/) and choose a kata with **Brows
 
 Choose **Format** or Alt+Shift+F to format the entire draft. The dedicated same-origin worker loads Prettier for JS or Ruff WebAssembly for Python on demand. A first Python format downloads roughly 11 MB of uncompressed WASM. Syntax or worker errors keep the original draft. Changing drafts or editing cancels pending formatting. Formatting does not run tests or send source to a remote service. The browser needs to serve Vite worker modules and WASM under the configured base path.
 
-In [System design](http://127.0.0.1:4196/algo-dojo/#/system-design), open any question and choose **Build design**. Connect components, check structure, run a hypothetical stress test and export Mermaid. Open a reference diagram only when you want to compare approaches. A structural match cannot verify consistency, isolation or recovery guarantees.
+In [System design](http://127.0.0.1:4196/algo-dojo/system-design), open any question and choose **Build design**. Connect components, check structure, run a hypothetical stress test and export Mermaid. Open a reference diagram only when you want to compare approaches. A structural match cannot verify consistency, isolation or recovery guarantees.
 
 ## Keep your work
 
@@ -66,7 +66,7 @@ Runtime startup has 30 seconds. Sheet evaluation and tests share two seconds. Th
 
 ## Progress
 
-Open **Progress** from the local header or visit [your practice list](http://127.0.0.1:4196/algo-dojo/#/progress). A kata counts once if either language is solved. Both means the same kata has a solve in each language. A failed run clears the current pass, while passes archived by Redo still count. Language filters leave the editor preference alone. Back returns to the filtered list during the same session.
+Open **Progress** from the local header or visit [your practice list](http://127.0.0.1:4196/algo-dojo/progress). A kata counts once if either language is solved. Both means the same kata has a solve in each language. A failed run clears the current pass, while passes archived by Redo still count. Language filters leave the editor preference alone. Back returns to the filtered list during the same session.
 
 The list uses browser practice marks on the current origin. Restore an exported practice backup to transfer your progress between sites. Progress is local by default. Set `DOJO_FEATURE_progress=false` for a local build without it.
 

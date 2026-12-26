@@ -22,7 +22,7 @@ async function clearStudio(page: Page) {
 }
 
 async function openDesign(page: Page, slug: string) {
-  await page.goto(`./#/system-design/${slug}`)
+  await page.goto(`./system-design/${slug}`)
   await page.getByRole('button', {name: 'Build design', exact: true}).click()
   await expect(page.locator('main.studio')).toHaveAttribute('data-exercise', /.+/)
 }
@@ -32,10 +32,10 @@ test('studios are offered across the bank and the rate limiter bundle opens its 
   page.on('request', request => {
     if (request.url().includes('/system-designs/answers/')) answers.push(request.url())
   })
-  await page.goto('./#/system-design/01-algoexpert')
+  await page.goto('./system-design/01-algoexpert')
   await expect(page.getByRole('heading', {level: 1})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
-  await page.goto('./#/system-design/17-authorization')
+  await page.goto('./system-design/17-authorization')
   await expect(page.getByRole('heading', {level: 1})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
 
@@ -82,7 +82,7 @@ test('studios are offered across the bank and the rate limiter bundle opens its 
 })
 
 test('switching cases keeps separate drafts, reviews, and exports', async ({page}) => {
-  await page.goto('./#/system-design/15-rate-limiter')
+  await page.goto('./system-design/15-rate-limiter')
   await page.reload()
   await clearStudio(page)
   await openDesign(page, '15-rate-limiter')

@@ -12,7 +12,7 @@ async function clearStudio(page: Page) {
 }
 
 async function openDesign(page: Page) {
-  await page.goto('./#/system-design/16-notifications')
+  await page.goto('./system-design/16-notifications')
   await clearStudio(page)
   await page.getByRole('button', {name: 'Build design', exact: true}).click()
   await expect(page.locator('.studio-bytes')).toContainText('"nodes":[]')
@@ -141,13 +141,13 @@ test('reload restores the layout after a move and after undo', async ({page}) =>
   await page.getByRole('button', {name: 'Build design', exact: true}).click()
   await expect.poll(() => bytes(page)).toBe(movedAgain)
 
-  await page.goto('./#/system-design/library')
+  await page.goto('./system-design/library')
   await page.getByRole('searchbox', {name: 'Search components'}).fill('Queue')
   await page.getByRole('button', {name: 'Queue information', exact: true}).click()
   await page.getByRole('button', {name: 'AWS', exact: true}).click()
   await expect(page.getByRole('link', {name: 'Amazon SQS', exact: true})).toBeVisible()
   await expect(page.locator('.library-bytes')).toContainText('"nodes":[]')
-  await page.goto('./#/system-design/16-notifications')
+  await page.goto('./system-design/16-notifications')
   await page.getByRole('button', {name: 'Build design', exact: true}).click()
   await expect.poll(() => bytes(page)).toBe(movedAgain)
   expect(await page.evaluate(() => localStorage.getItem('algo-dojo:v1'))).toBe('{"sentinel":1}')
@@ -176,7 +176,8 @@ test('export, clear, and restore compare the complete document', async ({page, b
   const fresh = await context.newPage()
   try {
     const target = new URL(page.url())
-    target.hash = '#/system-design/16-notifications'
+    target.pathname = '/algo-dojo/system-design/16-notifications'
+    target.hash = ''
     await fresh.goto(target.href)
     await fresh.getByRole('button', {name: 'Build design', exact: true}).click()
     await expect(fresh.locator('.studio-bytes')).toContainText('"nodes":[]')
@@ -299,7 +300,7 @@ test('a second tab with an older revision cannot overwrite the newer one', async
   const first = await bytes(page)
 
   const other = await page.context().newPage()
-  await other.goto('./#/system-design/16-notifications')
+  await other.goto('./system-design/16-notifications')
   await other.getByRole('button', {name: 'Build design', exact: true}).click()
   await expect.poll(() => bytes(other)).toBe(first)
 

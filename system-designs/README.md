@@ -2,7 +2,7 @@
 
 Twenty cases, in study order. Each folder adds one difficulty. The last three are decisions about a system that is already running. Scenarios and planning numbers are exercises. They describe hypothetical designs.
 
-The folder number is the place in this course. Several product prompts use topics from [SystemsExpert](https://www.algoexpert.io/systems/questions). A product prompt is one vague line, six questions, and about 45 minutes. An operational prompt says to sketch first, then asks three or four questions about the owner and the customer. The operational prompts are 10, 15, 16, 17, 19, and 20.
+The folder number is the place in this course. Product topics here also appear in [SystemsExpert](https://www.algoexpert.io/systems/questions), [Hello Interview's practice catalog](https://www.hellointerview.com/practice/system-design), and [Alex Xu's System Design Interview course](https://bytebytego.com/courses/system-design-interview). The wording and the planning numbers in this course are original. A product prompt is one vague line, six questions, and about 45 minutes. An operational prompt says to sketch first, then asks three or four questions about the owner and the customer. The operational prompts are 10, 15, 16, 17, 19, and 20.
 
 ## How the course builds
 
@@ -107,6 +107,6 @@ A different architecture can earn full credit. The test is whether the evidence 
 
 ## Coverage and interview context
 
-[Atlassian's engineering interview guide](https://www.atlassian.com/company/careers/resources/interviewing/engineering) discusses cost, reliability, collaboration and changing constraints. [Hello Interview's practice catalog](https://www.hellointerview.com/practice/system-design) includes rate limiting and ad click aggregation. These sources informed the practice mix. They do not predict a specific employer's questions.
+[Atlassian's engineering interview guide](https://www.atlassian.com/company/careers/resources/interviewing/engineering) discusses cost, reliability, collaboration and changing constraints. [Hello Interview's practice catalog](https://www.hellointerview.com/practice/system-design) includes a news feed, Tinder, a rate limiter, Uber, a notification system, and ad click aggregation. These sources informed the practice mix. They do not predict a specific employer's questions. [Alex Xu's System Design Interview course](https://bytebytego.com/courses/system-design-interview) also publishes a rate limiter, a notification system, a news feed, a chat system, search autocomplete, YouTube, Google Drive, ad click aggregation, a hotel reservation system, and a stock exchange.
 
 For a role-specific extra round, adapt 11 to ticket sales with concentrated demand, or adapt 01 to a distributed job scheduler with recurring jobs. For an executive interview, bring a real decision you later reversed and explain what you missed.

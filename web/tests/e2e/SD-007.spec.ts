@@ -23,7 +23,7 @@ test('denied clipboard keeps the diagram selectable and leaves the draft unchang
       if (clipboard) clipboard.writeText = reject
     }
   })
-  await page.goto('./#/system-design/16-notifications')
+  await page.goto('./system-design/16-notifications')
   await clearStudio(page)
   await page.getByRole('button', {name: 'Build design', exact: true}).click()
   await expect(page.locator('.studio-bytes')).toContainText('"nodes":[]')

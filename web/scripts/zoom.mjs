@@ -62,7 +62,7 @@ try {
   await verify('Menu', button('Menu'))
   await button('Menu').click()
   await page.getByRole('link', {name: 'System design', exact: true}).click()
-  const question = page.locator('.design-list a[href="#/system-design/03-typeahead"]')
+  const question = page.locator('.design-list a[href$="/system-design/03-typeahead"]')
   await verify('Design catalog', question)
   await question.click()
   await verify('Reader', button('Build design'))

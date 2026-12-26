@@ -27,20 +27,20 @@ async function draftBytes(page: Page) {
 }
 
 test('the library keeps the question list and provider notes off the draft', async ({page}) => {
-  await page.goto('./#/system-design')
+  await page.goto('./system-design')
   const questions = page.locator('.design-list a')
   await expect(questions.first()).toBeVisible()
   const questionCount = await questions.count()
   expect(questionCount).toBeGreaterThan(0)
   await page.getByRole('link', {name: 'Component library', exact: true}).click()
-  await expect(page).toHaveURL(/#\/system-design\/library$/)
+  await expect(page).toHaveURL(/\/system-design\/library$/)
   await expect(page.getByRole('heading', {level: 1, name: 'Component library'})).toBeVisible()
   await page.getByRole('link', {name: 'All questions', exact: true}).click()
-  await expect(page).toHaveURL(/#\/system-design$/)
+  await expect(page).toHaveURL(/\/system-design$/)
   await expect(page.locator('.design-list a')).toHaveCount(questionCount)
   await expect(page.locator('main details')).toHaveCount(0)
 
-  await page.goto('./#/system-design/library')
+  await page.goto('./system-design/library')
   await expect(page.getByRole('heading', {level: 1, name: 'Component library'})).toBeVisible()
   for (const label of typeLabels) {
     await expect(page.getByRole('button', {name: `Add ${label}`, exact: true})).toBeVisible()

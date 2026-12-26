@@ -1,9 +1,10 @@
 import {systemDesign} from '../../features'
 import type {ReactNode} from 'react'
+import {systemDesignPath} from '../../route'
 
-// Course markdown is untrusted text. Tags stay text. Only http(s), in-app
-// lesson and system-design hashes, answer anchors, and published sort
-// animations become live URLs.
+// Course markdown is untrusted text. Tags stay text. Only http(s), lesson
+// hashes, system-design paths, answer anchors, and published sort animations
+// become live URLs.
 
 type Block =
   | {kind: 'heading', level: number, text: string}
@@ -23,10 +24,21 @@ function linkHref(url: string): string | null {
     }
   }
   if (/^#\/lessons\/[a-z0-9-]+$/.test(url)) return url
-  if (!systemDesign && url.startsWith('#/system-design')) return null
-  if (url === '#/system-design' || /^#\/system-design\/page\/[a-z0-9-]+$/.test(url)) return url
-  if (/^#\/system-design\/[a-z0-9-]+$/.test(url)) return url
+  const design = designHref(url)
+  if (design) return design
+  if (url.startsWith('#/system-design') || url.startsWith('/system-design')) return null
   if (/^#answer(?:\/[a-z0-9-]+)?$/.test(url)) return url
+  return null
+}
+
+function designHref(url: string): string | null {
+  const bare = url.startsWith('#') ? url.slice(1) : url
+  if (!bare.startsWith('/system-design') || !systemDesign) return null
+  if (bare === '/system-design') return systemDesignPath()
+  const page = /^\/system-design\/page\/([a-z0-9-]+)$/.exec(bare)
+  if (page) return systemDesignPath(`page/${page[1]}`)
+  const question = /^\/system-design\/([a-z0-9-]+)$/.exec(bare)
+  if (question) return systemDesignPath(question[1])
   return null
 }
 

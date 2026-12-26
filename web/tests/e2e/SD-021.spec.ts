@@ -15,7 +15,7 @@ test('keyboard hints advance per gap, stay out of drafts and reset on new checks
     await expect(page.locator('.studio-review')).toHaveAttribute('data-review', 'current')
     await expect(page.locator('.studio-hints p')).toHaveCount(0)
   }
-  await page.goto('./#/system-design/03-typeahead')
+  await page.goto('./system-design/03-typeahead')
   await check()
   const draft = page.locator('.studio-bytes')
   const before = await draft.textContent()
@@ -43,7 +43,7 @@ test('keyboard hints advance per gap, stay out of drafts and reset on new checks
   await page.reload()
   await check()
   await reveal.click()
-  await page.goto('./#/system-design/04-news-feed')
+  await page.goto('./system-design/04-news-feed')
   await check()
   await expect(page.locator('.studio-review')).not.toContainText(first)
   expect(reveals).toEqual([])

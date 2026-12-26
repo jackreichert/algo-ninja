@@ -19,8 +19,8 @@ import {Prompt} from './ui/prompt/Prompt'
 import {publicAsset} from './ui/public-assets'
 import {publishedCases} from './ui/results/readout'
 import {Results} from './ui/results/Results'
-import {Art, Shell, sectionFromHash} from './ui/shell/Shell'
-import {kataPath, kataSlugFromPath} from './route'
+import {Art, Shell, sectionFromLocation} from './ui/shell/Shell'
+import {appBase, designRest, isProgressPath, kataPath, kataSlugFromPath, sectionAddress} from './route'
 import './style.css'
 
 const Progress = __FLAGS__.progress ? lazy(() => import('./ui/progress/Progress')) : null
@@ -76,7 +76,32 @@ function currentKata() {
   return catalog.find(item => item.slug === hashSlug) ?? catalog[0]
 }
 
+function placeSection(): boolean {
+  const next = sectionAddress(location.pathname, location.hash, {systemDesign, progress})
+  if (!next) return false
+  if (location.pathname + location.hash !== next) history.replaceState(history.state, '', next)
+  return true
+}
+
+function redirectUnavailable() {
+  const route = location.hash.split(/[/?]/)[1]
+  const design = designRest(location.pathname) !== undefined
+  const onProgress = isProgressPath(location.pathname)
+  const unavailable = route === 'drills' || ((route === 'progress' || onProgress) && !progress) ||
+    ((route === 'system-design' || design) && !systemDesign)
+  if (unavailable && (location.hash.startsWith('#/') || design || onProgress)) {
+    history.replaceState(history.state, '', kataPath(catalog[0].slug))
+  }
+}
+
+function syncAddress() {
+  redirectUnavailable()
+  placeSection()
+}
+
 function settleAddress() {
+  syncAddress()
+  if (placeSection()) return
   const known = new Set(catalog.map(item => item.slug))
   const pathSlug = kataSlugFromPath(location.pathname)
   const hash = location.hash
@@ -104,7 +129,7 @@ function App() {
   const [store] = useState(() => PracticeStore.open(browserStorage(), knownIds))
   const [kata, select] = useState(currentKata)
   const [filters, setFilters] = useState<Filters>({query: '', language: 'either', status: 'all'})
-  const [section, setSection] = useState(sectionFromHash)
+  const [section, setSection] = useState(sectionFromLocation)
   const [lessonRoute, setLessonRoute] = useState(() => lessonFromHash(location.hash))
   const [, refreshProgress] = useState(0)
   useEffect(() => {
@@ -154,27 +179,49 @@ function App() {
   invalidateRef.current = invalidate
 
   useEffect(() => {
-    function redirectUnavailable() {
-      const route = location.hash.split(/[/?]/)[1]
-      const unavailable = route === 'drills' || (route === 'progress' && !progress) ||
-        (route === 'system-design' && !systemDesign)
-      if (location.hash.startsWith('#/') && unavailable) {
-        history.replaceState(history.state, '', kataPath(catalog[0].slug))
+    function followLink(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const node = event.target
+      if (!(node instanceof Node)) return
+      const start = node instanceof Element ? node : node.parentElement
+      const anchor = start?.closest('a[href]')
+      if (!(anchor instanceof HTMLAnchorElement)) return
+      if (anchor.target && anchor.target !== '_self') return
+      if (anchor.hasAttribute('download')) return
+      const url = new URL(anchor.href)
+      if (url.origin !== location.origin) return
+      const next = url.pathname + url.search + url.hash
+      const here = location.pathname + location.search + location.hash
+      if (next === here) {
+        event.preventDefault()
+        return
       }
+      if (url.pathname === location.pathname && url.search === location.search) return
+      const path = url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname
+      const base = appBase()
+      const inApp = path === (base || '/') || path === base || kataSlugFromPath(path) !== undefined ||
+        isProgressPath(path) || designRest(path) !== undefined
+      if (!inApp) return
+      event.preventDefault()
+      history.pushState(null, '', next)
+      window.dispatchEvent(new PopStateEvent('popstate'))
     }
-    redirectUnavailable()
+    syncAddress()
     function change() {
-      redirectUnavailable()
+      syncAddress()
       invalidateRef.current()
       setRedoNote('')
-      setSection(sectionFromHash())
+      setSection(sectionFromLocation())
       setLessonRoute(lessonFromHash(location.hash))
-      if (!location.hash.startsWith('#/')) select(currentKata())
+      if (sectionFromLocation() === 'practice' && !location.hash.startsWith('#/')) select(currentKata())
       window.scrollTo(0, 0)
     }
+    document.addEventListener('click', followLink)
     window.addEventListener('hashchange', change)
     window.addEventListener('popstate', change)
     return () => {
+      document.removeEventListener('click', followLink)
       window.removeEventListener('hashchange', change)
       window.removeEventListener('popstate', change)
     }
@@ -437,5 +484,7 @@ function App() {
   </Shell>
 }
 
+window.addEventListener('hashchange', syncAddress, true)
+window.addEventListener('popstate', syncAddress, true)
 settleAddress()
 createRoot(document.getElementById('root')!).render(<App />)

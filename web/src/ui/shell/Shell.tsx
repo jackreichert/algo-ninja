@@ -1,6 +1,6 @@
 import {progress, systemDesign} from '../../features'
 import {lazy, Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode} from 'react'
-import {followKata, kataSlugFromPath} from '../../route'
+import {designRest, followKata, isProgressPath, kataSlugFromPath, progressPath, systemDesignPath} from '../../route'
 import {publicAsset} from '../public-assets'
 import {showHeaderMenu} from './menu'
 
@@ -10,17 +10,18 @@ const Reader = __FLAGS__.systemDesign
 
 export type Section = 'progress' | 'practice' | 'system-design'
 
-const sectionLinks: {id: Section, label: string, hash?: string}[] = [
+const sectionLinks: {id: Section, label: string, href?: string}[] = [
   {id: 'practice', label: 'Practice'},
-  ...(systemDesign ? [{id: 'system-design' as const, label: 'System design', hash: '#/system-design'}] : []),
-  ...(progress ? [{id: 'progress' as const, label: 'Progress', hash: '#/progress'}] : []),
+  ...(systemDesign ? [{id: 'system-design' as const, label: 'System design', href: systemDesignPath()}] : []),
+  ...(progress ? [{id: 'progress' as const, label: 'Progress', href: progressPath()}] : []),
 ]
 
-export function sectionFromHash(): Section {
-  if (progress && location.hash === '#/progress') return 'progress'
+export function sectionFromLocation(pathname = location.pathname, hash = location.hash): Section {
+  if (progress && (isProgressPath(pathname) || hash === '#/progress')) return 'progress'
   if (!systemDesign) return 'practice'
-  const hash = location.hash
-  if (hash === '#/system-design' || hash.startsWith('#/system-design/')) return 'system-design'
+  if (designRest(pathname) !== undefined || hash === '#/system-design' || hash.startsWith('#/system-design/')) {
+    return 'system-design'
+  }
   return 'practice'
 }
 
@@ -112,7 +113,7 @@ export function Shell({section, practiceHref, children, languagePicker, browse, 
           {folded}
           {sectionLinks.map(link => {
             // WebKit leaves links out of tab order unless tabindex is set.
-            return <a key={link.id} href={link.id === 'practice' ? practiceHref : link.hash}
+            return <a key={link.id} href={link.id === 'practice' ? practiceHref : link.href}
               tabIndex={0}
               aria-current={section === link.id ? 'page' : undefined}
               onClick={link.id === 'practice' ? openPractice : () => setOpen(false)}>{link.label}</a>

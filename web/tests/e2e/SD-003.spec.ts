@@ -47,7 +47,7 @@ async function bytes(page: Page) {
 async function openDesign(page: Page) {
   const close = page.getByRole('button', {name: 'Close design', exact: true})
   if (await close.isVisible()) await page.reload()
-  else await page.goto('./#/system-design/16-notifications')
+  else await page.goto('./system-design/16-notifications')
   await page.evaluate(() => new Promise<void>((resolve, reject) => {
     const request = indexedDB.deleteDatabase('algo-dojo-studio')
     request.onsuccess = () => resolve()
@@ -132,7 +132,7 @@ async function draw(page: Page, mode: 'keyboard' | 'pointer' | 'touch') {
 test('build design stays on the notifications question until it is opened', async ({page}) => {
   const seen: string[] = []
   page.on('request', request => seen.push(request.url()))
-  await page.goto('./#/system-design/01-algoexpert')
+  await page.goto('./system-design/01-algoexpert')
   await expect(page.getByRole('heading', {level: 1})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
   await expect(page.locator('main details')).toHaveCount(1)
@@ -140,11 +140,11 @@ test('build design stays on the notifications question until it is opened', asyn
   expect(preloads.some(href => /studio-canvas|assets\/Canvas-/.test(href))).toBe(false)
   expect(seen.some(url => /studio-canvas|assets\/Canvas-/.test(url) || url.includes('/system-designs/answers/'))).toBe(false)
 
-  await page.goto('./#/system-design/library')
+  await page.goto('./system-design/library')
   await expect(page.getByRole('heading', {level: 1, name: 'Component library'})).toBeVisible()
   await expect(page.getByRole('button', {name: 'Build design', exact: true})).toHaveCount(0)
 
-  await page.goto('./#/system-design/16-notifications')
+  await page.goto('./system-design/16-notifications')
   await expect(page.getByRole('button', {name: 'Build design', exact: true})).toBeVisible()
   await expect(page.getByText('password resets')).toBeVisible()
   expect(seen.some(url => /studio-canvas|assets\/Canvas-/.test(url) || url.includes('/system-designs/answers/'))).toBe(false)

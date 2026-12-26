@@ -3,7 +3,7 @@ import {expect, test} from '@playwright/test'
 for (const width of [1200, 390]) {
   test('Find interactive designs and inspect provider equivalents at ' + width, async ({page}) => {
     await page.setViewportSize({width, height: 850})
-    await page.goto('./#/system-design')
+    await page.goto('./system-design')
     const search = page.getByRole('searchbox', {name: 'Search design questions'})
     await search.fill('15-rate-limiter')
     await expect(page.locator('.design-list a')).toHaveCount(1)
